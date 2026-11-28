@@ -1,7 +1,7 @@
 // Publishes the built templates to Resend: creates a template the first time (and records its ID),
 // updates it afterwards, publishes it and reads it back to verify. Then rewrites the backend's
 // template-ids.ts from templates.json, so the backend sends exactly these templates.
-// Needs RESEND_API_KEY (environment, or vetud-education/backend/.env), and the logo live on pep.company.
+// Needs RESEND_API_KEY (environment, or vetud-education/backend/.env), and the logo live on vetud.com.
 // Usage: node publish.mjs [template-name ...]     (no names: all templates)
 import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -30,7 +30,7 @@ if (!key) throw new Error("Set RESEND_API_KEY, or add it to vetud-education/back
 const logo = await fetch(LOGO_URL)
 if (!logo.ok || !logo.headers.get("content-type")?.startsWith("image/png")) {
   throw new Error(
-    `The logo isn't live at ${LOGO_URL} (${logo.status}). It is the shop's email logo; deploy the shop storefront first.`,
+    `The logo isn't live at ${LOGO_URL} (${logo.status}). It is in vetud-education/frontend/public/brand/email; deploy the education site first.`,
   )
 }
 

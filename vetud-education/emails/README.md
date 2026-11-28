@@ -2,7 +2,7 @@
 
 Every vetud.com email is a published template in Resend: password reset, welcome, sign-in code, email-list confirmation (English and French), admin invitation, and the two owner emails (contact form, new email-list subscriber). This folder is their source. They have their own templates, separate from the shop's, so a change to the shop's emails never reaches vetud.com.
 
-The layout in `build.mjs` matches the shop's emails (`vetud-shop/emails`): the VETUD Peptide Series logo, which the owner chose for both sites and which is served from pep.company, a white 600px card with a navy rule, Manrope, sentence-case navy buttons, and the education notice at the bottom. Links go to vetud.com only; `build.mjs` refuses any link to the shop.
+The layout in `build.mjs` matches the shop's emails (`vetud-shop/emails`): the VETUD Science Lab logo (`frontend/public/brand/email/vetud-science-lab-logo.png`, served from vetud.com; the shop's emails carry the Peptide Series logo, so the owner can tell them apart), a white 600px card with a navy rule, Manrope, sentence-case navy buttons, and the education notice at the bottom. Links go to vetud.com only; `build.mjs` refuses any link to the shop.
 
 `templates/<name>.html` holds each email's body rows and `templates/<name>.txt` its plain-text version. `templates.json` has each template's Resend ID, name, subject, preview text, variables and language. The backend only fills in the variables (`backend/src/modules/resend/templates.ts`) and sends the template by its ID (`template-ids.ts`).
 

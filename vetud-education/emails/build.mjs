@@ -1,7 +1,8 @@
 // Builds the education site's Resend email templates: one shared layout (logo header, education
 // notice footer) around each template's body in templates/. Output goes to dist/.
 // The layout matches the shop's emails (vetud-shop/emails), with vetud.com links and never a link to
-// the shop. The logo is the VETUD Peptide Series PNG served by pep.company (owner's choice, 2026-11-18).
+// the shop. The logo is the VETUD Science Lab PNG served by vetud.com, so the owner can tell these emails
+// from the shop's, which carry the Peptide Series logo (owner, 2026-11-29).
 // Usage: node build.mjs        (checks and writes dist/<name>.html and dist/<name>.txt)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -11,7 +12,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url))
 export const SITE_URL = "https://www.vetud.com"
 const BOOK_COVER_URL = `${SITE_URL}/images/book/peptides-the-complete-guide-email.jpg`
 const BOOK_TITLE = "Peptides: The Complete Guide"
-export const LOGO_URL = "https://www.pep.company/brand/email/vetud-peptide-series-logo.png"
+export const LOGO_URL = `${SITE_URL}/brand/email/vetud-science-lab-logo.png`
 const FONT = "Manrope,'Helvetica Neue',Arial,Helvetica,sans-serif"
 const NOTICE = {
   en: "VETUD explains peptide research for education. It isn't medical advice.",
@@ -76,7 +77,7 @@ function layout({ lang, preheader, rows, unsubscribe, bookLink }) {
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;">
   <tr><td style="padding:24px 32px 20px;border-bottom:3px solid #15265e;">
-    <a href="${SITE_URL}" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="46" alt="VETUD Peptide Series" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;"></a>
+    <a href="${SITE_URL}" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="46" alt="VETUD Science Lab" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;"></a>
   </td></tr>
 ${bookLink ? bookSummary(bookLink) + "\n" : ""}${rows.trim()}
   <tr><td style="padding:0 32px 28px;">
@@ -115,10 +116,11 @@ export function buildAll() {
       if (!variables.includes(variable)) problems.push(`uses {{{${variable}}}}, which the template doesn't declare`)
     for (const variable of variables) if (!used.has(variable)) problems.push(`declares ${variable} but never uses it`)
     if (meta.name.length > 50) problems.push("Resend template names are 50 characters at most")
-    // The education site never links to the shop; only the logo image comes from pep.company.
+    // The education site never links to the shop or loads anything from it.
     for (const [, href] of html.matchAll(/href="([^"]+)"/g))
       if (/pep\.company/i.test(href)) problems.push(`links to the shop: ${href}`)
     if (/pep\.company/i.test(text)) problems.push("the text version mentions the shop")
+    if (/pep.company/i.test(html.replace(/href="[^"]*"/g, ""))) problems.push("loads something from the shop")
     for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g))
       if (src !== LOGO_URL && !(meta.bookLink && src === BOOK_COVER_URL))
         problems.push(`Unexpected template image: ${src}`)
