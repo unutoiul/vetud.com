@@ -6,7 +6,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
-export const SHOP_URL = "https://www.pep.company"
+export const SHOP_URL = "https://www.vetudpeptides.com"
 /** Rendered from frontend/public/brand/vetud-logo.svg; mail apps don't show SVG. Served by the storefront. */
 export const LOGO_URL = `${SHOP_URL}/brand/email/vetud-peptide-series-logo.png`
 const FONT = "Manrope,'Helvetica Neue',Arial,Helvetica,sans-serif"
@@ -54,7 +54,7 @@ ${rows.trim()}
   <tr><td style="padding:0 32px 28px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;">
       <p style="margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">${RESEARCH_USE}</p>
-      <p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">VETUD Peptide Series &middot; <a href="${SHOP_URL}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">pep.company</a></p>${unsubscribe ? UNSUBSCRIBE_HTML : ""}
+      <p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">VETUD Peptide Series &middot; <a href="${SHOP_URL}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">vetudpeptides.com</a></p>${unsubscribe ? UNSUBSCRIBE_HTML : ""}
     </td></tr></table>
   </td></tr>
 </table>
