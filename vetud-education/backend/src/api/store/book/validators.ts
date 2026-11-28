@@ -1,13 +1,25 @@
 import { z } from "@medusajs/framework/zod"
 import { LIST_LOCALES } from "../../../lib/email-list"
-import { CHECKOUT_SESSION_ID } from "../../../lib/book"
+import { BOOK_SITES, CHECKOUT_SESSION_ID } from "../../../lib/book"
 
 const Email = z.string().trim().max(254).pipe(z.email())
+
+/** Which site sold it (vetud.com or the shop) and, for the shop, the country in its page addresses. */
+const Site = {
+  site: z.enum(BOOK_SITES).default("education"),
+  country: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z]{2}$/)
+    .optional(),
+}
 
 /** The pop-up: the visitor's email address, to send them the link to the book's page. */
 export const StoreBookRequestSchema = z.object({
   email: Email,
   locale: z.enum(LIST_LOCALES).default("en"),
+  ...Site,
   // Honeypot: real visitors never see or fill this field.
   website: z.string().max(0).optional(),
 })
@@ -18,6 +30,7 @@ export const StoreBookCheckoutSchema = z
     token: z.string().trim().max(600).optional(),
     email: Email.optional(),
     locale: z.enum(LIST_LOCALES).default("en"),
+    ...Site,
     website: z.string().max(0).optional(),
   })
   .refine((body) => body.token || body.email, { message: "An email address is needed." })

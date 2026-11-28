@@ -24,7 +24,7 @@ import SplashBackdrop from "./SplashBackdrop"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const arrival = keyframes`
+export const arrival = keyframes`
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 `
@@ -35,7 +35,7 @@ const shine = keyframes`
   100% { transform: translateX(110%); }
 `
 // A centred window over the page (not a full screen), so the site stays in view behind it.
-const screenSx: SxProps<Theme> = {
+export const screenSx: SxProps<Theme> = {
   position: "relative",
   display: "flex",
   flexDirection: "column",
@@ -58,7 +58,7 @@ const screenSx: SxProps<Theme> = {
  * The join button: bright, raised and glowing on the navy window, with an arrow, so it can't be
  * mistaken for the email field above it. It lifts on hover and presses in when tapped.
  */
-const joinButtonSx: SxProps<Theme> = {
+export const joinButtonSx: SxProps<Theme> = {
   position: "relative",
   overflow: "hidden",
   minHeight: { xs: 52, sm: 56 },
@@ -101,7 +101,7 @@ const joinButtonSx: SxProps<Theme> = {
   "@media (prefers-reduced-motion: reduce)": { "&::after": { display: "none" } },
 }
 
-const emailInputSx: SxProps<Theme> = {
+export const emailInputSx: SxProps<Theme> = {
   bgcolor: alpha(brand.onNavy, 0.06),
   "& input": { color: "brand.onNavy", "&::placeholder": { color: "brand.onNavyMuted", opacity: 0.7 } },
   "& input:-webkit-autofill": {
@@ -122,13 +122,13 @@ const emailInputSx: SxProps<Theme> = {
   "&.Mui-error.Mui-focused": { boxShadow: `0 0 0 4px ${alpha(brand.cyan, 0.12)}` },
 }
 
-const emailLabelSx: SxProps<Theme> = {
+export const emailLabelSx: SxProps<Theme> = {
   color: "brand.onNavy",
   "&.Mui-focused, &.Mui-error": { color: "brand.onNavy" },
   "&.Mui-disabled": { color: "brand.onNavyMuted" },
 }
 
-const privacyLinkSx: SxProps<Theme> = {
+export const privacyLinkSx: SxProps<Theme> = {
   whiteSpace: "nowrap",
   color: "brand.cyan",
   textUnderlineOffset: "3px",

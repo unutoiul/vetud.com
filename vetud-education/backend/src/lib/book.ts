@@ -43,6 +43,26 @@ export const BOOK = {
   downloadName: "Peptides - The Complete Guide - VETUD.pdf",
 } as const
 
+/**
+ * The two sites that sell the book: vetud.com (pages by language, /en/book) and the shop,
+ * www.vetudpeptides.com (pages by country, /us/book; owner request 2026-11-29). The shop's pages call
+ * this backend through its own server, so Stripe, the webhook and the emails stay in one place.
+ * Each site's address comes from settings, never from the request, so our emails only link to our sites.
+ */
+export const BOOK_SITES = ["education", "shop"] as const
+export type BookSite = (typeof BOOK_SITES)[number]
+
+const trimSlash = (url: string) => url.replace(/\/$/, "")
+
+/** The book's page on the site the visitor came from: …/en/book on vetud.com, …/us/book in the shop. */
+export function bookPageUrl(input: { site: BookSite; locale: string; country?: string }) {
+  if (input.site === "shop") {
+    const shop = trimSlash(process.env.SHOP_STOREFRONT_URL || "https://www.vetudpeptides.com")
+    return `${shop}/${input.country || "us"}/book`
+  }
+  return `${trimSlash(process.env.STOREFRONT_URL || "http://localhost:8100")}/${input.locale}/book`
+}
+
 /** How long the link in the first email (to the payment page) keeps working. */
 export const OFFER_LINK_TTL_MS = 30 * 24 * 60 * 60 * 1000
 

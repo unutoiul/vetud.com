@@ -3,19 +3,26 @@
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { useAccount } from "../account/AccountProvider"
+import BookExperience from "../book/BookExperience"
 import { subscribedInBrowser } from "../newsletter/subscription"
 import WelcomeSplash from "./WelcomeSplash"
+import { WELCOME_OFFER } from "./offer"
 import { dismissWelcomeForSession, welcomeCooldownUntil } from "./session"
 
 // Pages where a full-screen sign-up would get in the way of a purchase, a payment return or an email link.
 const QUIET_PATHS = /^\/[^/]+\/(cart|checkout|order|newsletter)(\/|$)/
+
+/** The shop's pop-up: the book for now, or the newsletter (see ./offer). */
+export default function WelcomeExperience() {
+  return WELCOME_OFFER === "book" ? <BookExperience /> : <NewsletterExperience />
+}
 
 /**
  * Offer the newsletter again five minutes after dismissal, until subscribed in this browser
  * (or, when signed in, have agreed to marketing email).
  * It replaces the timed offer pop-up, so visitors aren't asked twice on one page.
  */
-export default function WelcomeExperience() {
+function NewsletterExperience() {
   const pathname = usePathname()
   const { customer } = useAccount()
   // null until read after hydration: the server can't know what this browser stored.

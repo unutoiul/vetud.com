@@ -53,6 +53,8 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
             step: "paid",
             email: to,
             locale: session.metadata?.locale,
+            site: session.metadata?.site,
+            country: session.metadata?.country,
             session_id: session.id,
             amount: session.amount_total,
             currency: session.currency,

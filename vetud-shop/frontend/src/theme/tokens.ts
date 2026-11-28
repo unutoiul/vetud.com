@@ -33,8 +33,10 @@ export const brand = {
   blue825: "#12334c",
   blue825A14: "rgba(16, 42, 67, 0.14)",
   blue850: "#172b36",
+  blue875: "#0c2236",
   blue875A45: "rgba(10, 20, 48, 0.45)",
   blue875A70: "rgba(10, 20, 48, 0.7)",
+  blue925: "#081624",
   green675: "#2f7a55",
   green775: "#235640",
   navyA04: "rgba(21, 38, 94, 0.04)",
@@ -115,6 +117,7 @@ export const brand = {
   stone25: "#f4f8f5",
   stone150: "#d1e5da",
   teal725: "#315f50",
+  teal850: "#173139",
 } as const
 
 /** Solid merchandising accents keep the two product labels distinct on white cards. */

@@ -55,6 +55,9 @@ export type BookOwnerAlertData = {
   step: BookAlertStep
   email: string
   locale?: string
+  /** Where they came from: vetud.com ("education", the default) or the shop ("shop", with its country). */
+  site?: string
+  country?: string
   at: string
   session_id?: string | null
   /** Amount paid in cents, for the "paid" step. */
@@ -66,13 +69,12 @@ const BOOK_STEPS: Record<BookAlertStep, { headline: string; summary: string; ste
   requested: {
     headline: "Link requested",
     summary:
-      "Someone entered their email in the vetud.com pop-up. We emailed them the link to the book's page. They haven't paid yet.",
+      "Someone entered their email in the {site} pop-up. We emailed them the link to the book's page. They haven't paid yet.",
     step: "1 of 3: asked for the link",
   },
   checkout: {
     headline: "Checkout opened, not paid yet",
-    summary:
-      "Someone opened Stripe’s checkout for the book. Payment is pending. We’ll email you when it goes through.",
+    summary: "Someone opened Stripe’s checkout for the book. Payment is pending. We’ll email you when it goes through.",
     step: "2 of 3: checkout opened",
   },
   paid: {
@@ -85,19 +87,23 @@ const BOOK_STEPS: Record<BookAlertStep, { headline: string; summary: string; ste
 /** A step of a book order: link asked for, checkout opened, or paid. */
 export function bookOwnerAlert(data: BookOwnerAlertData) {
   const step = BOOK_STEPS[data.step]
+  const shop = data.site === "shop"
+  const siteName = shop ? "vetudpeptides.com" : "vetud.com"
+  const language = data.locale ? (LANGUAGES[data.locale] ?? data.locale) : "Not known"
   const paid =
     data.step === "paid"
       ? `Yes${data.amount != null ? `, ${(data.amount / 100).toFixed(2)} ${(data.currency ?? "usd").toUpperCase()}` : ""}`
       : "Not yet"
   return {
-    subject: `Book: ${step.headline} (${data.email})`,
+    subject: `Book${shop ? " (shop)" : ""}: ${step.headline} (${data.email})`,
     variables: {
       HEADLINE: step.headline,
-      SUMMARY: step.summary,
+      SUMMARY: step.summary.replace("{site}", siteName),
       BUYER_EMAIL: data.email,
       STEP: step.step,
       PAID: paid,
-      LANGUAGE: data.locale ? (LANGUAGES[data.locale] ?? data.locale) : "Not known",
+      // The template has no "site" line, so the site goes with the language.
+      LANGUAGE: `${language} · ${siteName}${shop && data.country ? ` (${data.country.toUpperCase()})` : ""}`,
       WHEN: dateTime(data.at),
       STRIPE_SESSION: data.session_id || "None yet",
     },

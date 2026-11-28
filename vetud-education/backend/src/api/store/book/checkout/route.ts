@@ -1,8 +1,7 @@
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { MedusaError } from "@medusajs/framework/utils"
-import { BOOK, offerToken, readOfferToken, stripe } from "../../../../lib/book"
+import { BOOK, bookPageUrl, offerToken, readOfferToken, stripe } from "../../../../lib/book"
 import { bookCheckoutStartedEmail, bookOwnerAlert, repeatWindow, sendQuietly } from "../../../../lib/book-emails"
-import { emailSettings } from "../../../../lib/notifications"
 import type { StoreBookCheckoutBody } from "../validators"
 
 /** The VETUD mark for Stripe's payment page; Stripe fetches it, so it is always the live site's copy. */
@@ -13,12 +12,13 @@ const VETUD_MARK = "https://www.vetud.com/brand/vetud-mark-square.png"
  * link (or typed on the page) and returns the address of Stripe's payment page.
  */
 export async function POST(req: MedusaRequest<StoreBookCheckoutBody>, res: MedusaResponse) {
-  const { token, locale } = req.validatedBody
+  const { token, locale, site, country } = req.validatedBody
   const email = token ? readOfferToken(token) : req.validatedBody.email
   if (!email)
     throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "This link has expired. Enter your email address to continue.")
-  const site = emailSettings().storefrontUrl
-  const back = `${site}/${locale}/book${token ? `?${new URLSearchParams({ t: token })}` : ""}`
+  // Back to the book's page on the site they came from: vetud.com or the shop.
+  const page = bookPageUrl({ site, locale, country })
+  const back = `${page}${token ? `?${new URLSearchParams({ t: token })}` : ""}`
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
     customer_email: email,
@@ -41,9 +41,9 @@ export async function POST(req: MedusaRequest<StoreBookCheckoutBody>, res: Medus
       icon: { type: "url", url: VETUD_MARK },
       logo: { type: "url", url: VETUD_MARK },
     },
-    metadata: { product: BOOK.id, locale },
+    metadata: { product: BOOK.id, locale, site, ...(country ? { country } : {}) },
     payment_intent_data: { description: BOOK.name, metadata: { product: BOOK.id } },
-    success_url: `${site}/${locale}/book/thank-you?session_id={CHECKOUT_SESSION_ID}`,
+    success_url: `${page}/thank-you?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: back,
   })
   res.json({ url: session.url })
@@ -52,9 +52,12 @@ export async function POST(req: MedusaRequest<StoreBookCheckoutBody>, res: Medus
   // hears that a checkout opened, and a visitor who typed their address gets a link to finish later.
   // Visitors who came from the email link already have that link.
   const address = email.trim().toLowerCase()
-  const finishUrl = `${site}/${locale}/book?${new URLSearchParams({ t: token || offerToken(address) })}`
+  const finishUrl = `${page}?${new URLSearchParams({ t: token || offerToken(address) })}`
   void sendQuietly(req.scope, [
-    bookOwnerAlert({ step: "checkout", email: address, locale, session_id: session.id }, repeatWindow(address)),
+    bookOwnerAlert(
+      { step: "checkout", email: address, locale, site, country, session_id: session.id },
+      repeatWindow(address),
+    ),
     token ? null : bookCheckoutStartedEmail(address, finishUrl),
   ])
 }

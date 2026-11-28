@@ -23,7 +23,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     slug: "terms",
     title: "Terms of sale",
     summary: "The terms that apply when you order from Vetud Peptides.",
-    updated: "2 November 2026",
+    updated: "29 November 2026",
     sections: [
       {
         heading: "1. Who we are",
@@ -88,13 +88,19 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "These terms are governed by the laws of England and Wales. The courts of England and Wales have jurisdiction.",
         ],
       },
+      {
+        heading: "11. Buying the book",
+        paragraphs: [
+          "Peptides: The Complete Guide is a PDF book for personal reading, sold for US$4.99 including any tax. Stripe sells it to you as our reseller: it takes the payment, handles sales tax or VAT and sends your receipt, under its own terms shown at checkout. You ask for it with your email address, we email you a link to its page on this site, and you pay there. As soon as the payment goes through, we email you a link to download the book. That link keeps working, so you can download it again later. Sections 3 to 7 (orders, delivery and returns of products) do not apply to the book.",
+        ],
+      },
     ],
   },
   {
     slug: "privacy",
     title: "Privacy policy",
     summary: "What personal data we collect, why, and your rights.",
-    updated: "2 November 2026",
+    updated: "29 November 2026",
     sections: [
       {
         heading: "Controller",
@@ -104,6 +110,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         heading: "Data we collect",
         paragraphs: [
           "Order data: name, email, shipping and billing address, phone number (optional) and order contents. Contact data: what you send through the contact form. Technical data: a cart identifier stored in your browser, and server logs.",
+          "Book requests and purchases: your email address (to send you the link to the book's page and, after payment, the download link) and the payment record. Stripe takes your card details on its own payment page; we never see or store them. The book is sold through the VETUD learning site's systems (vetud.com), which send these emails.",
         ],
       },
       {
@@ -115,13 +122,13 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Service providers",
         paragraphs: [
-          "We use providers that process data on our behalf: website hosting (Vercel), commerce backend hosting (Railway), transactional email (Resend), site analytics (Microsoft Clarity) and our bank. They may process data outside your country under appropriate safeguards.",
+          "We use providers that process data on our behalf: website hosting (Vercel), commerce backend hosting (Railway), transactional email (Resend), Stripe (to sell our PDF book and take payment for it), site analytics (Microsoft Clarity) and our bank. They may process data outside your country under appropriate safeguards.",
         ],
       },
       {
         heading: "Retention",
         paragraphs: [
-          "Order records are kept for 6 years for accounting and tax purposes. Contact messages are kept for 30 days.",
+          "Order records and book purchases are kept for 6 years for accounting and tax purposes. Contact messages are kept for 30 days.",
         ],
       },
       {
@@ -133,7 +140,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Cookies and storage",
         paragraphs: [
-          "We store a cart identifier in your browser's local storage so your cart persists between visits. We do not use advertising cookies.",
+          "We store a cart identifier in your browser's local storage so your cart persists between visits. Once you ask for our book, we note that there too, so the book offer isn't shown again. We do not use advertising cookies.",
           "We use Microsoft Clarity to see how people use the site (clicks, scrolling and recordings of visits) so we can improve it. Anything you type is hidden, and checkout, account and order pages are hidden in full. For visitors in the EEA, the UK and Switzerland, Clarity uses no cookies; elsewhere it sets analytics cookies.",
         ],
       },

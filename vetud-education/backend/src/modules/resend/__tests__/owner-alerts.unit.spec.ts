@@ -101,7 +101,25 @@ describe("email-list emails", () => {
       amount: 499,
       currency: "usd",
     })
-    expect(email?.variables).toMatchObject({ HEADLINE: "Book sold", PAID: "Yes, 4.99 USD", LANGUAGE: "Not known" })
+    expect(email?.variables).toMatchObject({
+      HEADLINE: "Book sold",
+      PAID: "Yes, 4.99 USD",
+      LANGUAGE: "Not known · vetud.com",
+    })
+  })
+
+  it("says when the book was asked for in the shop", () => {
+    const email = buildEmail(EmailTemplates.BOOK_OWNER_ALERT, {
+      step: "requested",
+      email: "a@example.com",
+      locale: "en",
+      site: "shop",
+      country: "gb",
+      at: "2026-11-29T10:00:00.000Z",
+    })
+    expect(email?.subject).toBe("Book (shop): Link requested (a@example.com)")
+    expect(email?.variables.LANGUAGE).toBe("English · vetudpeptides.com (GB)")
+    expect(email?.variables.SUMMARY).toContain("vetudpeptides.com pop-up")
   })
 
   it("adds a signed unsubscribe link for the recipient, in their language", () => {
