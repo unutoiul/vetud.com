@@ -22,8 +22,19 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  * knows the address; opened directly, it asks for one. The button opens Stripe Checkout.
  */
 export default function BookBuyBox() {
-  const token = useSearchParams().get("t") ?? ""
-  return <BookCheckoutForm key={token} token={token} />
+  const param = useSearchParams().get("t") ?? ""
+  // Kept from the first render, because the address bar loses it just below.
+  const [token] = useState(param)
+  useEffect(() => {
+    if (!param) return
+    // The token stands for the emailed person's address. Out of the address bar, a copied or shared
+    // page address can't make everyone who opens it pay as that person (owner, 2026-11-29: Stripe
+    // Link codes for other buyers reached the owner).
+    const url = new URL(window.location.href)
+    url.searchParams.delete("t")
+    window.history.replaceState(null, "", url)
+  }, [param])
+  return <BookCheckoutForm token={token} />
 }
 
 function BookCheckoutForm({ token }: { token: string }) {
@@ -38,8 +49,14 @@ function BookCheckoutForm({ token }: { token: string }) {
   const [email, setEmail] = useState("")
   const [showErrors, setShowErrors] = useState(false)
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle")
+  // "Use another email": a forwarded email link still lets someone else pay with their own address.
+  const [otherEmail, setOtherEmail] = useState(false)
   const typed = linkEmail === null
   const emailInvalid = typed && (!EMAIL_PATTERN.test(email.trim()) || email.trim().length > 254)
+
+  useEffect(() => {
+    if (otherEmail) emailInput.current?.focus()
+  }, [otherEmail])
 
   useEffect(() => {
     if (!token) return
@@ -83,7 +100,7 @@ function BookCheckoutForm({ token }: { token: string }) {
         </Box>
       ) : typed ? (
         <Box sx={{ mt: 2.5 }}>
-          {token ? (
+          {token && !otherEmail ? (
             <Alert severity="info" sx={{ mb: 2 }}>
               {ct("This link has expired. Enter your email address to continue.")}
             </Alert>
@@ -131,12 +148,23 @@ function BookCheckoutForm({ token }: { token: string }) {
           }}
         >
           <Icon name="mail" sx={{ fontSize: 20, color: "brand.teal" }} />
-          <Typography sx={{ fontSize: 14, lineHeight: 1.5, minWidth: 0 }}>
+          <Typography sx={{ flex: 1, fontSize: 14, lineHeight: 1.5, minWidth: 0 }}>
             {ct("Your download link goes to")}{" "}
             <Box component="strong" sx={{ overflowWrap: "anywhere" }}>
               {linkEmail}
             </Box>
           </Typography>
+          <Button
+            size="small"
+            disabled={status === "sending"}
+            onClick={() => {
+              setLinkEmail(null)
+              setOtherEmail(true)
+            }}
+            sx={{ flexShrink: 0, whiteSpace: "nowrap", fontWeight: 700 }}
+          >
+            {ct("Use another email")}
+          </Button>
         </Box>
       )}
 
