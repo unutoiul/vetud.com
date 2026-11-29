@@ -1,8 +1,9 @@
 import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography"
 import { alpha } from "@mui/material/styles"
+import Image from "next/image"
 import { BOOK } from "@/components/book/book"
-import BookScene from "@/components/book/BookScene"
+import BookCoverZoom from "@/components/book/BookCoverZoom"
 import Icon, { type IconName } from "@/components/brand/Icon"
 import { AppLink, ButtonLink } from "@/components/common/links"
 import Section from "@/components/common/Section"
@@ -10,8 +11,11 @@ import { BOOK_PEPTIDE_COUNT, BOOK_TOPICS } from "@/content/book"
 import { getContentTranslator } from "@/i18n/server-content"
 import { brand } from "@/theme/tokens"
 
+/** The cover photo with its background removed (transparent WebP), so the book sits straight on the navy band. */
+const BOOK_CUTOUT = { src: "/images/book/peptides-the-complete-guide-cutout.webp", width: 1022, height: 1406 }
+
 /**
- * The home page's advert for the $4.99 PDF: a navy band with the cover, price and topics. Selling the book is fine on
+ * The home page's advert for the $4.99 PDF: a navy band with a large, readable cover, the price and the topics. Selling the book is fine on
  * vetud.com; it never links to the shop, and it promises knowledge, not results (no doses, no outcomes).
  */
 export default async function BookFeature() {
@@ -39,14 +43,17 @@ export default async function BookFeature() {
           maxWidth: 1180,
           mx: "auto",
           display: "grid",
-          alignItems: "center",
-          gridTemplateAreas: { xs: '"cover" "copy" "topics"', md: '"copy cover" "topics topics"' },
-          gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1.25fr) minmax(0, 1fr)" },
-          columnGap: 8,
-          rowGap: { xs: 4, md: 7 },
+          // Phones: heading, then the cover, then the details. Wider screens: text on the left, cover beside it.
+          gridTemplateAreas: {
+            xs: '"head" "cover" "details" "topics"',
+            md: '"head cover" "details cover" "topics topics"',
+          },
+          gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1.12fr) minmax(0, .88fr)" },
+          columnGap: { md: 7, lg: 10 },
+          rowGap: { xs: 4, md: 0 },
         }}
       >
-        <Box sx={{ gridArea: "copy" }}>
+        <Box sx={{ gridArea: "head", alignSelf: "end" }}>
           <Typography
             component="p"
             sx={{
@@ -74,7 +81,7 @@ export default async function BookFeature() {
               color: brand.onNavy,
               fontFamily: 'Georgia, "Times New Roman", serif',
               fontWeight: 400,
-              fontSize: { xs: "clamp(2.5rem, 11vw, 3.4rem)", md: "clamp(3.4rem, 5.2vw, 4.9rem)" },
+              fontSize: { xs: "clamp(2.5rem, 11vw, 3.4rem)", md: "clamp(3.2rem, 4.6vw, 4.3rem)" },
               letterSpacing: "-.045em",
               lineHeight: 1.02,
             }}
@@ -94,6 +101,9 @@ export default async function BookFeature() {
           >
             {ct("The peptides everyone is talking about, explained in one honest guide.")}
           </Typography>
+        </Box>
+
+        <Box sx={{ gridArea: "details", alignSelf: "start" }}>
           <Typography
             sx={{ mt: 2, color: brand.onNavyMuted, fontSize: { xs: 16, md: 17 }, lineHeight: 1.7, maxWidth: "54ch" }}
           >
@@ -185,20 +195,69 @@ export default async function BookFeature() {
           </Typography>
         </Box>
 
+        {/* The book cut out of its photo, floating on the navy band, large enough to read without zooming. */}
         <Box
           sx={{
             gridArea: "cover",
+            alignSelf: "center",
             justifySelf: "center",
-            width: "100%",
-            maxWidth: 560,
-            borderRadius: "18px",
-            overflow: "hidden",
+            position: "relative",
+            width: { xs: "min(100%, 330px)", sm: 370, md: "100%" },
+            maxWidth: 450,
+            // A soft light behind the book and a shadow on the "floor" under it.
+            "&::before": {
+              content: '""',
+              position: "absolute",
+              inset: "6% -16% 10%",
+              borderRadius: "50%",
+              background: `radial-gradient(closest-side, ${alpha(brand.cyan, 0.3)}, transparent)`,
+              filter: "blur(24px)",
+              pointerEvents: "none",
+            },
+            "&::after": {
+              content: '""',
+              position: "absolute",
+              left: "8%",
+              right: "4%",
+              bottom: "-4%",
+              height: "8%",
+              borderRadius: "50%",
+              background: `radial-gradient(closest-side, ${alpha(brand.navyDeep, 0.85)}, transparent)`,
+              filter: "blur(10px)",
+              pointerEvents: "none",
+            },
           }}
         >
-          <BookScene />
+          <Box
+            sx={{
+              position: "relative",
+              zIndex: 1,
+              filter: `drop-shadow(0 26px 34px ${alpha(brand.navyDeep, 0.75)}) drop-shadow(0 6px 10px ${alpha(brand.navyDeep, 0.5)})`,
+              transition: "transform .35s ease",
+              "@media (hover: hover)": { "&:hover": { transform: "translateY(-6px)" } },
+              "@media (prefers-reduced-motion: reduce)": { transition: "none", "&:hover": { transform: "none" } },
+            }}
+          >
+            <Image
+              src={BOOK_CUTOUT.src}
+              width={BOOK_CUTOUT.width}
+              height={BOOK_CUTOUT.height}
+              alt={BOOK.title}
+              sizes="(max-width: 599px) min(100vw, 330px), (max-width: 899px) 370px, 450px"
+              style={{ display: "block", width: "100%", height: "auto" }}
+            />
+            <BookCoverZoom />
+          </Box>
         </Box>
 
-        <Box sx={{ gridArea: "topics", pt: { xs: 3, md: 4 }, borderTop: `1px solid ${alpha(brand.onNavy, 0.14)}` }}>
+        <Box
+          sx={{
+            gridArea: "topics",
+            mt: { md: 8 },
+            pt: { xs: 3, md: 4 },
+            borderTop: `1px solid ${alpha(brand.onNavy, 0.14)}`,
+          }}
+        >
           <Typography component="h3" sx={{ color: brand.onNavy, fontSize: 15, fontWeight: 700 }}>
             {ct("Inside the book")}
             <Box component="span" sx={{ ml: 1, color: brand.onNavyMuted, fontWeight: 500 }}>
