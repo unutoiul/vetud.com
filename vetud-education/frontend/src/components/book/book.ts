@@ -13,6 +13,12 @@ export const BOOK = {
   cover: "/images/book/peptides-the-complete-guide.jpg",
   width: 1086,
   height: 1448,
+  scene: {
+    preview: "/images/book/peptides-guide-in-the-lab.webp",
+    detail: "/images/book/peptides-guide-in-the-lab-detail.webp",
+    width: 2574,
+    height: 1716,
+  },
 }
 
 /** Set once this browser has asked for (or bought) the book, so the pop-up doesn't offer it again. */

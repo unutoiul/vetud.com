@@ -15,7 +15,7 @@ export default function BookScene({ priority = false }: { priority?: boolean }) 
       }}
     >
       <Image
-        src="/images/book/peptides-guide-in-the-lab.webp"
+        src={BOOK.scene.preview}
         alt={BOOK.title}
         fill
         sizes="(max-width: 759px) 100vw, (min-width: 1200px) 560px, (min-width: 900px) 48vw, 560px"
