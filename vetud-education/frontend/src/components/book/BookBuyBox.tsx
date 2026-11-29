@@ -14,6 +14,7 @@ import Icon from "../brand/Icon"
 import { useLanguage } from "../common/language"
 import { AppLink } from "../common/links"
 import { bookOfferEmail, startBookCheckout } from "./book"
+import { BOOK_BUY_FORM_ID } from "./BookCoverButton"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -72,7 +73,14 @@ function BookCheckoutForm({ token }: { token: string }) {
   }
 
   return (
-    <Box component="form" aria-label={ct("Buy the PDF")} onSubmit={pay} noValidate aria-busy={status === "sending"}>
+    <Box
+      component="form"
+      id={BOOK_BUY_FORM_ID}
+      aria-label={ct("Buy the PDF")}
+      onSubmit={pay}
+      noValidate
+      aria-busy={status === "sending"}
+    >
       {linkEmail === undefined ? (
         <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1.25, mt: 2.5, color: "text.secondary" }}>
           <CircularProgress size={16} color="inherit" />

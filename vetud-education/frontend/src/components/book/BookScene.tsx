@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box"
 import Image from "next/image"
 import { BOOK } from "./book"
+import BookCoverButton, { SCENE_BUTTON } from "./BookCoverButton"
 import BookCoverZoom from "./BookCoverZoom"
 
 export default function BookScene({ priority = false }: { priority?: boolean }) {
@@ -23,6 +24,21 @@ export default function BookScene({ priority = false }: { priority?: boolean }) 
         style={{ objectFit: "cover", objectPosition: "center" }}
       />
       <BookCoverZoom />
+      {/* The photo fills the height and is cropped at the sides, so this box matches the whole photo, centered. */}
+      <Box
+        sx={{
+          position: "absolute",
+          top: 0,
+          left: "50%",
+          height: "100%",
+          aspectRatio: `${BOOK.scene.width} / ${BOOK.scene.height}`,
+          transform: "translateX(-50%)",
+          pointerEvents: "none",
+          "& > *": { pointerEvents: "auto" },
+        }}
+      >
+        <BookCoverButton area={SCENE_BUTTON} action="submit" />
+      </Box>
     </Box>
   )
 }

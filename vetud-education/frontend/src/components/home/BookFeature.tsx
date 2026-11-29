@@ -3,6 +3,7 @@ import Typography from "@mui/material/Typography"
 import { alpha } from "@mui/material/styles"
 import Image from "next/image"
 import { BOOK } from "@/components/book/book"
+import BookCoverButton, { CUTOUT_BUTTON } from "@/components/book/BookCoverButton"
 import BookCoverZoom from "@/components/book/BookCoverZoom"
 import Icon, { type IconName } from "@/components/brand/Icon"
 import { AppLink, ButtonLink } from "@/components/common/links"
@@ -247,6 +248,7 @@ export default async function BookFeature() {
               style={{ display: "block", width: "100%", height: "auto" }}
             />
             <BookCoverZoom />
+            <BookCoverButton area={CUTOUT_BUTTON} action="link" />
           </Box>
         </Box>
 
