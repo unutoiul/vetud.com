@@ -4,7 +4,7 @@ One page that sells two products, Tirzepatide (TZ-2) and Retatrutide pens by VET
 
 On top of that:
 
-- **Black Friday offer:** a percentage off every regular price (50% now, `OFFER.salePercent`; every percentage on the page, in the title and in the emails follows it). The regular price is shown struck through; buyers pay the offer price.
+- **Christmas offer:** a percentage off every regular price (30% now, `OFFER.salePercent`; every percentage on the page, in the title and in the emails follows it). The regular price is shown struck through; buyers pay the offer price.
 - **Subscriber code:** a pop-up offers an extra 10% for an email address. The visitor gets the code on screen and by email, it's filled into their order form, and the server checks it before giving the discount. Subscribers are saved as Resend contacts.
 
 Built with Next.js 16, React 19 and Ant Design 6. It is independent of `vetud-shop/` and `vetud-education/` and shares no code with them.
@@ -26,7 +26,7 @@ npm run lint && npm run typecheck && npm run build
 | Product names, label codes, pictures | `src/config/site.ts` (`PRODUCTS`) |
 | Prices, one list per currency (USD, EUR, GBP, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON) | `src/config/site.ts` (`PRICE_LISTS`) |
 | Which countries are in the country picker, their currency and number format | `src/config/markets.ts` (`MARKETS`) |
-| The launch offer (percent) and the subscriber discount percent | `src/config/site.ts` (`OFFER`); `salePercent: 0` ends the sale. The label ("Black Friday") is `offer.saleLabel` in the message files (`OFFER.saleLabel` is the emails' copy) |
+| The launch offer (percent) and the subscriber discount percent | `src/config/site.ts` (`OFFER`); `salePercent: 0` ends the sale. The label ("Christmas", in each language) is `offer.saleLabel` in the message files (`OFFER.saleLabel` is the emails' copy) |
 | The subscriber code itself | env var `PROMO_CODE` (default `VETUD10`) |
 | Telegram / WhatsApp / LINE / email | `src/config/site.ts` (`CONTACTS`). An empty value hides that button |
 | Colours, fonts, Ant Design theme | `src/theme/tokens.ts` (every colour is a named token there) |

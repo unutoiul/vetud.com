@@ -10,7 +10,6 @@
     "COA",
     "HPLC",
     "BAC",
-    "Black Friday",
     "Telegram",
     "WhatsApp",
     "LINE",
@@ -36,7 +35,7 @@
     "BeSlimNow is the shop; VETUD is the maker of the pens. Tirzepatide, Retatrutide and TZ-2 are the product names printed on the boxes: keep them exactly as written, also inside sentences.",
     "mg, ml, h (hours) and % stay as units; use the target language's spacing and decimal separator around numbers where that is the norm (\"40 %\" in German and French).",
     "\"BAC water\" is bacteriostatic water: keep \"BAC\" and translate \"water\".",
-    "\"Black Friday\" stays in English, as shops in Europe write it.",
+    "offer.saleLabel is the offer's name: the local word for Christmas (Weihnachten, Noël, Navidad…), short, one word where possible.",
     "Zepbound and Wegovy are brand names; SURMOUNT-1 and STEP 1 are trial names: keep them exactly as written."
   ]
 }

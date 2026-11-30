@@ -6,7 +6,7 @@ import { useMessages } from "./MessagesProvider"
 
 /**
  * The offer medallion: a night disc with a green rim. The label's words sit above and below the
- * percentage ("BLACK" / "−50%" / "FRIDAY"), large enough to read at card size. The label is
+ * percentage ("CHRISTMAS" / "−30%" / "OFF"), large enough to read at card size. The label is
  * offer.saleLabel in the messages; a one-word label gets offer.sealOff ("OFF") underneath.
  */
 export default function OfferSeal({ percent, size = 120 }: { percent: number; size?: number | string }) {
@@ -15,6 +15,9 @@ export default function OfferSeal({ percent, size = 120 }: { percent: number; si
   const words = label.toUpperCase().split(/\s+/)
   const top = words[0] ?? ""
   const bottom = words.slice(1).join(" ") || m.offer.sealOff
+  // Long words (WEIHNACHTEN, ZIEMASSVĒTKI) are squeezed to fit the disc instead of running off it.
+  const fit = (word: string, maxLetters: number, width: number) =>
+    word.length > maxLetters ? { textLength: width, lengthAdjust: "spacingAndGlyphs" as const } : {}
   return (
     <div
       role="img"
@@ -34,6 +37,7 @@ export default function OfferSeal({ percent, size = 120 }: { percent: number; si
           <text
             x="50"
             y="33"
+            {...fit(top, 9, 76)}
             textAnchor="middle"
             fontFamily={fonts.body}
             fontSize="10"
@@ -58,6 +62,7 @@ export default function OfferSeal({ percent, size = 120 }: { percent: number; si
           <text
             x="50"
             y="77"
+            {...fit(bottom, 8, 64)}
             textAnchor="middle"
             fontFamily={fonts.body}
             fontSize="10"

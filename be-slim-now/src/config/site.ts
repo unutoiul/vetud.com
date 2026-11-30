@@ -15,9 +15,9 @@
  * Set salePercent to 0 to end the sale.
  */
 export const OFFER = {
-  salePercent: 50,
+  salePercent: 30,
   /** For the emails. The page's label is offer.saleLabel in the messages. */
-  saleLabel: "Black Friday",
+  saleLabel: "Christmas",
   subscriberPercent: 10,
 }
 
@@ -170,7 +170,7 @@ export const MAX_QUANTITY = 10
 
 export const strengthLabel = (strength: Strength) => strength.replace("mg", " mg")
 
-/** The most a buyer can save with the offer and the subscriber code together (50% then 10% = 55%). */
+/** The most a buyer can save with the offer and the subscriber code together (30% then 10% = 37%). */
 export const bestCombinedPercent = () =>
   Math.round(100 - ((100 - OFFER.salePercent) * (100 - OFFER.subscriberPercent)) / 100)
 
