@@ -6,7 +6,6 @@ import { educationHref } from "@/lib/config"
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { brand } from "@/theme/tokens"
 import Icon from "../brand/Icon"
-import { AppLink } from "../common/links"
 import BookStatusBadge from "./BookStatusBadge"
 import { BOOK } from "./book"
 import BookScene from "./BookScene"
@@ -452,66 +451,6 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
               </Box>
             ))}
           </Box>
-        </Box>
-      </Box>
-
-      <Box component="aside" aria-labelledby="book-help" sx={{ bgcolor: "brand.mintLight" }}>
-        <Box
-          sx={{
-            ...container,
-            py: "30px",
-            display: "flex",
-            alignItems: "center",
-            gap: "18px",
-            [PHONE]: { display: "grid", gridTemplateColumns: "auto 1fr", gap: "12px" },
-          }}
-        >
-          <Box
-            component="span"
-            sx={{
-              ...iconTile,
-              borderRadius: "50%",
-              bgcolor: "brand.white",
-              width: 52,
-              height: 52,
-              [PHONE]: { width: 42, height: 42 },
-            }}
-          >
-            <Icon name="mail" />
-          </Box>
-          <div>
-            <Box component="h2" id="book-help" sx={{ ...heading, fontSize: "clamp(26px, 2.2vw, 34px)" }}>
-              {ct("Need help with your book?")}
-            </Box>
-            <Box component="p" sx={{ ...body, mt: "5px", fontSize: 15 }}>
-              {ct("Get in touch about your payment or download.")}
-            </Box>
-          </div>
-          <AppLink
-            href="/contact"
-            underline="none"
-            sx={{
-              ml: "auto",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "12px",
-              minHeight: 46,
-              p: "8px 18px",
-              border: "1px solid",
-              borderColor: "brand.slate225",
-              borderRadius: "8px",
-              color: "brand.ink",
-              fontWeight: 650,
-              fontSize: 14,
-              "&:hover": { bgcolor: "brand.white" },
-              "& svg": { fontSize: 18 },
-              [PHONE]: { gridColumn: 2, justifySelf: "start", m: 0 },
-            }}
-          >
-            {ct("Contact the VETUD team")}
-            <Icon name="arrowRight" />
-          </AppLink>
         </Box>
       </Box>
     </Box>
