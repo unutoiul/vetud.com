@@ -3,6 +3,7 @@ import { Modules } from "@medusajs/framework/utils"
 import type Stripe from "stripe"
 import { BOOK, bookDownloadLink, buyerEmail, isPaidBookSession, stripe } from "../../../lib/book"
 import { bookOwnerAlert, sendQuietly } from "../../../lib/book-emails"
+import { MARKETING_EVENTS, trackBookStep } from "../../../lib/marketing"
 import { EmailTemplates } from "../../../modules/resend/templates"
 
 const EVENTS = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"])
@@ -62,6 +63,14 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           session.id,
         ),
       ])
+      // vetud.com sales only (the shop's are skipped in trackBookStep). Not awaited: Stripe wants a quick answer.
+      void trackBookStep(req.scope, session.metadata?.site, {
+        email: to,
+        name: MARKETING_EVENTS.bookBought,
+        properties: { language: session.metadata?.locale ?? "en", book: BOOK.title, stripe_session: session.id },
+        value: { amount: (session.amount_total ?? BOOK.amount) / 100, currency: session.currency ?? BOOK.currency },
+        uniqueId: session.id,
+      })
     }
   }
   res.json({ received: true })

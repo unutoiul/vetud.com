@@ -2,6 +2,7 @@ import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { MedusaError } from "@medusajs/framework/utils"
 import { BOOK, bookPageUrl, offerToken, readOfferToken, stripe } from "../../../../lib/book"
 import { bookCheckoutStartedEmail, bookOwnerAlert, repeatWindow, sendQuietly } from "../../../../lib/book-emails"
+import { MARKETING_EVENTS, trackBookStep } from "../../../../lib/marketing"
 import type { StoreBookCheckoutBody } from "../validators"
 
 /** The VETUD mark for Stripe's payment page; Stripe fetches it, so it is always the live site's copy. */
@@ -60,4 +61,9 @@ export async function POST(req: MedusaRequest<StoreBookCheckoutBody>, res: Medus
     ),
     token ? null : bookCheckoutStartedEmail(address, finishUrl),
   ])
+  void trackBookStep(req.scope, site, {
+    email: address,
+    name: MARKETING_EVENTS.bookCheckout,
+    properties: { language: locale, book_url: finishUrl, stripe_session: session.id },
+  })
 }

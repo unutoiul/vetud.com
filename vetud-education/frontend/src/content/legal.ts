@@ -18,7 +18,7 @@ export type LegalDocument = {
 const EMAIL = SITE.email
 const OPERATOR = "Vetud LTD"
 const ADDRESS = "120 Kings Road, London SW6 3BX, United Kingdom"
-const UPDATED = "27 November 2026"
+const UPDATED = "1 December 2026"
 
 export const LEGAL_DOCUMENTS: LegalDocument[] = [
   {
@@ -40,20 +40,20 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "What you publish: community posts, photos, votes, your display name and any biography. These are public.",
           "Email list: your address, your language, the wording you agreed to, and when you agreed and confirmed.",
           "Contact messages: your name, email address and whatever you write to us.",
-          "Book requests and purchases: your email address (to send you the link to the book's page and, after payment, the download link) and the payment record. Stripe takes your card details on its own payment page; we never see or store them.",
+          "Book requests and purchases: your email address (to send you the link to the book's page and, after payment, the download link, and, if you start an order but don't finish it, a reminder about it) and the payment record. Stripe takes your card details on its own payment page; we never see or store them.",
           "Technical data needed to run the site, such as server logs.",
         ],
       },
       {
         heading: "Why we use it",
         paragraphs: [
-          "To run your account and the community because you asked us to (contract), to keep the community safe and to moderate it (legitimate interests), and to send the email list only if you agreed and confirmed (consent).",
+          "To run your account and the community because you asked us to (contract), to keep the community safe and to moderate it (legitimate interests), to remind you about a book order you started (legitimate interests; every reminder lets you opt out), and to send the email list only if you agreed and confirmed (consent).",
         ],
       },
       {
         heading: "Who handles it for us",
         paragraphs: [
-          "We use Vercel to host the website, Railway to host our servers and database, Resend to send email, Stripe to sell our book and take payment for it, and Microsoft Clarity to see how pages are used. They process data for us under their own security and data protection terms. Some may process it outside your country.",
+          "We use Vercel to host the website, Railway to host our servers and database, Resend to send email, Brevo and Klaviyo to send our email list and book reminders, Stripe to sell our book and take payment for it, and Microsoft Clarity to see how pages are used. They process data for us under their own security and data protection terms. Some may process it outside your country.",
         ],
       },
       {
