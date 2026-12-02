@@ -21,13 +21,13 @@ export default function BookCoverZoom() {
   const titleId = useId()
   const zoomLabel = zoomed ? ct("Fit to screen") : ct("Zoom in")
 
-  // Keep the detail the reader tapped in view when switching to the full-resolution image.
+  // Center the chosen detail after the enlarged photograph has been laid out.
   useEffect(() => {
     const view = viewport.current
     const cover = image.current
     if (!open || !zoomed || !view || !cover) return
     const observer = new ResizeObserver(() => {
-      if (cover.clientWidth !== BOOK.width) return
+      if (cover.clientWidth !== BOOK.scene.width) return
       view.scrollLeft = point.current.x * view.scrollWidth - view.clientWidth / 2
       view.scrollTop = point.current.y * view.scrollHeight - view.clientHeight / 2
       observer.disconnect()
@@ -91,16 +91,21 @@ export default function BookCoverZoom() {
         aria-labelledby={titleId}
         maxWidth={false}
         slotProps={{
+          backdrop: { sx: { bgcolor: brand.inkA82 } },
           paper: {
             sx: {
-              m: { xs: 0, sm: 2 },
-              width: { xs: "100%", sm: "min(94vw, 1160px)" },
-              height: { xs: "100dvh", sm: "92dvh" },
+              "--frame-ratio": BOOK.scene.width / BOOK.scene.height,
+              "--gutter": "clamp(10px, 2.5vmin, 28px)",
+              "--toolbar": "64px",
+              "@media (orientation: portrait) and (max-width: 899px)": { "--frame-ratio": 0.82 },
+              m: 0,
+              width:
+                "min(1200px, calc(100vw - 2 * var(--gutter)), calc((100dvh - 2 * var(--gutter) - var(--toolbar)) * var(--frame-ratio)))",
               maxWidth: "none",
-              maxHeight: "none",
+              maxHeight: "calc(100dvh - 2 * var(--gutter))",
               overflow: "hidden",
-              borderRadius: { xs: 0, sm: "14px" },
-              bgcolor: "brand.blue925",
+              borderRadius: "16px",
+              bgcolor: "brand.teal850",
               color: "brand.white",
             },
           },
@@ -111,18 +116,25 @@ export default function BookCoverZoom() {
             display: "flex",
             alignItems: "center",
             gap: 1,
-            pl: 2,
+            pl: { xs: 1.75, sm: 2.5 },
             pr: 1,
-            py: 1,
-            paddingTop: "max(8px, env(safe-area-inset-top))",
-            bgcolor: "brand.blue875",
+            minHeight: "var(--toolbar)",
+            flexShrink: 0,
             borderBottom: `1px solid ${brand.whiteA16}`,
           }}
         >
           <Box
             component="h2"
             id={titleId}
-            sx={{ m: 0, flex: 1, fontWeight: 600, fontSize: { xs: 15, sm: 18 }, lineHeight: 1.3 }}
+            sx={{
+              m: 0,
+              flex: 1,
+              minWidth: 0,
+              fontFamily: 'Georgia, "Times New Roman", serif',
+              fontSize: { xs: 17, sm: 24 },
+              fontWeight: 400,
+              lineHeight: 1.15,
+            }}
           >
             {BOOK.title}
           </Box>
@@ -135,7 +147,9 @@ export default function BookCoverZoom() {
             sx={{
               minHeight: 44,
               flexShrink: 0,
-              color: "brand.white",
+              px: { xs: 1.25, sm: 2 },
+              borderRadius: "999px",
+              color: "inherit",
               bgcolor: "brand.whiteA13",
               "&:hover": { bgcolor: "brand.whiteA33" },
             }}
@@ -151,26 +165,29 @@ export default function BookCoverZoom() {
             <Icon name="close" />
           </IconButton>
         </Box>
-        <Box
-          ref={viewport}
-          sx={{ flex: 1, minHeight: 0, overflow: "auto", overscrollBehavior: "contain", containerType: "size" }}
-        >
-          <Box
-            sx={{ minWidth: "100%", width: "max-content", minHeight: "100%", display: "grid", placeItems: "center" }}
-          >
+        <Box sx={{ position: "relative", width: "100%", minHeight: 0, aspectRatio: "var(--frame-ratio)" }}>
+          <Box ref={viewport} sx={{ position: "absolute", inset: 0, overflow: "auto", overscrollBehavior: "contain" }}>
             <Box
               component="button"
               type="button"
               aria-label={zoomLabel}
               onClick={(event) => {
-                const rect = event.currentTarget.getBoundingClientRect()
-                point.current = event.detail
-                  ? { x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.height }
-                  : { x: 0.5, y: 0.5 }
+                if (!zoomed) {
+                  // Portrait framing crops the sides. Map the tap back to the full photograph.
+                  const rect = event.currentTarget.getBoundingClientRect()
+                  const scale = Math.max(rect.width / BOOK.scene.width, rect.height / BOOK.scene.height)
+                  point.current = event.detail
+                    ? {
+                        x: 0.5 + (event.clientX - rect.left - rect.width / 2) / (scale * BOOK.scene.width),
+                        y: 0.5 + (event.clientY - rect.top - rect.height / 2) / (scale * BOOK.scene.height),
+                      }
+                    : { x: 0.5, y: 0.5 }
+                }
                 setZoomed(!zoomed)
               }}
               style={{
-                width: zoomed ? BOOK.width : `min(100cqw, ${(100 * BOOK.width) / BOOK.height}cqh, ${BOOK.width}px)`,
+                width: zoomed ? BOOK.scene.width : "100%",
+                height: zoomed ? BOOK.scene.height : "100%",
                 cursor: zoomed ? "zoom-out" : "zoom-in",
               }}
               sx={{
@@ -183,13 +200,13 @@ export default function BookCoverZoom() {
             >
               <Image
                 ref={image}
-                src={BOOK.cover}
+                src={BOOK.scene.detail}
                 alt={BOOK.title}
+                width={BOOK.scene.width}
+                height={BOOK.scene.height}
                 unoptimized
                 loading="eager"
-                width={BOOK.width}
-                height={BOOK.height}
-                style={{ display: "block", width: "100%", height: "auto" }}
+                style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
               />
             </Box>
           </Box>

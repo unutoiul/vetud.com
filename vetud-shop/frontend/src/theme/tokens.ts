@@ -21,6 +21,8 @@ export const brand = {
   // lightness (lower numbers are lighter); "A" is opacity in percent.
   black: "#000000",
   blackA22: "rgba(0, 0, 0, 0.22)",
+  /** Behind the book zoom, as on vetud.com. */
+  inkA82: "rgba(5, 16, 22, 0.82)",
   blue25: "#f7faff",
   blue50: "#eef4fb",
   blue50_2: "#edf3f6",
