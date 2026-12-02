@@ -5,6 +5,7 @@ export const NAV_LABEL_KEYS = {
   "/shop": "shop",
   "/standards": "standards",
   "/documentation": "documentation",
+  "/book": "book",
   "/tracking": "tracking",
   "/contact": "contact",
 } as const
@@ -22,10 +23,11 @@ export const EDUCATION_LINKS = [
 ] as const
 
 /**
- * The desktop header after the "Products" menu: the product menu leads, then lot documentation, then
+ * The desktop header after the "Products" menu: the product menu leads, then the book (owner,
+ * 2026-12-02: it replaced "Lab documentation" here, which stays in the menus and the footer), then
  * one link out to the education site. News, videos and the community are in the footer.
  */
-export const HEADER_LINKS: NavLink[] = [{ label: "Lab documentation", href: "/documentation" }]
+export const HEADER_LINKS: NavLink[] = [{ label: "Book", href: "/book" }]
 
 export const SECONDARY_LINKS: NavLink[] = [
   { label: "Our standards", href: "/standards" },
@@ -39,6 +41,7 @@ export const FOOTER_LINKS = {
     { label: "Shop", href: "/shop" },
     { label: "Our standards", href: "/standards" },
     { label: "Lab documentation", href: "/documentation" },
+    { label: "Book", href: "/book" },
     { label: "Order tracking", href: "/tracking" },
     ...EDUCATION_LINKS.map(({ label, href }) => ({ label, href })),
   ],

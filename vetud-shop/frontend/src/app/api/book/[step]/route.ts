@@ -1,18 +1,17 @@
 import { BOOK_BACKEND_PUBLISHABLE_KEY, BOOK_BACKEND_URL } from "@/lib/book-backend"
 
 /**
- * The shop's side of the $4.99 PDF book (components/book/book.ts): each step is passed on to
- * vetud.com's backend, marked as coming from the shop, so its emails and Stripe send the buyer back
- * to the shop's own book pages (/<country>/book).
- * - POST request: the pop-up's email address (we email them the link to the book's page).
- * - GET offer?token=: the address in that link.
- * - POST checkout: opens Stripe Checkout.
- * - GET order?session_id=: whether the payment went through (thank-you page).
+ * The shop's side of the $4.99 PDF book (components/book/book.ts), passed on to vetud.com's backend
+ * and marked as coming from the shop. The book is paid for on vetud.com only (owner, 2026-12-02), so
+ * the shop no longer opens Stripe Checkout itself.
+ * - POST request: the pop-up's email address; we email them the link to vetud.com's book page, and
+ *   the answer carries that link.
+ * - GET order?session_id=: whether a payment started in the shop before the change went through.
  */
-const POST_STEPS = new Set(["request", "checkout"])
-const GET_STEPS: Record<string, string> = { offer: "token", order: "session_id" }
+const POST_STEPS = new Set(["request"])
+const GET_STEPS: Record<string, string> = { order: "session_id" }
 /** Only what the book backend accepts is passed on; `site` is always the shop. */
-const BODY_FIELDS = ["email", "token", "locale", "country", "website"]
+const BODY_FIELDS = ["email", "locale", "country", "website"]
 
 type Context = { params: Promise<{ step: string }> }
 

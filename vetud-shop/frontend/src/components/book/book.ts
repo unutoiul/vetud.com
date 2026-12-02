@@ -1,11 +1,15 @@
+import { educationHref } from "@/lib/config"
+
 /**
- * The $4.99 PDF book, the same one vetud.com sells (owner request 2026-11-29). The steps:
- * 1. The pop-up takes an email address and says to check the inbox.
- * 2. That email links to the book's page in the shop, /<country>/book?t=…, where the visitor pays
- *    with Stripe Checkout.
- * 3. Stripe brings them back to /<country>/book/thank-you, and the download link comes by email.
- * The shop has no download button. vetud.com's backend runs all of this; the shop's /api/book routes
- * pass each step on to it (app/api/book). The price itself is set in that backend.
+ * The $4.99 PDF book, the same one vetud.com sells (owner request 2026-11-29). Since 2026-12-02 it is
+ * paid for on vetud.com only (owner): the shop shows the same page and pop-up, and sends buyers there.
+ * 1. The pop-up takes an email address: vetud.com's backend emails a link to vetud.com's book page,
+ *    and the pop-up takes the visitor straight to that page, their address already filled in.
+ * 2. The shop's /<country>/book page is vetud.com's page; its button opens vetud.com's (with the
+ *    token of an older emailed link, ?t=…, passed along).
+ * 3. Stripe, the thank-you page and the download link are all vetud.com's.
+ * The shop's /api/book routes pass the steps on to that backend (app/api/book). /<country>/book/thank-you
+ * stays for payments started in the shop before the change.
  */
 export const BOOK = {
   title: "Peptides: The Complete Guide",
@@ -55,9 +59,26 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T
 }
 
-/** Step 1: email the visitor the link to the book's page. */
+/** The book's page on vetud.com, where it is paid for; `token` fills in the address there. */
+export function vetudBookUrl(token?: string) {
+  return educationHref(`/book${token ? `?${new URLSearchParams({ t: token })}` : ""}`)
+}
+
+/** The token in the backend's link; the page address itself is always built here, never taken from the answer. */
+function linkToken(url: unknown) {
+  try {
+    return typeof url === "string" ? (new URL(url).searchParams.get("t") ?? undefined) : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * Step 1: email the visitor the link to vetud.com's book page. Returns that page's address, with
+ * their email address in its token, or the plain page if the backend didn't give one.
+ */
 export async function requestBook(input: { email: string; countryCode: string; locale: string; website?: string }) {
-  const result = await call<{ success: boolean }>("request", {
+  const result = await call<{ success: boolean; url?: string }>("request", {
     method: "POST",
     body: JSON.stringify({
       email: input.email.trim(),
@@ -68,36 +89,10 @@ export async function requestBook(input: { email: string; countryCode: string; l
   })
   if (result.success !== true) throw new Error("The book link was not sent")
   remember("requested")
+  return vetudBookUrl(linkToken(result.url))
 }
 
-/** The address in the email link's token, or null when the link is invalid or has expired. */
-export async function bookOfferEmail(token: string) {
-  const { email } = await call<{ email: string | null }>(`offer?${new URLSearchParams({ token })}`)
-  return email
-}
-
-/** Step 2: the address of Stripe's payment page, for the email link's token or a typed address. */
-export async function startBookCheckout(input: {
-  token?: string
-  email?: string
-  countryCode: string
-  locale: string
-  website?: string
-}) {
-  const { url } = await call<{ url: string | null }>("checkout", {
-    method: "POST",
-    body: JSON.stringify({
-      locale: emailLocale(input.locale),
-      country: pageCountry(input.countryCode),
-      ...(input.token ? { token: input.token } : { email: input.email?.trim() }),
-      ...(input.website ? { website: input.website } : {}),
-    }),
-  })
-  if (!url) throw new Error("Stripe returned no checkout page")
-  return url
-}
-
-/** Step 3: whether the payment went through, for the thank-you page. */
+/** Whether the payment went through, for the thank-you page of payments started in the shop before 2026-12-02. */
 export async function bookOrder(sessionId: string) {
   const order = await call<{ paid: boolean; email: string | null }>(
     `order?${new URLSearchParams({ session_id: sessionId })}`,

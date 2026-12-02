@@ -7,8 +7,10 @@ import { EmailTemplates } from "../../../../modules/resend/templates"
 import type { StoreBookRequestBody } from "../validators"
 
 /**
- * The pop-up's email address: we email them a link to the book's page on the site they came from
- * (vetud.com or the shop), where they can pay for it, and tell the owner. The answer is the same whatever the address.
+ * The pop-up's email address: we email them a link to the book's page on vetud.com, where they can
+ * pay for it, and tell the owner. The answer carries the same link, so the shop's pop-up can take
+ * them straight there (since 2026-12-02 the book is paid for on vetud.com only); it is the same
+ * whatever the address, and gives nothing away: the page accepts a typed address anyway.
  */
 export async function POST(req: MedusaRequest<StoreBookRequestBody>, res: MedusaResponse) {
   const { email, locale, site, country } = req.validatedBody
@@ -29,7 +31,7 @@ export async function POST(req: MedusaRequest<StoreBookRequestBody>, res: Medusa
   await sendQuietly(req.scope, [
     bookOwnerAlert({ step: "requested", email: address, locale, site, country }, repeatWindow(address)),
   ])
-  res.status(201).json({ success: true })
+  res.status(201).json({ success: true, url: buyUrl })
 
   // vetud.com only (see lib/marketing.ts); the link lets agencies' reminders take them back to pay.
   void trackBookStep(req.scope, site, {

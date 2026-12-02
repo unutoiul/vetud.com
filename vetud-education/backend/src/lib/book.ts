@@ -44,23 +44,25 @@ export const BOOK = {
 } as const
 
 /**
- * The two sites that sell the book: vetud.com (pages by language, /en/book) and the shop,
- * www.vetudpeptides.com (pages by country, /us/book; owner request 2026-11-29). The shop's pages call
- * this backend through its own server, so Stripe, the webhook and the emails stay in one place.
- * Each site's address comes from settings, never from the request, so our emails only link to our sites.
+ * The two sites that offer the book: vetud.com (pages by language, /en/book) and the shop,
+ * www.vetudpeptides.com (owner request 2026-11-29). Since 2026-12-02 it is paid for on vetud.com only
+ * (owner): the shop shows the same page and pop-up, but its buttons and every link and Stripe return
+ * lead to vetud.com's book page. `site` still says where the visitor started, for the owner's alerts
+ * and so the shop's visitors aren't sent to the marketing platforms (lib/marketing.ts).
  */
 export const BOOK_SITES = ["education", "shop"] as const
 export type BookSite = (typeof BOOK_SITES)[number]
 
 const trimSlash = (url: string) => url.replace(/\/$/, "")
 
-/** The book's page on the site the visitor came from: …/en/book on vetud.com, …/us/book in the shop. */
+/**
+ * The book's page on vetud.com, where it is paid for: …/en/book. Visitors from the shop get the
+ * English page, the only language vetud.com shows for now. The address comes from settings, never
+ * from the request, so our emails only link to our own site.
+ */
 export function bookPageUrl(input: { site: BookSite; locale: string; country?: string }) {
-  if (input.site === "shop") {
-    const shop = trimSlash(process.env.SHOP_STOREFRONT_URL || "https://www.vetudpeptides.com")
-    return `${shop}/${input.country || "us"}/book`
-  }
-  return `${trimSlash(process.env.STOREFRONT_URL || "http://localhost:8100")}/${input.locale}/book`
+  const locale = input.site === "shop" ? "en" : input.locale
+  return `${trimSlash(process.env.STOREFRONT_URL || "http://localhost:8100")}/${locale}/book`
 }
 
 /** How long the link in the first email (to the payment page) keeps working. */

@@ -12,7 +12,7 @@ const QUIET_PATHS = /^\/[^/]+\/(cart|checkout|order|newsletter|book)(\/|$)/
 /**
  * The book pop-up (owner request 2026-11-29): it opens a minute after arriving and again a minute
  * after each close, until the visitor enters their email (or buys the book) in this browser.
- * After the email, its "Check your email / Pay now" message stays until closed, and it never returns.
+ * After the email it stays open while the visitor is taken to vetud.com's book page, and never returns.
  */
 export default function BookExperience() {
   const pathname = usePathname()

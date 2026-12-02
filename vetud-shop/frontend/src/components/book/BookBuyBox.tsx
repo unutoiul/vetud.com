@@ -1,27 +1,24 @@
 "use client"
 
-import Alert from "@mui/material/Alert"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
-import CircularProgress from "@mui/material/CircularProgress"
-import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
-import { useEffect, useRef, useState, type FormEvent } from "react"
+import { useEffect, useState } from "react"
 import { useContentTranslator } from "@/i18n/use-content-translator"
+import { educationHref } from "@/lib/config"
 import Icon from "../brand/Icon"
-import { AppLink } from "../common/links"
-import { useStore } from "../store/StoreProvider"
-import { bookOfferEmail, startBookCheckout } from "./book"
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+import { BOOK, vetudBookUrl } from "./book"
 
 /**
- * The price and the pay button on the book's page. Opened from the email link (?t=…), it already
- * knows the address; opened directly, it asks for one. The button opens Stripe Checkout.
+ * The buy button on the shop's book page. The book is paid for on vetud.com only (owner,
+ * 2026-12-02), so it opens vetud.com's book page, where Stripe takes the payment. A link from an
+ * older email (?t=…) carries the visitor's address, so it is passed along and filled in there.
  */
 export default function BookBuyBox() {
+  const ct = useContentTranslator()
+  const footerText = useTranslations("Footer")
   const param = useSearchParams().get("t") ?? ""
   // Kept from the first render, because the address bar loses it just below.
   const [token] = useState(param)
@@ -34,156 +31,20 @@ export default function BookBuyBox() {
     url.searchParams.delete("t")
     window.history.replaceState(null, "", url)
   }, [param])
-  return <BookCheckoutForm token={token} />
-}
-
-function BookCheckoutForm({ token }: { token: string }) {
-  const ct = useContentTranslator()
-  const offerText = useTranslations("Offer")
-  const footerText = useTranslations("Footer")
-  const locale = useLocale()
-  const { countryCode } = useStore()
-  const emailInput = useRef<HTMLInputElement>(null)
-  // undefined while checking the link; null when there is no valid link.
-  const [linkEmail, setLinkEmail] = useState<string | null | undefined>(token ? undefined : null)
-  const [email, setEmail] = useState("")
-  const [showErrors, setShowErrors] = useState(false)
-  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle")
-  // "Use another email": a forwarded email link still lets someone else pay with their own address.
-  const [otherEmail, setOtherEmail] = useState(false)
-  const typed = linkEmail === null
-  const emailInvalid = typed && (!EMAIL_PATTERN.test(email.trim()) || email.trim().length > 254)
-
-  useEffect(() => {
-    if (otherEmail) emailInput.current?.focus()
-  }, [otherEmail])
-
-  useEffect(() => {
-    if (!token) return
-    let live = true
-    bookOfferEmail(token)
-      .then((found) => {
-        if (live) setLinkEmail(found)
-      })
-      .catch(() => {
-        if (live) setLinkEmail(null)
-      })
-    return () => {
-      live = false
-    }
-  }, [token])
-
-  const pay = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setShowErrors(true)
-    if (emailInvalid) {
-      emailInput.current?.focus()
-      return
-    }
-    if (linkEmail === undefined || status === "sending") return
-    setStatus("sending")
-    try {
-      window.location.assign(
-        await startBookCheckout(typed ? { email, countryCode, locale } : { token, countryCode, locale }),
-      )
-    } catch {
-      setStatus("error")
-    }
-  }
 
   return (
-    <Box component="form" aria-label={ct("Buy the PDF")} onSubmit={pay} noValidate aria-busy={status === "sending"}>
-      {linkEmail === undefined ? (
-        <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1.25, mt: 2.5, color: "text.secondary" }}>
-          <CircularProgress size={16} color="inherit" />
-          <Typography sx={{ fontSize: 14 }}>{ct("Checking your link...")}</Typography>
-        </Box>
-      ) : typed ? (
-        <Box sx={{ mt: 2.5 }}>
-          {token && !otherEmail ? (
-            <Alert severity="info" sx={{ mb: 2 }}>
-              {ct("This link has expired. Enter your email address to continue.")}
-            </Alert>
-          ) : null}
-          <TextField
-            id="book-email"
-            inputRef={emailInput}
-            label={offerText("email")}
-            type="email"
-            name="email"
-            required
-            fullWidth
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            disabled={status === "sending"}
-            error={showErrors && emailInvalid}
-            helperText={
-              showErrors && emailInvalid
-                ? offerText("invalidEmail")
-                : ct("We’ll send your PDF link to this address after payment.")
-            }
-            slotProps={{
-              formHelperText: { "aria-live": "polite" },
-              htmlInput: {
-                autoComplete: "email",
-                inputMode: "email",
-                spellCheck: false,
-                maxLength: 254,
-                autoCapitalize: "none",
-                placeholder: "name@example.com",
-              },
-            }}
-          />
-        </Box>
-      ) : (
-        <Box
-          sx={{
-            mt: 2.5,
-            p: 1.5,
-            borderRadius: "12px",
-            bgcolor: "brand.mintWash",
-            display: "flex",
-            gap: 1.25,
-            alignItems: "center",
-          }}
-        >
-          <Icon name="mail" sx={{ fontSize: 20, color: "brand.teal" }} />
-          <Typography sx={{ flex: 1, fontSize: 14, lineHeight: 1.5, minWidth: 0 }}>
-            {ct("Your download link goes to")}{" "}
-            <Box component="strong" sx={{ overflowWrap: "anywhere" }}>
-              {linkEmail}
-            </Box>
-          </Typography>
-          <Button
-            size="small"
-            disabled={status === "sending"}
-            onClick={() => {
-              setLinkEmail(null)
-              setOtherEmail(true)
-            }}
-            sx={{ flexShrink: 0, whiteSpace: "nowrap", fontWeight: 700 }}
-          >
-            {ct("Use another email")}
-          </Button>
-        </Box>
-      )}
-
-      {status === "error" ? (
-        <Alert severity="error" sx={{ mt: 2 }}>
-          {ct("We couldn't open the checkout. Please try again.")}
-        </Alert>
-      ) : null}
+    <Box sx={{ mt: 2.5 }}>
       <Button
-        type="submit"
+        component="a"
+        href={vetudBookUrl(token || undefined)}
         variant="contained"
         fullWidth
         size="large"
-        disabled={linkEmail === undefined || status === "sending"}
-        startIcon={status === "sending" ? <CircularProgress size={18} color="inherit" /> : <Icon name="lock" />}
-        endIcon={status === "sending" ? undefined : <Icon name="arrowRight" />}
-        sx={{ mt: 2, minHeight: 52, borderRadius: "8px", fontSize: 16, fontWeight: 700 }}
+        startIcon={<Icon name="lock" />}
+        endIcon={<Icon name="arrowRight" />}
+        sx={{ minHeight: 52, borderRadius: "8px", fontSize: 16, fontWeight: 700 }}
       >
-        {status === "sending" ? ct("Opening secure checkout...") : ct("Continue to Stripe checkout")}
+        {ct.template("Buy the PDF for {v0}", { v0: BOOK.price }, { translateValues: false })}
       </Button>
 
       <Typography
@@ -193,17 +54,17 @@ function BookCheckoutForm({ token }: { token: string }) {
           color: "brand.slate625",
           fontSize: 13,
           lineHeight: 1.7,
-          "& a": { textDecoration: "underline", textUnderlineOffset: "2px" },
+          "& a": { color: "inherit", textDecoration: "underline", textUnderlineOffset: "2px" },
         }}
       >
-        {ct("Stripe sells the book for us and sends your receipt.")}{" "}
-        <AppLink href="/legal/terms" target="_blank" rel="noopener">
+        {ct("You’ll pay on vetud.com, VETUD’s learning site. Stripe sells the book for us and sends your receipt.")}{" "}
+        <a href={educationHref("/legal/terms-of-use")} target="_blank" rel="noopener">
           {ct("Terms")}
-        </AppLink>
+        </a>
         {" · "}
-        <AppLink href="/legal/privacy" target="_blank" rel="noopener">
+        <a href={educationHref("/legal/privacy")} target="_blank" rel="noopener">
           {footerText("privacy")}
-        </AppLink>
+        </a>
       </Typography>
     </Box>
   )

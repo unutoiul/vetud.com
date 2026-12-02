@@ -21,8 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The book's page in the shop, the same as vetud.com's /book (owner request 2026-11-29). The link in the first email lands here (?t=…), and the pay box opens Stripe.
- * Only the pay box reads the address, so it alone waits behind Suspense.
+ * The book's page in the shop, the same as vetud.com's /book (owner request 2026-11-29). The book is
+ * paid for on vetud.com only (owner, 2026-12-02), so the buy button opens vetud.com's book page, with
+ * an older email link's token (?t=…) passed along. Only the buy box reads the address, so it alone
+ * waits behind Suspense.
  */
 export default function BookPage() {
   return (

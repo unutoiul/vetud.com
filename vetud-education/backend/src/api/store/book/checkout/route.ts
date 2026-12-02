@@ -17,7 +17,7 @@ export async function POST(req: MedusaRequest<StoreBookCheckoutBody>, res: Medus
   const email = token ? readOfferToken(token) : req.validatedBody.email
   if (!email)
     throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "This link has expired. Enter your email address to continue.")
-  // Back to the book's page on the site they came from: vetud.com or the shop.
+  // Back to the book's page on vetud.com, wherever they started.
   const page = bookPageUrl({ site, locale, country })
   const back = `${page}${token ? `?${new URLSearchParams({ t: token })}` : ""}`
   const session = await stripe().checkout.sessions.create({
