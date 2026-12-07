@@ -1,0 +1,358 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selank guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 130px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    body { background: #fff; padding: 0; }
+    .bar { display: none; }
+    .page { width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 10.5pt; line-height: 1.5; }
+    h1 { font-size: 26pt; }
+    h2 { font-size: 13pt; }
+    .tint, .callout, .warn, table, .warn ul { page-break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>Selank</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 27 November 2026 &middot; Russian-approved drug, not approved in the US or EU</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Selank is a synthetic heptapeptide built from tuftsin, an immune-signalling fragment. It is designed as an anxiolytic with a nootropic edge &mdash; calming without sedation, and without the tolerance and dependence of a benzodiazepine.</p>
+  <p>It is a registered medicine in Russia, approved in 2009 for generalised anxiety disorder and neurasthenia, and sold only as 0.15% nasal drops. It has never been approved in the US or EU.</p>
+
+  <div class="callout">
+    <strong>The evidence position, plainly.</strong> Selank has one registered product, a Russian label, and a body of small Russian trials. It has essentially <em>no</em> English-language human literature, no Western regulatory assessment, and no controlled trial anyone outside Russia would call definitive. It is also the most heavily marketed peptide in this series, which makes the gap wider than it looks. The label is a starting point; it is not proof.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the Russian label says</h3>
+    <p>One product only: <strong>0.15% nasal drops &mdash; 1.5 mg per mL, roughly 75 mcg per drop.</strong> The label directs 2&ndash;3 drops per nostril, two to three times a day, for a fourteen-day course.</p>
+    <p>Run the arithmetic and it lands somewhere between 600 mcg and 1.3 mg a day depending on how many drops and how many doses. Published summaries quote figures from about 450 mcg a day upward, so the sources do not fully agree. Take the low end of the label, not the middle.</p>
+
+    <h3>What people do outside Russia</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Nasal dose</td><td>150&ndash;300 mcg, once or twice daily</td><td>Loosely follows the Russian label, at its low end</td></tr>
+        <tr><td>Subcutaneous dose</td><td>100&ndash;250 mcg, once daily</td><td>Community only; no label</td></tr>
+        <tr><td>Cycle</td><td>10&ndash;14 days, then a break</td><td>Community; the label course is 14 days</td></tr>
+        <tr><td>Timing</td><td>Morning and early afternoon</td><td>Community; avoids the sleep problem</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Nasal is the evidenced route.</strong> Every published human dose is intranasal. Subcutaneous is popular and is a translation, not a finding.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>No. Flat dosing, and the per-kg spread is trivial.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>150 mcg</td><td>2.5</td><td>2.1</td><td>1.9</td><td>1.7</td><td>1.5</td><td>1.4</td><td>1.25</td></tr>
+        <tr class="hl"><td>300 mcg</td><td>5.0</td><td>4.3</td><td>3.75</td><td>3.3</td><td>3.0</td><td>2.7</td><td>2.5</td></tr>
+        <tr><td>600 mcg</td><td>10.0</td><td>8.6</td><td>7.5</td><td>6.7</td><td>6.0</td><td>5.5</td><td>5.0</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>The units table</h3>
+    <p>At the label strength of 0.15% &mdash; <strong>1.5 mg/mL</strong> &mdash; the units are awkward, so most people mix at 1 mg/mL if they intend to measure with a syringe.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>At 1.5 mg/mL (units)</th><th>At 1 mg/mL (units)</th><th>Drops at 0.15%</th></tr></thead>
+      <tbody>
+        <tr><td>75 mcg</td><td>5</td><td>7.5</td><td>1</td></tr>
+        <tr class="hl"><td>150 mcg</td><td>10</td><td>15</td><td>2</td></tr>
+        <tr><td>300 mcg</td><td>20</td><td>30</td><td>4</td></tr>
+        <tr><td>450 mcg</td><td>30</td><td>45</td><td>6</td></tr>
+      </tbody>
+    </table>
+    <p>Drops are convenient and imprecise; a drop varies with the tip. If precision matters, measure with a syringe and drip it in.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>First three days:</strong> 150 mcg, once daily, morning. Two drops of 0.15%, or 10 units if you mixed at 1.5 mg/mL.</li>
+      <li><strong>If tolerated:</strong> the same dose morning and early afternoon.</li>
+      <li><strong>Ceiling for self-use:</strong> 300 mcg per dose, twice daily. The label allows more; this is a sensible floor to work from rather than a limit to fear.</li>
+      <li><strong>Cycle:</strong> fourteen days, then one to two weeks off.</li>
+      <li><strong>Stop rule:</strong> no change in baseline tension or sleep after fourteen days means stop.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Morgan, 70 kg, tense before a demanding work block. Days 1&ndash;3: 150 mcg each morning. Days 4&ndash;14: the same plus a second dose at midday. At 300 mcg a day they sit at 4.3 mcg/kg, at the low end of the label band. Fourteen days, then a fortnight off.
+    </div>
+  </div>
+
+  <h2 class="accent">2. Mixing</h2>
+
+  <h3>A. Nasal solution</h3>
+  <p class="lead">Either mix at the label strength of 0.15%, or at 1 mg/mL if you want round syringe numbers. Pick one and label it.</p>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Sterile or bacteriostatic saline &mdash; not tap water</li>
+    <li>One 5 mL mixing syringe, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>A sterile nasal spray or dropper bottle</li>
+    <li>Marker pen</li>
+  </ul>
+  <table class="grid">
+    <thead><tr><th>Vial</th><th>Saline to add</th><th>Strength</th><th>75 mcg is</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>5 mg</td><td>3.33 mL</td><td>1.5 mg/mL (0.15%)</td><td>1 drop, or 5 units</td></tr>
+      <tr><td>5 mg</td><td>5 mL</td><td>1 mg/mL (0.1%)</td><td>7.5 units</td></tr>
+      <tr><td>10 mg</td><td>10 mL</td><td>1 mg/mL (0.1%)</td><td>7.5 units</td></tr>
+    </tbody>
+  </table>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the surface.</li>
+    <li><strong>Swab the stopper</strong> and let it dry fully.</li>
+    <li><strong>Draw the saline</strong> &mdash; air in, invert, draw slowly, clear bubbles.</li>
+    <li><strong>Enter at 45 degrees</strong> against the wall, then straighten.</li>
+    <li><strong>Run the saline down the glass</strong>, slowly.</li>
+    <li><strong>Vent the vacuum</strong> by re-pulling and holding until it eases.</li>
+    <li><strong>Withdraw and cap.</strong></li>
+    <li><strong>Swirl, never shake</strong>, until completely clear.</li>
+    <li><strong>Stand five to ten minutes.</strong></li>
+    <li><strong>Transfer to the sterile bottle</strong> through its septum, or decant carefully.</li>
+    <li><strong>Label</strong> with date, strength and the dose in drops or units.</li>
+    <li><strong>Refrigerate</strong> at 2&ndash;8&deg;C. Use within two weeks.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Two weeks is the honest shelf life.</strong> No preservative, a warm wet environment, repeated air exposure. Discard if it turns cloudy or smells off. A spoiled nasal bottle is the most common way a course goes wrong.
+  </div>
+
+  <h3>B. Subcutaneous, if you go that route</h3>
+  <p>Reconstitute with bacteriostatic water, <strong>5 mg + 5 mL = 1 mg/mL</strong>, so 150 mcg is 15 units. Same arithmetic as the nasal mix at 1 mg/mL.</p>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudy solution</td><td>Discard. Selank should be clear.</td></tr>
+      <tr><td>Drops uneven</td><td>Measure with a syringe instead.</td></tr>
+      <tr><td>Strength mixed by accident</td><td>Recalculate before dosing and relabel.</td></tr>
+      <tr><td>Bottle clogs</td><td>Rinse the nozzle in hot water; no wire.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Selank is generally described as well tolerated, and the Russian trials report little. But the reporting is sparse enough that "well tolerated" here means "nobody wrote it down" as much as "nothing happened".</p>
+
+  <h3>Reported</h3>
+  <ul class="dots">
+    <li>Nasal irritation, stinging or burning on application</li>
+    <li>Sneezing, transient congestion</li>
+    <li>Headache</li>
+    <li>Dizziness</li>
+    <li>Drowsiness or flatness in some, usually at higher doses</li>
+    <li>Paradoxical jitteriness or irritability in others &mdash; the opposite of the intent</li>
+    <li>Disturbed sleep if dosed late</li>
+    <li>Reduced appetite</li>
+  </ul>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>A honeymoon then a fade &mdash; the first few days feel strongest</li>
+    <li>Rebound tension or low mood for a few days after stopping a course</li>
+    <li>Injection-site reactions on the subcutaneous route</li>
+    <li>Nasal dryness with repeated courses</li>
+  </ul>
+
+  <h3>Genuinely unknown</h3>
+  <ul class="dots">
+    <li>Long-term safety at any dose</li>
+    <li>Whether tolerance develops with repeated courses</li>
+    <li>Interaction with SSRIs, benzodiazepines or alcohol</li>
+    <li>Effect in pregnancy, breastfeeding, or under 18</li>
+    <li>Whether the immunomodulatory action cuts both ways in autoimmune disease</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing, collapse</li>
+      <li>Marked agitation or insomnia that does not settle</li>
+      <li>Persistent nosebleeds</li>
+      <li>A new rash or widespread itching</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing irritation:</strong> aim slightly outward toward the nostril wall rather than up the middle, keep the volume small, and dose in the morning.</p>
+
+  <h2>4. Using the nasal route</h2>
+  <ul class="dots">
+    <li>Blow your nose gently first</li>
+    <li>Head upright or tipped slightly forward, not back</li>
+    <li>Tip just inside the nostril, aimed outward</li>
+    <li>Sniff gently &mdash; a hard sniff sends it down the throat</li>
+    <li>Alternate nostrils between doses</li>
+    <li>Wipe the tip after use; do not share a bottle</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>The Russian literature reports anxiolytic and mild cognitive effects in generalised anxiety disorder, neurasthenia and adjustment states. The trials are small, frequently open-label, and reported in Russian, and the outcome scales differ between papers enough to frustrate pooling.</p>
+  <p>Western assessment is close to absent. There is no FDA or EMA review, no Cochrane review, and no large independent replication. The ADDF's cognitive-vitality work covers the family and rates the human evidence as thin.</p>
+  <p>Mechanistically the story is plausible &mdash; GABA-A modulation, BDNF, monoamine effects, and an anti-inflammatory action inherited from tuftsin. Plausible mechanisms are cheap, though. Selank's reputation in the West was built by vendors well before any of it was tested in English.</p>
+  <p>Practically: some people report a clear calming effect within twenty minutes, some report nothing, and a minority get jittery. All three outcomes are consistent with the evidence base, which is another way of saying the evidence base will not tell you which you are.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Registered in Russia in 2009, one product, prescription, nasal drops only. Not approved by the FDA or EMA, so in the West it is a research or compounded peptide.</p>
+  <p>Unlike Semax and BPC-157, Selank was <em>not</em> among the peptides an FDA advisory committee recommended for compounding in July 2026. It has no US regulatory traction at all.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <p>The Russian label lists the following. Some editions differ, so treat it as a guide:</p>
+  <ul class="dots">
+    <li>Pregnancy and breastfeeding</li>
+    <li>Hypersensitivity to the peptide</li>
+    <li>Age under 18</li>
+    <li>Autoimmune conditions &mdash; the tuftsin lineage affects immune signalling, and nobody has checked</li>
+    <li>Already taking an SSRI, benzodiazepine or other psychotropic &mdash; stacking is unstudied</li>
+    <li>Heavy alcohol use</li>
+    <li>Low blood pressure, if you already get dizzy</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Sleep &mdash; onset and quality, every night</li>
+    <li>Baseline tension, scored 0&ndash;10 at the same time daily</li>
+    <li>Irritability, since the paradoxical reaction is the one that catches people</li>
+    <li>Mood in the week after stopping</li>
+    <li>Nasal passages &mdash; irritation, bleeding, dryness</li>
+    <li>Blood pressure, if you tend low</li>
+  </ul>
+  <p>Score the symptom, not the mood about the symptom. Anxiety is easy to talk yourself into and out of.</p>
+
+  <h2>9. Food, sleep and muscle</h2>
+  <p>Not a muscle drug and irrelevant to body composition. Aimed at the nervous system.</p>
+  <p>No food interaction described, though appetite reduction is reported &mdash; worth watching. Caffeine is the usual saboteur: a course started on top of four coffees will read as jitteriness and get blamed on the peptide. Keep caffeine steady or slightly down for the first few days.</p>
+  <p>Sleep is the lever. Late dosing is the single most common reason a course goes badly.</p>
+
+  <h2>10. Timing and interruptions</h2>
+  <p>Morning, and early afternoon at the latest. Fourteen-day courses are the label pattern and community practice copies it.</p>
+  <p>A missed dose is inconsequential. Stopping abruptly has no described withdrawal, but expect a flat few days afterwards rather than being caught out by them.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Dosing in the evening and wrecking sleep</li>
+    <li>Stacking it with caffeine and calling the result anxiety relief that failed</li>
+    <li>Using tap water for the nasal mix</li>
+    <li>Sniffing hard and swallowing the dose</li>
+    <li>Keeping a nasal bottle past two weeks</li>
+    <li>Running it continuously for months with no break</li>
+    <li>Judging it by feel with no daily score</li>
+    <li>Assuming Russian approval means FDA-standard evidence</li>
+    <li>Combining with a benzodiazepine on day one and crediting Selank</li>
+    <li>Expecting it to fix a problem that is really sleep, caffeine or thyroid</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>What is the dose?</dt><dd>Label: 2&ndash;3 drops of 0.15% per nostril, two to three times daily, fourteen days. Practice: start at 150 mcg once daily and build.</dd>
+    <dt>Nasal or injection?</dt><dd>Nasal. Every published human dose is intranasal.</dd>
+    <dt>How fast does it work?</dt><dd>Community reports put it at twenty to forty minutes. No trial gives a figure.</dd>
+    <dt>Is it like a benzo?</dt><dd>No. No sedation, no dependence, no withdrawal. It is also much weaker.</dd>
+    <dt>Can I take it daily forever?</dt><dd>People do, but the label course is fourteen days and breaks are the safer guess.</dd>
+    <dt>Will it make me sleepy?</dt><dd>Some get calm, some get flat, a few get wired. You will know within three days.</dd>
+    <dt>Can I drink on it?</dt><dd>Not contraindicated, but untested. Keep it light, especially early.</dd>
+    <dt>What is N-acetyl Selank?</dt><dd>A modified, more stable version. Less studied again.</dd>
+    <dt>Does it help with cognition?</dt><dd>Mildly claimed alongside the anxiolytic effect. The evidence is thinner than for anxiety.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Heptapeptide</dt><dd>a chain of seven amino acids</dd>
+    <dt>Tuftsin</dt><dd>an immune-signalling peptide fragment that Selank is built from</dd>
+    <dt>Anxiolytic</dt><dd>a substance that reduces anxiety</dd>
+    <dt>Neurasthenia</dt><dd>a diagnosis of nervous exhaustion and irritability, still used in Russia</dd>
+    <dt>GABA-A</dt><dd>the receptor benzodiazepines act on; Selank modulates it more gently</dd>
+    <dt>BDNF</dt><dd>a growth signal for neurons</dd>
+    <dt>Intranasal</dt><dd>into the nose</dd>
+    <dt>Open-label</dt><dd>a study where nobody is blinded</dd>
+    <dt>Immunomodulatory</dt><dd>altering immune signalling</dd>
+    <dt>Bacteriostatic water</dt><dd>water with a preservative, for multi-dose vials</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Russian 0.15% nasal drop prescribing information, registration ЛРС-003338/09</li>
+      <li>Russian clinical literature on Selank in generalised anxiety disorder and neurasthenia</li>
+      <li>Alzheimer's Drug Discovery Foundation cognitive-vitality material on the Semax/Selank family</li>
+      <li>MedlinePlus, allergic reactions</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Russian-approved, not Western-approved, and not on the 2026 FDA committee list. Human literature is small, open-label and almost entirely Russian; long-term safety is unknown. Nasal mixes are unstable and short-lived. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

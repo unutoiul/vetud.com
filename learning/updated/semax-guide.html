@@ -1,0 +1,371 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semax guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 130px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    body { background: #fff; padding: 0; }
+    .bar { display: none; }
+    .page { width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 10.5pt; line-height: 1.5; }
+    h1 { font-size: 26pt; }
+    h2 { font-size: 13pt; }
+    .tint, .callout, .warn, table, .warn ul { page-break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>Semax</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 27 November 2026 &middot; Russian-approved drug, not approved in the US or EU</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Semax is a synthetic heptapeptide &mdash; seven amino acids &mdash; built from a fragment of ACTH, the stress hormone. It is designed to keep ACTH's effects on the brain while dropping its effects on the adrenal glands, so it raises BDNF and other growth factors without pushing cortisol around.</p>
+  <p>It is a genuine medicine in Russia, approved there since the early 1990s for stroke recovery, cognitive disorders and optic nerve disease, and sold as nasal drops. It has never been approved in the US or EU, and the Western evidence base is largely translations of small Russian studies.</p>
+
+  <div class="callout">
+    <strong>The awkward part, stated up front.</strong> Semax has a real label and a thirty-year clinical record &mdash; and almost none of it would pass a Western regulator's bar. The trials are small, often open-label, rarely blinded, and inconsistently reported. The Alzheimer's Drug Discovery Foundation's own review concludes there is <em>very little human evidence</em> on side effects and no evidence of benefit in Alzheimer's. Treat the label as a starting point, not a proof.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the Russian label actually says</h3>
+    <p>The approved form is a <strong>0.1% nasal solution &mdash; 1 mg per mL, roughly 50 mcg per drop.</strong> Two strengths exist and they are easy to confuse: 0.1% for cognitive and fatigue indications, 1% for acute stroke, which is ten times stronger.</p>
+    <table class="steps">
+      <thead><tr><th>Indication</th><th>Label dose</th><th>Strength</th></tr></thead>
+      <tbody>
+        <tr><td>Healthy adult, cognitive support</td><td>1&ndash;2 drops per nostril, twice daily</td><td>0.1%</td></tr>
+        <tr><td>Mental fatigue, high-load periods</td><td>2&ndash;3 drops per nostril, 2&ndash;3 times daily, 3&ndash;5 days</td><td>0.1%</td></tr>
+        <tr><td>Acute ischaemic stroke (supervised)</td><td>2&ndash;4 drops per nostril, 3&ndash;4 times daily</td><td>1%</td></tr>
+      </tbody>
+    </table>
+    <p>At 50 mcg a drop, that middle row works out to roughly <strong>200&ndash;900 mcg a day</strong>. A 1996 healthy-volunteer study used 0.25&ndash;1.0 mg per day, which sits inside the same band.</p>
+
+    <h3>What people do outside Russia</h3>
+    <p>Community practice is looser and includes subcutaneous injection, which has no label at all:</p>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Nasal dose</td><td>100&ndash;300 mcg, once or twice daily</td><td>Loosely follows the Russian label</td></tr>
+        <tr><td>Subcutaneous dose</td><td>100&ndash;300 mcg, once daily</td><td>Community only; no label</td></tr>
+        <tr><td>Cycle</td><td>10&ndash;14 days, then a break</td><td>Community; Russian courses are 3&ndash;14 days</td></tr>
+        <tr><td>Timing</td><td>Morning, before the mental work</td><td>Community; avoids the sleep problem</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Nasal is the evidenced route.</strong> Subcutaneous works and is popular, but every published human dose is intranasal, so an injected dose is a translation, not a finding.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>No. Semax is flat-dosed and the per-kg spread is trivial.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>100 mcg</td><td>1.7</td><td>1.4</td><td>1.25</td><td>1.1</td><td>1.0</td><td>0.9</td><td>0.8</td></tr>
+        <tr class="hl"><td>300 mcg</td><td>5.0</td><td>4.3</td><td>3.75</td><td>3.3</td><td>3.0</td><td>2.7</td><td>2.5</td></tr>
+        <tr><td>600 mcg</td><td>10.0</td><td>8.6</td><td>7.5</td><td>6.7</td><td>6.0</td><td>5.5</td><td>5.0</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>The units table</h3>
+    <p>At the standard 0.1% strength &mdash; <strong>1 mg/mL</strong> &mdash; measured with an insulin syringe:</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>Volume</th><th>Units on a U-100 syringe</th><th>Approximate drops</th></tr></thead>
+      <tbody>
+        <tr><td>50 mcg</td><td>0.05 mL</td><td>5</td><td>1</td></tr>
+        <tr class="hl"><td>100 mcg</td><td>0.10 mL</td><td>10</td><td>2</td></tr>
+        <tr><td>200 mcg</td><td>0.20 mL</td><td>20</td><td>4</td></tr>
+        <tr><td>300 mcg</td><td>0.30 mL</td><td>30</td><td>6</td></tr>
+      </tbody>
+    </table>
+    <p>Drops are convenient and imprecise &mdash; a drop can be anywhere from 40 to 60 mcg depending on the tip. <strong>If precision matters, measure with a syringe</strong> and drip it into the nostril.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>First week:</strong> 100 mcg per nostril, once daily in the morning. Two drops each side, or 10 units by syringe.</li>
+      <li><strong>If tolerated:</strong> 100 mcg per nostril twice daily, or 200&ndash;300 mcg once daily.</li>
+      <li><strong>Ceiling for self-use:</strong> 600 mcg a day. The stroke regimen uses more but under supervision.</li>
+      <li><strong>Cycle:</strong> ten to fourteen days, then a week or two off.</li>
+      <li><strong>Stop rule:</strong> no clear change in focus or word-finding after ten days at a full dose means stop.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Alex, 76 kg, wants it for a demanding writing project. Days 1&ndash;3: 100 mcg each nostril in the morning. Days 4&ndash;10: the same, plus a second dose early afternoon. At 400 mcg a day he sits at 5.3 mcg/kg &mdash; inside the label band. He stops at day ten and takes two weeks off.
+    </div>
+  </div>
+
+  <h2 class="accent">2. Mixing</h2>
+
+  <h3>A. Nasal solution</h3>
+  <p class="lead">The standard strength is 0.1%, which is 1 mg/mL. Mixing it stronger than that is the most common way people overshoot.</p>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Sterile or bacteriostatic saline &mdash; not tap water, not distilled water</li>
+    <li>One 5 mL mixing syringe, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>A sterile nasal spray or dropper bottle</li>
+    <li>Marker pen</li>
+  </ul>
+  <table class="grid">
+    <thead><tr><th>Vial</th><th>Saline to add</th><th>Result</th><th>Strength</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>5 mg</td><td>5 mL</td><td>5 mL</td><td>1 mg/mL (0.1%)</td></tr>
+      <tr><td>10 mg</td><td>10 mL</td><td>10 mL</td><td>1 mg/mL (0.1%)</td></tr>
+      <tr><td>5 mg</td><td>0.5 mL</td><td>0.5 mL</td><td>10 mg/mL (1%, stroke strength)</td></tr>
+    </tbody>
+  </table>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the surface.</li>
+    <li><strong>Swab the stopper</strong> and let it dry fully.</li>
+    <li><strong>Draw the saline</strong> &mdash; air in, invert, draw slowly, clear bubbles.</li>
+    <li><strong>Enter at 45 degrees</strong> against the wall, then straighten.</li>
+    <li><strong>Run the saline down the glass</strong>, slowly.</li>
+    <li><strong>Vent the vacuum</strong> by re-pulling and holding until it eases.</li>
+    <li><strong>Withdraw and cap.</strong></li>
+    <li><strong>Swirl, never shake</strong>, until completely clear.</li>
+    <li><strong>Stand five to ten minutes.</strong></li>
+    <li><strong>Draw it up and inject into the sterile bottle</strong> through its septum, or decant carefully.</li>
+    <li><strong>Label</strong> with date, 0.1%, and the dose in drops.</li>
+    <li><strong>Refrigerate</strong> at 2&ndash;8&deg;C. Use within two to four weeks.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Nasal solutions are the least stable of the things in this series.</strong> No preservative in plain saline, a warm wet environment, and repeated air exposure. Two weeks is a realistic life; a month is pushing it. Discard if the solution turns cloudy or smells off.
+  </div>
+
+  <h3>B. Subcutaneous, if you go that route</h3>
+  <p>Reconstitute with bacteriostatic water instead of saline. <strong>5 mg + 5 mL gives 1 mg/mL</strong>, so 100 mcg is 10 units, the same arithmetic as above.</p>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudy solution</td><td>Discard. Semax should be clear.</td></tr>
+      <tr><td>Drops too big or uneven</td><td>Use a syringe to measure; drip into the nostril.</td></tr>
+      <tr><td>Spray bottle clogs</td><td>Rinse the nozzle in hot water; do not poke wire into it.</td></tr>
+      <tr><td>Strength confused with the 1% form</td><td>Recalculate before dosing and relabel.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Here is the unusual part: <strong>most studies did not report side effects at all.</strong> Of eight human studies an FDA review examined for safety, one reported any. The ADDF summarises it as very little human evidence.</p>
+
+  <h3>Reported in the Russian literature</h3>
+  <ul class="dots">
+    <li>Nasal irritation, stinging or burning on application</li>
+    <li>Sneezing and transient nasal congestion</li>
+    <li>Discoloration of the nasal lining &mdash; cited at roughly 10% in one review, usually reversible</li>
+    <li>Headache</li>
+    <li>Dizziness</li>
+    <li>Raised blood glucose in some patients</li>
+    <li>Insomnia when dosed late in the day</li>
+  </ul>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Jitteriness, irritability or a wired feeling, particularly at higher doses</li>
+    <li>Mild blood pressure rise</li>
+    <li>Reduced appetite</li>
+    <li>Flatness or fatigue in the days after stopping a course</li>
+    <li>Injection-site reactions on the subcutaneous route</li>
+  </ul>
+
+  <h3>Genuinely unknown</h3>
+  <ul class="dots">
+    <li>Long-term safety at any dose</li>
+    <li>Whether repeated courses do anything cumulative</li>
+    <li>Interaction with most prescription drugs</li>
+    <li>Effect in pregnancy, breastfeeding, or under 18</li>
+    <li>Whether the nasal mucosal changes matter over years</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing, collapse</li>
+      <li>Severe headache with a markedly raised blood pressure reading</li>
+      <li>Persistent nosebleeds</li>
+      <li>Marked agitation, anxiety or insomnia that does not settle</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing irritation:</strong> aim the spray slightly outward toward the wall of the nostril rather than straight up the middle, keep the dose volume small, and dose in the morning.</p>
+
+  <h2>4. Using the nasal route</h2>
+  <ul class="dots">
+    <li>Blow your nose gently first</li>
+    <li>Head upright or tipped slightly forward, not back</li>
+    <li>Insert the tip just inside the nostril and aim outward</li>
+    <li>Sniff gently &mdash; a hard sniff sends it down the throat</li>
+    <li>Alternate nostrils between doses</li>
+    <li>Keep the tip clean; wipe it after each use</li>
+    <li>Do not share a bottle</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>The largest body of work is Russian and pre-2010: stroke recovery, cognitive impairment after stroke, optic nerve atrophy, and attention deficits in children. Several of these reported benefit; most were small, several were open-label, and the outcome measures vary between papers enough to make pooling difficult.</p>
+  <p>Western assessment is blunt. The ADDF found the preclinical data compelling and the human data thin, and noted no evidence that it helps cognition in healthy people &mdash; which is precisely the population most people buying it belong to.</p>
+  <p>There is a 1996 healthy-volunteer study on attention and memory that reported effects at 0.25&ndash;1.0 mg. It is small, old, and rarely replicated.</p>
+  <p>So: plausible mechanism, long foreign clinical use, weak exported evidence, and a large gap exactly where the marketing points. If you feel sharper on it, that is a real experience and not a demonstrated one.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>A registered medicine in Russia since the early 1990s. Not approved by the FDA or EMA, so in the West it is bought as a research peptide or a compounded preparation.</p>
+  <p>In July 2026 an FDA advisory committee voted narrowly to recommend Semax, alongside five other peptides, for the list compounding pharmacies may use. The vote was non-binding and against the agency's own scientists' advice; a final decision is outstanding.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <p>The Russian label lists the following. Note that some editions differ, so treat it as a guide rather than a definitive list:</p>
+  <ul class="dots">
+    <li>Pregnancy and breastfeeding</li>
+    <li>Epilepsy or a lowered seizure threshold</li>
+    <li>Acute psychotic states</li>
+    <li>Severe anxiety disorders</li>
+    <li>Children under seven for most indications</li>
+    <li>Hypersensitivity to the peptide</li>
+    <li>Diabetes &mdash; given the glucose reports, monitor</li>
+    <li>Already on blood pressure medication</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Sleep &mdash; the most common thing to go wrong</li>
+    <li>Mood and irritability, especially in the first three days</li>
+    <li>Blood pressure, if you have any tendency to high</li>
+    <li>Blood glucose, if diabetic</li>
+    <li>Nasal passages &mdash; irritation, bleeding, discoloration</li>
+    <li>An actual task measure, not a vibe &mdash; a word game, a timed puzzle, the same one weekly</li>
+  </ul>
+  <p>Without a fixed measure you will not distinguish a real effect from a good week.</p>
+
+  <h2>9. Food, sleep and muscle</h2>
+  <p>Semax is not a muscle drug and does nothing for body composition. It is aimed at the brain.</p>
+  <p>Food: no interaction described, though the appetite suppression reports mean some people eat less on a course &mdash; worth watching if you are already lean. Caffeine stacks with the wired feeling and is the usual reason a first course goes badly; keep intake normal or slightly down.</p>
+  <p>Sleep is the real lever. A late dose wrecks the night that was supposed to consolidate the work.</p>
+
+  <h2>10. Timing and interruptions</h2>
+  <p>Morning, and by early afternoon at the latest. Courses are short by design &mdash; three to fourteen days in the Russian label &mdash; and community practice copies that.</p>
+  <p>Missing a dose is inconsequential. Stopping abruptly has no described withdrawal, though the flatness some report for a few days afterwards is worth expecting rather than being surprised by.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Confusing the 0.1% and 1% strengths and taking a stroke dose</li>
+    <li>Using tap water for a nasal mix</li>
+    <li>Sniffing hard and swallowing the dose</li>
+    <li>Dosing in the evening and losing sleep</li>
+    <li>Keeping a nasal bottle a month past mixing</li>
+    <li>Running it continuously for months with no break</li>
+    <li>Judging it by feel with no task measure</li>
+    <li>Assuming "approved in Russia" means the same standard as an FDA approval</li>
+    <li>Stacking it with three other nootropics and crediting Semax alone</li>
+    <li>Expecting it to fix a sleep or thyroid problem instead of those being fixed first</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>What is the dose?</dt><dd>Label: 1&ndash;2 drops of 0.1% per nostril, twice daily. Practice: 100&ndash;300 mcg once or twice daily, ten to fourteen days.</dd>
+    <dt>Nasal or injection?</dt><dd>Nasal. Every published human dose is intranasal; injection is a community translation.</dd>
+    <dt>How fast does it work?</dt><dd>Community reports put it within thirty to sixty minutes. No trial gives a figure.</dd>
+    <dt>Does it make you smarter?</dt><dd>It is claimed for focus, word-finding and mental stamina. The ADDF found no evidence it improves cognition in healthy people.</dd>
+    <dt>Can I take it daily forever?</dt><dd>People do, but courses of two weeks with breaks are the established pattern and the safer guess.</dd>
+    <dt>Will it keep me awake?</dt><dd>Yes if dosed late. Morning only.</dd>
+    <dt>Is it a stimulant?</dt><dd>Not in the amphetamine sense, but the wired feeling is real for some. It does not act on dopamine transporters.</dd>
+    <dt>What is N-acetyl Semax?</dt><dd>A modified version with better stability, used in Russia. Less studied again.</dd>
+    <dt>Does it raise cortisol like ACTH?</dt><dd>Much less. That was the point of the design, and therapeutic doses do not meaningfully move adrenal hormones.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Heptapeptide</dt><dd>a chain of seven amino acids</dd>
+    <dt>ACTH(4-10)</dt><dd>the seven-amino-acid fragment of ACTH that Semax is built from</dd>
+    <dt>BDNF</dt><dd>brain-derived neurotrophic factor, a growth signal for neurons</dd>
+    <dt>Intranasal</dt><dd>into the nose</dd>
+    <dt>Open-label</dt><dd>a study where participants and researchers know who got the treatment</dd>
+    <dt>Nootropic</dt><dd>a substance taken for cognitive effect</dd>
+    <dt>Seizure threshold</dt><dd>how easily the brain tips into a seizure</dd>
+    <dt>Ampoule</dt><dd>a sealed glass vial of solution</dd>
+    <dt>Off-label</dt><dd>used outside the approved indication or route</dd>
+    <dt>Bacteriostatic water</dt><dd>water with a preservative, for multi-dose vials</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Alzheimer's Drug Discovery Foundation, Cognitive Vitality report on Semax (safety and evidence assessment)</li>
+      <li>Kaplan et al., 1996, healthy-volunteer study on attention and memory</li>
+      <li>Gusev et al., 1997, Semax in acute ischaemic stroke</li>
+      <li>Russian 0.1% nasal drop prescribing information</li>
+      <li>FDA briefing document, Pharmacy Compounding Advisory Committee, 2026</li>
+      <li>MedlinePlus, allergic reactions</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Russian-approved, not Western-approved. The human literature is small, often open-label and rarely reports adverse events; long-term safety is unknown. Nasal mixing is unstable and short-lived. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

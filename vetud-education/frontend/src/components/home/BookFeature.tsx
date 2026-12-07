@@ -12,9 +12,6 @@ import { BOOK_PEPTIDE_COUNT, BOOK_TOPICS } from "@/content/book"
 import { getContentTranslator } from "@/i18n/server-content"
 import { brand } from "@/theme/tokens"
 
-/** The cover photo with its background removed (transparent WebP), so the book sits straight on the navy band. */
-const BOOK_CUTOUT = { src: "/images/book/peptides-the-complete-guide-cutout.webp", width: 1022, height: 1406 }
-
 /**
  * The home page's advert for the $4.99 PDF: a navy band with a large, readable cover, the price and the topics. Selling the book is fine on
  * vetud.com; it never links to the shop, and it promises knowledge, not results (no doses, no outcomes).
@@ -240,9 +237,9 @@ export default async function BookFeature() {
             }}
           >
             <Image
-              src={BOOK_CUTOUT.src}
-              width={BOOK_CUTOUT.width}
-              height={BOOK_CUTOUT.height}
+              src={BOOK.cutout.src}
+              width={BOOK.cutout.width}
+              height={BOOK.cutout.height}
               alt={BOOK.title}
               sizes="(max-width: 599px) min(100vw, 330px), (max-width: 899px) 370px, 450px"
               style={{ display: "block", width: "100%", height: "auto" }}

@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box"
-import type { SxProps, Theme } from "@mui/material/styles"
+import { alpha, type SxProps, type Theme } from "@mui/material/styles"
 import Image from "next/image"
 import { brand } from "@/theme/tokens"
 import { AppLink } from "../common/links"
@@ -20,17 +20,23 @@ export default function BookCover({
 }) {
   const cover = (
     <Image
-      src={BOOK.cover}
-      width={BOOK.width}
-      height={BOOK.height}
+      src={BOOK.cutout.src}
+      width={BOOK.cutout.width}
+      height={BOOK.cutout.height}
       alt={alt}
       sizes={sizes}
       preload={priority}
-      style={{ display: "block", width: "100%", height: "auto", borderRadius: "inherit" }}
+      style={{ display: "block", width: "100%", height: "auto" }}
     />
   )
   const frame: SxProps<Theme> = [
-    { display: "block", width: "100%", mx: "auto", borderRadius: "6px", boxShadow: `0 10px 28px ${brand.blackA22}` },
+    {
+      display: "block",
+      width: "100%",
+      mx: "auto",
+      // The book has no box around it: the shadow follows its own outline.
+      filter: `drop-shadow(0 18px 24px ${alpha(brand.navyDeep, 0.6)}) drop-shadow(0 4px 8px ${alpha(brand.navyDeep, 0.4)})`,
+    },
     ...(Array.isArray(sx) ? sx : [sx ?? {}]),
   ]
   return href ? (

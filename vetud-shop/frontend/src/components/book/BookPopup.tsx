@@ -172,13 +172,26 @@ export default function BookPopup({
               aria-label={ct("Enter your email to get the book link")}
               sx={{
                 width: "100%",
-                maxWidth: { xs: 120, sm: 220, md: 320 },
+                position: "relative",
+                    maxWidth: { xs: 120, sm: 210, md: 290 },
                 mx: "auto",
+                    mt: { md: 3 },
                 p: 0,
                 border: 0,
-                borderRadius: "6px",
-                bgcolor: "transparent",
+                                bgcolor: "transparent",
                 cursor: "pointer",
+                    // A soft light behind the floating book, as on the vetud.com home page.
+                    "&::before": {
+                      content: '""',
+                      position: "absolute",
+                      inset: "4% -18% 8%",
+                      borderRadius: "50%",
+                      background: `radial-gradient(closest-side, ${alpha(brand.cyan, 0.3)}, transparent)`,
+                      filter: "blur(22px)",
+                      pointerEvents: "none",
+                    },
+                    "& > *": { position: "relative" },
+                    "&:focus-visible": { outline: `3px solid ${brand.cyan}`, outlineOffset: 6, borderRadius: "8px" },
               }}
             >
               <BookCover alt="" sizes="(min-width: 900px) 320px, (min-width: 600px) 220px, 120px" priority />

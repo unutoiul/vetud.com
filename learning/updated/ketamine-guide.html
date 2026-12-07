@@ -1,0 +1,342 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ketamine guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 140px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    body { background: #fff; padding: 0; }
+    .bar { display: none; }
+    .page { width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 10.5pt; line-height: 1.5; }
+    h1 { font-size: 26pt; }
+    h2 { font-size: 13pt; }
+    .tint, .callout, .warn, table, .warn ul { page-break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Drug guide &middot; plain language</div>
+    <h1>Ketamine</h1>
+    <p class="sub">Doses by route, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 27 November 2026 &middot; FDA-approved anaesthetic, Schedule III, off-label for depression</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Ketamine is a dissociative anaesthetic, approved since 1970 and used in emergency and battlefield medicine because it protects breathing and blood pressure where most anaesthetics crash them. It is also, at roughly a sixth of the anaesthetic dose, one of the fastest-acting antidepressants known.</p>
+  <p>Its metabolite, esketamine &mdash; the S-enantiomer &mdash; is approved separately as a nasal spray, Spravato, for treatment-resistant depression.</p>
+  <p>Two things follow from that history. The anaesthetic and antidepressant evidence is strong and controlled. The at-home lozenge practice most people now encounter is largely <em>not</em> &mdash; it is extrapolation from clinic protocols.</p>
+
+  <div class="callout">
+    <strong>Route changes the dose by a factor of six.</strong> 50 mg is a full antidepressant dose by vein and a modest one by mouth. Anyone quoting a ketamine dose without naming the route is giving you half a number. Every table below is route-labelled for that reason.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>By route, with the evidence tier attached</h3>
+    <table class="steps">
+      <thead><tr><th>Route</th><th>Dose</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>IV, antidepressant</td><td>0.5 mg/kg over 40 minutes</td><td>Strong; the studied protocol</td></tr>
+        <tr><td>IV, anaesthetic induction</td><td>1&ndash;2 mg/kg</td><td>Strong; fifty years of use</td></tr>
+        <tr><td>IM, antidepressant</td><td>0.5&ndash;1 mg/kg</td><td>Moderate</td></tr>
+        <tr><td>Intranasal esketamine (Spravato)</td><td>56 mg or 84 mg, clinic only</td><td>Strong; approved, REMS-restricted</td></tr>
+        <tr><td>Oral / sublingual lozenge</td><td>~0.5&ndash;1 mg/kg, typically 100&ndash;400 mg</td><td>Weak; compounded, extrapolated</td></tr>
+        <tr><td>Subcutaneous</td><td>0.5&ndash;1 mg/kg</td><td>Weak; community and some clinics</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Oral bioavailability is only about 17&ndash;30%</strong>, against roughly 45% nasal and 100% intravenous. That is why the oral milligram figure is three to six times the IV one for a similar effect. A 300 mg lozenge is not six times a 50 mg infusion.</p>
+
+    <h3>The per-kg arithmetic</h3>
+    <p>Weight genuinely matters here, unlike every peptide in this series. Antidepressant protocols scale at 0.5 mg/kg:</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Body weight</th><th>0.5 mg/kg (antidepressant)</th><th>1 mg/kg (upper end / IM)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>60 kg</td><td>30 mg</td><td>60 mg</td></tr>
+        <tr><td>70 kg</td><td>35 mg</td><td>70 mg</td></tr>
+        <tr class="hl"><td>80 kg</td><td>40 mg</td><td>80 mg</td></tr>
+        <tr><td>90 kg</td><td>45 mg</td><td>90 mg</td></tr>
+        <tr><td>100 kg</td><td>50 mg</td><td>100 mg</td></tr>
+        <tr><td>110 kg</td><td>55 mg</td><td>110 mg</td></tr>
+        <tr><td>120 kg</td><td>60 mg</td><td>120 mg</td></tr>
+      </tbody>
+    </table>
+    <p><strong>One adjustment to know:</strong> at very high body weight, clinics often cap the dose rather than scaling indefinitely, because the dissociative effect plateaus while side effects do not.</p>
+
+    <h3>If you are doing lozenges at home</h3>
+    <p>Oral dosing is the least evidenced and the most common. It is also forgiving in a specific way: it comes up slowly, peaks around 30&ndash;45 minutes and runs 60&ndash;90 minutes, so a mistake is less abrupt than with a needle.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Lozenge</th><th>60 kg</th><th>80 kg</th><th>100 kg</th><th>Feel</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>100 mg</td><td>1.7 mg/kg</td><td>1.25 mg/kg</td><td>1.0 mg/kg</td><td>Light; conversation possible</td></tr>
+        <tr class="hl"><td>200 mg</td><td>3.3 mg/kg</td><td>2.5 mg/kg</td><td>2.0 mg/kg</td><td>Standard therapeutic range</td></tr>
+        <tr><td>300 mg</td><td>5.0 mg/kg</td><td>3.75 mg/kg</td><td>3.0 mg/kg</td><td>Deep; eyes closed, minimal speech</td></tr>
+        <tr><td>400 mg</td><td>6.7 mg/kg</td><td>5.0 mg/kg</td><td>4.0 mg/kg</td><td>Heavy; first-timers rarely need it</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Milligrams per kg shown for orientation only; oral mg/kg is not comparable to IV mg/kg.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Never start alone.</strong> A first session needs a second adult in the house, and nothing on the calendar afterwards.</li>
+      <li><strong>First lozenge:</strong> 100 mg, held in the cheek or under the tongue for 10&ndash;15 minutes before swallowing. Swallowing at once shortens and sharpens it.</li>
+      <li><strong>Second session, a week later:</strong> 150&ndash;200 mg if the first was underwhelming and uneventful.</li>
+      <li><strong>Working range:</strong> 200&ndash;300 mg, once weekly. Two sessions a week is the clinic norm during induction; daily is where bladder risk climbs.</li>
+      <li><strong>Course:</strong> six to eight sessions, then reassess. If nothing has moved by then, more sessions rarely help.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Rowan, 84 kg, treatment-resistant depression, doing supervised at-home lozenges. Session 1: 100 mg, held 12 minutes. Session 2: 150 mg. Sessions 3&ndash;8: 200 mg weekly, roughly 2.4 mg/kg. Blood pressure taken before each. If the six sessions produce nothing, they stop rather than escalate to 400 mg.
+    </div>
+  </div>
+
+  <h2 class="accent">2. Preparation and handling</h2>
+
+  <h3>Lozenge sessions</h3>
+  <ul class="check">
+    <li>A second adult present, briefed</li>
+    <li>Blood pressure reading before dosing</li>
+    <li>Dim room, phone silenced, eye mask and headphones optional</li>
+    <li>Water, a bowl within reach, a blanket</li>
+    <li>A timer</li>
+    <li>Nothing planned for four hours afterwards</li>
+    <li>No driving until the following day</li>
+  </ul>
+  <ol class="num">
+    <li><strong>Light meal two hours before</strong>, not a full one. Nausea is commoner on a full stomach.</li>
+    <li><strong>Take blood pressure.</strong> Above roughly 140/90 systolic and you should be cautious or defer.</li>
+    <li><strong>Place the lozenge</strong> in the cheek or under the tongue. Do not chew.</li>
+    <li><strong>Hold 10&ndash;15 minutes</strong>, swallowing saliva as little as you can manage. Set the timer.</li>
+    <li><strong>Swallow what is left</strong> at the end, or spit if you want a shorter session.</li>
+    <li><strong>Sit or lie back</strong> before it comes on, around 15&ndash;25 minutes.</li>
+    <li><strong>Do not stand up quickly</strong> for the first hour. Dizziness on standing is normal.</li>
+    <li><strong>Note the time</strong> of onset and of resolution while it is fresh.</li>
+  </ol>
+
+  <h3>Vials, if injecting</h3>
+  <p>Clinic ketamine comes as 50 mg/mL or 10 mg/mL solution, already liquid. Compounded vials may be powder and need bacteriostatic water &mdash; <strong>500 mg + 10 mL gives 50 mg/mL</strong>, so 0.5 mg/kg at 80 kg is 40 mg, or 0.8 mL.</p>
+  <p>Refrigerate; protect from light. A punctured multi-dose vial keeps about a month.</p>
+
+  <h3>Storage and the Schedule III point</h3>
+  <p>Keep the prescription and the pharmacy label together. Ketamine is Schedule III in the US &mdash; not a research chemical, a controlled substance. Travelling with it needs the labelled container.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Rates below are from esketamine trial data and IV ketamine series. They are real numbers, not anecdotes &mdash; and they are the reason clinic sessions are monitored.</p>
+
+  <table class="grid">
+    <thead><tr><th>Reaction</th><th>Rate</th><th>Character</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Dissociation</td><td>~34%</td><td>Detachment, floating, altered body sense; tracks dose closely</td></tr>
+      <tr><td>Dizziness</td><td>~32%</td><td>Especially on standing</td></tr>
+      <tr><td>Nausea</td><td>~25%</td><td>Peaks with onset; usually settles</td></tr>
+      <tr><td>Blood pressure rise</td><td>~10&ndash;15%</td><td>Typically 10&ndash;20 mmHg systolic, peaks 30&ndash;40 min, resolves in 2 hours</td></tr>
+      <tr><td>Somnolence</td><td>~18%</td><td>Post-session fatigue lasting hours</td></tr>
+      <tr><td>Headache</td><td>~10%</td><td>Often next day</td></tr>
+      <tr><td>Blurred or double vision, vertigo, paraesthesia</td><td>~5&ndash;10% each</td><td>Transient</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The ones that matter over time</h3>
+  <ul class="dots">
+    <li><strong>Bladder irritation</strong> &mdash; frequency, urgency, burning, sometimes blood. Reported in over a quarter of heavy recreational users and correlated with dose and frequency. The main argument against daily use. Mild urinary symptoms are also reported on daily oral regimens.</li>
+    <li><strong>Cognitive dulling</strong> &mdash; word-finding and processing speed dip with frequent use, usually recovering with breaks. Long-term heavy users show persistent deficits.</li>
+    <li><strong>Tolerance</strong> &mdash; builds with repeated dosing. Escalating weekly is how people end up at 400 mg and still bored.</li>
+    <li><strong>Rebound low mood</strong> &mdash; the day after a session can be flat or irritable, and some get a crash at 48 hours.</li>
+    <li><strong>Dependence</strong> &mdash; psychological rather than physical for most; real for a minority.</li>
+    <li><strong>Emergence phenomena</strong> &mdash; rare at antidepressant doses, more likely with rapid injection or in anxious patients.</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Do not use, or stop and get help</h4>
+    <ul class="dots">
+      <li>Uncontrolled high blood pressure, or known cardiovascular or aneurysmal disease</li>
+      <li>History of psychosis or a first-degree relative with it &mdash; dissociation can tip into it</li>
+      <li>Raised intracranial pressure, uncontrolled hyperthyroidism, severe liver disease</li>
+      <li>Chest pain or palpitations during a session</li>
+      <li>Severe headache with a markedly raised blood pressure</li>
+      <li>Burning urination or visible blood in the urine that persists</li>
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing, collapse</li>
+    </ul>
+  </div>
+
+  <p><strong>Managing the session:</strong> dim light, low voices, no sudden questions. Nausea eases on a light stomach and with a bowl nearby. For the blood pressure, sit up in stages. If dissociation is unpleasant, remind the person it is time-limited and will pass in twenty minutes &mdash; it does.</p>
+
+  <h2>4. During and after</h2>
+  <ul class="dots">
+    <li>Onset by mouth: 15&ndash;25 minutes. Peak: 30&ndash;45. Resolution: 60&ndash;90. IV is faster and shorter.</li>
+    <li>Do not try to hold a conversation at depth; short check-ins only</li>
+    <li>Music without lyrics, or silence</li>
+    <li>Do not let anyone leave the room unattended for the first hour</li>
+    <li>Afterwards: water, plain food, rest. No driving for the rest of the day</li>
+    <li>Write down the experience within a few hours, before it fades</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>The anaesthetic evidence is settled. Fifty years, every operating theatre in the world, and a safety profile good enough for field use.</p>
+  <p>The antidepressant evidence is strong for IV ketamine and intranasal esketamine, and it is genuinely controlled: repeated trials, randomised, placebo- or midazolam-controlled, showing rapid response within hours rather than weeks. That speed is the whole point &mdash; it is the only thing in psychiatry that works in a day.</p>
+  <p>Three honest caveats. Effect size is real but modest, and roughly half of responders relapse within weeks without maintenance. The esketamine trials drew criticism for difficult blinding, since dissociation gives the game away. And the oral lozenge route, the one most people actually use at home, has small trials and no approval behind it.</p>
+  <p>So: ketamine works, faster than anything comparable, and the maintenance question is not solved. It is a treatment, not a cure, and the relapse curve is the number to plan around.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Schedule III controlled substance in the US since 1999. Prescription only. IV ketamine for depression is off-label &mdash; legal, standard of care in specialist clinics, and outside the label.</p>
+  <p>Esketamine nasal spray is approved for treatment-resistant depression under a REMS: given in a certified clinic, two hours of observation, no driving home. Compounded oral lozenges sit outside both frameworks, prescribed off-label by telehealth services.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Uncontrolled hypertension or cardiovascular disease</li>
+    <li>History of psychosis, mania or schizophrenia</li>
+    <li>Raised intracranial pressure</li>
+    <li>Uncontrolled thyroid disease</li>
+    <li>Severe liver impairment</li>
+    <li>Pregnancy &mdash; used in obstetrics, but depression dosing in pregnancy is a specialist call</li>
+    <li>Breastfeeding &mdash; small amounts pass into milk; usually considered compatible</li>
+    <li>Existing urinary symptoms</li>
+    <li>Heavy alcohol or benzodiazepine use &mdash; additive sedation</li>
+    <li>Age under 18 &mdash; esketamine is approved from 18</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Blood pressure before every session, and after if you can</li>
+    <li>A mood score at 24 hours and at one week &mdash; the effect window matters</li>
+    <li>Urinary frequency and burning, weekly while using</li>
+    <li>Word-finding and short-term memory, monthly</li>
+    <li>Session count and interval, so frequency does not creep</li>
+    <li>Sleep, since it disrupts for some</li>
+  </ul>
+  <p>The two numbers that decide whether you should continue are mood at one week and urinary symptoms. Everything else is noise.</p>
+
+  <h2>9. Food, alcohol and other drugs</h2>
+  <p>Light meal two hours before; nothing heavy. Alcohol is not dangerous alongside but muddies the session and the next day &mdash; skip it that evening. Caffeine is fine in the morning, unhelpful close to a session.</p>
+  <p>Benzodiazepines blunt the experience and are often reduced or held on session days by clinics. SSRIs are continued. Lamotrigine can dull it. Tell whoever is prescribing everything you take, including supplements.</p>
+
+  <h2>10. Frequency and interruptions</h2>
+  <p>Clinic induction is typically four to six sessions over two to four weeks &mdash; roughly twice weekly. More than twice weekly adds little. Maintenance settles at every two to four weeks for responders.</p>
+  <p>There is no withdrawal syndrome to speak of, but stopping after a response invites relapse within weeks. Taper the interval rather than the dose. A missed session is not an emergency.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Quoting a dose without naming the route</li>
+    <li>Treating oral milligrams as equivalent to IV milligrams</li>
+    <li>First session alone, or with plans afterwards</li>
+    <li>Driving the same day</li>
+    <li>No blood pressure reading at all</li>
+    <li>Chewing the lozenge and swallowing immediately</li>
+    <li>Escalating weekly because the last session felt mild</li>
+    <li>Daily use for months and then wondering about the bladder</li>
+    <li>Expecting the effect to last without maintenance</li>
+    <li>Judging it only by how strange the session felt &mdash; the strange sessions are not the effective ones</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>What is the dose?</dt><dd>It depends entirely on the route: 0.5 mg/kg IV over 40 minutes, 56&ndash;84 mg nasal esketamine, or roughly 100&ndash;400 mg by mouth.</dd>
+    <dt>Can I do it at home?</dt><dd>Lozenge yes, with supervision. IV and nasal esketamine are clinic procedures.</dd>
+    <dt>How fast does it work?</dt><dd>Hours, not weeks. That speed is the drug's whole advantage.</dd>
+    <dt>How long does the effect last?</dt><dd>Days to a couple of weeks. Relapse within weeks is common without maintenance.</dd>
+    <dt>Is it addictive?</dt><dd>Mildly, psychologically. Nothing like opioids, and no physical withdrawal.</dd>
+    <dt>Will it damage my bladder?</dt><dd>At weekly clinic doses, rarely. At daily doses over months, it is the main risk. Watch for frequency and burning.</dd>
+    <dt>Is a K-hole necessary?</dt><dd>No. Antidepressant doses are sub-anaesthetic and most people stay conversational.</dd>
+    <dt>Can I take it with my SSRI?</dt><dd>Yes, routinely. Tell the prescriber regardless.</dd>
+    <dt>Does it work for anxiety?</dt><dd>It helps some, briefly. It is not an anxiolytic and can be uncomfortable for very anxious people at first.</dd>
+    <dt>What if it does nothing?</dt><dd>Six properly dosed sessions is a fair trial. Roughly a third of people are non-responders.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Dissociative</dt><dd>a drug that separates sensation from the sense of self</dd>
+    <dt>Esketamine</dt><dd>the S-enantiomer of ketamine, roughly twice as potent, nasal only</dd>
+    <dt>Racemic</dt><dd>the ordinary mixture of both enantiomers, which is what plain ketamine is</dd>
+    <dt>Sub-anaesthetic</dt><dd>below the dose that produces surgical anaesthesia</dd>
+    <dt>Bioavailability</dt><dd>the fraction of a dose that reaches the bloodstream</dd>
+    <dt>Emergence reaction</dt><dd>agitation or confusion as the drug wears off</dd>
+    <dt>REMS</dt><dd>a restricted-distribution safety programme the FDA imposes on certain drugs</dd>
+    <dt>Treatment-resistant</dt><dd>failed at least two adequate antidepressant trials</dd>
+    <dt>Maintenance</dt><dd>ongoing spaced doses after a response, to prevent relapse</dd>
+    <dt>Schedule III</dt><dd>US controlled-substance class: moderate abuse potential, prescription required</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Spravato (esketamine) prescribing information, FDA &mdash; dosing, REMS, adverse reaction rates</li>
+      <li>International expert consensus on ketamine and esketamine in treatment-resistant depression, 2022 (PMC9635017)</li>
+      <li>Ketamine for depression in serious illness: evidence and practical approaches, 2025 (PMC13112849)</li>
+      <li>Ketamine-induced cystitis: comprehensive review (PMC9476224)</li>
+      <li>Urological symptoms following ketamine treatment for psychiatric disorders: systematic review, 2025</li>
+      <li>BAUS consensus on the management of ketamine uropathy, 2024</li>
+      <li>MedlinePlus, allergic reactions</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Anaesthetic and IV antidepressant evidence is strong; oral lozenge practice is extrapolated and unapproved. Dose is meaningless without the route. Bladder and cognitive effects scale with frequency. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>
