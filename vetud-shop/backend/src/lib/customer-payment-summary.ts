@@ -1,3 +1,4 @@
+import { BLUESNAP_PROVIDER_ID } from "./bluesnap-config"
 import {
   assertNmiPaymentIdentity,
   getNmiSettlement,
@@ -8,7 +9,7 @@ import {
 
 export type CustomerPaymentReview = "pending_settlement" | "returned" | "requires_review" | "canceled"
 export type CustomerPaymentSummary = {
-  method: "nmi_card" | "nmi_ach" | "manual" | "online" | "unknown"
+  method: "nmi_card" | "nmi_ach" | "card" | "manual" | "online" | "unknown"
   review?: CustomerPaymentReview
   checkout_url?: string
 }
@@ -19,6 +20,16 @@ export function customerPaymentSummary(
   references: CustomerPaymentReference[],
   payments: NmiSettlementPayment[],
 ): CustomerPaymentSummary {
+  // BlueSnap cards, Apple Pay and Google Pay: authorized at checkout, captured when the order ships.
+  const bluesnap = references.filter((payment) => payment.provider_id === BLUESNAP_PROVIDER_ID)
+  if (bluesnap.length && bluesnap.length === references.length) {
+    const rows = bluesnap.map((reference) =>
+      payments.find((row) => row.id === reference.id && row.provider_id === reference.provider_id),
+    )
+    if (rows.some((row) => !row)) return { method: "card", review: "requires_review" }
+    if (rows.every((row) => row?.canceled_at)) return { method: "card", review: "canceled" }
+    return { method: "card" }
+  }
   const nmi = references.filter((payment) => payment.provider_id === NMI_PROVIDER_ID)
   if (!nmi.length) {
     return {

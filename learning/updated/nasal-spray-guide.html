@@ -1,0 +1,418 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Making and storing a nasal spray</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  p { margin: 0 0 10px; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  tr.no td { color: #6b7480; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .formula { background: #eef3f2; border: 1px solid #cfe4e1; border-radius: 4px; padding: 12px 14px; margin: 10px 0 12px; text-align: center; font-family: Georgia, serif; font-size: 15px; font-style: italic; color: #14504a; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    body { background: #fff; padding: 0; }
+    .bar { display: none; }
+    .page { width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 10.5pt; line-height: 1.5; }
+    h1 { font-size: 26pt; }
+    h2 { font-size: 13pt; }
+    .tint, .callout, .warn, table, .formula { page-break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Method guide &middot; plain language</div>
+    <h1>Making and storing a nasal spray</h1>
+    <p class="sub">Mixing, priming, technique, storage by compound, and which VETUD products suit it</p>
+    <div class="meta">Prepared 27 November 2026 &middot; catalogue checked against vetudpeptides.com/us/shop</div>
+  </div>
+
+  <h2>Why this exists</h2>
+  <p>Nasal delivery is the evidenced route for Semax and Selank, and the only route either is registered for in Russia. But almost nobody explains how to make one properly, so people improvise &mdash; wrong bottle, tap water, guessed concentration, a spray that delivers twice the intended dose.</p>
+  <p>This document covers equipment, arithmetic, mixing, priming, technique, storage per compound, a full section on turning a Semax or Selank vial into a spray, and a product-by-product check of the shop.</p>
+
+  <div class="callout">
+    <strong>The one number that matters most is volume per spray.</strong> A pump delivers a fixed slug of liquid &mdash; commonly 0.1 mL, sometimes 0.05 or 0.14. Your dose is that volume multiplied by concentration. Get the volume wrong and every dose in the guides is wrong. <strong>Verify it on the bottle before you trust any calculation.</strong>
+  </div>
+
+  <section class="tint">
+    <h2 class="accent">1. The arithmetic, first</h2>
+    <p>Do this on paper before opening anything. It takes two minutes and prevents the two failures that matter: a spray too weak to do anything, and a spray ten times too strong.</p>
+
+    <h3>Dose per spray</h3>
+    <div class="formula">dose per spray = concentration &times; volume per spray</div>
+    <p>At 1 mg/mL with a 0.1 mL spray, each press is <strong>100 mcg</strong>. At 0.5 mg/mL &mdash; which is what a 5 mg vial in 10 mL gives, and what the shop's own 5 mg spray is &mdash; each press is <strong>50 mcg</strong>. That is one Russian-label drop equivalent, which is why 0.5 mg/mL is the sane target strength.</p>
+
+    <h3>Reference table</h3>
+    <p>Delivered dose per press, by concentration and pump volume:</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Concentration</th><th>0.05 mL pump</th><th>0.10 mL pump</th><th>0.14 mL pump</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0.5 mg/mL</td><td>25 mcg</td><td>50 mcg</td><td>70 mcg</td></tr>
+        <tr class="hl"><td>1.0 mg/mL (0.1%)</td><td>50 mcg</td><td>100 mcg</td><td>140 mcg</td></tr>
+        <tr><td>1.5 mg/mL (0.15%)</td><td>75 mcg</td><td>150 mcg</td><td>210 mcg</td></tr>
+        <tr><td>3.0 mg/mL</td><td>150 mcg</td><td>300 mcg</td><td>420 mcg</td></tr>
+      </tbody>
+    </table>
+
+    <h3>How many sprays a bottle holds</h3>
+    <p>Divide usable volume by volume per spray. A 5 mL bottle at 0.1 mL gives about 50 sprays, minus four or five lost to priming. A ten-day course at two sprays twice daily uses 40.</p>
+    <p><strong>Fill bottles only two-thirds full.</strong> The air gap is what lets the pump prime and stops it weeping.</p>
+  </section>
+
+  <h2>2. Equipment</h2>
+  <ul class="check">
+    <li>Sterile nasal spray bottles, 5&ndash;10 mL, with a metered pump</li>
+    <li>Sterile 0.9% saline, or bacteriostatic water</li>
+    <li>One 5&ndash;10 mL syringe with a 25&ndash;27G needle, for transfer</li>
+    <li>Optional: 0.22 &micro;m PES syringe filter</li>
+    <li>Alcohol swabs</li>
+    <li>Your vial of powder</li>
+    <li>Labels and a marker</li>
+    <li>Paper towel for spills</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Preserved or unpreserved?</strong> Plain saline has no preservative, so the spray keeps about two weeks refrigerated and must not be topped up. Bacteriostatic water keeps four weeks but the benzyl alcohol stings some people. The shop sells BAC water but not saline, so BAC water is the practical choice &mdash; it buys you the longer life.
+  </div>
+
+  <h2>3. Mixing the concentrate</h2>
+  <p>Mix in the vial, not the bottle &mdash; you cannot swirl a bottle properly and you cannot see whether it dissolved.</p>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> for twenty seconds and dry on a clean towel. Wipe the surface.</li>
+    <li><strong>Check the vial</strong> &mdash; compact cake, legible label, in date.</li>
+    <li><strong>Swab the stopper</strong> with alcohol, ten seconds, and let it dry fully.</li>
+    <li><strong>Draw your diluent volume</strong> from the table in section 9.</li>
+    <li><strong>Enter at 45 degrees</strong> against the inner wall, then straighten.</li>
+    <li><strong>Run the liquid down the glass</strong>, slowly, not onto the powder.</li>
+    <li><strong>Vent the vacuum</strong> by re-pulling to your mark and holding until the pull eases.</li>
+    <li><strong>Withdraw and cap.</strong></li>
+    <li><strong>Swirl, never shake</strong>, until the solution is completely clear.</li>
+    <li><strong>Stand five to ten minutes.</strong> Any cloudiness after thirty minutes means discard.</li>
+  </ol>
+
+  <h2>4. Transferring to the bottle</h2>
+  <ol class="num">
+    <li><strong>Rinse the bottle and pump</strong> with hot water and let both air-dry completely. A wet bottle dilutes your mix.</li>
+    <li><strong>Fit the filter</strong> to the syringe if using one.</li>
+    <li><strong>Draw the solution</strong> and remove the needle.</li>
+    <li><strong>Fill to two-thirds.</strong> Stop there even if you have more.</li>
+    <li><strong>Fit the pump firmly</strong> and check the seal.</li>
+    <li><strong>Label immediately</strong> &mdash; compound, concentration, mcg per spray, date mixed, expiry.</li>
+  </ol>
+
+  <h2>5. Priming</h2>
+  <p>A new pump is full of air and will not deliver a full dose until primed. <strong>Five presses to waste</strong> until the spray is even and fine rather than spitting.</p>
+  <p>Re-prime with two presses if the bottle has sat unused for more than three days. A weak first press after a gap is the most common cause of a dose that "did nothing".</p>
+
+  <h2>6. Technique</h2>
+  <ul class="dots">
+    <li>Blow your nose gently first</li>
+    <li>Head upright, tipped very slightly forward &mdash; not back</li>
+    <li>Tip just inside the nostril, aimed <strong>outward toward the ear</strong>, not up the middle</li>
+    <li>Press and <strong>sniff gently</strong> &mdash; a hard sniff sends it down the throat and into the stomach</li>
+    <li>Breathe in through the mouth afterwards</li>
+    <li>Alternate nostrils between doses</li>
+    <li>Wipe the tip after use; cap it</li>
+    <li>Wait a minute between nostrils so the first dose absorbs</li>
+  </ul>
+
+  <section class="tint">
+    <h2 class="accent">7. Storage, compound by compound</h2>
+    <p>Everything here is refrigerated, upright, in the dark, and never frozen. What changes is how long it lasts and what else it needs. <strong>These are convention, not manufacturer data</strong> &mdash; the shop defers to the batch label and certificate, and so should you where they disagree.</p>
+
+    <table class="grid left">
+      <thead>
+        <tr><th>Compound</th><th>Temperature</th><th>Light</th><th>Life once mixed</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Semax (shop spray, pre-mixed)</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>Follow batch label; 4 weeks typical</td><td>Arrives liquid. Do not dilute.</td></tr>
+        <tr><td>Semax (own mix from vial)</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2 weeks preserved / 2 weeks plain</td><td>Short-lived in solution; mix small batches</td></tr>
+        <tr><td>Selank (shop spray, pre-mixed)</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>Follow batch label; 4 weeks typical</td><td>Arrives liquid</td></tr>
+        <tr><td>Selank (own mix from vial)</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2 weeks preserved / 2 weeks plain</td><td>Same as Semax</td></tr>
+        <tr><td>PT-141</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2&ndash;4 weeks</td><td>Do not freeze; keep the label visible</td></tr>
+        <tr><td>DSIP</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2 weeks</td><td>Short-lived; mix small batches</td></tr>
+        <tr><td>Melanotan II</td><td>2&ndash;8&deg;C</td><td><strong>Strictly dark</strong></td><td>3&ndash;4 weeks</td><td>Light-sensitive; brown or amber bottle</td></tr>
+        <tr><td>Melanotan I</td><td>2&ndash;8&deg;C</td><td><strong>Strictly dark</strong></td><td>3&ndash;4 weeks</td><td>As MT-2</td></tr>
+        <tr><td>KPV</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2 weeks</td><td>Tripeptide; degrades fast</td></tr>
+        <tr><td>BPC-157</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2&ndash;4 weeks</td><td>Nasal is unstudied; injection preferred</td></tr>
+        <tr><td>TB-500</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2&ndash;4 weeks</td><td>Large dose; needs a strong mix</td></tr>
+        <tr><td>GHK-Cu</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2&ndash;4 weeks</td><td>Blue = intact; grey or pink = dead</td></tr>
+        <tr><td>NAD+</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>1&ndash;2 weeks</td><td>Least stable of the set; mix small</td></tr>
+        <tr><td>Glutathione</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>1&ndash;2 weeks</td><td>Oxidises; smells sulphur-ish when spent</td></tr>
+        <tr><td>MOTS-c</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2&ndash;4 weeks</td><td>No nasal protocol exists</td></tr>
+        <tr><td>SS-31</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2&ndash;4 weeks</td><td>No nasal protocol exists</td></tr>
+        <tr><td>ARA-290</td><td>2&ndash;8&deg;C</td><td>Dark</td><td>2&ndash;4 weeks</td><td>No nasal protocol exists</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Rules that apply to all of them</h3>
+    <ul class="dots">
+      <li>Fridge shelf, upright, in a closed box or drawer &mdash; not the door, which swings and warms</li>
+      <li>Never freeze a liquid. Freezing splits the peptide and it will not fully return</li>
+      <li>Never leave it in a hot car or on a sunny sill</li>
+      <li>Do not top a part-used bottle up</li>
+      <li>Discard if cloudy, discoloured, smelly, or if the spray turns coarse</li>
+      <li>Wash the tip weekly with hot water</li>
+      <li>Powder, unmixed, keeps far longer &mdash; keep it dry, cool and dark until you need it</li>
+    </ul>
+
+    <div class="warn">
+      <h4>Hard stops</h4>
+      <ul class="dots">
+        <li>Any mix: 4 weeks maximum, preserved, and 2 weeks with plain saline</li>
+        <li>NAD+ and glutathione: 2 weeks maximum, even preserved</li>
+        <li>Any bottle that has been out of the fridge overnight in summer</li>
+        <li>Any solution with visible particles, however small</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2>8. Troubleshooting</h2>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Nothing comes out</td><td>Not primed, or clogged</td><td>Prime harder; soak the nozzle in hot water</td></tr>
+      <tr><td>Weak spitting spray</td><td>Air in the dip tube</td><td>Prime two presses; keep upright</td></tr>
+      <tr><td>Dose runs down the throat</td><td>Hard sniff, head tipped back</td><td>Gentler sniff, head forward</td></tr>
+      <tr><td>Burning</td><td>Too strong, or benzyl alcohol</td><td>Dilute; switch to plain saline</td></tr>
+      <tr><td>Bottle weeps at the collar</td><td>Overfilled</td><td>Two-thirds only</td></tr>
+      <tr><td>Cloudy or stringy</td><td>Contamination</td><td>Discard the batch</td></tr>
+      <tr><td>Blood in the spray</td><td>Mucosa irritated</td><td>Rest a day; aim further out</td></tr>
+    </tbody>
+  </table>
+
+  <section class="tint">
+    <h2 class="accent">9. Semax and Selank: spray format and vial format</h2>
+    <p>These two are the only products in the shop sold as a nasal spray, and the only ones where nasal is the registered route. They also come as vials, which is cheaper and needs mixing. <strong>Both formats are covered here</strong> &mdash; read the one you actually bought.</p>
+
+    <h3>Format A &mdash; the ready-made spray</h3>
+    <table class="grid left">
+      <thead><tr><th>Product</th><th>What arrives</th><th>Strength</th><th>What you do</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Semax 5 mg spray</td><td>10 mL bottle, already liquid</td><td>0.5 mg/mL &mdash; 50 mcg per press</td><td>Prime and use. No BAC water, no mixing</td></tr>
+        <tr><td>Semax 10 mg spray</td><td>10 mL bottle, already liquid</td><td>1 mg/mL &mdash; 100 mcg per press</td><td>As above; each press is double</td></tr>
+        <tr class="hl"><td>Selank 5 mg spray</td><td>10 mL bottle, already liquid</td><td>0.5 mg/mL &mdash; 50 mcg per press</td><td>Prime and use</td></tr>
+        <tr><td>Selank 10 mg spray</td><td>10 mL bottle, already liquid</td><td>1 mg/mL &mdash; 100 mcg per press</td><td>As above</td></tr>
+      </tbody>
+    </table>
+    <p>Prime with five presses to waste, then follow the label dosing. <strong>Do not add water to a pre-mixed spray</strong> &mdash; it is already at strength and diluting it just makes the dose guesswork.</p>
+
+    <h3>Format B &mdash; from a vial, mixed to match the spray</h3>
+    <p>Same strength as the shop's 5 mg spray: <strong>0.5 mg/mL, 50 mcg per press.</strong> This keeps your doses identical to the ready-made product and to one Russian-label drop.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Vial</th><th>Diluent</th><th>Result</th><th>Per press</th><th>Bottle</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>5 mg</td><td>10 mL</td><td>0.5 mg/mL</td><td>50 mcg</td><td>10 mL bottle, fill two-thirds</td></tr>
+        <tr><td>10 mg</td><td>20 mL</td><td>0.5 mg/mL</td><td>50 mcg</td><td>Two 10 mL bottles</td></tr>
+        <tr><td>5 mg</td><td>5 mL</td><td>1 mg/mL</td><td>100 mcg</td><td>Fits one 5&ndash;10 mL bottle</td></tr>
+      </tbody>
+    </table>
+    <p>A 5 mg vial at 0.5 mg/mL gives 200 presses &mdash; about five weeks at two presses twice daily, which is longer than the solution will keep. Mix half the vial if you will not use it up.</p>
+
+    <h3>Format C &mdash; from a vial, at the Russian label strength</h3>
+    <p>Only for Selank, and only if you want to match the registered 0.15% product rather than the shop's weaker spray.</p>
+    <table class="grid">
+      <thead><tr><th>Vial</th><th>Diluent</th><th>Result</th><th>Per press</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>5 mg</td><td>3.33 mL</td><td>1.5 mg/mL (0.15%)</td><td>150 mcg</td></tr>
+      </tbody>
+    </table>
+    <p>At this strength one press per nostril is 300 mcg &mdash; a full label dose from two presses. It is also the strength most likely to sting.</p>
+
+    <h3>Presses per dose</h3>
+    <table class="grid">
+      <thead>
+        <tr><th>Target dose</th><th>At 0.5 mg/mL</th><th>At 1 mg/mL</th><th>At 1.5 mg/mL</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>50 mcg</td><td>1 press</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr class="hl"><td>100 mcg</td><td>2 presses</td><td>1 press</td><td>&mdash;</td></tr>
+        <tr><td>150 mcg</td><td>3 presses</td><td>1&frac12; presses</td><td>1 press</td></tr>
+        <tr><td>300 mcg</td><td>6 presses</td><td>3 presses</td><td>2 presses</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Split presses across both nostrils, not all into one.</p>
+
+    <h3>Storage for both formats</h3>
+    <ul class="dots">
+      <li>2&ndash;8&deg;C, upright, dark, never frozen &mdash; the same as section 7</li>
+      <li>Shop spray: follow the batch label, four weeks typical</li>
+      <li>Own mix: two weeks preserved, two weeks plain</li>
+      <li>Label the date mixed and the strength, every time</li>
+      <li>Mix only what you will finish in a fortnight</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Which format to choose.</strong> If you want it simple, buy the spray &mdash; it costs about the same and removes every calculation and contamination risk. Mix a vial only if you already have bottles and BAC water, or if you want the Selank label strength, which the shop does not sell.
+    </div>
+  </section>
+
+  <section class="tint">
+    <h2 class="accent">10. The shop, product by product</h2>
+    <p>All 32 listings checked. <strong>Verdict</strong> is whether a nasal spray is sensible, and the mix column gives a workable strength where it is.</p>
+
+    <h3>Already a nasal spray &mdash; no mixing needed</h3>
+    <table class="grid left">
+      <thead><tr><th>Product</th><th>Form</th><th>Strength</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Semax</td><td>10 mL spray, 5 or 10 mg</td><td>0.5 or 1 mg/mL</td><td>Purpose-built. See section 9 for the vial equivalent</td></tr>
+        <tr class="hl"><td>Selank</td><td>10 mL spray, 5 or 10 mg</td><td>0.5 or 1 mg/mL</td><td>Purpose-built. See section 9 for the vial equivalent</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Vial, workable as a nasal spray</h3>
+    <table class="grid left">
+      <thead><tr><th>Product</th><th>Vial sizes</th><th>Mix for 0.1 mL spray</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>PT-141</td><td>10 mg</td><td>10 mg + 2.5 mL = 4 mg/mL, 400 mcg/press; 1.75 mg is ~4 presses</td><td>Works, but injection is easier</td></tr>
+        <tr><td>DSIP</td><td>5, 10 mg</td><td>5 mg + 5 mL = 1 mg/mL, 100 mcg/press</td><td>Common practice; nasal suits a sleep peptide</td></tr>
+        <tr><td>Melanotan II</td><td>10 mg</td><td>10 mg + 10 mL = 1 mg/mL, 100 mcg/press; 250&ndash;500 mcg is 3&ndash;5 presses</td><td>Nasal is an established route; needs a dark bottle</td></tr>
+        <tr><td>Melanotan I</td><td>10 mg</td><td>10 mg + 10 mL = 1 mg/mL</td><td>Same as MT-2</td></tr>
+        <tr><td>KPV</td><td>5, 10 mg</td><td>5 mg + 5 mL = 1 mg/mL, 100 mcg/press</td><td>Plausible; often taken orally instead</td></tr>
+        <tr><td>BPC-157</td><td>5, 10 mg</td><td>5 mg + 5 mL = 1 mg/mL, 100 mcg/press</td><td>Works; injection remains the evidenced route</td></tr>
+        <tr><td>TB-500</td><td>5, 10 mg</td><td>5 mg + 5 mL = 1 mg/mL; a 2 mg dose is 20 presses</td><td>Awkward volume; injection better</td></tr>
+        <tr><td>GHK-Cu</td><td>50, 100 mg</td><td>50 mg + 10 mL = 5 mg/mL, 500 mcg/press</td><td>Possible; topical is the evidenced route</td></tr>
+        <tr><td>NAD+</td><td>500, 1000 mg</td><td>500 mg + 10 mL = 50 mg/mL, 5 mg/press</td><td>Common practice; least stable</td></tr>
+        <tr><td>Glutathione</td><td>600, 1500 mg</td><td>600 mg + 10 mL = 60 mg/mL, 6 mg/press</td><td>Common practice; oxidises fast</td></tr>
+        <tr><td>MOTS-c</td><td>10, 40 mg</td><td>10 mg + 5 mL = 2 mg/mL, 200 mcg/press</td><td>Possible; no nasal data</td></tr>
+        <tr><td>SS-31</td><td>10, 50 mg</td><td>10 mg + 5 mL = 2 mg/mL, 200 mcg/press</td><td>Possible; no nasal data</td></tr>
+        <tr><td>ARA-290</td><td>10, 20 mg</td><td>10 mg + 5 mL = 2 mg/mL, 200 mcg/press</td><td>Possible; no nasal data</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Vial, but injection is the better answer</h3>
+    <table class="grid left">
+      <thead><tr><th>Product</th><th>Why not nasal</th></tr></thead>
+      <tbody>
+        <tr class="no"><td>Semaglutide (SM-1)</td><td>Needs systemic exposure; nasal absorption is poor and unstudied</td></tr>
+        <tr class="no"><td>Tirzepatide (TZ-2)</td><td>Same</td></tr>
+        <tr class="no"><td>Retatrutide</td><td>Same</td></tr>
+        <tr class="no"><td>Ipamorelin</td><td>Subcutaneous; short half-life suits injection</td></tr>
+        <tr class="no"><td>CJC-1295 + Ipamorelin</td><td>Blend, injected together</td></tr>
+        <tr class="no"><td>Tesamorelin</td><td>Subcutaneous, large molecule</td></tr>
+        <tr class="no"><td>AOD-9604</td><td>Subcutaneous</td></tr>
+        <tr class="no"><td>IGF-1 LR3</td><td>Subcutaneous; 1 mg vials make nasal mixing impractical</td></tr>
+        <tr class="no"><td>5-Amino-1MQ</td><td>Small molecule, taken orally</td></tr>
+        <tr class="no"><td>Wolverine Blend</td><td>BPC-157 + TB-500; injected</td></tr>
+        <tr class="no"><td>GLOW Blend</td><td>GHK-Cu + BPC-157 + TB-500; injected</td></tr>
+        <tr class="no"><td>KLOW Blend</td><td>Same plus KPV; injected</td></tr>
+        <tr class="no"><td>Decapeptide-12</td><td>Topical, for skin pigmentation</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Not peptides</h3>
+    <table class="grid left">
+      <thead><tr><th>Product</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr class="no"><td>Bacteriostatic water</td><td>The diluent everything above needs</td></tr>
+        <tr class="no"><td>U-100 insulin syringes</td><td>Measuring doses; box of 10</td></tr>
+        <tr class="no"><td>Anua niacinamide serum</td><td>Facial cosmetic, topical</td></tr>
+        <tr class="no"><td>Anua azelaic acid serum</td><td>Facial cosmetic, topical</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Blunt summary.</strong> If you want a nasal spray from this shop, buy Semax or Selank in the spray format and skip the mixing. If you have the vials, section 9 gives the equivalent mix. Of the rest, DSIP, Melanotan II, KPV and BPC-157 are the least awkward; the GLP-1s and growth-hormone peptides are a waste of a nasal bottle.
+    </div>
+  </section>
+
+  <h2>11. Mistakes</h2>
+  <ul class="dots">
+    <li>Adding water to a pre-mixed Semax or Selank spray</li>
+    <li>Mixing a 5 mg vial at 10 mL when you only need half of it before it expires</li>
+    <li>Mixing a spray for semaglutide, tirzepatide or retatrutide</li>
+    <li>Buying the vial when the spray format exists and costs about the same</li>
+    <li>Never checking volume per spray, so every dose is a guess</li>
+    <li>Using tap or distilled water</li>
+    <li>Filling the bottle to the top</li>
+    <li>Not priming, then blaming the compound</li>
+    <li>Sniffing hard and swallowing most of the dose</li>
+    <li>Topping up a part-used bottle</li>
+    <li>Keeping any mix past its stop date</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>I have a vial, not a spray &mdash; can I still do this?</dt><dd>Yes. Section 9 has the exact mix for both compounds at the shop's strength.</dd>
+    <dt>Is the spray or the vial better?</dt><dd>The spray. Correct strength, already sterile, no arithmetic. The vial is cheaper and lets you reach the Selank label strength.</dd>
+    <dt>Do I need a filter?</dt><dd>No, but it makes the spray sterile rather than merely clean.</dd>
+    <dt>Can I use a dropper instead?</dt><dd>Yes. Drops are roughly 50 &micro;L but vary by tip; measure with a syringe if precision matters.</dd>
+    <dt>Why two-thirds full?</dt><dd>Room for air to prime without forcing liquid out of the collar.</dd>
+    <dt>How long does a bottle last?</dt><dd>Two weeks plain, four preserved. The pump, a few months.</dd>
+    <dt>Can I reuse a bottle?</dt><dd>Only for the same compound, after hot-water washing.</dd>
+    <dt>Should the spray be room temperature?</dt><dd>Cold stings more. Let it stand five minutes.</dd>
+  </dl>
+
+  <h2>13. Glossary</h2>
+  <dl class="gloss">
+    <dt>Metered pump</dt><dd>a pump delivering a fixed volume per press</dd>
+    <dt>Priming</dt><dd>wasting presses until an even spray is produced</dd>
+    <dt>Volume per spray</dt><dd>millilitres per press; often printed on the bottle</dd>
+    <dt>Bacteriostatic water</dt><dd>water with a preservative, for multi-dose vials</dd>
+    <dt>PES filter</dt><dd>a membrane removing particles and bacteria at 0.22 &micro;m</dd>
+    <dt>Dip tube</dt><dd>the tube reaching into the liquid</dd>
+    <dt>Mucosa</dt><dd>the moist lining of the nose</dd>
+  </dl>
+
+  <footer>
+    <p>Catalogue checked against vetudpeptides.com/us/shop on 27 November 2026; only Semax and Selank ship as sprays. Storage figures are convention, not manufacturer data &mdash; defer to the batch label. Nasal delivery is unstudied for most compounds listed. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

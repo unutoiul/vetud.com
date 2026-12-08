@@ -1,3 +1,4 @@
+import { BLUESNAP_PROVIDER_ID } from "./bluesnap-config"
 import { NMI_PROVIDER_ID } from "./nmi-config"
 import { isPaygate } from "./paygate-config"
 
@@ -43,6 +44,18 @@ export function paymentNotice(collections?: (Collection | null)[] | null) {
         : "Your card payment has been authorized. We will capture the payment when your order is ready to ship. No bank transfer is needed.",
       admin_payment_action:
         "NMI card: capture the full authorization in Medusa when ready to dispatch, then mark the shipment shipped. Do not request a bank transfer. Partial captures are not supported.",
+    }
+  }
+  const bluesnap = payments.find((payment) => payment.provider_id === BLUESNAP_PROVIDER_ID)
+  if (bluesnap) {
+    return {
+      manual_payment: false,
+      payment_summary: bluesnap.captured_at
+        ? "Your card payment is confirmed. No further payment is needed."
+        : "Your card payment is authorized. We take the payment when your order is ready to ship. No bank transfer is needed.",
+      admin_payment_action: bluesnap.captured_at
+        ? "BlueSnap card: payment captured. Ship the order; refunds go back to the card from Medusa."
+        : "BlueSnap card: capture the full authorization in Medusa when ready to dispatch (within 7 days, or the hold expires), then ship. Cancel the order to release the hold instead.",
     }
   }
   if (payments.some((payment) => payment.provider_id && payment.provider_id !== "pp_system_default")) {

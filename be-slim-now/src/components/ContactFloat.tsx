@@ -1,38 +1,39 @@
 "use client"
 
-import { CommentOutlined } from "@ant-design/icons"
-import { FloatButton } from "antd"
+import { ConfigProvider, FloatButton } from "antd"
 import { contactLinks } from "@/config/site"
 import { colors } from "@/theme/tokens"
-import { CONTACT_COLORS, ContactIcon } from "./icons/ContactIcon"
+import { WhatsAppLogo } from "./icons/ContactIcon"
 import { useMessages } from "./MessagesProvider"
 
-/** Chat shortcuts in the corner of every screen, one per configured app. */
+/** WhatsApp's green for the chat button; Ant Design works out the hover and pressed shades. */
+const WHATSAPP_THEME = { token: { colorPrimary: colors.whatsapp } }
+
+/**
+ * One WhatsApp button in the corner of every screen (owner, 2026-12-08: "only an easy icon to text me
+ * on WhatsApp"): a tap opens the chat, the greeting already typed. Telegram and email stay in the FAQ
+ * and the order window. Without a WhatsApp number (CONTACTS in config/site) only "back to top" shows.
+ */
 export default function ContactFloat() {
-  const links = contactLinks()
+  const whatsapp = contactLinks().find((link) => link.key === "whatsapp")
   const m = useMessages()
   return (
     <>
-      <FloatButton.Group
-        trigger="click"
-        type="primary"
-        icon={<CommentOutlined />}
-        tooltip={m.contact.messageUs}
-        style={{ insetInlineEnd: 20, insetBlockEnd: 20 }}
-      >
-        {links.map((link) => (
+      {whatsapp ? (
+        <ConfigProvider theme={WHATSAPP_THEME}>
           <FloatButton
-            key={link.key}
-            href={link.href}
-            target={link.key === "email" ? undefined : "_blank"}
-            tooltip={m.contact.apps[link.key]}
-            icon={<ContactIcon kind={link.key} style={{ color: CONTACT_COLORS[link.key] }} />}
-            aria-label={m.contact.apps[link.key]}
+            type="primary"
+            href={whatsapp.href}
+            target="_blank"
+            tooltip={m.contact.apps.whatsapp}
+            aria-label={`${m.contact.messageUs}: ${m.contact.apps.whatsapp}`}
+            icon={<WhatsAppLogo style={{ fontSize: 24 }} />}
+            style={{ insetInlineEnd: 20, insetBlockEnd: 20 }}
           />
-        ))}
-      </FloatButton.Group>
+        </ConfigProvider>
+      ) : null}
       <FloatButton.BackTop
-        style={{ insetInlineEnd: 76, insetBlockEnd: 20, color: colors.navy }}
+        style={{ insetInlineEnd: whatsapp ? 76 : 20, insetBlockEnd: 20, color: colors.navy }}
         visibilityHeight={900}
       />
     </>

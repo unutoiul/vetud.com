@@ -19,3 +19,14 @@ The four book templates use the storefront’s email-sized JPEG. Deploy the stor
 Readers' emails end with an unsubscribe link (owner, 2026-11-28; in French for the French confirmation). The backend fills `UNSUBSCRIBE_URL` with a signed link to `/<lang>/newsletter/unsubscribe`; when it's missing, Resend uses the fallback, an email to contact@vetud.com. Templates marked `"audience": "owner"` in `templates.json` (owner alerts, contact form, admin invitation) have no link.
 
 Confirmed email-list subscribers are also Resend contacts (`backend/src/lib/resend-contacts.ts`), in the segment "VETUD Learn email list (vetud.com)", with `source` = "vetud.com email list" and `language`. They're added when they confirm, taken out when they unsubscribe, and `backend/src/jobs/sync-email-list-to-resend.ts` catches up every hour (everything on its first run after a deploy). The shop's subscribers are in a different segment.
+
+## Campaigns (marketing emails)
+
+`campaigns/` holds one-off marketing emails sent as Resend Broadcasts to the "VETUD Learn email list (vetud.com)" segment. They are whole HTML pages (not built with the layout above), with Resend's own `{{{RESEND_UNSUBSCRIBE_URL}}}` link, and never mention the shop.
+
+```bash
+node campaigns/images.mjs                        # pictures → frontend/public/brand/email/campaign/
+node campaigns/broadcast.mjs book-launch-2026    # creates or updates the Broadcast draft; never sends
+```
+
+Deploy vetud.com before sending so the pictures load. Review the draft in Resend (Broadcasts), send yourself a test, then send or schedule it there.

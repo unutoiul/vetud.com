@@ -4,6 +4,7 @@ import { sdk } from "./medusa/sdk"
 import { MAKEPAY_PROVIDER_ID } from "./makepay"
 import { PAYGATE_CARD, PAYGATE_CRYPTO, paygateAvailable, type PaygateConfig } from "./paygate"
 import { NMI_PROVIDER_ID, nmiAvailable, type NmiConfig } from "./nmi"
+import { BLUESNAP_PROVIDER_ID, blueSnapAvailable, type BlueSnapConfig } from "./bluesnap"
 
 export type PaymentMethod = "visa" | "mastercard" | "bank" | "crypto"
 const cache = new Map<string, { expiresAt: number; promise: Promise<PaymentMethod[]> }>()
@@ -17,12 +18,14 @@ export function loadPaymentMethods(regionId: string, currency: string): Promise<
     sdk.store.payment.listPaymentProviders({ region_id: regionId }),
     sdk.client.fetch<NmiConfig>("/store/nmi/config", { method: "GET", cache: "no-store" }).catch(() => null),
     sdk.client.fetch<PaygateConfig>("/store/paygate/config", { method: "GET", cache: "no-store" }).catch(() => null),
+    sdk.client.fetch<BlueSnapConfig>("/store/bluesnap/config", { method: "GET", cache: "no-store" }).catch(() => null),
   ])
-    .then(([{ payment_providers }, nmi, paygate]) => {
+    .then(([{ payment_providers }, nmi, paygate, bluesnap]) => {
       const providers = new Set(payment_providers.map((provider) => provider.id))
       const methods: PaymentMethod[] = []
       if (
         (providers.has(NMI_PROVIDER_ID) && nmiAvailable(nmi, currency)) ||
+        (providers.has(BLUESNAP_PROVIDER_ID) && blueSnapAvailable(bluesnap, currency)) ||
         (providers.has(PAYGATE_CARD) && paygateAvailable(paygate, PAYGATE_CARD))
       )
         methods.push("visa", "mastercard")

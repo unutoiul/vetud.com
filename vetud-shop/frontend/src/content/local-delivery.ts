@@ -92,6 +92,12 @@ const DELIVERY: Record<string, LocalDelivery> = {
         short: "card",
         text: "Enter your card details securely at checkout.",
       },
+      pp_bluesnap_card: {
+        kind: "card",
+        name: "Credit or debit card",
+        short: "card",
+        text: "Enter your card details securely at checkout.",
+      },
       pp_system_default: {
         kind: "bank",
         name: "Bank transfer",
@@ -191,6 +197,12 @@ const DELIVERY: Record<string, LocalDelivery> = {
         text: "Passez votre commande, puis réglez sur la page de paiement sécurisée de PayGate.",
       },
       pp_nmi_primary: {
+        kind: "card",
+        name: "Carte bancaire",
+        short: "carte bancaire",
+        text: "Saisissez vos coordonnées bancaires en toute sécurité lors de la commande.",
+      },
+      pp_bluesnap_card: {
         kind: "card",
         name: "Carte bancaire",
         short: "carte bancaire",
@@ -299,6 +311,12 @@ const DELIVERY: Record<string, LocalDelivery> = {
         short: "Karte",
         text: "Geben Sie Ihre Kartendaten sicher an der Kasse ein.",
       },
+      pp_bluesnap_card: {
+        kind: "card",
+        name: "Kredit- oder Debitkarte",
+        short: "Karte",
+        text: "Geben Sie Ihre Kartendaten sicher an der Kasse ein.",
+      },
       pp_system_default: {
         kind: "bank",
         name: "Banküberweisung",
@@ -401,6 +419,12 @@ const DELIVERY: Record<string, LocalDelivery> = {
         text: "Haz tu pedido y después paga en la página de pago segura de PayGate.",
       },
       pp_nmi_primary: {
+        kind: "card",
+        name: "Tarjeta de crédito o débito",
+        short: "tarjeta",
+        text: "Introduce los datos de tu tarjeta de forma segura al finalizar la compra.",
+      },
+      pp_bluesnap_card: {
         kind: "card",
         name: "Tarjeta de crédito o débito",
         short: "tarjeta",

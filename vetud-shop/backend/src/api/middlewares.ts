@@ -13,6 +13,8 @@ import { AdminCreateStorewideSale, AdminUpdateStorewideSale } from "./admin/stor
 import { AdminSetFreeShipping } from "./admin/free-shipping/validators"
 import { AdminCreateOrderLink } from "./admin/order-links/validators"
 import { prepareNmiSession } from "./nmi-session"
+import { prepareBlueSnapSession } from "./bluesnap-session"
+import { refundBlueSnapBeforeCancel } from "./bluesnap-cancel-guard"
 import { nmiGuardRoutes } from "./nmi-guards"
 import { cartOwnerGuardRoutes, requireCartOwner } from "./cart-owner-guards"
 import * as cartQueryConfig from "@medusajs/medusa/api/store/carts/query-config"
@@ -40,8 +42,15 @@ export default defineMiddlewares({
       middlewares: [
         authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
         prepareNmiSession,
+        prepareBlueSnapSession,
         preparePaygateSession,
       ],
+    },
+    {
+      // A one-time BlueSnap token for the card form; only the cart's owner may ask for one.
+      method: ["POST"],
+      matcher: "/store/carts/:id/bluesnap-token",
+      middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }), requireCartOwner],
     },
     {
       // The delivery address for any country we sell to; the cart keeps the shopper's currency.
@@ -133,6 +142,12 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/beslimnow/subscribers",
       middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowSubscriberSchema)],
+    },
+    {
+      // A captured BlueSnap payment is refunded before the order is canceled (see the guard).
+      method: ["POST"],
+      matcher: "/admin/orders/:id/cancel",
+      middlewares: [refundBlueSnapBeforeCancel],
     },
     {
       // Admin > Order links: a ready-made cart for a customer who ordered on WhatsApp.

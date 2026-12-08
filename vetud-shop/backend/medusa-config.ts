@@ -1,4 +1,5 @@
 import { loadEnv, defineConfig } from "@medusajs/framework/utils"
+import { getBlueSnapSettings } from "./src/lib/bluesnap-config"
 import { getNmiConfig } from "./src/lib/nmi-config"
 import { getPaygateConfig } from "./src/lib/paygate-config"
 
@@ -199,6 +200,11 @@ if (nmi.enabled) {
       walletsEnabled: nmi.wallets_enabled,
     },
   } as ModuleConfig)
+}
+// BlueSnap (Payroc): cards, Apple Pay and Google Pay. Off unless BLUESNAP_ENABLED=true.
+const bluesnap = getBlueSnapSettings()
+if (bluesnap) {
+  paymentProviders.push({ resolve: "./src/modules/bluesnap", id: "card", options: bluesnap } as ModuleConfig)
 }
 if (MAKEPAY_ENABLED) {
   paymentProviders.push({

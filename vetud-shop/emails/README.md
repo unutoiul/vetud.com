@@ -24,3 +24,14 @@ The education site has its own templates, built from `vetud-education/emails/`.
 Customer emails end with "Don't want these emails? Unsubscribe" (owner, 2026-11-28). The backend fills `UNSUBSCRIBE_URL` with a signed link to the storefront's unsubscribe page; when it's missing, Resend uses the fallback, an email to contact@vetud.com. Templates marked `"audience": "owner"` in `templates.json` go to the owner or the admin team and have no link.
 
 Newsletter subscribers are also Resend contacts (`backend/src/lib/resend-contacts.ts`), in the segment "VETUD Shop + BeSlimNow subscribers", with a `source` property ("VETUD shop pop-up" or "BeSlimNow pen page") and `country`. Sign-ups are added at once, unsubscribes are taken out, and `backend/src/jobs/sync-newsletter-to-resend.ts` catches up every hour (everything on its first run after a deploy).
+
+## Campaigns (marketing emails)
+
+`campaigns/` holds one-off marketing emails sent as Resend Broadcasts to the "VETUD Shop + BeSlimNow subscribers" segment. They are whole HTML pages (not built with the layout above), with Resend's own `{{{RESEND_UNSUBSCRIBE_URL}}}` link.
+
+```bash
+node campaigns/images.mjs                                  # pictures → frontend/public/brand/email/campaign/
+node campaigns/broadcast.mjs christmas-best-sellers-2026   # creates or updates the Broadcast draft; never sends
+```
+
+Deploy the storefront before sending so the pictures load. Review the draft in Resend (Broadcasts), send yourself a test, then send or schedule it there. Prices in a campaign are written by hand: check them against the live store first.

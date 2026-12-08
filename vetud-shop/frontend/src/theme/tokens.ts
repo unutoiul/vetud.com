@@ -23,6 +23,9 @@ export const brand = {
   blackA22: "rgba(0, 0, 0, 0.22)",
   /** Behind the book zoom, as on vetud.com. */
   inkA82: "rgba(5, 16, 22, 0.82)",
+  /** WhatsApp's own green, for the chat button, and its pressed shade. */
+  whatsapp: "#25d366",
+  whatsappDark: "#1da851",
   blue25: "#f7faff",
   blue50: "#eef4fb",
   blue50_2: "#edf3f6",

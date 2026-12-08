@@ -1,3 +1,4 @@
+import { BLUESNAP_PROVIDER_ID, blueSnapAvailable, type BlueSnapConfig } from "./bluesnap"
 import { NMI_PROVIDER_ID, nmiAvailable, type NmiConfig } from "./nmi"
 import { isPaygate, paygateAvailable, type PaygateConfig } from "./paygate"
 
@@ -6,6 +7,7 @@ const CHECKOUT_PROVIDERS = new Set([
   "pp_system_default",
   "pp_makepay_makepay",
   "pp_nmi_primary",
+  "pp_bluesnap_card",
   "pp_paygate_card",
   "pp_paygate_crypto",
 ])
@@ -21,9 +23,10 @@ export function isCheckoutPaymentProvider(id: string) {
  */
 export function isOfferedPaymentProvider(
   id: string,
-  setup: { nmi: NmiConfig | null; paygate: PaygateConfig | null; currency: string },
+  setup: { nmi: NmiConfig | null; paygate: PaygateConfig | null; bluesnap?: BlueSnapConfig | null; currency: string },
 ) {
   if (!isCheckoutPaymentProvider(id)) return false
   if (isPaygate(id)) return paygateAvailable(setup.paygate, id)
+  if (id === BLUESNAP_PROVIDER_ID) return blueSnapAvailable(setup.bluesnap ?? null, setup.currency)
   return id !== NMI_PROVIDER_ID || nmiAvailable(setup.nmi, setup.currency)
 }

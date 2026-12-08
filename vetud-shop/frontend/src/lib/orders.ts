@@ -10,7 +10,7 @@ export type OrderShipment = {
   labels?: ShipmentLabel[] | null
 }
 export type CustomerPaymentSummary = {
-  method: "nmi_card" | "nmi_ach" | "manual" | "online" | "unknown"
+  method: "nmi_card" | "nmi_ach" | "card" | "manual" | "online" | "unknown"
   review?: "pending_settlement" | "returned" | "requires_review" | "canceled"
   checkout_url?: string
 }

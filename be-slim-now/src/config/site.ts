@@ -49,15 +49,19 @@ export const TRIAL_DATA = [
  * Chat contacts. Fill in a value to show that button everywhere on the page; leave it empty to hide it.
  * - telegram: the username without "@" (https://t.me/<username>), or a phone number starting with
  *   "+" (https://t.me/+<digits>; works when the account lets everybody find it by its number)
- * - whatsapp: the full number with country code (https://wa.me/<digits>); spaces are only for show
+ * - whatsapp: the full number with country code (https://wa.me/<digits>); spaces are only for show.
+ *   It is also the round button in the corner (owner, 2026-12-08), and chats open with WHATSAPP_GREETING typed in.
  * - line: the LINE ID (https://line.me/ti/p/~<id>)
  */
 export const CONTACTS = {
   telegram: "+31 97 010266311",
-  whatsapp: "+31 97 010266311",
+  whatsapp: "+44 7846 588560",
   line: "",
   email: SITE.email,
 }
+
+/** Starts every WhatsApp chat from the site, so the owner can see it came from BeSlimNow. */
+export const WHATSAPP_GREETING = "Hi BeSlimNow!"
 
 export const STRENGTHS = ["20mg", "40mg"] as const
 export type Strength = (typeof STRENGTHS)[number]
@@ -195,7 +199,7 @@ export function contactLinks() {
       key: "whatsapp",
       label: "WhatsApp",
       value: whatsapp.startsWith("+") ? whatsapp : `+${whatsapp}`,
-      href: `https://wa.me/${digits(whatsapp)}`,
+      href: `https://wa.me/${digits(whatsapp)}?${new URLSearchParams({ text: WHATSAPP_GREETING })}`,
     })
   if (CONTACTS.line)
     links.push({ key: "line", label: "LINE", value: CONTACTS.line, href: `https://line.me/ti/p/~${CONTACTS.line}` })

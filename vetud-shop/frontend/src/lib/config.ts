@@ -56,6 +56,20 @@ export const PRERENDERED_COUNTRIES = ["us", "gb", "de", "fr", "nl", "ca", "au"]
 /** Used before Medusa answers (proxy fallback, build-time params). */
 export const FALLBACK_COUNTRIES = SUPPORTED_COUNTRIES
 
+/**
+ * The WhatsApp button in the corner of every page (owner, 2026-12-08). `number` is the full number
+ * with country code (spaces are only for show); `greeting` starts the message, so the owner can see
+ * which site it came from. Leave `number` empty to hide the button.
+ */
+export const WHATSAPP = {
+  number: "+44 7846 588560",
+  greeting: "Hi Vetud Peptides!",
+}
+
+/** The chat link: opens WhatsApp (app or web) with the greeting typed in. */
+export const whatsappHref = () =>
+  `https://wa.me/${WHATSAPP.number.replace(/\D/g, "")}?${new URLSearchParams({ text: WHATSAPP.greeting })}`
+
 export const PAYMENT_BANK_DETAILS = process.env.NEXT_PUBLIC_PAYMENT_BANK_DETAILS || ""
 
 export const SITE = {

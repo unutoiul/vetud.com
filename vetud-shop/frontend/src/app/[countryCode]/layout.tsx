@@ -6,6 +6,7 @@ import { countryCode } from "next/root-params"
 import { Suspense } from "react"
 import CartDrawer from "@/components/cart/CartDrawer"
 import ClarityAnalytics from "@/components/common/ClarityAnalytics"
+import WhatsAppButton from "@/components/common/WhatsAppButton"
 import SplashPreload from "@/components/welcome/SplashPreload"
 import WelcomeExperience from "@/components/welcome/WelcomeExperience"
 import AccountProvider from "@/components/account/AccountProvider"
@@ -124,6 +125,7 @@ export default async function CountryLayout({ children }: LayoutProps<"/[country
                 </Box>
                 <Footer country={code} />
                 <CartDrawer />
+                <WhatsAppButton />
                 <SplashPreload />
                 <ClarityAnalytics country={code} />
                 <Suspense fallback={null}>

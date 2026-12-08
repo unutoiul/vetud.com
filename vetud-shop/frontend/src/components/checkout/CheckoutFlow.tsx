@@ -46,6 +46,12 @@ import { useMoney } from "@/lib/money"
 import { hasShippingPrice } from "@/lib/shipping"
 import { serializeOrderReceipt } from "@/lib/order-receipt"
 import { NMI_PROVIDER_ID, nmiCartFingerprint, readNmiSession, type NmiConfig, type NmiToken } from "@/lib/nmi"
+import {
+  BLUESNAP_PROVIDER_ID,
+  readBlueSnapSession,
+  type BlueSnapConfig,
+  type BlueSnapToken,
+} from "@/lib/bluesnap"
 import { isOfferedPaymentProvider } from "@/lib/payment-providers"
 import { AuthPanel } from "../account/AccountPage"
 import { useAccount } from "../account/AccountProvider"
@@ -59,6 +65,13 @@ const NmiPaymentForm = dynamic(() => import("./NmiPaymentForm"), {
   ssr: false,
   loading: () => <Skeleton variant="rounded" height={240} />,
 })
+const BlueSnapPaymentForm = dynamic(() => import("./BlueSnapPaymentForm"), {
+  ssr: false,
+  loading: () => <Skeleton variant="rounded" height={240} />,
+})
+
+/** Card providers whose form returns a one-time token that is sent with the order. */
+const TOKEN_PROVIDERS = [NMI_PROVIDER_ID, BLUESNAP_PROVIDER_ID]
 
 /** Display labels are translated without changing payment provider identifiers. */
 const PAYMENT_LABELS: Record<
@@ -83,6 +96,12 @@ const PAYMENT_LABELS: Record<
     description:
       "Enter payment details securely below. Cards are authorized now and captured when ready to ship. Bank debit is available only when enabled and must settle before shipment.",
   },
+  [BLUESNAP_PROVIDER_ID]: {
+    icon: "card",
+    title: "Credit / debit card",
+    description:
+      "Pay securely by card below, or with Apple Pay or Google Pay where your device supports it. Card details go straight to our payment provider, BlueSnap.",
+  },
   pp_system_default: {
     icon: "bank",
     title: "Bank transfer / invoice",
@@ -98,10 +117,15 @@ const PAYMENT_LABELS: Record<
       "Place your order, then pay on MakePay's secure hosted page. Your order is confirmed as soon as the network confirms your payment.",
   },
 }
+/** BlueSnap while Apple Pay and Google Pay are switched off: cards only. */
+const BLUESNAP_CARD_ONLY_LABEL = {
+  ...PAYMENT_LABELS[BLUESNAP_PROVIDER_ID],
+  description: "Pay securely by card below. Card details go straight to our payment provider, BlueSnap.",
+}
 
 /** Providers whose session is bound to one amount, so choosing them always starts a fresh session. */
 function needsFreshSession(providerId: string) {
-  return isPaygate(providerId) || providerId === MAKEPAY_PROVIDER_ID || providerId === NMI_PROVIDER_ID
+  return isPaygate(providerId) || providerId === MAKEPAY_PROVIDER_ID || TOKEN_PROVIDERS.includes(providerId)
 }
 
 /**
@@ -291,6 +315,7 @@ function Checkout({
   const [loadedProviders, setLoadedProviders] = useState<{
     key: string
     list: HttpTypes.StorePaymentProvider[]
+    wallets?: boolean
   } | null>(null)
   const sessions = cart.payment_collection?.payment_sessions ?? []
   // The customer's own pick first, then the one the shop chose for an order link, then this browser's last.
@@ -356,14 +381,18 @@ function Checkout({
       sdk.store.payment.listPaymentProviders({ region_id: cart.region_id ?? "" }),
       sdk.client.fetch<NmiConfig>("/store/nmi/config", { method: "GET", cache: "no-store" }).catch(() => null),
       sdk.client.fetch<PaygateConfig>("/store/paygate/config", { method: "GET", cache: "no-store" }).catch(() => null),
+      sdk.client
+        .fetch<BlueSnapConfig>("/store/bluesnap/config", { method: "GET", cache: "no-store" })
+        .catch(() => null),
     ])
-      .then(([{ payment_providers }, config, paygate]) => {
+      .then(([{ payment_providers }, config, paygate, bluesnap]) => {
         if (cancelled) return
         setLoadedProviders({
           key: providersKey,
           list: payment_providers.filter((provider) =>
-            isOfferedPaymentProvider(provider.id, { nmi: config, paygate, currency: cart.currency_code }),
+            isOfferedPaymentProvider(provider.id, { nmi: config, paygate, bluesnap, currency: cart.currency_code }),
           ),
+          wallets: Boolean(bluesnap?.wallets_enabled),
         })
       })
       .catch((err) => {
@@ -538,7 +567,7 @@ function Checkout({
     void startPayment(chosenProvider)
   })
 
-  const placeOrder = (nmiToken?: NmiToken) =>
+  const placeOrder = (card?: { provider: string; token: NmiToken | BlueSnapToken }) =>
     guard(async (assertCurrent) => {
       // A hosted payment page is opened now, for exactly this total.
       let checkoutCart = preparedOnPay(chosenProvider)
@@ -548,17 +577,22 @@ function Checkout({
       if (Number(checkoutCart.total) !== Number(cart.total)) {
         throw new Error("Your account pricing has been applied. Please review the updated total before paying.")
       }
-      const isNmi = checkoutCart.payment_collection?.payment_sessions?.some(
-        (session) => session.provider_id === NMI_PROVIDER_ID,
+      const cardSession = TOKEN_PROVIDERS.find((id) =>
+        checkoutCart.payment_collection?.payment_sessions?.some((session) => session.provider_id === id),
       )
-      if (isNmi || nmiToken) {
-        if (!isNmi || !nmiToken || nmiCartFingerprint(checkoutCart) !== nmiCartFingerprint(cart)) {
+      if (cardSession || card) {
+        if (
+          !cardSession ||
+          !card ||
+          card.provider !== cardSession ||
+          nmiCartFingerprint(checkoutCart) !== nmiCartFingerprint(cart)
+        ) {
           setCart(checkoutCart)
           throw new Error("Your checkout changed. Review your order and re-enter your secure payment details.")
         }
         // Send only the one-use token and consent; never echo signed session
         // state, billing, amounts, card numbers or bank numbers to this route.
-        await sdk.store.payment.initiatePaymentSession(checkoutCart, { provider_id: NMI_PROVIDER_ID, data: nmiToken })
+        await sdk.store.payment.initiatePaymentSession(checkoutCart, { provider_id: card.provider, data: card.token })
         assertCurrent()
         const { cart: refreshed } = await sdk.store.cart.retrieve(checkoutCart.id, { fields: CART_FIELDS })
         assertCurrent()
@@ -719,7 +753,10 @@ function Checkout({
                 >
                   <Stack spacing={1.25}>
                     {providers.map((provider) => {
-                      const label = PAYMENT_LABELS[provider.id] ?? { title: provider.id, description: "" }
+                      const label =
+                        provider.id === BLUESNAP_PROVIDER_ID && !loadedProviders?.wallets
+                          ? BLUESNAP_CARD_ONLY_LABEL
+                          : (PAYMENT_LABELS[provider.id] ?? { title: provider.id, description: "" })
                       const selected = chosenProvider === provider.id
                       return (
                         <Box
@@ -755,8 +792,9 @@ function Checkout({
                       onRefresh={() => void startPayment(chosenProvider)}
                       onPlaceOrder={() => void placeOrder()}
                       onNmiToken={async (token) => {
-                        await placeOrder(token)
+                        await placeOrder({ provider: NMI_PROVIDER_ID, token })
                       }}
+                      onBlueSnapToken={(token) => placeOrder({ provider: BLUESNAP_PROVIDER_ID, token })}
                     />
                   ) : (
                     <Stack direction="row" spacing={1.5} sx={{ mt: 3, alignItems: "center", color: "text.secondary" }}>
@@ -1537,6 +1575,7 @@ function PayPanel({
   onRefresh,
   onPlaceOrder,
   onNmiToken,
+  onBlueSnapToken,
 }: {
   cart: HttpTypes.StoreCart
   provider: string
@@ -1544,12 +1583,19 @@ function PayPanel({
   onRefresh: () => void
   onPlaceOrder: () => void
   onNmiToken: (token: NmiToken) => Promise<void>
+  onBlueSnapToken: (token: BlueSnapToken) => Promise<boolean>
 }) {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
   const money = useMoney()
   const total = money(Number(cart.total ?? 0), cart.currency_code)
   const nmiSession = provider === NMI_PROVIDER_ID ? readNmiSession(cart) : null
+  const blueSnapSession = provider === BLUESNAP_PROVIDER_ID ? readBlueSnapSession(cart) : null
+  const refresh = (
+    <Alert severity="warning" action={<Button onClick={onRefresh}>{act("refresh")}</Button>}>
+      {ct("Your secure payment session needs refreshing.")}
+    </Alert>
+  )
 
   return (
     <Box sx={{ mt: 3, pt: 3, borderTop: "1px solid", borderColor: "divider" }}>
@@ -1562,9 +1608,19 @@ function PayPanel({
             onToken={onNmiToken}
           />
         ) : (
-          <Alert severity="warning" action={<Button onClick={onRefresh}>{act("refresh")}</Button>}>
-            {ct("Your secure payment session needs refreshing.")}
-          </Alert>
+          refresh
+        )
+      ) : provider === BLUESNAP_PROVIDER_ID ? (
+        blueSnapSession ? (
+          <BlueSnapPaymentForm
+            key={`${blueSnapSession.id}:${nmiCartFingerprint(cart)}`}
+            cart={cart}
+            session={blueSnapSession}
+            busy={busy}
+            onToken={onBlueSnapToken}
+          />
+        ) : (
+          refresh
         )
       ) : (
         <Button
@@ -1580,7 +1636,9 @@ function PayPanel({
       )}
       <Typography variant="body2" sx={{ color: "text.secondary", mt: 2, fontSize: 13 }}>
         {ct(
-          provider === NMI_PROVIDER_ID
+          provider === BLUESNAP_PROVIDER_ID
+            ? "By paying and placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. We ship after your payment is confirmed."
+            : provider === NMI_PROVIDER_ID
             ? "By authorizing payment and placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Cards are captured when ready to dispatch. Bank debits must settle before dispatch."
             : isPaygate(provider)
               ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Continue to PayGate to pay. You can resume an unpaid payment from your order history. We ship after payment is verified."

@@ -10,6 +10,7 @@ import {
 import { getOrdersListWorkflow } from "@medusajs/medusa/core-flows"
 import { customerOrderQuery, publicCustomerOrder, type CustomerOrdersInput } from "../lib/customer-orders"
 import { customerPaymentSummary, type CustomerPaymentReference } from "../lib/customer-payment-summary"
+import { BLUESNAP_PROVIDER_ID } from "../lib/bluesnap-config"
 import { NMI_PROVIDER_ID } from "../lib/nmi-settlement"
 import { getPaygateConfig, isPaygate } from "../lib/paygate-config"
 import { readPaygate } from "../lib/paygate-state"
@@ -31,7 +32,7 @@ export async function projectCustomerOrders(orders: CustomerOrderRecord[], conta
     ...new Set(
       orders
         .flatMap(references)
-        .filter((payment) => payment.provider_id === NMI_PROVIDER_ID)
+        .filter((payment) => payment.provider_id === NMI_PROVIDER_ID || payment.provider_id === BLUESNAP_PROVIDER_ID)
         .map(({ id }) => id),
     ),
   ]

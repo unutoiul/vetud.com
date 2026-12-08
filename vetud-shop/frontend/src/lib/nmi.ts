@@ -143,7 +143,7 @@ export function confirmationPayment(
       message:
         "Your bank debit was submitted and is awaiting settlement. No separate transfer is needed. Your order stays on hold until settlement is confirmed.",
     }
-  if (summary.method === "nmi_card" && order.payment_status === "authorized")
+  if ((summary.method === "nmi_card" || summary.method === "card") && order.payment_status === "authorized")
     return {
       paid,
       manual: false,
