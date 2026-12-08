@@ -16,11 +16,11 @@ mkdirSync(OUT, { recursive: true })
 
 const jpeg = { quality: 72, mozjpeg: true, chromaSubsampling: "4:4:4" }
 
-// The book on the lab bench, as on the book page. 1200×760, shown at 600×380: a little of the bench
-// and ceiling is cropped so the cover fills more of a phone screen.
+// The book on the lab bench, as on the book page, cropped closer to the book so the cover is still
+// large on a phone. 1200×900 (4:3), shown at 600×450.
 await sharp(path.join(BOOK, "peptides-guide-in-the-lab-detail.webp"))
-  .extract({ left: 0, top: 70, width: 2574, height: 1630 })
-  .resize(1200, 760)
+  .extract({ left: 143, top: 0, width: 2288, height: 1716 })
+  .resize(1200, 900)
   .jpeg(jpeg)
   .toFile(path.join(OUT, "book-in-the-lab.jpg"))
 
