@@ -12,6 +12,8 @@ export type BlueSnapConfig = {
   three_d_secure: boolean
   display_name: string
   merchant_country: string
+  /** Only test checkouts (BLUESNAP_TEST_EMAILS) get card payment; ask the cart's own config. */
+  testers_only?: boolean
 }
 
 /** What the card form sends with the order: BlueSnap's one-time token and a description of the card. */

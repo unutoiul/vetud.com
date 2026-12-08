@@ -344,7 +344,8 @@ function Checkout({
   const hasDelivery = hasAddress && Boolean(method)
   const addressKey = [address?.country_code, address?.postal_code, address?.address_1].join("|")
   const optionsKey = [cart.id, cart.region_id, addressKey, cart.item_total].join("|")
-  const providersKey = [cart.id, cart.region_id, cart.currency_code].join("|")
+  // The email too: card payment can be limited to test checkouts (BLUESNAP_TEST_EMAILS).
+  const providersKey = [cart.id, cart.region_id, cart.currency_code, cart.email].join("|")
   const options = loadedOptions?.key === optionsKey ? loadedOptions.list : null
   const providers = loadedProviders?.key === providersKey ? loadedProviders.list : null
   const onlyProvider = providers?.length === 1 ? providers[0].id : ""
@@ -382,7 +383,10 @@ function Checkout({
       sdk.client.fetch<NmiConfig>("/store/nmi/config", { method: "GET", cache: "no-store" }).catch(() => null),
       sdk.client.fetch<PaygateConfig>("/store/paygate/config", { method: "GET", cache: "no-store" }).catch(() => null),
       sdk.client
-        .fetch<BlueSnapConfig>("/store/bluesnap/config", { method: "GET", cache: "no-store" })
+        .fetch<BlueSnapConfig>(`/store/carts/${encodeURIComponent(cart.id)}/bluesnap-config`, {
+          method: "GET",
+          cache: "no-store",
+        })
         .catch(() => null),
     ])
       .then(([{ payment_providers }, config, paygate, bluesnap]) => {

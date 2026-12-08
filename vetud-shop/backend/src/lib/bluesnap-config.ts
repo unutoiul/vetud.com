@@ -18,6 +18,11 @@ export type BlueSnapSettings = {
   displayName: string
   /** The merchant's country (not the shopper's), which Apple Pay and Google Pay need. */
   merchantCountry: string
+  /**
+   * When set, card payment is offered only to checkouts with one of these emails (lower case), so a
+   * sandbox account can be tried on the live shop without real shoppers seeing a test-mode option.
+   */
+  testEmails: string[]
 }
 
 /** What the storefront may know: never the API username or password. */
@@ -30,6 +35,8 @@ export type BlueSnapPublicConfig = {
   three_d_secure: boolean
   display_name: string
   merchant_country: string
+  /** Card payment is limited to test checkouts (BLUESNAP_TEST_EMAILS); the list itself stays private. */
+  testers_only: boolean
 }
 
 function fail(message: string): never {
@@ -73,13 +80,34 @@ export function getBlueSnapSettings(env: NodeJS.ProcessEnv = process.env): BlueS
     softDescriptor,
     displayName: env.BLUESNAP_DISPLAY_NAME?.trim() || "VETUD Peptides",
     merchantCountry,
+    testEmails: [
+      ...new Set(
+        (env.BLUESNAP_TEST_EMAILS ?? "")
+          .split(",")
+          .map((email) => email.trim().toLowerCase())
+          .filter(Boolean),
+      ),
+    ],
   }
 }
 
-export function getBlueSnapPublicConfig(env: NodeJS.ProcessEnv = process.env): BlueSnapPublicConfig {
+/** Whether a checkout with this email may pay by card (always, unless BLUESNAP_TEST_EMAILS is set). */
+export function blueSnapOpenTo(settings: BlueSnapSettings, email?: string | null) {
+  if (!settings.testEmails.length) return true
+  return Boolean(email && settings.testEmails.includes(email.trim().toLowerCase()))
+}
+
+/**
+ * The storefront's view. Without a checkout email (site-wide card logos) a testers-only setup reads as
+ * off; for a cart, pass its email and the answer is for that checkout.
+ */
+export function getBlueSnapPublicConfig(
+  env: NodeJS.ProcessEnv = process.env,
+  cartEmail?: string | null,
+): BlueSnapPublicConfig {
   const settings = getBlueSnapSettings(env)
   return {
-    enabled: !!settings,
+    enabled: !!settings && blueSnapOpenTo(settings, cartEmail),
     sandbox: settings?.sandbox ?? true,
     currencies: settings?.currencies ?? [],
     capture: settings?.capture ?? "manual",
@@ -87,6 +115,7 @@ export function getBlueSnapPublicConfig(env: NodeJS.ProcessEnv = process.env): B
     three_d_secure: settings?.threeDSecure ?? false,
     display_name: settings?.displayName ?? "VETUD Peptides",
     merchant_country: settings?.merchantCountry ?? "US",
+    testers_only: !!settings?.testEmails.length,
   }
 }
 

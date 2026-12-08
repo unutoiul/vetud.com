@@ -1,5 +1,6 @@
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { blueSnapOpenTo, getBlueSnapSettings } from "../lib/bluesnap-config"
 import { isBlueSnapToken } from "../modules/bluesnap/client"
 import { BLUESNAP_TOKEN_FIELDS } from "../modules/bluesnap/service"
 
@@ -62,6 +63,10 @@ const prepareBlueSnapSessionStep = createStep("prepare-bluesnap-session", async 
       MedusaError.Types.NOT_ALLOWED,
       "This checkout is no longer available. Sign in or start a new cart.",
     )
+  }
+  const settings = getBlueSnapSettings()
+  if (!settings || !blueSnapOpenTo(settings, cart.email)) {
+    throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Card payment is not available for this checkout.")
   }
   const address = cart.shipping_address as Record<string, unknown> | null
   if (!address?.address_1 || !address.first_name || !address.last_name || !address.city || !address.country_code) {

@@ -53,6 +53,12 @@ export default defineMiddlewares({
       middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }), requireCartOwner],
     },
     {
+      // Whether this checkout may pay by card (BLUESNAP_TEST_EMAILS can limit it to test checkouts).
+      method: ["GET"],
+      matcher: "/store/carts/:id/bluesnap-config",
+      middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }), requireCartOwner],
+    },
+    {
       // The delivery address for any country we sell to; the cart keeps the shopper's currency.
       method: ["POST"],
       matcher: "/store/carts/:id/delivery-address",

@@ -1,5 +1,10 @@
 import BlueSnapProvider from "../service"
-import { getBlueSnapPublicConfig, getBlueSnapSettings, type BlueSnapSettings } from "../../../lib/bluesnap-config"
+import {
+  blueSnapOpenTo,
+  getBlueSnapPublicConfig,
+  getBlueSnapSettings,
+  type BlueSnapSettings,
+} from "../../../lib/bluesnap-config"
 import { blueSnapCheckoutData } from "../../../workflows/prepare-bluesnap-session"
 import { validateBlueSnapCart } from "../../../lib/bluesnap-cart"
 import { paymentNotice } from "../../../lib/payment-notice"
@@ -17,6 +22,7 @@ const settings: BlueSnapSettings = {
   softDescriptor: "VETUD",
   displayName: "VETUD Peptides",
   merchantCountry: "US",
+  testEmails: [],
 }
 const context = { idempotency_key: "payses_test" }
 const billing = {
@@ -68,6 +74,25 @@ describe("BlueSnap provider", () => {
     const visible = JSON.stringify(getBlueSnapPublicConfig(env))
     expect(visible).not.toContain('"u"')
     expect(visible).not.toContain('"p"')
+  })
+
+  it("can be limited to test checkouts without showing the list", () => {
+    const env = {
+      BLUESNAP_ENABLED: "true",
+      BLUESNAP_API_USERNAME: "u",
+      BLUESNAP_API_PASSWORD: "p",
+      BLUESNAP_TEST_EMAILS: " Tester@Example.com, ,qa@example.com",
+    }
+    const limited = getBlueSnapSettings(env)!
+    expect(limited.testEmails).toEqual(["tester@example.com", "qa@example.com"])
+    expect(blueSnapOpenTo(limited, "TESTER@example.com ")).toBe(true)
+    expect(blueSnapOpenTo(limited, "shopper@example.com")).toBe(false)
+    expect(blueSnapOpenTo(limited, null)).toBe(false)
+    expect(blueSnapOpenTo(getBlueSnapSettings({ ...env, BLUESNAP_TEST_EMAILS: "" })!, "anyone@example.com")).toBe(true)
+    // Site-wide (no checkout email) it reads as off, so no card logos show to everyone.
+    expect(getBlueSnapPublicConfig(env)).toMatchObject({ enabled: false, testers_only: true })
+    expect(getBlueSnapPublicConfig(env, "qa@example.com")).toMatchObject({ enabled: true, testers_only: true })
+    expect(JSON.stringify(getBlueSnapPublicConfig(env, "qa@example.com"))).not.toContain("tester@")
   })
 
   it("refuses currencies it isn't set up for and bad amounts", async () => {
