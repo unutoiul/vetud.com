@@ -103,10 +103,21 @@ export default function BlueSnapPaymentForm({
   const [wallet, setWallet] = useState<"off" | "loading" | "ready">(session.wallets ? "loading" : "off")
   const cardToken = useRef("")
   const sending = useRef(false)
+  // The card submission in progress (0: none). BlueSnap doesn't answer a submit while a field is
+  // invalid, only flags the field, so a field error ends the attempt instead of leaving it spinning.
+  const cardAttempt = useRef(0)
+  const attempts = useRef(0)
   const amountLabel = money(session.amount, session.currency)
   const address = cart.shipping_address
 
   const sendToken = useEffectEvent((token: BlueSnapToken) => onToken(token))
+  const stopCardAttempt = useEffectEvent((message: string) => {
+    if (!cardAttempt.current) return
+    cardAttempt.current = 0
+    sending.current = false
+    setProcessing(false)
+    setError(message)
+  })
 
   useEffect(() => {
     let active = true
@@ -144,10 +155,12 @@ export default function BlueSnapPaymentForm({
               if (!active) return
               // 14040 / 14041: the one-time token expired (it lasts an hour); fetch a new one.
               if (errorCode === "14040" || errorCode === "14041") {
+                stopCardAttempt("Your secure card form expired. Reload it to continue.")
                 fail("Your secure card form expired. Reload it to continue.")
                 return
               }
               setFieldErrors((value) => ({ ...value, [tagId]: true }))
+              stopCardAttempt("Check the card details marked in red.")
             },
             onValid: (tagId: FieldId) => {
               if (active) setFieldErrors((value) => ({ ...value, [tagId]: false }))
@@ -201,9 +214,13 @@ export default function BlueSnapPaymentForm({
     const sdkLib = window.bluesnap
     if (!sdkLib || !ready || busy || processing || sending.current) return
     sending.current = true
+    const attempt = ++attempts.current
+    cardAttempt.current = attempt
     setProcessing(true)
     setError(null)
     const done = () => {
+      if (cardAttempt.current !== attempt) return
+      cardAttempt.current = 0
       sending.current = false
       setProcessing(false)
     }
@@ -222,6 +239,8 @@ export default function BlueSnapPaymentForm({
       : undefined
     try {
       sdkLib.hostedPaymentFieldsSubmitData(async (result) => {
+        // An attempt already ended by a field error: the shopper fixes the field and pays again.
+        if (cardAttempt.current !== attempt) return
         if (result.error?.length) {
           setFieldErrors((value) => {
             const next = { ...value }
