@@ -2,7 +2,8 @@
 // ID in campaigns.json), updates it afterwards. It never sends. Review the draft in Resend
 // (Broadcasts), send yourself a test, then send or schedule it there.
 // The pictures must be live first: run `npm run emails:campaign-images`, commit, deploy.
-// Needs RESEND_API_KEY (environment, this project's .env.local/.env, or vetud-shop/backend/.env).
+// Drafts live in the VETUD Resend account: needs RESEND_API_KEY_VETUD, in the environment or in
+// .env.resend at the repo root. The IDs in campaigns.json belong to that account.
 // Usage: npm run emails:campaign -- <campaign-name>        e.g. black-friday-2026
 import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -15,23 +16,15 @@ const ROOT = path.join(HERE, "..", "..")
 const MAX_BYTES = 100 * 1024
 
 function apiKey() {
-  if (process.env.RESEND_API_KEY) return process.env.RESEND_API_KEY
-  for (const file of [
-    path.join(ROOT, ".env.local"),
-    path.join(ROOT, ".env"),
-    path.join(ROOT, "..", "vetud-shop", "backend", ".env"),
-  ]) {
-    try {
-      const value = /^RESEND_API_KEY=(.*)$/m
-        .exec(readFileSync(file, "utf8"))?.[1]
-        ?.trim()
-        .replace(/^["']|["']$/g, "")
-      if (value) return value
-    } catch {
-      // No such file: try the next one.
-    }
+  if (process.env.RESEND_API_KEY_VETUD) return process.env.RESEND_API_KEY_VETUD
+  try {
+    return /^RESEND_API_KEY_VETUD=(.*)$/m
+      .exec(readFileSync(path.join(ROOT, "..", ".env.resend"), "utf8"))?.[1]
+      ?.trim()
+      .replace(/^["']|["']$/g, "")
+  } catch {
+    return undefined
   }
-  return undefined
 }
 
 const name = process.argv[2]
@@ -59,7 +52,7 @@ for (const url of images) {
 if (problems.length) console.warn(`${problems.length} picture(s) aren't live yet: deploy the site before sending.`)
 
 const key = apiKey()
-if (!key) throw new Error("Set RESEND_API_KEY, or add it to .env.local")
+if (!key) throw new Error("Set RESEND_API_KEY_VETUD, or add it to .env.resend at the repo root")
 const resend = async (method, url, body) => {
   const res = await fetch(`https://api.resend.com${url}`, {
     method,

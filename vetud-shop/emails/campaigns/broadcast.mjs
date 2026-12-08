@@ -2,7 +2,8 @@
 // its ID in campaigns.json), updates it afterwards. It never sends. Review the draft in Resend
 // (Broadcasts), send yourself a test, then send or schedule it there.
 // The pictures must be live first: run `node campaigns/images.mjs`, commit, deploy the storefront.
-// Needs RESEND_API_KEY (in the environment or backend/.env).
+// Drafts live in the VETUD Resend account (not the backend's): needs RESEND_API_KEY_VETUD, in the
+// environment or in .env.resend at the repo root. The IDs in campaigns.json belong to that account.
 // Usage: node campaigns/broadcast.mjs <campaign-name>        e.g. christmas-best-sellers-2026
 import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -15,10 +16,10 @@ const SHOP_URL = "https://www.vetudpeptides.com"
 const MAX_BYTES = 100 * 1024
 
 function apiKey() {
-  if (process.env.RESEND_API_KEY) return process.env.RESEND_API_KEY
+  if (process.env.RESEND_API_KEY_VETUD) return process.env.RESEND_API_KEY_VETUD
   try {
-    return /^RESEND_API_KEY=(.*)$/m
-      .exec(readFileSync(path.join(HERE, "..", "..", "backend", ".env"), "utf8"))?.[1]
+    return /^RESEND_API_KEY_VETUD=(.*)$/m
+      .exec(readFileSync(path.join(HERE, "..", "..", "..", ".env.resend"), "utf8"))?.[1]
       ?.trim()
       .replace(/^["']|["']$/g, "")
   } catch {
@@ -55,7 +56,7 @@ for (const url of new Set([...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((mat
 if (missing.length) console.warn(`${missing.length} picture(s) aren't live yet: deploy the storefront before sending.`)
 
 const key = apiKey()
-if (!key) throw new Error("Set RESEND_API_KEY, or add it to backend/.env")
+if (!key) throw new Error("Set RESEND_API_KEY_VETUD, or add it to .env.resend at the repo root")
 const resend = async (method, url, body) => {
   const res = await fetch(`https://api.resend.com${url}`, {
     method,

@@ -5,7 +5,16 @@
     "previewText": "Retatrutide, Tirzepatide, Semaglutide, BPC-157, GHK-Cu and MT-2, 30% off until 25 December.",
     "from": "Vetud Peptides <contact@vetud.com>",
     "replyTo": "contact@vetud.com",
-    "segmentId": "3d111b05-4d1a-42fc-957d-ae3a4bb06b3f",
-    "id": "ef3dde23-5b81-4a76-834a-c54bdf85d28d"
+    "segmentId": "468cd6cc-2da6-47f0-ace9-3c69c8f4bc84",
+    "id": "a4c3de6b-b096-46b8-9674-553f9a0cdacc"
+  },
+  "holiday-peptide-sale": {
+    "name": "holiday-peptide-sale",
+    "subject": "Holiday sale: 30% off every peptide",
+    "previewText": "No code needed. Every peptide in the shop is 30% off until 25 December, with free shipping over $200.",
+    "from": "Vetud Peptides <contact@vetud.com>",
+    "replyTo": "contact@vetud.com",
+    "segmentId": "468cd6cc-2da6-47f0-ace9-3c69c8f4bc84",
+    "id": "0c90726b-3829-43d5-be0c-ce32d8d692e1"
   }
 }

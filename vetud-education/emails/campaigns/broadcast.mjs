@@ -2,7 +2,8 @@
 // records its ID in campaigns.json), updates it afterwards. It never sends. Review the draft in Resend
 // (Broadcasts), send yourself a test, then send or schedule it there.
 // The pictures must be live first: run `node campaigns/images.mjs`, commit, deploy the site.
-// Needs RESEND_API_KEY (environment, backend/.env, or the shop's backend/.env: one Resend account).
+// Drafts live in the VETUD Resend account (not the backend's): needs RESEND_API_KEY_VETUD, in the
+// environment or in .env.resend at the repo root. The IDs in campaigns.json belong to that account.
 // Usage: node campaigns/broadcast.mjs <campaign-name>        e.g. book-launch-2026
 import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -14,24 +15,17 @@ const SITE_URL = "https://www.vetud.com"
 /** Gmail clips messages above 102 KB. */
 const MAX_BYTES = 100 * 1024
 
-/** The key from the environment, else from backend/.env, else from the shop's (the same Resend account). */
+/** The VETUD account's key, from the environment or from .env.resend at the repo root. */
 function apiKey() {
-  if (process.env.RESEND_API_KEY) return process.env.RESEND_API_KEY
-  for (const file of [
-    path.join(HERE, "..", "..", "backend", ".env"),
-    path.join(HERE, "..", "..", "..", "vetud-shop", "backend", ".env"),
-  ]) {
-    try {
-      const value = /^RESEND_API_KEY=(.*)$/m
-        .exec(readFileSync(file, "utf8"))?.[1]
-        ?.trim()
-        .replace(/^["']|["']$/g, "")
-      if (value) return value
-    } catch {
-      // No such file: try the next one.
-    }
+  if (process.env.RESEND_API_KEY_VETUD) return process.env.RESEND_API_KEY_VETUD
+  try {
+    return /^RESEND_API_KEY_VETUD=(.*)$/m
+      .exec(readFileSync(path.join(HERE, "..", "..", "..", ".env.resend"), "utf8"))?.[1]
+      ?.trim()
+      .replace(/^["']|["']$/g, "")
+  } catch {
+    return undefined
   }
-  return undefined
 }
 
 const name = process.argv[2]
@@ -63,7 +57,7 @@ for (const url of new Set([...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((mat
 if (missing.length) console.warn(`${missing.length} picture(s) aren't live yet: deploy vetud.com before sending.`)
 
 const key = apiKey()
-if (!key) throw new Error("Set RESEND_API_KEY, or add it to backend/.env")
+if (!key) throw new Error("Set RESEND_API_KEY_VETUD, or add it to .env.resend at the repo root")
 const resend = async (method, url, body) => {
   const res = await fetch(`https://api.resend.com${url}`, {
     method,

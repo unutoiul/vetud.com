@@ -34,4 +34,6 @@ node campaigns/images.mjs                                  # pictures → fronte
 node campaigns/broadcast.mjs christmas-best-sellers-2026   # creates or updates the Broadcast draft; never sends
 ```
 
+Broadcasts live in the VETUD Resend account (vetud.com, vetudpeptides.com and beslimnow.com verified), not the one the backend sends through: `broadcast.mjs` reads `RESEND_API_KEY_VETUD` from the environment or from `.env.resend` at the repo root (gitignored), and the IDs in `campaigns.json` belong to that account.
+
 Deploy the storefront before sending so the pictures load. Review the draft in Resend (Broadcasts), send yourself a test, then send or schedule it there. Prices in a campaign are written by hand: check them against the live store first.
