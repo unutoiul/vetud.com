@@ -1,3 +1,5 @@
+import type { MedusaContainer } from "@medusajs/framework/types"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { Resend } from "resend"
 
 /**
@@ -39,6 +41,61 @@ export async function addListContact(email: string, locale: string, { resubscrib
   const added = await api.contacts.segments.add({ email, segmentId: RESEND_LIST_SEGMENT_ID })
   if (added.error) throw new Error(`Resend couldn't add ${email} to the email list: ${added.error.message}`)
   return true
+}
+
+/** "source" on contacts first seen through the book, by the site where they started. */
+export const RESEND_BOOK_SOURCE = { education: "vetud.com book", shop: "VETUD shop book" } as const
+
+type BookContact = {
+  /** False when they ask for the link or open the checkout, true once Stripe confirms the payment. */
+  purchased: boolean
+  locale?: string
+  site?: string
+  country?: string
+}
+
+/**
+ * Keeps everyone who gives their address for the book as a Resend contact (owner request 2026-12-12),
+ * with the property book_purchased: "false" before they pay, "true" after. Resend properties are text
+ * or numbers, so the yes/no is text; empty means the person never went through the book.
+ * A buyer is never set back to "false". An existing contact keeps its source, language, segments and
+ * unsubscribe choice. Nobody is put in a segment here: they asked for the book, not the email list.
+ */
+export async function saveBookContact(email: string, { purchased, locale, site, country }: BookContact) {
+  const api = resend()
+  if (!api) return false
+  const value = purchased ? "true" : "false"
+  const found = await api.contacts.get({ email })
+  if (found.error && found.error.name !== "not_found") {
+    throw new Error(`Resend couldn't look up contact ${email}: ${found.error.message}`)
+  }
+  if (!found.data) {
+    const source = site === "shop" ? RESEND_BOOK_SOURCE.shop : RESEND_BOOK_SOURCE.education
+    const properties = {
+      source,
+      book_purchased: value,
+      ...(locale ? { language: locale } : {}),
+      ...(country ? { country } : {}),
+    }
+    const created = await api.contacts.create({ email, properties })
+    if (created.error) throw new Error(`Resend refused contact ${email}: ${created.error.message}`)
+    return true
+  }
+  const current = found.data.properties?.book_purchased?.value
+  if (current === "true" || current === value) return true
+  const updated = await api.contacts.update({ email, properties: { book_purchased: value } })
+  if (updated.error) throw new Error(`Resend couldn't update contact ${email}: ${updated.error.message}`)
+  return true
+}
+
+/** saveBookContact for the book routes: never throws, so the order goes ahead; a failure is logged. */
+export async function saveBookContactQuietly(scope: MedusaContainer, email: string, contact: BookContact) {
+  try {
+    await saveBookContact(email, contact)
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error)
+    scope.resolve(ContainerRegistrationKeys.LOGGER).warn(`Book contact for ${email}: ${reason}`)
+  }
 }
 
 /** Takes an address out of the email-list segment. A contact that isn't there (or in Resend) is fine. */

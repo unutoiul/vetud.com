@@ -4,6 +4,7 @@ import type Stripe from "stripe"
 import { BOOK, bookDownloadLink, buyerEmail, isPaidBookSession, stripe } from "../../../lib/book"
 import { bookOwnerAlert, sendQuietly } from "../../../lib/book-emails"
 import { MARKETING_EVENTS, trackBookStep } from "../../../lib/marketing"
+import { saveBookContactQuietly } from "../../../lib/resend-contacts"
 import { EmailTemplates } from "../../../modules/resend/templates"
 
 const EVENTS = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"])
@@ -63,6 +64,13 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           session.id,
         ),
       ])
+      // The buyer's Resend contact gets book_purchased "true" (owner request 2026-12-12). Not awaited.
+      void saveBookContactQuietly(req.scope, to, {
+        purchased: true,
+        locale: session.metadata?.locale,
+        site: session.metadata?.site,
+        country: session.metadata?.country,
+      })
       // vetud.com sales only (the shop's are skipped in trackBookStep). Not awaited: Stripe wants a quick answer.
       void trackBookStep(req.scope, session.metadata?.site, {
         email: to,

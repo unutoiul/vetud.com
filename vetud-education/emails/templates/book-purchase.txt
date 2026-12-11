@@ -1,12 +1,8 @@
-Peptides: The Complete Guide
+Your book is ready
 
-Your PDF is ready
+Thank you for your order. Your PDF opens in Google Drive: use the download arrow at the top to save it.
 
-Your payment went through. Use your personal download link to open the book and save a copy.
+Download your book (PDF):
+https://drive.google.com/file/d/1HCUgh2FktnYaoV8YnMHO9-CGCdhHVpdr/view
 
-Download your book
-{{{DOWNLOAD_URL}}}
-
-If the link opens a Google Drive folder, select the PDF and choose Download. Keep this email so you can download it again later. Please keep the link private.
-
-Stripe sends your receipt separately. If you need help with the download, reply to this email.
+Keep this email to download it again any time. Need help? Just reply.

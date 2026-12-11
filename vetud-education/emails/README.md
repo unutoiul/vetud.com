@@ -16,6 +16,10 @@ node publish.mjs sign-in-code   # only the templates named
 
 The four book templates use the storefront’s email-sized JPEG. Deploy the storefront assets first. From the backend directory, `npx medusa exec ./src/scripts/update-book-listing.ts` updates the existing Stripe product with its cover and title. From this directory, `node publish.mjs book-offer book-checkout-started book-purchase book-owner-alert` publishes the book emails.
 
+`book-purchase` (sent after payment) links straight to the PDF on Google Drive; the link is written in its HTML, its text and its `bookLink` in `templates.json`. To swap the file, change those three and publish. The Drive file must be shared as "Anyone with the link" with downloads allowed, or buyers see a Google sign-in page.
+
+The templates live in the Resend account the backends send through: its key is `RESEND_API_KEY_OLD` in `.env.resend` at the repo root (the local `backend/.env` key is out of date).
+
 Readers' emails end with an unsubscribe link (owner, 2026-11-28; in French for the French confirmation). The backend fills `UNSUBSCRIBE_URL` with a signed link to `/<lang>/newsletter/unsubscribe`; when it's missing, Resend uses the fallback, an email to contact@vetud.com. Templates marked `"audience": "owner"` in `templates.json` (owner alerts, contact form, admin invitation) have no link.
 
 Confirmed email-list subscribers are also Resend contacts (`backend/src/lib/resend-contacts.ts`), in the segment "VETUD Learn email list (vetud.com)", with `source` = "vetud.com email list" and `language`. They're added when they confirm, taken out when they unsubscribe, and `backend/src/jobs/sync-email-list-to-resend.ts` catches up every hour (everything on its first run after a deploy). The shop's subscribers are in a different segment.

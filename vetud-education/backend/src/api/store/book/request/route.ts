@@ -3,6 +3,7 @@ import { Modules } from "@medusajs/framework/utils"
 import { bookPageUrl, offerToken } from "../../../../lib/book"
 import { bookOwnerAlert, repeatWindow, sendQuietly } from "../../../../lib/book-emails"
 import { MARKETING_EVENTS, trackBookStep } from "../../../../lib/marketing"
+import { saveBookContactQuietly } from "../../../../lib/resend-contacts"
 import { EmailTemplates } from "../../../../modules/resend/templates"
 import type { StoreBookRequestBody } from "../validators"
 
@@ -39,4 +40,6 @@ export async function POST(req: MedusaRequest<StoreBookRequestBody>, res: Medusa
     name: MARKETING_EVENTS.bookRequested,
     properties: { language: locale, book_url: buyUrl },
   })
+  // A Resend contact with book_purchased "false" (owner request 2026-12-12).
+  void saveBookContactQuietly(req.scope, address, { purchased: false, locale, site, country })
 }

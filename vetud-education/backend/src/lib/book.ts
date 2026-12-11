@@ -9,8 +9,14 @@ import Stripe from "stripe"
  * 1. The pop-up takes an email address (POST /store/book/request).
  * 2. We email a link to the book's page on vetud.com (template book-offer, signed token in the link).
  * 3. On that page they pay $4.99 with Stripe Checkout (POST /store/book/checkout).
- * 4. Stripe's webhook (api/hooks/stripe-book) emails the download link (template book-purchase).
+ * 4. Stripe's webhook (api/hooks/stripe-book) emails the buyer (template book-purchase).
  * The site itself has no download button.
+ *
+ * Since 2026-12-12 (owner) the book-purchase template links straight to the PDF on Google Drive: the
+ * link is written in vetud-education/emails/templates/book-purchase.*, and the file must be shared as
+ * "Anyone with the link" with downloads allowed. The webhook still passes DOWNLOAD_URL, which the
+ * template ignores. GET /book/download (in emails sent before that day) works once BOOK_DOWNLOAD_URL
+ * below is set to the same Drive link.
  *
  * There is no order table: the paid Stripe Checkout Session is the proof of purchase, and its id is
  * the key in the emailed download link (GET /book/download?session_id=…).
