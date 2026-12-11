@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IGF-1 LR3 guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>IGF-1 LR3</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; 83 amino acids, CAS 946870-92-4</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>IGF-1 LR3 is a modified form of insulin-like growth factor 1, the hormone growth hormone does most of its work through. The LR3 modification is a thirteen-amino-acid tail swap that stops it binding to the carrier proteins which normally hold IGF-1 in the blood.</p>
+  <p>Molecular weight 9111. The consequence is the whole point: free IGF-1 is cleared in minutes, but free LR3 stays active for twenty hours or more. A single shot works all day, which is why it became the version people use.</p>
+  <p>It is powerfully anabolic &mdash; it drives muscle protein synthesis, pushes glucose and amino acids into cells, and can cause genuine cell division rather than just swelling existing cells. It is also the most side-effect-heavy compound in this library.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> IGF-1 is <strong>insulin-like</strong>, and that is not a metaphor &mdash; it lowers blood sugar, sometimes hard. It also causes joint pain, hand numbness and gut growth at higher doses. The evidence base is largely animal; human dosing is community lore scaled from a rare-disease drug. <strong>Do not start it without a way to treat low blood sugar.</strong>
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the clinical product uses</h3>
+    <p>Mecasermin, the approved IGF-1 for severe growth failure, is dosed at <strong>40&ndash;120 mcg per kg twice daily</strong> in children &mdash; far higher than anyone uses for body composition, and it is a different molecule.</p>
+    <p>For LR3 there is no clinical product and no human trial worth the name. Everything is extrapolated.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Dose</td><td>20&ndash;50 mcg daily</td><td>Community convention</td></tr>
+        <tr><td>Upper end</td><td>60&ndash;80 mcg</td><td>Where side effects bite</td></tr>
+        <tr><td>Timing</td><td>Post-training, or split morning and post</td><td>Community convention</td></tr>
+        <tr><td>Route</td><td>Subcutaneous, or intramuscular into the trained muscle</td><td>Community convention</td></tr>
+        <tr><td>Cycle</td><td>4 weeks on, 4 off</td><td>Community convention</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Four weeks is not arbitrary.</strong> Receptor and carrier dynamics appear to blunt after about a month, and the side effects accumulate. Longer runs need higher doses for the same result and more joint pain.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>More than with anything else here. The clinical analogue is dosed strictly per kilogram, and 40 mcg is a very different proposition at 60 kg than at 110 kg. Community flat dosing ignores this and lighter people get hit harder.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>20 mcg</td><td>0.33</td><td>0.29</td><td>0.25</td><td>0.22</td><td>0.20</td><td>0.18</td><td>0.17</td></tr>
+        <tr><td>30 mcg</td><td>0.50</td><td>0.43</td><td>0.38</td><td>0.33</td><td>0.30</td><td>0.27</td><td>0.25</td></tr>
+        <tr><td>40 mcg</td><td>0.67</td><td>0.57</td><td>0.50</td><td>0.44</td><td>0.40</td><td>0.36</td><td>0.33</td></tr>
+        <tr><td>60 mcg</td><td>1.00</td><td>0.86</td><td>0.75</td><td>0.67</td><td>0.60</td><td>0.55</td><td>0.50</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Days 1&ndash;3:</strong> 20 mcg post-training. Low, to see how your blood sugar behaves.</li>
+      <li><strong>Week 1&ndash;4:</strong> 30&ndash;40 mcg post-training, or split 20 mcg morning and 20 mcg post.</li>
+      <li><strong>Ceiling:</strong> 60 mcg. Past that, joint and hand side effects arrive before more growth does.</li>
+      <li><strong>Cycle:</strong> four weeks on, four off. Do not run it continuously.</li>
+      <li><strong>Stop rule:</strong> numb hands, or joints that ache at rest.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Sam, 78 kg. Mix a 1 mg vial with 2 mL for 500 mcg/mL. Post-training he takes 30 mcg = 6 units, with his shake. He keeps glucose tabs in the gym bag and eats within an hour. Four weeks, then four off. At 30 mcg he is at 0.38 mcg/kg &mdash; mid-range, and he does not chase 60.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>500 mcg/mL &mdash; a 1 mg vial with 2 mL.</strong> At that strength 20 mcg is 4 units, so accuracy matters.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>1 mg vial + 2 mL<br>(500 mcg/mL)</th><th>1 mg vial + 1 mL<br>(1,000 mcg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>20 mcg</td><td>4</td><td>2</td></tr>
+        <tr><td>30 mcg</td><td>6</td><td>3</td></tr>
+        <tr><td>40 mcg</td><td>8</td><td>4</td></tr>
+        <tr><td>60 mcg</td><td>12</td><td>6</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>Do not mix at 1,000 mcg/mL.</strong> A 20 mcg dose becomes 2 units and you will be guessing. At 500 mcg/mL a 1 mg vial lasts about a month at 30 mcg.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; simplest, systemic, works.</li>
+      <li><strong>Intramuscular, into the trained muscle</strong> &mdash; popular for a supposed local effect. The evidence for site-specific growth is weak.</li>
+      <li><strong>Oral</strong> &mdash; useless.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">IGF-1 LR3 is delicate. It foams easily and degrades fast; treat the vial gently and keep it cold.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 1 mg vial takes 2 mL for 500 mcg/mL, where 30 mcg is 6 units. Write the mix and the units on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle.</strong></li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong> &mdash; very slowly.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl gently until clear.</strong> Never shake &mdash; foaming is the enemy here.</li>
+    <li><strong>Stand</strong> ten to twenty minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration and units.</li>
+    <li><strong>Refrigerate</strong>, dark, immediately.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Heavy foam</td><td>Let it stand thirty minutes; do not agitate further.</td></tr>
+      <tr><td>Undissolved after forty minutes</td><td>Swirl gently; discard if still solid.</td></tr>
+      <tr><td>Cloudy</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Left out of the fridge overnight</td><td>Usable but degraded; bring the dose up 20% and expect less.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within three to four weeks &mdash; this is the least stable compound in the library.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">The heaviest profile here, and the reason many people try it once and stop. Almost all of it is growth-hormone-mediated: fluid, joints, nerves, gut.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li><strong>Hypoglycaemia</strong> &mdash; shakiness, sweating, hunger, confusion; the defining risk</li>
+    <li><strong>Joint pain</strong>, often shoulders, knees and wrists</li>
+    <li><strong>Hand numbness and tingling</strong> &mdash; carpal tunnel-type</li>
+    <li>Jaw pain and jaw widening at higher doses</li>
+    <li>Fluid retention and puffiness</li>
+    <li>Fatigue and lethargy</li>
+    <li>Headache</li>
+    <li>Injection-site stinging</li>
+    <li>Increased hunger, which cuts both ways</li>
+    <li>Gut fullness or bloating at higher doses</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Gut and organ growth with repeated cycles &mdash; plausible, unmeasured</li>
+    <li>Whether site-specific injection grows the injected muscle more</li>
+    <li>Interaction with GH secretagogues, commonly stacked</li>
+    <li>Long-term cancer risk via IGF-1</li>
+    <li>Purity, and whether the vial contains correctly folded protein</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Severe hypoglycaemia &mdash; confusion, sweating, shaking, unable to think; treat with fast sugar immediately</li>
+      <li>Loss of consciousness or a seizure</li>
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Persistent hand numbness with weakness</li>
+      <li>Severe joint pain that stops training</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the risk:</strong> always dose with or immediately before food, keep fast carbohydrate within reach, and never dose before sleep on an empty stomach until you know your response. Drop the dose if hands go numb.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen, thigh, or the trained muscle if going intramuscular</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Rotate sites; do not rub</li>
+    <li>Post-training, with food close by</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Very little in humans for this molecule. IGF-1 itself is well studied in growth failure, burns and diabetes, but LR3 has no clinical programme and no randomised body-composition trial.</p>
+  <p>The animal and cell work is strong on mechanism: IGF-1 activates the AKT/mTOR pathway, drives protein synthesis, and can cause genuine hyperplasia in muscle &mdash; new fibres, not just bigger ones. That is the theoretical advantage over other anabolics and the reason it retains a reputation.</p>
+  <p>Where the evidence thins: every human dose, every cycle length, every claim about site-specific growth.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved. Mecasermin, the clinical IGF-1, is a different product. LR3 circulates as a research peptide and is grey-market only.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Diabetes &mdash; it lowers glucose, and the interaction with insulin is significant</li>
+    <li>Active cancer or recent history &mdash; IGF-1 is mitogenic</li>
+    <li>Carpal tunnel syndrome</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Hypoglycaemia unawareness</li>
+    <li>Under 18</li>
+    <li>Anyone who cannot reliably eat after dosing</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Blood glucose, if you can measure &mdash; before and 90 minutes after a dose, at least initially</li>
+    <li>Hand sensation, every morning</li>
+    <li>Joint pain, by site</li>
+    <li>Body weight and waist</li>
+    <li>Training performance and pump</li>
+    <li>Injection sites</li>
+    <li>Sleep and daytime energy</li>
+  </ul>
+
+  <h2>9. Food and training</h2>
+  <p>IGF-1 is a nutrient-partitioning drug: it works best when there are nutrients to partition. Fasted dosing without food wastes it.</p>
+  <ul class="dots">
+    <li>Protein 2 g per kg of target weight while on it</li>
+    <li>Carbohydrate around the dose &mdash; 30&ndash;60 g, and it doubles as hypo insurance</li>
+    <li>Resistance training 3&ndash;4 times weekly, progressive</li>
+    <li>Do not diet hard on it; a deficit plus IGF-1 plus hypoglycaemia risk is a rough combination</li>
+    <li>Sleep, since recovery is the whole point</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Skip and resume. Never double up &mdash; a double dose is a hypo risk. Stopping at the end of a cycle needs no taper.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Starting at 60&ndash;80 mcg because a forum said so</li>
+    <li>Dosing fasted with no food and no glucose source</li>
+    <li>Mixing at 1,000 mcg/mL and guessing 2-unit doses</li>
+    <li>Shaking the vial and destroying it with foam</li>
+    <li>Running it for eight or twelve weeks without a break</li>
+    <li>Judging it after three days &mdash; or after a week with no training</li>
+    <li>Ignoring numb hands until it is carpal tunnel</li>
+    <li>Stacking with GH and a secretagogue at once and learning nothing</li>
+    <li>Buying a gram and running 80 mcg for months</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is it proven?</dt><dd>No. Strong mechanism, no human trials for LR3.</dd>
+    <dt>What dose do people use?</dt><dd>20&ndash;50 mcg daily post-training. Convention only.</dd>
+    <dt>Will it make me hypoglycaemic?</dt><dd>It can, sometimes badly. Always eat and keep fast sugar nearby.</dd>
+    <dt>Does it build muscle?</dt><dd>It is genuinely anabolic, and it needs training and a lot of protein to show.</dd>
+    <dt>Inject into the muscle I trained?</dt><dd>Popular. The local-growth evidence is weak.</dd>
+    <dt>How long can I run it?</dt><dd>Four weeks on, four off is the convention.</dd>
+    <dt>Can I use it with GH?</dt><dd>People do. It is expensive and hard to attribute.</dd>
+    <dt>Why do my hands go numb?</dt><dd>Fluid and tissue pressure on the nerve. Reduce the dose.</dd>
+    <dt>Is it better than a secretagogue?</dt><dd>Stronger and harsher. Ipamorelin is gentler; LR3 hits harder.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>IGF-1</dt><dd>insulin-like growth factor 1, the mediator of most GH effects</dd>
+    <dt>LR3</dt><dd>the modification that stops carrier-protein binding and extends half-life</dd>
+    <dt>Half-life</dt><dd>time for blood levels to halve &mdash; twenty-plus hours here</dd>
+    <dt>Hyperplasia</dt><dd>new cells, as opposed to existing ones getting bigger</dd>
+    <dt>AKT/mTOR</dt><dd>the growth signalling pathway IGF-1 switches on</dd>
+    <dt>Hypoglycaemia</dt><dd>low blood sugar</dd>
+    <dt>Nutrient partitioning</dt><dd>directing nutrients into muscle rather than fat</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Mechanistic work on IGF-1, AKT/mTOR and muscle protein synthesis</li>
+      <li>Long-R3 IGF-1 analogue pharmacology and carrier-protein binding</li>
+      <li>Mecasermin prescribing information as the clinical IGF-1 comparator</li>
+      <li>Animal work on IGF-1 and muscle hyperplasia</li>
+      <li>Community dosing reports</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>No human trials exist for LR3; all dosing is extrapolated. Hypoglycaemia is a real risk. Purity of grey-market product is unverified. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

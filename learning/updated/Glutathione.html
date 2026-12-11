@@ -1,55 +1,27 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Glutathione</title>
+<title>Glutathione guide</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 22px; background: #f4f5f7;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-  }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
   .bar { max-width: 700px; margin: 0 auto 14px; }
-  .bar button {
-    background: #0f766e; color: #fff; border: 0; border-radius: 8px;
-    padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
-    font-family: inherit;
-  }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
   .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
-  .page {
-    width: 700px; margin: 0 auto; background: #fff; color: #1f2328;
-    padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px;
-    font-size: 13.5px; line-height: 1.62;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-  }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
   .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
-  .eyebrow {
-    font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #0f766e; font-weight: 600; margin-bottom: 10px;
-  }
-  h1 {
-    font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1;
-    margin: 0 0 8px; font-weight: 700; color: #11161c;
-  }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
   .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
   .meta { font-size: 11px; color: #77808a; }
-  h2 {
-    font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c;
-    padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid;
-  }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
   h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
-  h3 {
-    font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c;
-    text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid;
-  }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
   h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
   p { margin: 0 0 10px; }
   .lead { color: #4b535c; }
-  .tint {
-    background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e;
-    border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0;
-  }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
   .tint h2 { margin-top: 16px; border-bottom: 0; }
   table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
   th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
@@ -69,19 +41,9 @@
   ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
   ol.num { padding-left: 0; list-style: none; counter-reset: s; }
   ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
-  ol.num li::before {
-    content: counter(s); position: absolute; left: 0; top: 1px;
-    width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff;
-    font-size: 11px; font-weight: 700; text-align: center; line-height: 21px;
-  }
-  .callout {
-    background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px;
-    margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid;
-  }
-  .warn {
-    background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f;
-    padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid;
-  }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
   .warn ul.dots li::before { color: #b4482f; }
   dl { margin: 8px 0 14px; }
   dt { font-weight: 600; margin-top: 9px; }
@@ -89,110 +51,301 @@
   dl.gloss dt { font-weight: 600; color: #0f766e; }
   .refs ol { font-size: 12.5px; color: #4b535c; }
   .refs li { margin-bottom: 3px; }
-  footer {
-    margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec;
-    font-size: 11.5px; color: #6b7480; line-height: 1.55;
-  }
-  @media print {
-    @page { size: A4; margin: 13mm 14mm; }
-    body { background: #fff; padding: 0; }
-    .bar { display: none; }
-    .page {
-      width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0;
-      box-shadow: none; font-size: 10.5pt; line-height: 1.5;
-    }
-    h1 { font-size: 26pt; }
-    h2 { font-size: 13pt; }
-    .tint, .callout, .warn, table, .warn ul { page-break-inside: avoid; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-
-  .guide-ref { color: #0f766e; }
-  .guide-ref a, .refs a { color: #115f59; text-underline-offset: .15em; }
-  h2, h3, h4 { break-after: avoid; }
-  @media screen and (max-width: 750px) {
-    body { padding: 12px; }
-    .page { width: 100%; padding: clamp(15px, 5vw, 40px); }
-    .bar span { display: block; margin: 5px 0 0; }
-    .tint { padding-left: 12px; padding-right: 12px; }
-    th, td { padding: 5px 6px; overflow-wrap: anywhere; }
-  }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
 </style>
-<meta name="venice-body-sha256" content="8d83c293ada0242ea4bbb11f2632bbb6e5aee59ed7e49df7c7dc5e624f9a18c0">
 </head>
-
 <body>
+
 <div class="bar">
   <button onclick="window.print()">Print / Save as PDF</button>
   <span>Choose Save as PDF, paper A4, background graphics on.</span>
 </div>
-<main class="page">
-<div class="cover">
-<div class="eyebrow"><span data-copy="0">Research-centered educational guide</span></div>
-<h1><span data-copy="1">Glutathione</span></h1>
-<p class="sub"><span data-copy="2">What the research shows about this small tripeptide, and what it does not</span></p>
-<div class="meta"><span data-copy="3">27 November 2026</span></div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>Glutathione</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; legal supplement, not an approved drug &middot; tripeptide, CAS 70-18-8</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Glutathione is a three-amino-acid peptide your body makes in every cell, and the most abundant antioxidant in the body. It is the main thiol buffer: it neutralises peroxides, recycles vitamins C and E, and acts as the tag for phase II detoxification, where the liver bolts it onto drugs and waste products so they can be excreted.</p>
+  <p>Molecular weight 307.32. Two things make it different from everything else in this library: <strong>it is legal to sell as a supplement almost everywhere</strong>, and <strong>it is not a research drug at all</strong> &mdash; it is an ordinary molecule with an enormous but mostly weak evidence base.</p>
+  <p>Commercially it is sold for three separate reasons, which need separating: antioxidant and general health, liver support, and skin lightening. The skin-lightening use is where most injectable sales come from, and it works by inhibiting tyrosinase, the enzyme that starts melanin production.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Glutathione is the only compound here with a real pharmacy tradition, so doses exist from clinical practice &mdash; but they are all over the place, the oral form barely absorbs, and the evidence for most claims is small and mixed. Two hard facts: <strong>oral bioavailability is poor</strong>, and <strong>the skin-lightening effect is temporary and reverses when you stop.</strong>
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What clinical practice uses</h3>
+    <p>Doses differ completely by route, and the routes are not interchangeable.</p>
+    <table class="steps">
+      <thead><tr><th>Route</th><th>Typical range</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Oral capsule</td><td>250&ndash;500 mg daily</td><td>Absorbs badly; useful mainly for the gut lining</td></tr>
+        <tr><td>Sublingual / liposomal</td><td>250&ndash;500 mg daily</td><td>Better than plain capsules, still modest</td></tr>
+        <tr><td>Subcutaneous</td><td>200&ndash;600 mg, 2&ndash;3 times weekly</td><td>Common in clinics</td></tr>
+        <tr><td>Intravenous</td><td>600&ndash;1,200 mg, 1&ndash;3 times weekly</td><td>The route most trials used; needs a clinician</td></tr>
+      </tbody>
+    </table>
+    <p><strong>For skin lightening</strong>, protocols run 600&ndash;1,200 mg by injection two to three times weekly for eight to twelve weeks, then less often. It is slow and the effect is partial &mdash; a shade or two, not a transformation.</p>
+
+    <h3>What people actually do with a vial</h3>
+    <p>Subcutaneous at 200&ndash;400 mg, two or three times weekly, for four to twelve weeks depending on the goal. Higher doses do not obviously do more and are expensive.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>Barely. Glutathione is not dosed per kilogram in practice; the ranges above are flat. The table is for orientation only.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>100 mg</td><td>1.7</td><td>1.4</td><td>1.3</td><td>1.1</td><td>1.0</td><td>0.9</td><td>0.8</td></tr>
+        <tr class="hl"><td>200 mg</td><td>3.3</td><td>2.9</td><td>2.5</td><td>2.2</td><td>2.0</td><td>1.8</td><td>1.7</td></tr>
+        <tr><td>400 mg</td><td>6.7</td><td>5.7</td><td>5.0</td><td>4.4</td><td>4.0</td><td>3.6</td><td>3.3</td></tr>
+        <tr><td>600 mg</td><td>10.0</td><td>8.6</td><td>7.5</td><td>6.7</td><td>6.0</td><td>5.5</td><td>5.0</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Milligrams per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>General antioxidant use:</strong> 200 mg subcutaneously twice weekly, or 250&ndash;500 mg oral daily.</li>
+      <li><strong>Skin lightening:</strong> 400 mg subcutaneously three times weekly for eight weeks, then reassess.</li>
+      <li><strong>Ceiling:</strong> 600 mg per injection. Above that, use IV.</li>
+      <li><strong>Cycle:</strong> eight to twelve weeks, then a break or a lower maintenance frequency.</li>
+      <li><strong>Stop rule:</strong> no visible change after eight weeks at full dose &mdash; it may simply not work for your skin.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Lena, 65 kg, wants to even out sun-related pigmentation. Mix a 600 mg vial with 3 mL for 200 mg/mL. She takes 300 mg = 150 units three times weekly for eight weeks, with daily sunscreen &mdash; without sunscreen the lightening is undone faster than it appears. She reviews at eight weeks rather than pushing to twelve blind.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>300 mg/mL &mdash; a 600 mg vial with 2 mL.</strong> That keeps doses compact but puts 600 mg at 200 units, so a 2 mL syringe is needed for the top dose.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>600 mg vial + 2 mL<br>(300 mg/mL)</th><th>600 mg vial + 3 mL<br>(200 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr><td>100 mg</td><td>33</td><td>50</td></tr>
+        <tr class="hl"><td>200 mg</td><td>67</td><td>100</td></tr>
+        <tr><td>400 mg</td><td>133</td><td>200</td></tr>
+        <tr><td>600 mg</td><td>200</td><td>300</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>Above 200 mg you will exceed a 1 mL syringe.</strong> Either draw twice, use a 2 mL syringe, or mix weaker (200 mg/mL) so 200 mg is exactly 100 units and a standard barrel covers it.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Oral</strong> &mdash; convenient, cheap, poorly absorbed. Most of it is broken down in the gut, which is fine if the gut is the target.</li>
+      <li><strong>Sublingual / liposomal</strong> &mdash; better absorption than capsules, no needles.</li>
+      <li><strong>Subcutaneous</strong> &mdash; the practical injectable route at home.</li>
+      <li><strong>Intravenous</strong> &mdash; what the trials used, highest exposure, needs a clinic.</li>
+      <li><strong>Nebulised</strong> &mdash; used in lung conditions; can irritate asthmatics.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Glutathione vials are often larger and the powder denser than a typical peptide. Dissolve gently and completely before drawing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 5 mL, with a 23&ndash;25G needle</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 syringes, 29&ndash;31G, plus a 2 mL syringe for large doses</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 600 mg vial takes 3 mL for 200 mg/mL, where 200 mg is 100 units. Write the mix and the units for your dose on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> for twenty seconds and dry them. Wipe the table.</li>
+    <li><strong>Lay everything out</strong> and check the vial: compact cake, legible label, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry fully.</li>
+    <li><strong>Draw the water</strong> &mdash; inject air into the water vial, invert, draw slowly, clear bubbles.</li>
+    <li><strong>Change the needle.</strong></li>
+    <li><strong>Enter at 45 degrees</strong>, tip against the inside wall, then straighten.</li>
+    <li><strong>Run the water down the glass.</strong> Slow push. This powder can clump if you rush.</li>
+    <li><strong>Vent the vacuum</strong> by pulling the plunger back to your mark and holding until it eases.</li>
+    <li><strong>Withdraw and cap.</strong></li>
+    <li><strong>Swirl, never shake,</strong> until fully clear. Glutathione dissolves slowly; give it time.</li>
+    <li><strong>Let it stand</strong> ten to twenty minutes, swirling.</li>
+    <li><strong>Check it.</strong> Clear and colourless. Cloudy after forty minutes means do not use.</li>
+    <li><strong>Label it</strong> with date, concentration and dose units.</li>
+    <li><strong>Refrigerate</strong> at 2&ndash;8&deg;C, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Powder clumped into a ball</td><td>Swirl gently for longer; do not poke it with the needle.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand thirty minutes.</td></tr>
+      <tr><td>Undissolved after forty minutes</td><td>Discard; a clumped vial will dose unevenly.</td></tr>
+      <tr><td>Solution turning yellow</td><td>Oxidation. Slight yellow is usable; strong yellow means discard.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Mixed too strong</td><td>Recalculate and write the corrected units on the vial.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder cool and dark. Mixed, refrigerate and use within three to four weeks &mdash; it oxidises in solution, so a shorter window is safer than for most peptides here.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Generally well tolerated, which is unsurprising for a molecule the body already makes. The routes differ: oral gives gut upset, injection gives site reactions, and nebulised gives airway irritation.</p>
+
+  <h3>Reported</h3>
+  <ul class="dots">
+    <li>Injection-site pain, stinging, redness or a lump &mdash; common, glutathione is alkaline and stings</li>
+    <li>Bloating, wind, cramping or loose stools with oral use</li>
+    <li>Nausea, usually mild</li>
+    <li>Headache</li>
+    <li>Chills or a brief flush after a large IV dose</li>
+    <li>Rash, occasionally</li>
+    <li>Cough or wheeze with nebulised use, especially in asthmatics</li>
+    <li>Skin lightening itself, which is the intended effect for some and unwanted for others</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Interaction with chemotherapy or radiotherapy &mdash; glutathione is an antioxidant and the timing question is unresolved</li>
+    <li>Effects on how some drugs are metabolised, since it is part of the detox pathway</li>
+    <li>Interference with some laboratory tests</li>
+    <li>Purity and sterility of grey-market vials, which matter more for IV than for subcutaneous use</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing, collapse</li>
+      <li>Wheeze or a tight chest after nebulised use</li>
+      <li>Severe pain or swelling at a site that keeps growing</li>
+      <li>Fever or spreading redness, suggesting infection</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the sting:</strong> warm the syringe, inject slowly, use a fresh site each time. If oral doses upset your stomach, split them or take them with food.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, outer thigh</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject slowly &mdash; faster hurts more with this one</li>
+    <li>Do not rub; rotate sites</li>
+    <li>Large volumes are easier split across two sites than forced into one</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Enormous volume, mostly weak. Glutathione has been trialled in Parkinson's disease, COPD, fatty liver, male infertility, cystic fibrosis and skin lightening. Some of it is interesting &mdash; intravenous glutathione improved motor scores in a small Parkinson's trial, inhaled glutathione helped some COPD patients &mdash; and most of it is small, single-centre and unreplicated.</p>
+  <p>The skin-lightening evidence is the weakest of all: mostly small trials and clinic series, often combining glutathione with vitamin C or with sunscreen, so the glutathione rarely gets isolated credit. The effect is real enough to be consistently reported, and modest.</p>
+  <p>What it is not: a cure for anything, and not a meaningful performance drug. Oral supplements in particular have a bioavailability problem that undercuts most of the marketing.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Fully legal as a supplement in most countries, and widely used in clinics. It is not an approved drug for any of these uses, so the injectable vials are sold as supplements or cosmetics rather than medicines &mdash; which means no pharmacopoeial guarantee unless the seller provides one.</p>
+  <p>Practical consequence: quality varies enormously, and sterility matters more here than for the other peptides because IV use is common.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Asthma &mdash; nebulised glutathione can trigger bronchospasm, and sulfite-sensitive asthmatics react to some preparations</li>
+    <li>Pregnancy or breastfeeding &mdash; probably fine, poorly studied</li>
+    <li>Currently on chemotherapy or radiotherapy &mdash; discuss timing</li>
+    <li>On regular medication, given the detox pathway</li>
+    <li>Known allergy to the peptide or to a component of the preparation</li>
+    <li>Under 18</li>
+    <li>Anyone self-administering IV without training</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>For skin use: photographs in the same light, same position, weekly</li>
+    <li>Sun exposure and sunscreen use &mdash; both change the result</li>
+    <li>Injection sites, for lumps or redness</li>
+    <li>Gut symptoms, if oral</li>
+    <li>Any breathing change, if nebulised</li>
+    <li>Energy and sleep, since general-wellbeing claims are the other common reason people use it</li>
+  </ul>
+
+  <h2>9. Diet and context</h2>
+  <p>Glutathione is made from three amino acids, and cysteine is the rate-limiting one. That means diet genuinely matters here more than with most peptides.</p>
+  <ul class="dots">
+    <li>Protein with adequate cysteine: eggs, poultry, fish, dairy, legumes, allium vegetables</li>
+    <li>Vitamin C, which keeps glutathione in its active reduced form</li>
+    <li>Selenium, a cofactor for the enzyme that uses it</li>
+    <li>Sleep and exercise, both of which raise endogenous levels</li>
+    <li>Less alcohol &mdash; it consumes glutathione directly</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Nothing established, and nothing dramatic. Take a missed dose when you remember if it is a day from the next, otherwise skip.</p>
+  <p>Stopping reverses the skin effect over weeks. There is no withdrawal.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Expecting injectable results from oral capsules</li>
+    <li>Lightening without daily sunscreen, then wondering why it did not hold</li>
+    <li>Dosing IV at home with no training</li>
+    <li>Mixing at 300 mg/mL and trying to fit 600 mg into a 1 mL syringe</li>
+    <li>Using a clumped, half-dissolved vial</li>
+    <li>Nebulising as an asthmatic without a rescue inhaler nearby</li>
+    <li>Running it for months with no break and no photographs</li>
+    <li>Assuming a legal supplement is a quality-controlled one</li>
+    <li>Taking it during chemotherapy without asking about timing</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Does it work?</dt><dd>Partly, and weakly. Some antioxidant and liver rationale, real but modest skin lightening, thin evidence everywhere.</dd>
+    <dt>Oral or injection?</dt><dd>Injection for effect, oral for convenience and gut lining. Oral absorbs badly.</dd>
+    <dt>How much for skin lightening?</dt><dd>600&ndash;1,200 mg by injection two to three times weekly for eight to twelve weeks in clinic practice; 400 mg subcutaneously at home is a reasonable middle.</dd>
+    <dt>How long until skin changes?</dt><dd>Four to eight weeks, and only with sunscreen discipline.</dd>
+    <dt>Does the lightening last?</dt><dd>No. It fades over weeks after stopping.</dd>
+    <dt>Can I just eat more protein?</dt><dd>Yes, and it helps, but it will not match injection.</dd>
+    <dt>Is it safe?</dt><dd>Generally well tolerated. Asthma is the main caution, and sterility is the main practical risk with IV.</dd>
+    <dt>Will it whiten skin permanently?</dt><dd>No, and it will not lighten beyond your baseline.</dd>
+    <dt>Can I use it with other peptides?</dt><dd>Nothing known against it; unstudied.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Tripeptide</dt><dd>a chain of three amino acids</dd>
+    <dt>Antioxidant</dt><dd>a molecule that neutralises reactive oxygen species</dd>
+    <dt>Thiol</dt><dd>the sulphur group that gives glutathione its chemistry</dd>
+    <dt>Phase II detox</dt><dd>the liver step that conjugates waste for excretion</dd>
+    <dt>Tyrosinase</dt><dd>the enzyme that starts melanin production; glutathione inhibits it</dd>
+    <dt>Bioavailability</dt><dd>how much of a dose reaches the blood</dd>
+    <dt>Liposomal</dt><dd>wrapped in fat bubbles to survive digestion</dd>
+    <dt>Nebulised</dt><dd>inhaled as a mist</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Sechi et al., Reduced intravenous glutathione in Parkinson's disease, Progress in Neuro-Psychopharmacology and Biological Psychiatry, 1996</li>
+      <li>Biswas &amp; Rahman, environmental toxicity and glutathione, 2009</li>
+      <li>Trials of inhaled glutathione in cystic fibrosis and COPD</li>
+      <li>Small trials of oral and topical glutathione for skin lightening, dermatology literature</li>
+      <li>Lenzi et al., glutathione and male infertility, 1993</li>
+      <li>Honda et al., glutathione and chronic liver disease</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Doses are drawn from clinical practice, not from a labelled product. Injectable vials are sold as supplements and are not guaranteed sterile or pharmacopoeial. Not medical advice.</p>
+  </footer>
+
 </div>
-<h2><span data-copy="4">What it is</span></h2>
-<p><span data-copy="5">Glutathione is a tripeptide, a small chain of three amino acids, glutamate, cysteine and glycine. Cells make it themselves and use it in redox chemistry, the give-and-take of electrons that helps keep the inside of a cell in a workable state.</span></p><p><span data-copy="6">That cellular role is real, but it is not by itself proof that taking a glutathione supplement treats a health condition. The gap between a molecule doing a job in a cell and a product changing how someone feels is exactly what studies have to close.</span></p>
-
-
-<div class="tint">
-<h2 class="accent">1. <span data-copy="7">The studies at a glance</span></h2>
-<p><span data-copy="8">The supplied evidence contains one randomized, double-blind, placebo-controlled oral study. It enrolled 54 healthy nonsmoking adults and ran for six months. Researchers measured glutathione stores in blood and in cells, and those stores increased over the study.</span></p><p><span data-copy="9">The measured outcome was a laboratory value. The study did not demonstrate an effect on skin lightening, energy, muscle or the treatment of disease. It also says nothing directly about intravenous or topical glutathione, because those are different routes.</span></p>
-
-<h3><span data-copy="10">The supplied study compared with what it leaves open</span></h3><table class="steps"><thead><tr><th><span data-copy="11">Aspect</span></th><th><span data-copy="12">What the study covered</span></th><th><span data-copy="13">What it leaves open</span></th></tr></thead><tbody><tr><td><span data-copy="14">Design</span></td><td><span data-copy="15">Randomized, double-blind, placebo-controlled, oral</span></td><td><span data-copy="16">No trial of topical or intravenous glutathione</span></td></tr><tr><td><span data-copy="17">Population</span></td><td><span data-copy="18">54 healthy nonsmoking adults, six months</span></td><td><span data-copy="19">Smokers, older adults and people with illness</span></td></tr><tr><td><span data-copy="20">Finding</span></td><td><span data-copy="21">Glutathione stores rose in blood and cells</span></td><td><span data-copy="22">Skin lightening, energy, muscle and disease treatment</span></td></tr></tbody></table>
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-</div>
-<h2 class="accent">2. <span data-copy="23">Forms and handling</span></h2>
-<p><span data-copy="24">Glutathione reaches people by three distinct routes, by mouth, on the skin and into a vein. The oral study does not establish benefits for the other two, and it does not supply device instructions or a way to convert between routes.</span></p><p><span data-copy="25">For any supplement, the label of the actual product is its product-specific reference. For a prescribed infusion, route-specific questions belong with the clinician overseeing it. This guide deliberately stays away from amounts, preparation, mixing and injection steps.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2 class="accent">3. <span data-copy="26">Side effects</span></h2>
-<p><span data-copy="27">The supplied evidence does not give a side-effect rate from the oral trial, and it does not let us infer an infusion reaction rate from an oral study. So the honest position is that the common-effect picture for each route is not covered here.</span></p><p><span data-copy="28">What the evidence does support is a general safety net. A severe allergic reaction is a medical emergency, and its warning signs are listed in the urgent-care box below.</span></p>
-
-<div class="warn">
-<h4><span data-copy="29">Urgent care</span></h4>
-<ul class="dots"><li><span data-copy="30">Severe allergic reaction is a medical emergency.</span></li><li><span data-copy="31">Watch for signs of a severe allergic reaction and seek urgent help.</span></li></ul>
-</div>
-<p class="guide-ref"><a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>4. <span data-copy="32">How it has been studied</span></h2>
-<p><span data-copy="33">The one supplied study is a randomized, double-blind, placebo-controlled oral trial. Randomization and blinding are strengths, because they reduce the chance that expectation explains the result. The population was narrow, 54 healthy nonsmoking adults, so people who are older, unwell or who smoke were not directly represented.</span></p><p><span data-copy="34">The six-month duration is long enough to see whether blood and cell stores move, which they did. The limitation is what was measured. A laboratory increase is not the same as a clinical benefit, and the trial was not designed to show one.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2>5. <span data-copy="35">What the evidence actually shows</span></h2>
-<p><span data-copy="36">Taken at face value, the trial shows that oral glutathione raised measured glutathione stores in blood and cells in healthy nonsmoking adults over six months. That is a real, repeatable-sounding laboratory finding and it is worth stating plainly.</span></p><p><span data-copy="37">It does not show skin lightening, more energy, better muscle performance or treatment of any disease. Nor does it show that intravenous or topical glutathione does the same thing. Anyone expecting those outcomes is relying on something the supplied study did not test.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2>6. <span data-copy="38">Who should be cautious</span></h2>
-<p><span data-copy="39">The trial population was healthy nonsmoking adults, so caution is mostly about fit. People outside that group, including smokers, older adults and people with a health condition, are extrapolating from a group that does not match them.</span></p><p><span data-copy="40">The other caution is route. Someone using a topical product or receiving an infusion is outside the oral evidence entirely, and should treat route-specific questions as open until answered by the right source.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2>7. <span data-copy="41">Monitoring</span></h2>
-<p><span data-copy="42">In the study, monitoring meant measuring glutathione stores in blood and cells at intervals across six months. That is a research measurement, not a personal schedule, so it should not be read as a timetable for anyone at home.</span></p><p><span data-copy="43">For a prescribed infusion, what gets checked and when is a matter for the overseeing clinician. For an oral supplement, the product label is the reference point for the exact product being used.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2>8. <span data-copy="44">Food and muscle</span></h2>
-<p><span data-copy="45">The supplied evidence is thin here. The trial did not test food intake or muscle outcomes, so there is no finding to report on either. The narrow gap is simply that neither was measured.</span></p><p><span data-copy="46">What can be said is that the study&#x27;s laboratory result says nothing about appetite, diet quality, strength or recovery. Those remain open questions rather than settled ones.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2>9. <span data-copy="47">Timing and interruptions</span></h2>
-<p><span data-copy="48">The trial ran for six months, which tells us the research window, not a personal schedule. The supplied evidence gives no missed-use guidance, so the practical answer for an oral product is to follow the label of the exact product.</span></p><p><span data-copy="49">For an infusion, timing and what to do about an interruption are questions for the clinician who oversees it. The oral study cannot be used to fill that gap.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2>10. <span data-copy="50">Common mistakes</span></h2>
-<p><span data-copy="51">The most common mistake is carrying an oral result over to a different route. A finding from swallowed glutathione is not evidence for a cream or an infusion, and the routes are genuinely distinct.</span></p><p><span data-copy="52">The second is treating a laboratory increase as a felt benefit. Stores rising in blood and cells is not the same as lighter skin, more energy or stronger muscle. The third is forgetting the population, since healthy nonsmoking adults are not everyone.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2>11. <span data-copy="53">FAQ</span></h2><dl><dt><span data-copy="54">Does the oral study prove glutathione works?</span></dt><dd><span data-copy="55">It proves that measured stores rose in blood and cells in the study group. It does not prove a benefit people would notice, because that was not the outcome measured.</span></dd><dt><span data-copy="56">Can I apply the oral findings to a cream or an infusion?</span></dt><dd><span data-copy="57">Only loosely. Oral, topical and intravenous are distinct routes, and the oral study does not establish the other two.</span></dd><dt><span data-copy="58">Who was actually studied?</span></dt><dd><span data-copy="59">54 healthy nonsmoking adults, followed for six months. Smokers, older adults and people with a health condition were not directly represented.</span></dd><dt><span data-copy="60">Where do I look for product-specific detail?</span></dt><dd><span data-copy="61">For a supplement, the label of the exact product. For a prescribed infusion, the clinician overseeing it.</span></dd></dl>
-<h2>12. <span data-copy="62">Plain-English glossary</span></h2><dl class="gloss"><dt><span data-copy="63">Tripeptide</span></dt><dd><span data-copy="64">A short chain of three amino acids, the building blocks of proteins.</span></dd><dt><span data-copy="65">Redox chemistry</span></dt><dd><span data-copy="66">The give-and-take of electrons inside cells that helps keep them working.</span></dd><dt><span data-copy="67">Placebo-controlled</span></dt><dd><span data-copy="68">A trial in which one group gets an inactive comparison so the real effect can be judged.</span></dd><dt><span data-copy="69">Route</span></dt><dd><span data-copy="70">The way a substance enters the body, such as by mouth, on the skin or into a vein.</span></dd></dl>
-<div class="refs">
-<h2><span data-copy="71">Sources</span></h2>
-<ol>
-<li id="source-1"><a href="https://pubmed.ncbi.nlm.nih.gov/24791752/"><span data-copy="72">Randomized double-blind placebo-controlled oral glutathione study in healthy nonsmoking adults</span></a></li>
-<li id="source-2"><a href="https://medlineplus.gov/ency/article/000844.htm"><span data-copy="73">MedlinePlus, severe allergic reaction overview</span></a></li>
-</ol></div>
-<footer>
-<p><span data-copy="74">Educational guide only. For a supplement, follow the instructions for the exact product and ask a pharmacist or prescriber. For a prescribed infusion, ask the overseeing clinician.</span></p>
-</footer>
-</main></body></html>
+</body>
+</html>

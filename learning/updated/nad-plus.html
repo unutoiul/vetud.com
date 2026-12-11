@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NAD+ guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research compound guide &middot; plain language</div>
+    <h1>NAD+</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; legal supplement, not an approved drug &middot; dinucleotide, not a peptide, CAS 53-84-9</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>NAD+ is nicotinamide adenine dinucleotide, a molecule in every cell of your body. It is not a peptide and not a drug. It carries electrons in energy metabolism and it is the fuel for a family of enzymes &mdash; sirtuins, PARPs, CD38 &mdash; that handle repair, DNA maintenance and inflammation.</p>
+  <p>Molecular weight 663.4. NAD+ falls with age and with metabolic stress, and the fall is measurable. The whole commercial premise is that topping it back up restores something.</p>
+  <p>That premise is <em>mostly untested with NAD+ itself</em>. The human trials behind the longevity claim are almost all with precursors &mdash; NR and NMN &mdash; which the body converts. Injectable NAD+ is a clinic product with a thin evidence base and a very enthusiastic clientele.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Two things to sort out first. <strong>NAD+ is not the same as NR or NMN</strong>, and the trials belong to them, not to this. Second, <strong>the infusion is unpleasant</strong> &mdash; a chest tightness and flush that people describe as a rush, and which comes from pushing too fast. What follows covers injection, because that is what a vial is for.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What clinics use</h3>
+    <table class="steps">
+      <thead><tr><th>Route</th><th>Typical range</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Intravenous</td><td>250&ndash;1,000 mg over 1&ndash;4 hours</td><td>Clinic setting; slow is the whole technique</td></tr>
+        <tr><td>Subcutaneous</td><td>100&ndash;200 mg, 2&ndash;3 times weekly</td><td>At-home route</td></tr>
+        <tr><td>Intramuscular</td><td>100&ndash;200 mg</td><td>Used by some; stings</td></tr>
+        <tr><td>Oral (NAD+ itself)</td><td>250&ndash;500 mg</td><td>Poor absorption; precursors are better oral bets</td></tr>
+        <tr><td>Sublingual</td><td>25&ndash;100 mg</td><td>Better than swallowed, still modest</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What people actually do with a vial</h3>
+    <p>100&ndash;200 mg subcutaneously, two or three times weekly, for four to eight weeks. Higher than that and the volume becomes awkward.</p>
+    <p><strong>Subcutaneous NAD+ stings noticeably</strong> &mdash; it is acidic in solution. It works, but the injection is not the pleasant part.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>Barely, and nobody doses per kilogram in practice. The table is orientation only.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>100 mg</td><td>1.7</td><td>1.4</td><td>1.3</td><td>1.1</td><td>1.0</td><td>0.9</td><td>0.8</td></tr>
+        <tr><td>200 mg</td><td>3.3</td><td>2.9</td><td>2.5</td><td>2.2</td><td>2.0</td><td>1.8</td><td>1.7</td></tr>
+        <tr><td>500 mg</td><td>8.3</td><td>7.1</td><td>6.3</td><td>5.6</td><td>5.0</td><td>4.5</td><td>4.2</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Milligrams per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Week 1:</strong> 100 mg subcutaneously, twice weekly.</li>
+      <li><strong>Weeks 2&ndash;6:</strong> 100&ndash;200 mg twice weekly if tolerated.</li>
+      <li><strong>Ceiling:</strong> 200 mg per subcutaneous dose. Above that, use IV.</li>
+      <li><strong>Cycle:</strong> six weeks, then assess.</li>
+      <li><strong>Stop rule:</strong> no energy or sleep change by week four, or stinging you will not put up with.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Ken, 84 kg. Mix a 500 mg vial with 5 mL for 100 mg/mL. He takes 100 mg = 100 units subcutaneously, Monday and Thursday, injected slowly over about thirty seconds because rushing stings. Six weeks. He logs energy and sleep nightly and stops at week four when neither has moved.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>100 mg/mL &mdash; a 500 mg vial with 5 mL.</strong> At that strength 100 mg is exactly one syringe.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>500 mg vial + 5 mL<br>(100 mg/mL)</th><th>500 mg vial + 2.5 mL<br>(200 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>50 mg</td><td>50</td><td>25</td></tr>
+        <tr><td>100 mg</td><td>100</td><td>50</td></tr>
+        <tr><td>200 mg</td><td>200</td><td>100</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>The 100 mg/mL mix is the right default</strong> &mdash; 1 mL per dose is a comfortable volume for subcutaneous tissue. The stronger mix halves the volume but concentrates the sting.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Intravenous</strong> &mdash; highest exposure, clinic only, must go slowly.</li>
+      <li><strong>Subcutaneous</strong> &mdash; home route. Stings.</li>
+      <li><strong>Sublingual</strong> &mdash; no needles, better than swallowing.</li>
+      <li><strong>Oral</strong> &mdash; mostly wasted; NR or NMN are the sensible oral options.</li>
+      <li><strong>Nebulised</strong> &mdash; occasional, unstudied.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">NAD+ powder dissolves readily but degrades in solution, so mix smaller amounts and keep it cold and dark.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 5 mL, 23&ndash;25G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen and foil</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 500 mg vial takes 5 mL for 100 mg/mL, where 100 mg is 100 units. Write the mix and the units on the vial and wrap it in foil.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle.</strong></li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> NAD+ dissolves easily; do not over-agitate.</li>
+    <li><strong>Stand</strong> five minutes.</li>
+    <li><strong>Check it.</strong> Clear, faint yellow at most.</li>
+    <li><strong>Label and wrap in foil.</strong></li>
+    <li><strong>Refrigerate.</strong></li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Solution yellowing quickly</td><td>Degradation. Slight yellow is fine; strong yellow means discard.</td></tr>
+      <tr><td>Cloudy</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Heavy sting on injection</td><td>Normal. Inject more slowly, and dilute further next time.</td></tr>
+      <tr><td>Left out of the fridge</td><td>Usable within hours; beyond that, discard.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder cool, dry and dark. Mixed, refrigerate wrapped in foil and use within two to three weeks &mdash; shorter than most peptides, because NAD+ degrades in solution.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Route-dependent and mostly benign, except for IV push rate, which is where the dramatic reactions happen.</p>
+
+  <h3>Reported</h3>
+  <ul class="dots">
+    <li><strong>Chest tightness and flushing</strong> during IV infusion &mdash; the classic "NAD rush", from pushing too fast</li>
+    <li>Injection-site stinging and burning, subcutaneous</li>
+    <li>Nausea</li>
+    <li>Headache</li>
+    <li>Dizziness or light-headedness</li>
+    <li>Fatigue in the hours afterwards</li>
+    <li>Gut upset with oral use</li>
+    <li>A paradoxical flat or wired feeling in a minority</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Blood pressure drop with rapid infusion</li>
+    <li>Whether long-term NAD+ elevation has any downside &mdash; it feeds some pathways and can fuel others</li>
+    <li>Cancer question: NAD+ supports repair but also tumour metabolism</li>
+    <li>Interaction with metformin or other NAD-affecting drugs</li>
+    <li>Purity and whether the powder is NAD+ or a cheaper salt</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Chest tightness that does not ease when the rate is slowed</li>
+      <li>Fainting or a heavy blood pressure drop</li>
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Fever or spreading redness at a site</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the sting:</strong> inject very slowly, use a fresh site each time, dilute to 100 mg/mL or weaker, and warm the syringe first.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject very slowly &mdash; this is the sting-reduction step that matters</li>
+    <li>Rotate sites; do not rub</li>
+    <li>Morning, so any fatigue lands in daylight</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Split the question. For NAD+ <em>precursors</em> there is real human work: NR and NMN raise blood NAD+ reliably, and there are trials in Parkinson's, heart failure, prediabetes and muscle function. Results are mixed and mostly modest.</p>
+  <p>For NAD+ <em>itself</em>, especially injected, the human evidence is thin &mdash; clinic series and small studies, not trials. Intravenous NAD+ has been used in addiction and withdrawal protocols for decades with almost no controlled backing.</p>
+  <p>The honest position: raising NAD+ is achievable and measurable; what that does for a healthy person over months is not established.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Legal as a supplement in most countries. Injectable vials are sold as supplements, so sterility and identity are not guaranteed by a pharmacopoeia. IV use is widespread in clinics.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Low blood pressure or on antihypertensives</li>
+    <li>Active cancer or recent history</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>On metformin or other NAD-linked medication</li>
+    <li>Asthma, for nebulised use</li>
+    <li>Under 18</li>
+    <li>Anyone self-administering IV without training</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Energy, scored daily at a fixed time</li>
+    <li>Sleep onset and quality</li>
+    <li>Blood pressure, twice weekly</li>
+    <li>Injection sites, for lumps or redness</li>
+    <li>Mood, since reports go both ways</li>
+    <li>Any chest tightness and how fast it settled</li>
+  </ul>
+
+  <h2>9. Food and context</h2>
+  <p>NAD+ is made from niacin and tryptophan via a salvage pathway, and it is consumed heavily by alcohol, overeating and inflammation.</p>
+  <ul class="dots">
+    <li>Adequate protein and niacin-rich food &mdash; poultry, fish, nuts, whole grains</li>
+    <li>Exercise, which raises NAD+ and builds mitochondria</li>
+    <li>Less alcohol, a direct NAD+ sink</li>
+    <li>Calorie control, since excess energy drives NAD+ consumption</li>
+    <li>Sleep, which is when the repair enzymes actually work</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Take it the same day if you remember, otherwise skip. Never double up. No withdrawal.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Pushing an IV fast and getting the chest tightness</li>
+    <li>Buying oral NAD+ and expecting injection results</li>
+    <li>Confusing NAD+ with NR or NMN when reading trials</li>
+    <li>Mixing at 200 mg/mL and burning on injection</li>
+    <li>Leaving the mixed vial in daylight</li>
+    <li>Using a 500 mg vial for months &mdash; it degrades in solution</li>
+    <li>Running it with no baseline energy score</li>
+    <li>Self-infusing IV at home with no training</li>
+    <li>Assuming a legal supplement is a pure one</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Does it work?</dt><dd>It raises NAD+. Whether that changes anything for a healthy person is unproven.</dd>
+    <dt>Is NAD+ the same as NMN?</dt><dd>No. NMN and NR are precursors with their own trials; NAD+ is the finished molecule.</dd>
+    <dt>Why does IV feel like that?</dt><dd>Chest tightness and flushing from the infusion rate. Slow down.</dd>
+    <dt>Oral or injectable?</dt><dd>Oral for convenience, injection for exposure. Oral NAD+ absorbs poorly; NR or NMN are better oral choices.</dd>
+    <dt>How much?</dt><dd>100&ndash;200 mg subcutaneously, two to three times weekly. Clinics use 250&ndash;1,000 mg IV.</dd>
+    <dt>How long before it works?</dt><dd>Some report energy within a week; many report nothing.</dd>
+    <dt>Is it safe?</dt><dd>Generally, apart from infusion reactions and site pain.</dd>
+    <dt>Does it reverse ageing?</dt><dd>No. It nudges one measured marker that declines with age.</dd>
+    <dt>Can I use it with other peptides?</dt><dd>Yes; commonly stacked with MOTS-c or SS-31.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>NAD+</dt><dd>a coenzyme central to energy metabolism and repair signalling</dd>
+    <dt>NR / NMN</dt><dd>precursors the body converts into NAD+</dd>
+    <dt>Sirtuins</dt><dd>repair enzymes that consume NAD+</dd>
+    <dt>PARP</dt><dd>DNA-repair enzymes that also consume NAD+</dd>
+    <dt>Salvage pathway</dt><dd>the recycling route that rebuilds NAD+</dd>
+    <dt>NAD+ rush</dt><dd>the flush and chest tightness of a fast infusion</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Sublingual</dt><dd>under the tongue</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Trials of nicotinamide riboside and NMN on blood NAD+ and metabolic measures</li>
+      <li>NR trials in Parkinson's disease and systolic heart failure</li>
+      <li>Reviews of NAD+ decline with age and of the salvage pathway</li>
+      <li>Clinic protocols for intravenous NAD+</li>
+      <li>Work on CD38 and NAD+ consumption in inflammation</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Human trials belong mostly to NAD+ precursors, not to NAD+ itself. Injectable vials are supplements and are not guaranteed sterile or pure. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DSIP guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>DSIP</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; 9 amino acids, CAS 62568-57-4</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>DSIP stands for delta sleep-inducing peptide &mdash; a nine-amino-acid peptide first isolated in 1977 from the blood of sleeping rabbits. It crosses the blood&ndash;brain barrier and, in the original work, promoted the deep slow-wave stage of sleep.</p>
+  <p>Molecular weight 849.0. Half-life is very short, around fifteen minutes, so it acts as a trigger rather than a circulating drug. It also shifts cortisol and some pituitary hormones, which is where the odd bits of its reputation come from.</p>
+  <p>The literature is genuinely strange: a burst of interest in the late 1970s and 1980s, small studies in insomnia, withdrawal and pain, then near-total abandonment. There is no modern trial and no product.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Two warnings that matter more than the dose. <strong>The effect fades within days</strong> &mdash; tolerance is the defining feature of DSIP and the reason for the 5-days-on pattern. And it is <strong>inconsistent</strong>: a minority of people get wired instead of sleepy. If you are in that minority, a night dose costs you a night.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the old studies used</h3>
+    <p>The 1970s and 80s work used <strong>intravenous doses in the microgram range</strong> &mdash; often 25&ndash;50 mcg, sometimes more &mdash; given shortly before sleep, in small groups of volunteers or insomniacs. The results were inconsistent then and have never been replicated properly.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Dose</td><td>100&ndash;300 mcg</td><td>Well above the old IV work</td></tr>
+        <tr><td>Timing</td><td>20&ndash;30 min before bed</td><td>Matches the intent</td></tr>
+        <tr><td>Pattern</td><td>5 days on, 2 off</td><td>Because tolerance is rapid</td></tr>
+        <tr><td>Route</td><td>Subcutaneous</td><td>Community convention</td></tr>
+        <tr><td>Cycle</td><td>2&ndash;4 weeks</td><td>Community convention</td></tr>
+      </tbody>
+    </table>
+    <p><strong>The 5-on-2-off pattern is not fussiness.</strong> People report the sleep effect vanishing after four or five consecutive nights. Taking weekends off preserves it for longer.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>Not in practice. The old studies flat-dosed and so does everyone now.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>100 mcg</td><td>1.7</td><td>1.4</td><td>1.3</td><td>1.1</td><td>1.0</td><td>0.9</td><td>0.8</td></tr>
+        <tr><td>200 mcg</td><td>3.3</td><td>2.9</td><td>2.5</td><td>2.2</td><td>2.0</td><td>1.8</td><td>1.7</td></tr>
+        <tr><td>300 mcg</td><td>5.0</td><td>4.3</td><td>3.8</td><td>3.3</td><td>3.0</td><td>2.7</td><td>2.5</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Night 1:</strong> 100 mcg, thirty minutes before bed. Nothing important the next morning.</li>
+      <li><strong>Nights 2&ndash;5:</strong> 100&ndash;200 mcg if the first night was restful.</li>
+      <li><strong>Nights 6&ndash;7:</strong> off.</li>
+      <li><strong>Ceiling:</strong> 300 mcg. Above that nothing is documented.</li>
+      <li><strong>Stop rule:</strong> three nights of grogginess, or the effect gone by night four despite the breaks.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Elena, 68 kg, wakes at 3 am most nights. Mix a 5 mg vial with 5 mL for 1 mg/mL. She takes 100 mcg = 10 units Sunday to Thursday, thirty minutes before bed, and skips Friday and Saturday. Sleep diary nightly. By night four the 3 am waking is back, so she holds at 100 mcg rather than climbing, and stops after three weeks.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>1 mg/mL &mdash; a 5 mg vial with 5 mL.</strong> At that strength 100 mcg is 10 units.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>5 mg vial + 5 mL<br>(1 mg/mL)</th><th>5 mg vial + 2 mL<br>(2.5 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>100 mcg</td><td>10</td><td>4</td></tr>
+        <tr><td>200 mcg</td><td>20</td><td>8</td></tr>
+        <tr><td>300 mcg</td><td>30</td><td>12</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>At 2.5 mg/mL a 100 mcg dose is 4 units</strong>, which is guesswork. The 1 mg/mL mix is the right default and gives fifty doses per vial.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the practical route, belly or thigh.</li>
+      <li><strong>Intravenous</strong> &mdash; what the old studies used; impractical nightly.</li>
+      <li><strong>Intranasal</strong> &mdash; tried historically, inconsistent.</li>
+      <li><strong>Oral</strong> &mdash; useless.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 5 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 5 mg vial takes 5 mL for 1 mg/mL, where 100 mcg is 10 units. Write the mix and the unit figure on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration and units.</li>
+    <li><strong>Refrigerate</strong>, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Mixed too strong</td><td>Recalculate; 4-unit doses are where errors happen.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Mostly mild, and mostly about the next morning rather than the night.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li><strong>Morning grogginess</strong> and difficulty waking &mdash; the most common complaint</li>
+    <li>Vivid or unusual dreams</li>
+    <li>Headache</li>
+    <li>Nausea</li>
+    <li>Injection-site stinging</li>
+    <li>Paradoxical wakefulness in a minority</li>
+    <li>Low mood or flatness the following day in a few</li>
+    <li>Dizziness on standing</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Effect on cortisol and the pituitary axis with repeated use</li>
+    <li>Whether it worsens existing sleep apnoea or simply masks it</li>
+    <li>Tolerance and whether it persists after a break</li>
+    <li>Interaction with sedatives, alcohol or melatonin</li>
+    <li>Purity &mdash; a nine-amino-acid peptide is cheap and easy to under-fill</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Severe site pain or swelling</li>
+      <li>Fever or spreading redness</li>
+      <li>Persistent morning confusion or a sleep pattern that stays broken for days</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing grogginess:</strong> lower the dose, take it earlier (forty-five minutes before bed rather than twenty), and keep the 5-on-2-off pattern.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front thigh</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Rotate sites; do not rub</li>
+    <li>Thirty minutes before bed, in dim light</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Old, small and contradictory. The original 1977 work and the studies that followed used tiny intravenous doses in handfuls of subjects, with mixed results &mdash; some showed more slow-wave sleep, some showed nothing.</p>
+  <p>There were also small studies in opioid and alcohol withdrawal, chronic pain, and even one in cluster headache. All of it predates modern trial standards.</p>
+  <p>The honest position: DSIP probably does something to sleep architecture in some people, and nobody has proved it in a way that would survive a modern review.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved anywhere. It has sat on the FDA's difficult-to-compound list and was swept into the 2026 peptide review without resolution. Grey-market only.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Obstructive sleep apnoea &mdash; it may not fix the underlying problem</li>
+    <li>On sedatives, hypnotics or alcohol</li>
+    <li>Shift workers, where the schedule fights the drug</li>
+    <li>Pituitary or adrenal disease</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Low blood pressure</li>
+    <li>Under 18</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>A sleep diary: time to sleep, wakings, wake time, how rested on waking</li>
+    <li>Morning grogginess, scored 0&ndash;10</li>
+    <li>Dream recall and whether dreams are disruptive</li>
+    <li>Daytime sleepiness</li>
+    <li>Injection sites</li>
+    <li>Nights of the week, so the tolerance pattern is visible</li>
+  </ul>
+
+  <h2>9. Sleep hygiene, because the peptide is secondary</h2>
+  <ul class="dots">
+    <li>Fixed wake time, seven days a week</li>
+    <li>No caffeine after midday</li>
+    <li>Dim light for the last hour; screens down</li>
+    <li>Cool, dark, quiet room</li>
+    <li>No alcohol within three hours of bed &mdash; it fragments the second half of the night</li>
+    <li>Get daylight in the first hour after waking</li>
+  </ul>
+  <p>DSIP on top of bad sleep hygiene is a waste of a vial.</p>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Nothing established. Skip the night and resume. The 5-on-2-off pattern means gaps are built in anyway.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Running it nightly and losing the effect to tolerance in four days</li>
+    <li>Dosing at 300 mcg on night one</li>
+    <li>Mixing at 2.5 mg/mL and eyeballing 4-unit doses</li>
+    <li>Taking it with alcohol and blaming DSIP for the grogginess</li>
+    <li>Using it for apnoea and never getting assessed</li>
+    <li>Judging it on one night</li>
+    <li>Ignoring a paradoxically wired response and pushing on</li>
+    <li>No sleep diary</li>
+    <li>Expecting a lasting fix rather than a short-term nudge</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Does it work?</dt><dd>Sometimes, briefly. The literature is old and contradictory.</dd>
+    <dt>What dose do people use?</dt><dd>100&ndash;300 mcg before bed. The old studies used much less, intravenously.</dd>
+    <dt>Why only five nights a week?</dt><dd>Tolerance builds in four or five nights. The breaks preserve the effect.</dd>
+    <dt>How fast is tolerance?</dt><dd>Often within a week of nightly use.</dd>
+    <dt>Why did it keep me awake?</dt><dd>A minority respond paradoxically. Lower the dose or try earlier in the evening.</dd>
+    <dt>Can I take it with melatonin?</dt><dd>People do. Unstudied; start both low.</dd>
+    <dt>Will it fix my insomnia?</dt><dd>It may improve sleep depth. It will not fix a bad schedule or apnoea.</dd>
+    <dt>How long can I use it?</dt><dd>Two to four weeks is the convention.</dd>
+    <dt>Is it safe?</dt><dd>Reported effects are mild. Long-term data does not exist.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Delta sleep</dt><dd>deep slow-wave sleep, the restorative stage</dd>
+    <dt>Slow-wave sleep</dt><dd>the same thing, measured by EEG</dd>
+    <dt>Half-life</dt><dd>time for blood levels to halve &mdash; about fifteen minutes here</dd>
+    <dt>Tolerance</dt><dd>reduced response with repeated use</dd>
+    <dt>Paradoxical response</dt><dd>the opposite of the intended effect</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Sleep architecture</dt><dd>the pattern of sleep stages across a night</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Schoenenberger and Monnier, delta sleep-inducing peptide isolation, 1977</li>
+      <li>Early human studies of DSIP and slow-wave sleep, late 1970s and 1980s</li>
+      <li>DSIP studies in opioid and alcohol withdrawal</li>
+      <li>DSIP in chronic pain and cluster headache, small series</li>
+      <li>Reviews of the peptide's pharmacology and short half-life</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>All dosing is community convention; the human literature is small and forty years old. Purity of grey-market product is unverified. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

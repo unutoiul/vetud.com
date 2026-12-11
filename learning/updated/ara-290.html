@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ARA-290 guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>ARA-290</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; 11 amino acids, CAS 1208243-50-8</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>ARA-290 &mdash; also called cibinetide &mdash; is an eleven-amino-acid peptide taken from the helix B surface of erythropoietin. It is a tissue-protective EPO receptor agonist: it acts on the receptor complex that repairs tissue, and not on the one that makes red blood cells.</p>
+  <p>Molecular weight 1257.4. That selectivity is the entire point. Erythropoietin given for repair would thicken the blood; cibinetide repairs without touching haematocrit, which makes it usable in people who cannot tolerate a rising red cell count.</p>
+  <p>It is the most clinically developed peptide in this library after the GLP-1s &mdash; human trials in sarcoidosis-related nerve pain, diabetic neuropathy and diabetic retinopathy &mdash; and it still went nowhere commercially. That history is both reassuring and cautionary.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Human trials exist and used <strong>2&ndash;8 mg daily by injection for 28 days</strong>. That is far more than the 2&ndash;4 mg every few days that community practice has settled on, and the trials were in specific diagnoses rather than general use. What follows separates <em>what the trial did</em> from <em>what people do now</em>.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the trials used</h3>
+    <p>The sarcoidosis neuropathy trial gave <strong>4 mg subcutaneously once daily for 28 days</strong>. Other studies ranged from 2 mg to 8 mg daily over similar periods, and the retinopathy work used eye drops rather than injection.</p>
+    <p>Twenty-eight days is the tested duration. Nothing longer has been run in humans.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Dose</td><td>2&ndash;4 mg daily</td><td>Bottom of the trial range</td></tr>
+        <tr><td>Duration</td><td>4 weeks, then 2&ndash;3 times weekly</td><td>First half matches trials</td></tr>
+        <tr><td>Route</td><td>Subcutaneous, belly or thigh</td><td>Matches the trial</td></tr>
+        <tr><td>Ceiling</td><td>4 mg</td><td>Trial dose</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Twenty-eight days of daily injections is a lot of pinning.</strong> Many people drop to alternate days, which is a reasonable compromise but not what was tested.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>The trials flat-dosed. The per-kg spread is small enough that flat dosing is defensible.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>2 mg</td><td>33.3</td><td>28.6</td><td>25.0</td><td>22.2</td><td>20.0</td><td>18.2</td><td>16.7</td></tr>
+        <tr><td>4 mg</td><td>66.7</td><td>57.1</td><td>50.0</td><td>44.4</td><td>40.0</td><td>36.4</td><td>33.3</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Days 1&ndash;28:</strong> 2 mg daily. Below the trial dose, but a sane start given the injection-site burden.</li>
+      <li><strong>If tolerated and useful:</strong> 4 mg daily for the remaining days of the four weeks.</li>
+      <li><strong>After day 28:</strong> 2 mg two or three times weekly, or stop.</li>
+      <li><strong>Ceiling:</strong> 4 mg daily. Above that nothing has been tested.</li>
+      <li><strong>Stop rule:</strong> no change in the target symptom by day 21.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Marion, 68 kg, burning feet from long-standing neuropathy. Mix a 10 mg vial with 2 mL for 5 mg/mL. She injects 2 mg = 40 units daily into the thigh for 28 days, rotating sites and logging a 0&ndash;10 burning score nightly. At day 21 the score has dropped from 7 to 5, so she completes the month and then drops to 2 mg twice weekly.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>5 mg/mL &mdash; a 10 mg vial with 2 mL.</strong> At that strength a 2 mg dose is 40 units.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>10 mg vial + 2 mL<br>(5 mg/mL)</th><th>10 mg vial + 5 mL<br>(2 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>2 mg</td><td>40</td><td>100</td></tr>
+        <tr><td>3 mg</td><td>60</td><td>150</td></tr>
+        <tr><td>4 mg</td><td>80</td><td>200</td></tr>
+        <tr><td>8 mg</td><td>160</td><td>400</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>At 5 mg/mL a 10 mg vial covers five 2 mg doses</strong> &mdash; five days at the start dose. A four-week run at 2 mg needs six vials.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the trial route.</li>
+      <li><strong>Eye drops</strong> &mdash; used in the retinopathy work, made up by a compounding pharmacy. Not interchangeable with injection.</li>
+      <li><strong>Oral</strong> &mdash; not practical.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 10 mg vial takes 2 mL for 5 mg/mL, where 2 mg is 40 units. Write the mix and the unit figure on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration and units.</li>
+    <li><strong>Refrigerate</strong>, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Plunger sucked in</td><td>Normal vacuum. Re-pull and hold.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">The dominant one is the injection itself. In the trials, site reactions were frequent enough to be the defining complaint &mdash; this peptide stings.</p>
+
+  <h3>From the trials and in use</h3>
+  <ul class="dots">
+    <li><strong>Injection-site pain and redness</strong> &mdash; very common, sometimes lasting a day</li>
+    <li>Injection-site swelling or a hard lump</li>
+    <li>Headache</li>
+    <li>Transient nausea</li>
+    <li>Flu-like achiness</li>
+    <li>Mild fatigue</li>
+    <li>Dizziness</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Blood pressure change &mdash; EPO receptors sit on vessel walls</li>
+    <li>Whether it can stimulate any tumour growth, given the EPO family</li>
+    <li>Long-term use past 28 days is entirely uncharted</li>
+    <li>Interaction with other peptides &mdash; unstudied</li>
+    <li>Purity of grey-market product</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Severe site pain or swelling that keeps growing</li>
+      <li>Fever or spreading redness, suggesting infection</li>
+      <li>A new, persistent headache with visual change</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the sting:</strong> let the syringe reach room temperature, inject very slowly, use a fresh site each time, and rotate across the belly and both thighs. A cold pack for five minutes afterwards helps some people.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject slowly &mdash; this one rewards patience</li>
+    <li>Do not rub; rotate sites</li>
+    <li>Same time each day during the four-week block</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>More human data than almost anything else here, and still small. The sarcoidosis trial &mdash; small fibre neuropathy in sarcoidosis &mdash; was a randomised, placebo-controlled study that showed improved nerve fibre density and reduced pain scores, and earned cibinetide orphan drug status in both the US and EU.</p>
+  <p>There was also work in type 2 diabetic neuropathy and, as eye drops, in diabetic macular oedema and retinopathy. Results were positive enough to justify further study and not strong enough to get a product approved.</p>
+  <p>The company behind it ran out of money, which is the real reason it is not on the market. Where the evidence thins: sample sizes were small, durations short, and no trial has been run in healthy people for general use.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved. It held orphan designation for sarcoidosis-associated small fibre neuropathy, which is a regulatory status for development, not a licence. Development stalled and it circulates as a research peptide.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Active cancer or recent history &mdash; the EPO family question</li>
+    <li>Hypertension</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Autoimmune conditions &mdash; unstudied</li>
+    <li>Kidney disease</li>
+    <li>On blood thinners, given site bleeding</li>
+    <li>Under 18</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>The target symptom, scored nightly from a baseline</li>
+    <li>Injection sites, checking for lumps or spreading redness</li>
+    <li>Blood pressure, twice weekly</li>
+    <li>Any change in sensation &mdash; better or worse</li>
+    <li>Energy and sleep</li>
+    <li>Photographs if the target is a wound</li>
+  </ul>
+
+  <h2>9. Food and context</h2>
+  <p>ARA-290 is a nerve and tissue peptide, so context is everything. If the target is neuropathy, the biggest levers are blood sugar control, B12 and alcohol.</p>
+  <ul class="dots">
+    <li>Tight glucose control if diabetic</li>
+    <li>Adequate protein for tissue repair</li>
+    <li>Check B12 and vitamin D if the symptom is nerve-related</li>
+    <li>Reduce alcohol, which is directly neurotoxic in excess</li>
+    <li>Movement, especially for nerve and wound targets</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Take a missed dose the same day if possible, otherwise skip. Never double up. No withdrawal on stopping.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Buying two vials for a four-week run &mdash; at 2 mg daily you need six</li>
+    <li>Injecting cold, fast, into the same site</li>
+    <li>Running it beyond 28 days as though that were established</li>
+    <li>Expecting it to fix neuropathy without glucose control</li>
+    <li>Confusing it with erythropoietin and expecting a haematocrit rise</li>
+    <li>Using eye-drop product for injection</li>
+    <li>No baseline symptom score</li>
+    <li>Stacking from day one and learning nothing</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is it proven?</dt><dd>Partly. Small randomised trials in specific nerve and eye conditions, positive but not definitive.</dd>
+    <dt>What dose do people use?</dt><dd>2&ndash;4 mg daily for four weeks. Trials used 4&ndash;8 mg.</dd>
+    <dt>Is it the same as EPO?</dt><dd>No. It is a fragment that repairs tissue without raising red blood cells.</dd>
+    <dt>Will it raise my haematocrit?</dt><dd>No, that is the point of the design.</dd>
+    <dt>Why is it not approved?</dt><dd>The developer ran out of money after positive but small trials.</dd>
+    <dt>How long before it works?</dt><dd>Two to three weeks in the neuropathy work.</dd>
+    <dt>Can I use it for general recovery?</dt><dd>People do. It has never been trialled for that.</dd>
+    <dt>Can I use the eye drops instead?</dt><dd>Only for eyes. Different preparation, different dose.</dd>
+    <dt>Is it safe long term?</dt><dd>Unknown. Twenty-eight days is the tested window.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Erythropoietin</dt><dd>the hormone that drives red blood cell production</dd>
+    <dt>Helix B</dt><dd>the surface of EPO this peptide is taken from</dd>
+    <dt>Tissue-protective</dt><dd>repair signalling without the blood effect</dd>
+    <dt>Small fibre neuropathy</dt><dd>damage to the fine nerves carrying pain and temperature</dd>
+    <dt>Orphan designation</dt><dd>a status encouraging development for rare diseases</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Macular oedema</dt><dd>swelling at the centre of the retina</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Culver et al., ARA-290 in sarcoidosis-associated small fibre neuropathy, randomised controlled trial, 2017</li>
+      <li>Brines et al., cibinetide and tissue-protective EPO signalling</li>
+      <li>Trials of cibinetide eye drops in diabetic macular oedema</li>
+      <li>Work in type 2 diabetic neuropathy</li>
+      <li>Orphan designation records, FDA and EMA</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Trial doses are the only tested ones; four weeks is the only tested duration. Purity of grey-market product is unverified. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

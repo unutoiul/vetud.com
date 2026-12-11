@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MOTS-c guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>MOTS-c</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; 16 amino acids, CAS 1627580-64-6</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>MOTS-c is a sixteen-amino-acid peptide encoded in mitochondrial DNA &mdash; not the nuclear genome, which is unusual. It is a mitochondrial-derived peptide, one of a small family that act as retrograde signals from the mitochondria to the nucleus.</p>
+  <p>Molecular weight 2174.6. When cells are stressed, MOTS-c moves into the nucleus and switches on a stress-response programme, activating AMPK, the same energy sensor metformin and exercise turn on. In mice it prevents diet-induced obesity and restores insulin sensitivity.</p>
+  <p>The obvious appeal is the word <em>exercise mimetic</em>. The obvious problem is that mice are not people, and the human data is a handful of small studies.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Almost everything published on MOTS-c is rodent work at doses far above community practice. The one human trial was small, short, and used an infusion. <strong>Every subcutaneous dose below is extrapolation</strong>, and the compound is expensive per milligram &mdash; 5 to 10 mg per dose is not a typo.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the research used</h3>
+    <p>Rodent studies dosed at roughly <strong>0.5 mg per kg, daily or every other day</strong> &mdash; which for an 80 kg human is about 40 mg. Human work has been far lower, with one small infusion study using a fraction of that over a short period.</p>
+    <p>So the animal dose and the community dose are separated by an order of magnitude, and nobody has bridged them.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Dose</td><td>5&ndash;10 mg</td><td>Far below the animal per-kg dose</td></tr>
+        <tr><td>Frequency</td><td>3 times weekly, or every other day</td><td>Community convention</td></tr>
+        <tr><td>Timing</td><td>Morning, before exercise</td><td>Rides the AMPK signal</td></tr>
+        <tr><td>Route</td><td>Subcutaneous</td><td>Community convention</td></tr>
+        <tr><td>Cycle</td><td>4&ndash;8 weeks</td><td>Community convention</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Intermittent, not daily.</strong> The AMPK pathway desensitises with constant stimulation, and the community has settled on every-other-day for that reason.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>The animal dosing was per kilogram, so in principle a 120 kg person needs double a 60 kg person. In practice people flat-dose. The table shows how wide the spread really is.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>5 mg</td><td>83.3</td><td>71.4</td><td>62.5</td><td>55.6</td><td>50.0</td><td>45.5</td><td>41.7</td></tr>
+        <tr><td>10 mg</td><td>166.7</td><td>142.9</td><td>125.0</td><td>111.1</td><td>100.0</td><td>90.9</td><td>83.3</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only. Even 10 mg is a fifth of the rodent equivalent.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Weeks 1&ndash;2:</strong> 5 mg three times weekly, morning, before training.</li>
+      <li><strong>Weeks 3&ndash;6:</strong> 10 mg three times weekly if nothing unpleasant happened.</li>
+      <li><strong>Ceiling:</strong> 10 mg. Going to 40 mg to match the mice is possible and very expensive.</li>
+      <li><strong>Cycle:</strong> six weeks, then four off.</li>
+      <li><strong>Stop rule:</strong> no change in energy or training output by week four.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Ade, 88 kg, trains five mornings a week. Mix a 10 mg vial with 2 mL for 5 mg/mL. He takes 5 mg = 100 units Monday, Wednesday and Friday, thirty minutes before training. At week three he goes to 10 mg = 200 units, split across two draws or with a 2 mL syringe. Six weeks, then four off.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>5 mg/mL &mdash; a 10 mg vial with 2 mL.</strong> At that strength 5 mg is 100 units, exactly one syringe.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>10 mg vial + 2 mL<br>(5 mg/mL)</th><th>20 mg vial + 4 mL<br>(5 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>5 mg</td><td>100</td><td>100</td></tr>
+        <tr><td>7.5 mg</td><td>150</td><td>150</td></tr>
+        <tr><td>10 mg</td><td>200</td><td>200</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>Anything above 5 mg exceeds a 1 mL syringe.</strong> Draw twice or use a 2 mL syringe. A 10 mg vial is two 5 mg doses &mdash; about four days of a three-a-week schedule, so buy several.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the practical route.</li>
+      <li><strong>Intravenous</strong> &mdash; used in the human infusion study; needs a clinic.</li>
+      <li><strong>Oral</strong> &mdash; not practical.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A 2 mL syringe for doses above 5 mg</li>
+    <li>A sharps container and a marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 10 mg vial takes 2 mL for 5 mg/mL, where 5 mg is 100 units. Write the mix and the units on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration and units.</li>
+    <li><strong>Refrigerate</strong>, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Cannot fit the dose in one syringe</td><td>Draw twice, or use a 2 mL syringe.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Almost entirely report-based. The published human work was too small and short to establish a profile.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Injection-site stinging or a lump, often significant at these volumes</li>
+    <li>Nausea</li>
+    <li>Headache</li>
+    <li>Flushing or warmth</li>
+    <li>Fatigue in the hours after a dose, despite the exercise-mimetic framing</li>
+    <li>Dizziness</li>
+    <li>Increased or decreased appetite, reports conflict</li>
+    <li>Mild hypoglycaemia-type shakiness, since it improves insulin sensitivity</li>
+  </ul>
+
+  <h3>Theoretical</h3>
+  <ul class="dots">
+    <li>AMPK activation overlaps with metformin's pathway, so stacking the two may compound effects</li>
+    <li>Because it improves insulin sensitivity, hypoglycaemia risk if you also take glucose-lowering drugs</li>
+    <li>Mitochondrial peptides and cancer &mdash; metabolic remodelling is double-edged and unmeasured here</li>
+    <li>Long-term effects unknown</li>
+    <li>Purity: 16 amino acids is a real synthesis job and cheap suppliers cut corners</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Severe site pain or swelling that keeps growing</li>
+      <li>Fever or spreading redness</li>
+      <li>Symptoms of low blood sugar that do not resolve with food</li>
+    </ul>
+  </div>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees</li>
+    <li>Inject slowly &mdash; 1&ndash;2 mL is a lot of volume and stings if rushed</li>
+    <li>Rotate sites widely; split large doses across two sites</li>
+    <li>Morning, before training</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Strong in mice, thin in people. The foundational papers showed MOTS-c prevented diet-induced obesity, improved insulin sensitivity and mimicked some exercise adaptations in rodents, acting through AMPK and the folate cycle.</p>
+  <p>In humans: MOTS-c levels correlate inversely with insulin resistance, and a small infusion study suggested improved insulin sensitivity. That is the entire human base &mdash; small, short, and not a body-composition trial.</p>
+  <p>Where the evidence thins: everything about chronic dosing, everything about subcutaneous use, and everything about whether any of it shows up as visible change.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved. Sold as a research peptide, grey-market. It was among the peptides swept into the 2026 compounding review; no final rule has landed.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Diabetes, or on metformin &mdash; overlapping mechanism</li>
+    <li>Active cancer or recent history</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Mitochondrial disease</li>
+    <li>Thyroid disease</li>
+    <li>Under 18</li>
+    <li>Anyone prone to hypoglycaemia</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Training output &mdash; pace, load, reps</li>
+    <li>Resting heart rate and recovery between sessions</li>
+    <li>Fasting glucose, if you can</li>
+    <li>Energy, scored daily</li>
+    <li>Body weight and waist, weekly</li>
+    <li>Injection sites</li>
+  </ul>
+
+  <h2>9. Food and training</h2>
+  <p>An exercise mimetic still needs exercise. Without training it is a signal with nothing to signal to.</p>
+  <ul class="dots">
+    <li>Train 4&ndash;5 times weekly, mixed aerobic and resistance</li>
+    <li>Protein 1.6 g per kg of target weight</li>
+    <li>Carbohydrate around training, especially if you feel shaky</li>
+    <li>Do not dose on an empty stomach before hard cardio until you know your glucose response</li>
+    <li>Sleep, since mitochondrial function and recovery are the same conversation</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Skip and resume on the normal day. Never double up. No withdrawal.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Buying two vials for a six-week run &mdash; you need nine</li>
+    <li>Dosing daily instead of intermittently</li>
+    <li>Trying to force a 10 mg dose into a 1 mL syringe</li>
+    <li>Expecting it to work without training</li>
+    <li>Running it with no baseline performance measure</li>
+    <li>Stacking with metformin without watching glucose</li>
+    <li>Assuming the mouse per-kg dose is what you should take</li>
+    <li>Judging it in week one</li>
+    <li>Ignoring the cost and running it indefinitely</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is it proven?</dt><dd>In mice, strongly. In humans, barely &mdash; one small infusion study.</dd>
+    <dt>What dose do people use?</dt><dd>5&ndash;10 mg three times weekly. The rodent equivalent is far higher.</dd>
+    <dt>Is it an exercise mimetic?</dt><dd>That is the mouse finding. It does not replace training.</dd>
+    <dt>Why such high milligrams?</dt><dd>It is a low-potency peptide. Microgram dosing does nothing.</dd>
+    <dt>Can I take it daily?</dt><dd>Some do. Every other day is the convention because AMPK desensitises.</dd>
+    <dt>Will it help me lose weight?</dt><dd>Indirectly, via insulin sensitivity and energy. Not a fat-loss drug.</dd>
+    <dt>Can I stack it with metformin?</dt><dd>People do. Same pathway, so watch glucose.</dd>
+    <dt>How long before it works?</dt><dd>Two to three weeks for energy or performance, if at all.</dd>
+    <dt>Is it safe long term?</dt><dd>Unknown.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Mitochondrial-derived peptide</dt><dd>a small peptide encoded in mitochondrial, not nuclear, DNA</dd>
+    <dt>AMPK</dt><dd>the cell's energy sensor; exercise and metformin activate it</dd>
+    <dt>Retrograde signalling</dt><dd>a message from mitochondria back to the nucleus</dd>
+    <dt>Insulin sensitivity</dt><dd>how readily cells respond to insulin</dd>
+    <dt>Exercise mimetic</dt><dd>a compound claimed to reproduce some training adaptations</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Folate cycle</dt><dd>a one-carbon metabolic pathway MOTS-c interacts with</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Lee et al., MOTS-c, a mitochondrial-derived peptide, and metabolic homeostasis, Cell Metabolism, 2015</li>
+      <li>Work on MOTS-c, AMPK activation and the folate cycle</li>
+      <li>Human studies correlating MOTS-c with insulin sensitivity</li>
+      <li>Small human infusion study of MOTS-c and insulin sensitivity</li>
+      <li>FDA compounding review documents, 2026</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Every subcutaneous dose is extrapolated from rodent work at far higher per-kg exposure. Purity of grey-market product is unverified. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

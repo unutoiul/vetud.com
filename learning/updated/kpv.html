@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KPV guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>KPV</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; 3 amino acids, CAS 67727-97-7</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>KPV is a three-amino-acid peptide &mdash; lysine, proline, valine &mdash; and it is the tail end of alpha-melanocyte-stimulating hormone. The whole hormone is thirteen amino acids; KPV is the last three, and it is the piece that carries the anti-inflammatory action without the pigmentation.</p>
+  <p>Molecular weight 356.5. Mechanically it works inside cells: it enters and blocks NF-kB, the master switch for inflammatory signalling, and it activates the melanocortin receptors on immune cells and gut lining. That makes it an anti-inflammatory peptide with a gut bias.</p>
+  <p>The research is almost entirely in colitis models and cell culture. It is one of the most interesting compounds here and one of the least studied in humans.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Three amino acids is tiny, which has two consequences: it is <strong>orally active</strong> in a way most peptides are not, and it is <strong>cheap to make badly</strong>. The gut is the target, so oral and topical routes are more sensible than injection for most uses. Every dose below is animal-derived.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the animal work used</h3>
+    <p>Colitis studies in mice used doses in the range of <strong>0.1 to 1 mg per kg</strong>, orally or by injection, with visible reduction in inflammation and tissue damage. Scaled to a human that is roughly 10 to 50 mg &mdash; far above what people actually take.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Route</th><th>Common practice</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Oral capsule</td><td>250&ndash;500 mcg, 1&ndash;3 times daily</td><td>For gut symptoms; the sensible default</td></tr>
+        <tr><td>Subcutaneous</td><td>200&ndash;500 mcg daily</td><td>For systemic or skin use</td></tr>
+        <tr><td>Topical</td><td>0.1% cream, thin layer twice daily</td><td>For local skin inflammation</td></tr>
+        <tr><td>Cycle</td><td>4&ndash;8 weeks</td><td>Community convention</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Oral first.</strong> The target tissue is the gut, and a three-amino-acid peptide survives digestion far better than a thirty-amino-acid one. Injecting for a gut problem skips the point.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>No. Everything is flat-dosed and the range is narrow.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>250 mcg</td><td>4.2</td><td>3.6</td><td>3.1</td><td>2.8</td><td>2.5</td><td>2.3</td><td>2.1</td></tr>
+        <tr><td>500 mcg</td><td>8.3</td><td>7.1</td><td>6.3</td><td>5.6</td><td>5.0</td><td>4.5</td><td>4.2</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only. Note how far below the animal range these sit.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Gut focus:</strong> 250 mcg orally, twice daily, on an empty stomach.</li>
+      <li><strong>Skin focus:</strong> topical 0.1%, thin layer twice daily, or 250 mcg subcutaneously.</li>
+      <li><strong>Ceiling:</strong> 500 mcg per dose, three times daily.</li>
+      <li><strong>Cycle:</strong> six weeks, then reassess.</li>
+      <li><strong>Stop rule:</strong> no change in the target symptom by week four.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Maya, 62 kg, recurrent loose stools and urgency after a gut infection. She takes 250 mcg orally twice daily, thirty minutes before food, and scores stool frequency and urgency daily. At week four frequency has dropped from six to four a day. She continues to week eight and then stops to see whether it holds.
+    </div>
+
+    <h3>The units table, if injecting</h3>
+    <p>Mix at <strong>5 mg/mL &mdash; a 10 mg vial with 2 mL.</strong> At that strength 250 mcg is 5 units.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>10 mg vial + 2 mL<br>(5 mg/mL)</th><th>10 mg vial + 5 mL<br>(2 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>250 mcg</td><td>5</td><td>12.5</td></tr>
+        <tr><td>500 mcg</td><td>10</td><td>25</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>At 5 mg/mL a 250 mcg dose is 5 units</strong>, which is tight. The 2 mg/mL mix is better if you are injecting, and a 10 mg vial lasts twenty 500 mcg doses.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Oral</strong> &mdash; best for gut. Small enough to survive digestion reasonably.</li>
+      <li><strong>Topical</strong> &mdash; for local skin inflammation; some absorption.</li>
+      <li><strong>Subcutaneous</strong> &mdash; systemic, for anything not gut or skin.</li>
+      <li><strong>Intravenous</strong> &mdash; used in some animal work, impractical at home.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 5 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 10 mg vial takes 5 mL for 2 mg/mL, where 250 mcg is 12.5 units. Write the mix and the unit figure on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration and units.</li>
+    <li><strong>Refrigerate</strong>, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Mixed too strong</td><td>Recalculate; 5-unit doses are where errors happen.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Few and mild in reports. There is no human safety data at all, so this is experience only.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Mild nausea</li>
+    <li>Loose stools in the first week, which is awkward when the stools were already the problem</li>
+    <li>Injection-site stinging or a lump</li>
+    <li>Headache</li>
+    <li>Reduced appetite in some</li>
+    <li>Topical: local redness or dryness</li>
+    <li>Transient fatigue</li>
+  </ul>
+
+  <h3>Theoretical</h3>
+  <ul class="dots">
+    <li>Melanocortin activity, so a mild effect on pigmentation is possible at high doses &mdash; far less than Melanotan</li>
+    <li>Immune modulation, and what that means in autoimmune disease is unstudied</li>
+    <li>Interaction with immunosuppressants &mdash; plausible, unmeasured</li>
+    <li>Purity: three amino acids is trivial to synthesise, so under-filling is easy</li>
+    <li>No long-term data whatsoever</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Severe site pain or swelling</li>
+      <li>Blood in the stool, or a marked worsening of gut symptoms</li>
+      <li>Fever or spreading redness</li>
+    </ul>
+  </div>
+
+  <h2>4. Injecting or applying</h2>
+  <ul class="dots">
+    <li>Subcutaneous: abdomen or thigh, swab, pinch, 90 degrees, slow</li>
+    <li>Rotate sites; do not rub</li>
+    <li>Topical: clean dry skin, thin layer, twice daily</li>
+    <li>Oral: empty stomach, thirty minutes before food</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Animal and cell work, and it is consistent. KPV reduced inflammation and tissue damage in mouse colitis models, and in cell culture it suppresses NF-kB signalling and the inflammatory cytokines downstream of it. There is also work on skin inflammation and on wound healing.</p>
+  <p>In humans: essentially nothing controlled. Some topical and oral use, no trials.</p>
+  <p>The mechanism is real and the target is plausible. What is missing is any proof it works in a person, at any dose.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved. It sits on the FDA's difficult-to-compound list and was part of the 2026 peptide review without resolution. Sold as a research peptide.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Autoimmune conditions &mdash; immune modulation is the mechanism</li>
+    <li>On immunosuppressants or biologics</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Active cancer or recent history</li>
+    <li>Melanoma history, given the melanocortin link</li>
+    <li>Under 18</li>
+    <li>Known allergy to the peptide</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>The target symptom, scored daily &mdash; stool frequency and urgency, or a skin photo</li>
+    <li>Any bowel change, in both directions</li>
+    <li>Injection sites or treated skin</li>
+    <li>Appetite and weight</li>
+    <li>Energy</li>
+  </ul>
+
+  <h2>9. Food and context</h2>
+  <p>If the target is the gut, the gut is most of the battle.</p>
+  <ul class="dots">
+    <li>Fibre, built up slowly if tolerated</li>
+    <li>Fermented food, if you tolerate dairy</li>
+    <li>Protein adequate for mucosal repair</li>
+    <li>Reduce ultra-processed food and alcohol</li>
+    <li>Sleep, which gut lining turnover depends on</li>
+    <li>For skin: moisturiser and sun protection, which will out-perform the peptide</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Skip and resume. No withdrawal, no rebound.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Injecting for a gut problem when oral is the point</li>
+    <li>Mixing at 5 mg/mL and eyeballing 5-unit doses</li>
+    <li>Taking oral doses with food, which dilutes the local effect</li>
+    <li>Running it for a fortnight and concluding</li>
+    <li>No symptom score before starting</li>
+    <li>Assuming it treats anything diagnosed &mdash; it is not a drug for colitis, it is a peptide with colitis data</li>
+    <li>Stopping prescribed medication to try it</li>
+    <li>Using a cheap vial and assuming the fill weight is right</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Does it work?</dt><dd>In mice, consistently. In people, unproven.</dd>
+    <dt>What dose do people use?</dt><dd>250&ndash;500 mcg, orally or by injection. The animal per-kg dose is far higher.</dd>
+    <dt>Oral or injected?</dt><dd>Oral for gut, topical for skin, injection for anything else.</dd>
+    <dt>Will it tan me?</dt><dd>Marginally, if at all. It is the non-pigmenting end of alpha-MSH.</dd>
+    <dt>Is it a cure for colitis?</dt><dd>No. It has colitis data, not a licence.</dd>
+    <dt>How long before it works?</dt><dd>Two to four weeks for gut symptoms, if at all.</dd>
+    <dt>Can I use it with BPC-157?</dt><dd>People do; both are gut-oriented. Unstudied together.</dd>
+    <dt>Is it safe?</dt><dd>Reported effects are mild. No human safety data.</dd>
+    <dt>Can I stop my other medication?</dt><dd>Only with advice. It is an add-on.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Alpha-MSH</dt><dd>a melanocortin hormone with anti-inflammatory and pigment effects</dd>
+    <dt>NF-kB</dt><dd>the master switch for inflammatory gene signalling</dd>
+    <dt>Cytokine</dt><dd>an inflammatory messenger molecule</dd>
+    <dt>Colitis</dt><dd>inflammation of the colon</dd>
+    <dt>Mucosa</dt><dd>the lining of the gut</dd>
+    <dt>Melanocortin receptor</dt><dd>the receptor family KPV acts through</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Topical</dt><dd>applied to the skin</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>KPV and experimental colitis in mice, oral and parenteral dosing</li>
+      <li>KPV inhibition of NF-kB signalling in cell culture</li>
+      <li>Work on KPV and skin inflammation</li>
+      <li>Melanocortin receptor biology of the alpha-MSH C-terminal tripeptide</li>
+      <li>FDA difficult-to-compound listings and 2026 review documents</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>All doses are extrapolated from animal work. No human safety data exists. Purity of grey-market product is unverified. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

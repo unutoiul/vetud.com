@@ -1,55 +1,27 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tirzepatide</title>
+<title>Tirzepatide guide</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 22px; background: #f4f5f7;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-  }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
   .bar { max-width: 700px; margin: 0 auto 14px; }
-  .bar button {
-    background: #0f766e; color: #fff; border: 0; border-radius: 8px;
-    padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
-    font-family: inherit;
-  }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
   .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
-  .page {
-    width: 700px; margin: 0 auto; background: #fff; color: #1f2328;
-    padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px;
-    font-size: 13.5px; line-height: 1.62;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-  }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
   .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
-  .eyebrow {
-    font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #0f766e; font-weight: 600; margin-bottom: 10px;
-  }
-  h1 {
-    font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1;
-    margin: 0 0 8px; font-weight: 700; color: #11161c;
-  }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
   .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
   .meta { font-size: 11px; color: #77808a; }
-  h2 {
-    font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c;
-    padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid;
-  }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
   h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
-  h3 {
-    font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c;
-    text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid;
-  }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
   h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
   p { margin: 0 0 10px; }
   .lead { color: #4b535c; }
-  .tint {
-    background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e;
-    border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0;
-  }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
   .tint h2 { margin-top: 16px; border-bottom: 0; }
   table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
   th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
@@ -69,19 +41,9 @@
   ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
   ol.num { padding-left: 0; list-style: none; counter-reset: s; }
   ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
-  ol.num li::before {
-    content: counter(s); position: absolute; left: 0; top: 1px;
-    width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff;
-    font-size: 11px; font-weight: 700; text-align: center; line-height: 21px;
-  }
-  .callout {
-    background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px;
-    margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid;
-  }
-  .warn {
-    background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f;
-    padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid;
-  }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
   .warn ul.dots li::before { color: #b4482f; }
   dl { margin: 8px 0 14px; }
   dt { font-weight: 600; margin-top: 9px; }
@@ -89,112 +51,351 @@
   dl.gloss dt { font-weight: 600; color: #0f766e; }
   .refs ol { font-size: 12.5px; color: #4b535c; }
   .refs li { margin-bottom: 3px; }
-  footer {
-    margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec;
-    font-size: 11.5px; color: #6b7480; line-height: 1.55;
-  }
-  @media print {
-    @page { size: A4; margin: 13mm 14mm; }
-    body { background: #fff; padding: 0; }
-    .bar { display: none; }
-    .page {
-      width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0;
-      box-shadow: none; font-size: 10.5pt; line-height: 1.5;
-    }
-    h1 { font-size: 26pt; }
-    h2 { font-size: 13pt; }
-    .tint, .callout, .warn, table, .warn ul { page-break-inside: avoid; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-
-  .guide-ref { color: #0f766e; }
-  .guide-ref a, .refs a { color: #115f59; text-underline-offset: .15em; }
-  h2, h3, h4 { break-after: avoid; }
-  @media screen and (max-width: 750px) {
-    body { padding: 12px; }
-    .page { width: 100%; padding: clamp(15px, 5vw, 40px); }
-    .bar span { display: block; margin: 5px 0 0; }
-    .tint { padding-left: 12px; padding-right: 12px; }
-    th, td { padding: 5px 6px; overflow-wrap: anywhere; }
-  }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
 </style>
-<meta name="venice-body-sha256" content="4900cc807aa51e687c3f19eef95c3b92f7e7579e807f937d73c824822a7cfc21">
 </head>
-
 <body>
+
+
+
 <div class="bar">
   <button onclick="window.print()">Print / Save as PDF</button>
   <span>Choose Save as PDF, paper A4, background graphics on.</span>
 </div>
-<main class="page">
-<div class="cover">
-<div class="eyebrow"><span data-copy="0">Prescription medicine guide</span></div>
-<h1><span data-copy="1">Tirzepatide</span></h1>
-<p class="sub"><span data-copy="2">What the research shows about a GIP and GLP-1 receptor activator, and where the evidence stops</span></p>
-<div class="meta"><span data-copy="3">27 November 2026</span></div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide · plain language</div>
+    <h1>Tirzepatide</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 · prescription drug sold as a research peptide · 39 amino acids, CAS 2023788-19-2</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Tirzepatide is a synthetic 39-amino-acid peptide that mimics two gut hormones at once — GIP and GLP-1. Both are incretins: they are released after eating and signal the pancreas, the gut and the brain. Hitting both receptors produces far more appetite suppression and far more weight loss than hitting GLP-1 alone.</p>
+  <p>Molecular weight 4813.48. Two unusual amino acids (Aib) at positions 2 and 13 block the enzyme that would normally chew it up, and a C20 fatty diacid chain glues it to albumin in the blood. Together those give a half-life of about five days, which is why it is dosed weekly.</p>
+  <p>It is a <em>prescription drug</em> — sold as Mounjaro for type 2 diabetes and Zepbound for weight management and sleep apnoea — that is also widely sold as a lyophilised research vial. That dual identity is the single most important thing about it.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Unlike most research peptides, tirzepatide doses come from large randomised controlled trials. The 2.5–15 mg weekly ladder below is the labelled schedule, tested in thousands of people. That does not mean a grey-market vial is the same thing as a pharmacy pen — it means the <em>numbers</em> are real. What follows separates <em>what a published trial actually did</em> from <em>what people do with a vial</em>. Only the first is evidence.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>The doses on record</h3>
+    <p>The label is unambiguous. Start at <strong>2.5 mg once weekly for four weeks</strong>, then step up by 2.5 mg every four weeks as tolerated, to a maximum of <strong>15 mg weekly</strong>. The 2.5 mg starting dose is not therapeutic — it exists to let the gut adapt. Trials ran 5, 10 and 15 mg as maintenance arms.</p>
+    <p>The four-week steps are not arbitrary. Steady state takes about four weeks at any given dose, so that is how long it takes to find out how the new dose actually sits with you.</p>
+    <table class="steps">
+      <thead><tr><th>Weeks</th><th>Dose</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>1–4</td><td>2.5 mg</td><td>Tolerance only; expect little effect</td></tr>
+        <tr><td>5–8</td><td>5 mg</td><td>First maintenance dose</td></tr>
+        <tr><td>9–12</td><td>7.5 mg</td><td>Optional step</td></tr>
+        <tr><td>13–16</td><td>10 mg</td><td>Trial maintenance dose</td></tr>
+        <tr><td>17–20</td><td>12.5 mg</td><td>Optional step</td></tr>
+        <tr><td>21+</td><td>15 mg</td><td>Maximum labelled dose</td></tr>
+      </tbody>
+    </table>
+    <p><strong>You do not have to reach 15 mg.</strong> In SURMOUNT-1 the 5 mg arm lost 15% of body weight and the 15 mg arm 21%. Most of the benefit is banked well before the ceiling, and every step up buys more nausea. Stay at the lowest dose that is still working.</p>
+
+    <h3>What people actually do</h3>
+    <p>With a vial rather than a pen, practice splits two ways:</p>
+    <table class="steps">
+      <thead><tr><th>Approach</th><th>What it looks like</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Label-faithful</td><td>2.5 mg weekly, +2.5 mg every 4 weeks</td><td>Matches the trials</td></tr>
+        <tr><td>Slow</td><td>Hold each step 6–8 weeks instead of 4</td><td>Fewer GI effects; slower loss</td></tr>
+        <tr><td>Microdose</td><td>0.5–1.5 mg, or split into 2–3 injections a week</td><td>Softer start; not how trials ran</td></tr>
+        <tr><td>Aggressive</td><td>Step up every 2 weeks</td><td>Faster loss, more nausea</td></tr>
+      </tbody>
+    </table>
+    <p>Microdosing is popular and reasonable for people who cannot tolerate a standard start, but the dose–response data was generated on whole milligram steps once weekly. Do not expect the same result from a fraction of the dose.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>Not for choosing a dose — the label is flat, and a 120 kg person starts at the same 2.5 mg as a 60 kg person. But the per-kg exposure does differ, which explains part of why heavier people often tolerate the ladder better and lighter people often get hit harder at the same number.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2.5 mg</td><td>41.7</td><td>35.7</td><td>31.3</td><td>27.8</td><td>25.0</td><td>22.7</td><td>20.8</td></tr>
+        <tr class="hl"><td>5 mg</td><td>83.3</td><td>71.4</td><td>62.5</td><td>55.6</td><td>50.0</td><td>45.5</td><td>41.7</td></tr>
+        <tr><td>7.5 mg</td><td>125.0</td><td>107.1</td><td>93.8</td><td>83.3</td><td>75.0</td><td>68.2</td><td>62.5</td></tr>
+        <tr><td>10 mg</td><td>166.7</td><td>142.9</td><td>125.0</td><td>111.1</td><td>100.0</td><td>90.9</td><td>83.3</td></tr>
+        <tr><td>12.5 mg</td><td>208.3</td><td>178.6</td><td>156.3</td><td>138.9</td><td>125.0</td><td>113.6</td><td>104.2</td></tr>
+        <tr><td>15 mg</td><td>250.0</td><td>214.3</td><td>187.5</td><td>166.7</td><td>150.0</td><td>136.4</td><td>125.0</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only. Flat dosing is correct; this table just explains the tolerance differences.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <p>Built on the label, with room to slow down:</p>
+    <ul class="tight">
+      <li><strong>Weeks 1–4:</strong> 2.5 mg weekly. Do not judge the drug on this — it is a tolerance dose.</li>
+      <li><strong>Week 5:</strong> 5 mg weekly. This is where appetite suppression usually becomes obvious.</li>
+      <li><strong>Then:</strong> hold 4–8 weeks at each step. Move up only when suppression is fading and side effects have settled, not on a calendar.</li>
+      <li><strong>Ceiling:</strong> 15 mg. If you get to 10 mg and it is working, there is no prize for 15.</li>
+      <li><strong>Duration:</strong> open-ended. This is a chronic drug; weight returns when it stops.</li>
+      <li><strong>Stop rule:</strong> persistent vomiting, unable to keep fluids down, or food intake so low you are losing muscle — step back down rather than push on.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Alex, 95 kg, 5 mg/mL vial mix. Weeks 1–4 at 2.5 mg = 50 units weekly. Nausea settles by week 3, suppression is mild, so week 5 goes to 5 mg = 100 units. She holds there six weeks because the scale is moving and the side effects are manageable. Only at week 12 does she consider 7.5 mg. She never exceeds 10 mg, and reaches her target in eight months.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Four standard mixes. Pick the one that keeps your doses in a readable part of the syringe.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>5 mg vial<br>+ 2 mL<br>(2.5 mg/mL)</th><th>10 mg vial<br>+ 2 mL<br>(5 mg/mL)</th><th>15 mg vial<br>+ 3 mL<br>(5 mg/mL)</th><th>30 mg vial<br>+ 1.5 mL<br>(20 mg/mL)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0.5 mg</td><td>20</td><td>10</td><td>10</td><td>2.5</td></tr>
+        <tr><td>1 mg</td><td>40</td><td>20</td><td>20</td><td>5</td></tr>
+        <tr class="hl"><td>2.5 mg</td><td>100</td><td>50</td><td>50</td><td>12.5</td></tr>
+        <tr><td>5 mg</td><td>—</td><td>100</td><td>100</td><td>25</td></tr>
+        <tr><td>7.5 mg</td><td>—</td><td>150</td><td>150</td><td>37.5</td></tr>
+        <tr><td>10 mg</td><td>—</td><td>200</td><td>200</td><td>50</td></tr>
+        <tr><td>12.5 mg</td><td>—</td><td>—</td><td>250</td><td>62.5</td></tr>
+        <tr><td>15 mg</td><td>—</td><td>—</td><td>300</td><td>75</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>Read the ceiling column carefully.</strong> A 5 mg vial at 2.5 mg/mL gives one 2.5 mg dose and nothing above it without splitting. A 1 mL U-100 syringe tops out at 100 units, so anything at or above 7.5 mg needs either a 2 mL syringe, two draws, or the 20 mg/mL mix on the right — which keeps even 15 mg to 75 units.</p>
+    <p><strong>The 20 mg/mL mix is the tidiest for anyone going past 10 mg</strong>, but it puts a 2.5 mg start dose at 12.5 units, which is harder to measure accurately. Most people do better starting on a 5 mg or 10 mg vial and switching to the concentrated mix when they reach higher doses.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> — the only route that matters. Abdomen, thigh or upper arm.</li>
+      <li><strong>Pen</strong> — single-use, fixed dose, no mixing. Expensive, simple.</li>
+      <li><strong>Vial</strong> — you mix it, you measure it. Cheaper per milligram, more error-prone.</li>
+      <li><strong>Oral</strong> — oral tirzepatide is not approved; what is sold as oral is usually a different compound or a weak formulation.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing. Fifteen uninterrupted minutes at a clear table the first time.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water (not sterile water — no preservative, so a multi-dose vial will not keep)</li>
+    <li>One mixing syringe, 3 mL, with a 25–27G needle</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29–31G, for dosing</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> For a 10 mg vial use 2 mL and you get 5 mg/mL, where 2.5 mg is 50 units. For a 15 mg vial use 3 mL for the same concentration. Write the mix and the units for your current dose on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> for twenty seconds and dry them on a clean towel. Wipe the table.</li>
+    <li><strong>Lay everything out</strong> and check the vial: compact cake at the bottom, legible label, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> with separate alcohol swabs, ten seconds each, and <strong>let them dry fully</strong>.</li>
+    <li><strong>Draw the water.</strong> Pull air to your volume, inject it into the water vial, invert, and draw slowly. Clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong> so the tip rests against the inside wall, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, not onto the cake. Slow push.</li>
+    <li><strong>Vent the vacuum</strong> by pulling the plunger back to your mark and holding until the pull eases.</li>
+    <li><strong>Withdraw and cap</strong> the needle.</li>
+    <li><strong>Swirl, never shake.</strong> Roll it between your palms until the liquid is clear.</li>
+    <li><strong>Let it stand</strong> five to fifteen minutes, swirling occasionally.</li>
+    <li><strong>Check it.</strong> Clear and colourless is right. Cloudy after half an hour means do not use it.</li>
+    <li><strong>Label it</strong> with date, concentration and dose units.</li>
+    <li><strong>Refrigerate</strong> at 2–8°C. Never freeze. Keep it dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes. Foam collapses on its own.</td></tr>
+      <tr><td>Plunger sucked in</td><td>Normal vacuum. Re-pull and hold.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject; draw through a fresh needle or discard.</td></tr>
+      <tr><td>Mixed too strong</td><td>Recalculate from the real concentration and write the corrected units on the vial.</td></tr>
+      <tr><td>Lost count of the water volume</td><td>Discard and start a fresh vial. Guessing the concentration is how people accidentally double a dose.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder keeps cool and dark, ideally frozen for long-term. Mixed, refrigerate and use within four weeks — the preservative in bacteriostatic water is what makes four weeks possible.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Here the numbers are real, counted in thousands of trial participants. This is the main reason tirzepatide is not a casual peptide: <strong>most people get some gastrointestinal effect</strong>, usually early, usually settling.</p>
+
+  <h3>From the trials</h3>
+  <p>In SURMOUNT-1, over 2,500 adults on active drug: nausea in roughly a quarter to a third, diarrhoea in about a fifth, constipation in a fifth, vomiting in 12–14%. Most were mild to moderate, clustered in the first weeks and around each dose increase, and settled. A minority — single-digit percentages — discontinued because of them.</p>
+  <p>Other reported effects: burping, indigestion, reflux, abdominal pain, injection-site reactions, fatigue, dizziness, low blood sugar when combined with insulin or a sulfonylurea, hair shedding, and loss of lean mass alongside fat.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Sulphur burps and reflux</li>
+    <li>Constipation severe enough to need fibre, magnesium or a laxative</li>
+    <li>Food aversion and taste change, especially to meat, coffee and alcohol</li>
+    <li>Cold intolerance and feeling flat or anhedonic</li>
+    <li>Hair shedding around months two to four</li>
+    <li>Facial hollowing and loose skin with rapid loss</li>
+    <li>Muscle loss if protein and resistance training are neglected</li>
+    <li>Injection-site stinging, bruising or a lump</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Delayed gastric emptying — real, and relevant to anaesthesia and to anyone with reflux</li>
+    <li>Gallstones, especially with fast loss</li>
+    <li>Reduced absorption of oral medicines, including the contraceptive pill, in some people</li>
+    <li>Mood change, positive or negative; the mechanism is not settled</li>
+    <li>Purity of a grey-market vial versus a pharmacy pen</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious — stop and get help</h4>
+    <ul class="dots">
+      <li>Severe persistent abdominal pain, often boring through to the back — pancreatitis</li>
+      <li>Right upper abdominal pain, fever or yellowing — gallbladder</li>
+      <li>Vomiting for more than a day, or unable to keep fluids down — dehydration and kidney strain</li>
+      <li>Bloating with no bowel movement and no gas — possible ileus or obstruction</li>
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing, collapse</li>
+      <li>Symptoms of low blood sugar if you also take insulin or a sulfonylurea</li>
+      <li>A new lump or swelling in the neck — thyroid</li>
+      <li>Sudden vision change with a rapid drop in blood sugar</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the GI load:</strong> smaller meals, stop at the first sign of fullness, low-fat, more protein, more fibre and water for constipation, and dose in the evening so the worst of it lands while you sleep. If a step up is rough, hold the old dose longer rather than pushing through.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh, back of the upper arm</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, push in at 90 degrees, or 45 if you are lean</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Do not rub; rotate sites</li>
+    <li>Same day each week, and note the day — the weekly rhythm matters more than the clock time</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>This is the strongest evidence base of any peptide in this library, by a wide margin. SURMOUNT-1 randomised 2,539 adults with obesity but without diabetes to 5, 10 or 15 mg or placebo for 72 weeks: <strong>15.0%, 19.5% and 20.9% weight loss</strong> against 3.1% on placebo. SURPASS-2 in type 2 diabetes beat semaglutide 1 mg on both HbA1c and weight at every dose tested.</p>
+  <p>SURMOUNT-5 put it head to head against semaglutide 2.4 mg in obesity and tirzepatide won: about 20.2% versus 13.7% at 72 weeks. SURMOUNT-OSA showed meaningful reductions in apnoea events in obstructive sleep apnoea. Cardiovascular outcome data in diabetes (SURPASS-CVOT) was non-inferior to semaglutide, not superior.</p>
+  <p>Where the evidence thins: there is no completed trial in healthy normal-weight adults, no long-term data past about two years, and nothing at all on the microdose schedules people use with vials. Purity of compounded and grey-market product is not the same as the trial material.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Fully approved. Mounjaro for type 2 diabetes, Zepbound for chronic weight management and for moderate-to-severe obstructive sleep apnoea with obesity. This is not a grey-area peptide in the way BPC-157 is.</p>
+  <p>The complication is supply. When the FDA declared the shortage resolved in late 2024, compounding pharmacies lost the right to make copies, and the wind-down finished in early 2025. Compounded tirzepatide now exists only in narrower circumstances — state-level allowances, genuine clinical need, dose changes a pen cannot deliver. A great deal of what circulates is therefore imported or grey-market, with the label as good as the seller.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Personal or family history of medullary thyroid carcinoma or MEN2</li>
+    <li>History of pancreatitis</li>
+    <li>Gallbladder disease</li>
+    <li>Severe gastroparesis or other significant gut motility problems</li>
+    <li>Type 1 diabetes — works, but not approved for it</li>
+    <li>On insulin or a sulfonylurea — hypoglycaemia risk</li>
+    <li>Pregnancy, breastfeeding, or planning pregnancy — come off ahead of conception</li>
+    <li>Age under 18, outside a supervised programme</li>
+    <li>Existing eating disorder</li>
+    <li>Any surgery planned — discuss the delayed emptying</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Weight weekly, same day, same time, same clothes</li>
+    <li>Waist at the navel, monthly — the scale alone lies</li>
+    <li>Appetite and how much you are actually eating</li>
+    <li>Bowel habit, because constipation creeps up</li>
+    <li>Hydration and urine colour</li>
+    <li>Strength and grip — a proxy for lean mass</li>
+    <li>Resting heart rate, which commonly rises a few beats</li>
+    <li>Any abdominal pain, dated</li>
+    <li>Bloods if you can: HbA1c, kidney function, and lipase if pain appears</li>
+  </ul>
+  <p>Weigh daily if you like, but only judge on weekly averages. Water shifts in the first fortnight are large and meaningless.</p>
+
+  <h2>9. Food and muscle</h2>
+  <p>Roughly a quarter to a third of the weight lost on tirzepatide is lean mass. That is the price of losing fast without defending it, and it is largely preventable.</p>
+  <ul class="dots">
+    <li>Protein: <strong>1.6 g per kg of target body weight</strong> daily, front-loaded at breakfast. Shakes count.</li>
+    <li>Resistance training twice a week minimum, three is better</li>
+    <li>Fibre and fluid for the constipation, which is near-universal at some point</li>
+    <li>Small meals; stop at the first fullness cue, not the second</li>
+    <li>Limit fat and alcohol, both of which worsen nausea</li>
+    <li>Expect appetite to vanish — eat on the clock, not on hunger</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Take a missed weekly dose within four days of when it was due; beyond that, skip it and continue on the normal day. Never double up.</p>
+  <p><strong>Restarting is where people come unstuck.</strong> After two or more missed weeks the label says restart at 2.5 mg, because tolerance fades fast. Going straight back to 10 mg after a month off is a reliable way to spend a night over a bucket.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Starting above 2.5 mg</li>
+    <li>Stepping up every week instead of every four</li>
+    <li>Judging the drug during the tolerance phase and quitting at week two</li>
+    <li>Chasing 15 mg when 5 mg was working</li>
+    <li>Eating nothing because appetite is gone, and losing muscle</li>
+    <li>Mixing too strong and mis-measuring a 5-unit dose</li>
+    <li>Using a U-40 syringe and reading it as U-100</li>
+    <li>Injecting a cold vial straight from the fridge</li>
+    <li>Stopping cold at a high dose, then restarting at the same high dose</li>
+    <li>Expecting the weight to stay off with no plan for after</li>
+    <li>Assuming a grey-market vial is pharma-grade</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is tirzepatide proven in people?</dt><dd>Yes, extensively — multiple large randomised trials with thousands of participants and hard endpoints.</dd>
+    <dt>What dose do people use?</dt><dd>2.5 mg weekly to start, stepping up every four weeks to a maximum of 15 mg. That is the labelled schedule.</dd>
+    <dt>Can I start at 5 mg?</dt><dd>You can, and many do, but expect more nausea than the label predicts. 2.5 mg for four weeks is the tested path.</dd>
+    <dt>Does my weight change the dose?</dt><dd>No, dosing is flat. Lighter people simply get more per kilo and often tolerate it less well.</dd>
+    <dt>How long before it works?</dt><dd>Appetite change within days; meaningful weight change over four to eight weeks. Steady state takes about four weeks per dose.</dd>
+    <dt>Do I have to reach 15 mg?</dt><dd>No. Most of the benefit arrives well below the ceiling, and side effects climb with every step.</dd>
+    <dt>What happens when I stop?</dt><dd>Appetite returns and weight comes back, typically a large share of it within a year. It is a chronic drug.</dd>
+    <dt>Is it safe long term?</dt><dd>Reasonably, on two-year data. Beyond that the picture is still being built.</dd>
+    <dt>Can I drink alcohol?</dt><dd>Yes, but less, and it worsens nausea and reflux.</dd>
+    <dt>Will it make me lose muscle?</dt><dd>It will unless you eat enough protein and lift. That is a training problem, not a drug problem.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Incretin</dt><dd>a gut hormone released after eating that drives insulin and satiety</dd>
+    <dt>GIP / GLP-1</dt><dd>the two incretins this drug mimics</dd>
+    <dt>Dual agonist</dt><dd>a molecule that activates two receptors at once</dd>
+    <dt>Half-life</dt><dd>time for blood levels to halve — about five days here, hence weekly dosing</dd>
+    <dt>Steady state</dt><dd>the point where each dose replaces what has cleared; about four weeks</dd>
+    <dt>Titration</dt><dd>stepping the dose up gradually to build tolerance</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Gastroparesis</dt><dd>slowed stomach emptying</dd>
+    <dt>Lean mass</dt><dd>everything that is not fat — muscle, bone, organs</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>an insulin syringe marked 0–100 units, where 100 units = 1 mL</dd>
+    <dt>Compounded</dt><dd>made up by a pharmacy rather than the original manufacturer</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Jastreboff et al., Tirzepatide once weekly for obesity (SURMOUNT-1), New England Journal of Medicine, 2022 (PMID 35658024)</li>
+      <li>Frías et al., Tirzepatide versus semaglutide once weekly in type 2 diabetes (SURPASS-2), New England Journal of Medicine, 2021 (PMID 33567185)</li>
+      <li>Aronne et al., Tirzepatide versus semaglutide for obesity (SURMOUNT-5), New England Journal of Medicine, 2025</li>
+      <li>Malhotra et al., Tirzepatide for obstructive sleep apnoea (SURMOUNT-OSA), New England Journal of Medicine, 2024 (PMID 38912654)</li>
+      <li>Nicholls et al., Tirzepatide and cardiovascular outcomes in type 2 diabetes (SURPASS-CVOT), 2025</li>
+      <li>FDA prescribing information, Mounjaro and Zepbound</li>
+      <li>FDA, resolution of tirzepatide shortage and compounding wind-down, 2024–2025</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Doses follow the labelled schedule and the published trial arms. Compounded and grey-market vials are not identical to pharmacy product, and purity is unverified. Not medical advice.</p>
+  </footer>
+
 </div>
-<h2><span data-copy="4">What it is</span></h2>
-<p><span data-copy="5">Tirzepatide is a prescription medicine that activates two gut hormone receptors, GIP and GLP-1. It is supplied in different injection presentations, and the prescription and the instructions for the exact device govern what a person should do.</span></p><p><span data-copy="6">A clinic or pharmacist can explain which presentation has been supplied and what to check on its label. This guide stays with the research and leaves the practical steps to those instructions.</span></p>
 
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a></p>
-<div class="tint">
-<h2 class="accent">1. <span data-copy="7">The studies at a glance</span></h2>
-<p><span data-copy="8">The main trial, SURMOUNT-1, randomized 2,539 adults with obesity or overweight plus a weight-related complication, excluding people with diabetes. Over 72 weeks it reported average weight reductions of roughly 15% to 21% across the tirzepatide groups against 3.1% with placebo.</span></p><p><span data-copy="9">A body composition substudy analyzed 160 people who had scans at the start and end of the trial. Fat mass and lean mass both fell in the tirzepatide group. A subset is not the whole trial, and lean mass is not the same thing as muscle strength.</span></p>
-
-<h3><span data-copy="10">What each kind of evidence can and cannot tell you</span></h3><table class="steps"><thead><tr><th><span data-copy="11">Evidence</span></th><th><span data-copy="12">What it can tell you</span></th><th><span data-copy="13">What it cannot tell you</span></th></tr></thead><tbody><tr><td><span data-copy="14">Main randomized trial</span></td><td><span data-copy="15">Average weight change over 72 weeks across groups, compared with placebo</span></td><td><span data-copy="16">An individual&#x27;s result, or anything about people with diabetes</span></td></tr><tr><td><span data-copy="17">Body composition substudy</span></td><td><span data-copy="18">That fat mass and lean mass both fell across a scanned subset</span></td><td><span data-copy="19">Muscle strength, or the whole trial population</span></td></tr><tr><td><span data-copy="20">Personal clinical follow-up</span></td><td><span data-copy="21">How one person is doing under their own prescription</span></td><td><span data-copy="22">What would have happened without the medicine</span></td></tr></tbody></table>
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-</div>
-<h2 class="accent">2. <span data-copy="23">Forms and handling</span></h2>
-<p><span data-copy="24">The medicine comes in more than one injection presentation. The prescription and the specific device instructions set out what to do, and a pharmacist or prescriber can walk through the exact presentation and the label checks that matter.</span></p><p><span data-copy="25">This guide does not cover home mixing, transferring between containers, counting clicks or converting to generic syringe units. Those belong to the instructions for the product in hand.</span></p>
-
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2 class="accent">3. <span data-copy="26">Side effects</span></h2>
-<p><span data-copy="27">Nausea, diarrhea, vomiting and constipation are reported. Severe persistent abdominal pain, or being unable to keep fluids down, warrants prompt care. Breathing difficulty, swelling of the throat or tongue, or collapse require emergency help.</span></p><p><span data-copy="28">People using insulin or sulfonylureas, and people using oral hormonal contraceptives, should raise this with a clinician, because product directions include interactions or precautions.</span></p>
-
-<div class="warn">
-<h4><span data-copy="29">When to get help quickly</span></h4>
-<ul class="dots"><li><span data-copy="30">Severe persistent abdominal pain, or being unable to keep fluids down, warrants prompt care.</span></li><li><span data-copy="31">Breathing difficulty, swelling of the throat or tongue, or collapse require emergency help.</span></li></ul>
-</div>
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a> <a href="#source-4" aria-label="Source 4">[4]</a></p>
-<h2>4. <span data-copy="32">How it has been studied</span></h2>
-<p><span data-copy="33">SURMOUNT-1 was a randomized trial in adults with obesity or overweight and a weight-related complication, with diabetes excluded. It ran for 72 weeks and compared tirzepatide groups with placebo on average weight change.</span></p><p><span data-copy="34">The body composition substudy sat inside that trial and looked at scans in 160 people. It describes what happened to fat and lean mass across the group, not what will happen to one person.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>5. <span data-copy="35">What the evidence actually shows</span></h2>
-<p><span data-copy="36">The trial shows that, on average, the tirzepatide groups lost considerably more weight than the placebo group over 72 weeks. The substudy shows that the loss included both fat and lean mass.</span></p><p><span data-copy="37">The evidence does not promise an individual result. It also does not show that lean mass changes equal muscle strength changes. Nutrition and activity remain conversations with a care team.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>6. <span data-copy="38">Who should be cautious</span></h2>
-<p><span data-copy="39">The trial population was adults with obesity or overweight plus a weight-related complication, and people with diabetes were excluded, so the trial results do not directly describe that group. People using insulin, sulfonylureas or oral hormonal contraceptives have product directions to check with a clinician.</span></p><p><span data-copy="40">Anyone with severe persistent abdominal pain or inability to keep fluids down should seek prompt care, and breathing difficulty, throat or tongue swelling or collapse mean emergency help.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-3" aria-label="Source 3">[3]</a> <a href="#source-4" aria-label="Source 4">[4]</a></p>
-<h2>7. <span data-copy="41">Monitoring</span></h2>
-<p><span data-copy="42">The studies monitored weight and, in the substudy, body composition by scan. They do not set out a personal monitoring plan.</span></p><p><span data-copy="43">In practice, what gets checked and how often is agreed with the prescriber, guided by the exact prescription and the product instructions.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2>8. <span data-copy="44">Food and muscle</span></h2>
-<p><span data-copy="45">The body composition substudy found that lean mass fell alongside fat mass in the tirzepatide group. Lean mass is not identical to muscle strength, so the scans alone cannot say how strong someone is.</span></p><p><span data-copy="46">How food and activity fit around the medicine is a care-team discussion. The supplied evidence does not prescribe a particular eating or exercise plan.</span></p>
-
-<p class="guide-ref"><a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>9. <span data-copy="47">Timing and interruptions</span></h2>
-<p><span data-copy="48">The timing of doses follows the exact prescription instructions. When something is uncertain, such as an interruption or a departure from the usual routine, the prescriber is the person to ask.</span></p><p><span data-copy="49">This guide deliberately avoids intervals and schedules, because they belong to the prescription and the device instructions rather than to a general guide.</span></p>
-
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2>10. <span data-copy="50">Common mistakes</span></h2>
-<p><span data-copy="51">A common mistake is treating the average trial result as a personal forecast. Another is reading the body composition substudy as if it covered the whole trial or proved a change in muscle strength.</span></p><p><span data-copy="52">A third is leaning on general guidance for handling and timing instead of the instructions for the exact product and the prescriber&#x27;s advice. A fourth is forgetting to mention insulin, sulfonylureas or oral hormonal contraceptives to a clinician.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2>11. <span data-copy="53">FAQ</span></h2><dl><dt><span data-copy="54">Does the trial guarantee I will lose the same amount?</span></dt><dd><span data-copy="55">No. The trial reports averages across groups over 72 weeks, and an individual result can sit above or below those averages.</span></dd><dt><span data-copy="56">Did the substudy show muscle loss?</span></dt><dd><span data-copy="57">It showed lean mass fell along with fat mass in the tirzepatide group. Lean mass is not the same as muscle strength, so the scans do not settle that question.</span></dd><dt><span data-copy="58">Were people with diabetes included?</span></dt><dd><span data-copy="59">No. SURMOUNT-1 excluded people with diabetes, so its results do not directly describe that group.</span></dd><dt><span data-copy="60">Where do I find the practical steps?</span></dt><dd><span data-copy="61">In the instructions for the exact product and from a pharmacist or prescriber, since presentations differ.</span></dd></dl>
-<h2>12. <span data-copy="62">Plain-English glossary</span></h2><dl class="gloss"><dt><span data-copy="63">Randomized trial</span></dt><dd><span data-copy="64">A study where people are assigned by chance to different groups, so the groups can be compared fairly.</span></dd><dt><span data-copy="65">Placebo</span></dt><dd><span data-copy="66">A comparison treatment with no active medicine, used to show what happens without it.</span></dd><dt><span data-copy="67">Substudy</span></dt><dd><span data-copy="68">A smaller piece of research nested inside a larger trial, looking at a narrower question in fewer people.</span></dd><dt><span data-copy="69">Lean mass</span></dt><dd><span data-copy="70">The part of body weight that is not fat. It is not the same as muscle strength.</span></dd></dl>
-<div class="refs">
-<h2><span data-copy="71">Sources</span></h2>
-<ol>
-<li id="source-1"><a href="https://pubmed.ncbi.nlm.nih.gov/35658024/"><span data-copy="72">SURMOUNT-1 randomized trial, PubMed</span></a></li>
-<li id="source-2"><a href="https://pubmed.ncbi.nlm.nih.gov/39996356/"><span data-copy="73">Body composition substudy, PubMed</span></a></li>
-<li id="source-3"><a href="https://medlineplus.gov/druginfo/meds/a622044.html"><span data-copy="74">MedlinePlus medicine information</span></a></li>
-<li id="source-4"><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/symptoms-causes"><span data-copy="75">NIDDK, pancreatitis symptoms</span></a></li>
-</ol></div>
-<footer>
-<p><span data-copy="76">Educational guide only. For the exact product, follow its instructions and ask a pharmacist or prescriber.</span></p>
-</footer>
-</main></body></html>
+</body>
+</html>

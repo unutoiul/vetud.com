@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AOD-9604 guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>AOD-9604</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; 16 amino acids, CAS 221231-10-3</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>AOD-9604 is a sixteen-amino-acid fragment of human growth hormone &mdash; the tail end, residues 176 to 191. It is the piece of hGH that drives fat breakdown, and it was engineered to do that job without the rest of the hormone's baggage.</p>
+  <p>Molecular weight 1815.1. The point of the fragment is what it does <em>not</em> do: it does not raise IGF-1, does not affect blood sugar, does not drive water retention or joint ache, and does not act on growth. It is a lipolytic signal and little else.</p>
+  <p>It was a genuine drug development candidate &mdash; Metabolic Pharmaceuticals took it through phase 2b trials in obesity &mdash; and then it stalled. That history matters, because it means AOD-9604 has something almost nothing else here has: human randomised data. It also means that data was disappointing enough that nobody finished the job.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> This is the rare case where the human trials exist and <strong>used higher doses than the community does</strong>. The trial ran 1 mg and 5 mg daily and produced modest weight loss; the community runs 250&ndash;500 mcg. What follows separates <em>what the trial did</em> from <em>what people do now</em>, and they point in opposite directions.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the trial used</h3>
+    <p>The phase 2b study randomised 536 adults with obesity to <strong>1 mg, 5 mg or placebo daily by subcutaneous injection</strong> for twelve weeks. Weight loss was real but small &mdash; a couple of kilograms over placebo at best &mdash; and the higher dose was not better than the lower one. That flat dose&ndash;response is the single most important finding in the whole file.</p>
+    <p>Separate work used a 1% topical gel for local fat, and some used intra-articular injection for knee osteoarthritis and cartilage.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Dose</td><td>250&ndash;300 mcg daily</td><td>Below every trial dose</td></tr>
+        <tr><td>Upper end</td><td>500 mcg daily</td><td>Still a fifth of the trial low dose</td></tr>
+        <tr><td>Timing</td><td>Morning, fasted, before cardio</td><td>Community convention</td></tr>
+        <tr><td>Cycle</td><td>8&ndash;12 weeks</td><td>Community convention</td></tr>
+        <tr><td>Route</td><td>Subcutaneous, belly or thigh</td><td>Matches the trial</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Why so much lower than the trial?</strong> Cost, mostly. Five milligrams a day for twelve weeks is an expensive way to lose two kilograms. Whether 300 mcg does anything close to what 1 mg did is unknown &mdash; it may simply be too low.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>Not in practice. The trial flat-dosed and so does the community. The spread across weights is about twofold, which is small.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>250 mcg</td><td>4.2</td><td>3.6</td><td>3.1</td><td>2.8</td><td>2.5</td><td>2.3</td><td>2.1</td></tr>
+        <tr><td>300 mcg</td><td>5.0</td><td>4.3</td><td>3.8</td><td>3.3</td><td>3.0</td><td>2.7</td><td>2.5</td></tr>
+        <tr><td>500 mcg</td><td>8.3</td><td>7.1</td><td>6.3</td><td>5.6</td><td>5.0</td><td>4.5</td><td>4.2</td></tr>
+        <tr><td>1 mg</td><td>16.7</td><td>14.3</td><td>12.5</td><td>11.1</td><td>10.0</td><td>9.1</td><td>8.3</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Weeks 1&ndash;2:</strong> 250 mcg daily, morning, fasted.</li>
+      <li><strong>If no effect by week 4:</strong> 500 mcg daily. Do not bother going higher &mdash; the trial says 5 mg was no better than 1 mg.</li>
+      <li><strong>Cycle:</strong> eight weeks, then stop. Twelve if you are seeing something.</li>
+      <li><strong>Ceiling:</strong> 500 mcg. Above that you are paying for a flat curve.</li>
+      <li><strong>Stop rule:</strong> no measurable change by week six &mdash; and be honest about what "measurable" means.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Chris, 84 kg, wants a little help with abdominal fat. Mix a 2 mg vial with 2 mL for 1 mg/mL. He takes 250 mcg = 25 units every morning before walking, for eight weeks, with a waist measurement each Sunday. At week six his waist has not moved and the scale is down 0.8 kg &mdash; he stops rather than buying a second cycle, which is the correct call.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>1 mg/mL &mdash; a 2 mg vial with 2 mL, or a 5 mg vial with 5 mL.</strong> At that strength a 250 mcg dose is 25 units.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>2 mg vial + 2 mL<br>(1 mg/mL)</th><th>5 mg vial + 2 mL<br>(2.5 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>250 mcg</td><td>25</td><td>10</td></tr>
+        <tr><td>300 mcg</td><td>30</td><td>12</td></tr>
+        <tr><td>500 mcg</td><td>50</td><td>20</td></tr>
+        <tr><td>1 mg</td><td>100</td><td>40</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>At 2.5 mg/mL a 250 mcg dose is only 10 units</strong>, which is measurable but tight. The 1 mg/mL mix costs you vial capacity and buys accuracy. A 5 mg vial at 1 mg/mL gives twenty 250 mcg doses.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the trial route. Belly or thigh.</li>
+      <li><strong>Topical gel</strong> &mdash; 1% gel was trialled for local fat; absorption is poor and the effect local at best.</li>
+      <li><strong>Intra-articular</strong> &mdash; into the knee, in the cartilage work. Needs a clinician.</li>
+      <li><strong>Oral</strong> &mdash; largely pointless, it is digested.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, with a 25&ndash;27G needle</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 5 mg vial takes 5 mL for 1 mg/mL, where 250 mcg is 25 units. Write the mix and the unit figure on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> for twenty seconds and dry them. Wipe the table.</li>
+    <li><strong>Lay everything out</strong> and check the vial: compact cake, legible label, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry fully.</li>
+    <li><strong>Draw the water</strong> &mdash; inject air into the water vial, invert, draw slowly, clear bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, tip against the inside wall, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, not onto the cake. Slow push.</li>
+    <li><strong>Vent the vacuum</strong> by pulling the plunger back to your mark and holding until it eases.</li>
+    <li><strong>Withdraw and cap.</strong></li>
+    <li><strong>Swirl, never shake,</strong> until clear.</li>
+    <li><strong>Let it stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless. Cloudy after thirty minutes means do not use.</li>
+    <li><strong>Label it</strong> with date, concentration and dose units.</li>
+    <li><strong>Refrigerate</strong> at 2&ndash;8&deg;C, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Plunger sucked in</td><td>Normal vacuum. Re-pull and hold.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Mixed too strong</td><td>Recalculate; 10-unit doses are where errors happen.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">One of the mildest compounds in this library. The trial ran for twelve weeks in over five hundred people and the profile was close to placebo &mdash; which is also a hint about how much it does.</p>
+
+  <h3>Reported in the trial and in use</h3>
+  <ul class="dots">
+    <li>Injection-site redness or stinging</li>
+    <li>Headache</li>
+    <li>Nausea, usually mild and early</li>
+    <li>Joint ache or stiffness</li>
+    <li>Transient tiredness</li>
+    <li>Mild dizziness</li>
+    <li>Loose stools in a minority</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Whether it affects appetite at all &mdash; reports conflict</li>
+    <li>Long-term effects on fat distribution, unstudied</li>
+    <li>Immune reaction to the fragment in repeat cycles, unstudied</li>
+    <li>Purity and whether the vial contains the right fragment</li>
+    <li>Interaction with other fat-loss compounds &mdash; commonly stacked, never studied together</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing, collapse</li>
+      <li>Severe pain or swelling at an injection site that keeps growing</li>
+      <li>Fever or spreading redness, suggesting infection</li>
+      <li>Persistent joint pain that does not settle</li>
+    </ul>
+  </div>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Rotate sites; do not rub</li>
+    <li>Morning, fasted, ahead of any cardio is the convention &mdash; whether it matters is unproven</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>More than most peptides here, and still not much. The phase 2b trial in 536 adults produced <strong>modest</strong> weight loss with a flat dose response &mdash; 1 mg was as good as 5 mg, and neither was dramatic. The programme was shelved and a topical gel version was pursued instead.</p>
+  <p>Mechanistically the story is cleaner than the results: the fragment stimulates lipolysis and inhibits lipogenesis, appears to act through the beta-3 adrenergic pathway, and does not raise IGF-1 or disturb glucose. In isolated fat cells it does what it is supposed to. In whole humans the effect is small.</p>
+  <p>There is also cartilage work &mdash; intra-articular AOD-9604 in knee osteoarthritis showed some benefit in a small trial. That is a different indication from fat loss and needs a clinician.</p>
+  <p>Where the evidence thins: nothing at community doses, nothing beyond twelve weeks, and no comparison against a GLP-1 &mdash; against which it loses badly.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved anywhere. In the United States it has sat in the FDA's difficult-to-compound category, and the 2026 advisory committee review of peptides did not resolve it. It circulates as a research peptide.</p>
+  <p>Practical consequence: grey-market only, and the label is as good as the seller.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Active cancer or recent history &mdash; less theoretical concern than full hGH, still unstudied</li>
+    <li>Diabetes &mdash; it should not move glucose, but check</li>
+    <li>Thyroid disease</li>
+    <li>Autoimmune conditions</li>
+    <li>Under 18</li>
+    <li>Known allergy to the peptide or diluent</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Weight, weekly average only</li>
+    <li>Waist at the navel, weekly, same time of day</li>
+    <li>A front and side photograph on day one and every four weeks</li>
+    <li>Food intake &mdash; AOD does nothing if the diet is adrift</li>
+    <li>Injection sites</li>
+    <li>Any joint ache</li>
+  </ul>
+  <p>Photographs matter more here than the scale. Fat loss of a kilogram is invisible on a scale and obvious in a photo.</p>
+
+  <h2>9. Food and training</h2>
+  <p>AOD-9604 is a lipolytic nudge, not a metabolic overhaul. Without a calorie deficit it will do very little.</p>
+  <ul class="dots">
+    <li>Protein: 1.6 g per kg of target body weight daily</li>
+    <li>Resistance training twice weekly minimum, to hold lean mass</li>
+    <li>A modest deficit &mdash; 300&ndash;500 kcal, not a crash</li>
+    <li>Walking or other low-intensity activity, which is what the fasted-morning convention is built around</li>
+    <li>Sleep, which does more for fat loss than the peptide</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Nothing established. Take a missed dose when you remember the same day; otherwise skip. Never double up. No withdrawal on stopping.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Expecting GLP-1 results from it</li>
+    <li>Escalating past 500 mcg when the trial says the curve is flat</li>
+    <li>Mixing at 2.5 mg/mL and eyeballing 10-unit doses</li>
+    <li>Running it with no calorie deficit and blaming the peptide</li>
+    <li>Judging on daily scale weight</li>
+    <li>Never taking photographs</li>
+    <li>Shaking the vial</li>
+    <li>Running it indefinitely with no break</li>
+    <li>Assuming the cartilage results apply to a belly injection</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Does it work?</dt><dd>Marginally. The trial showed small weight loss and a flat dose response. It is not a GLP-1.</dd>
+    <dt>What dose do people use?</dt><dd>250&ndash;500 mcg daily. The trial used 1&ndash;5 mg, far higher.</dd>
+    <dt>Should I use the trial dose?</dt><dd>If cost is no object, 1 mg daily is the only dose with data behind it. Above 1 mg the trial says nothing improves.</dd>
+    <dt>Does it affect blood sugar?</dt><dd>No, unlike full growth hormone. That is the whole point of the fragment.</dd>
+    <dt>Will it raise IGF-1?</dt><dd>No.</dd>
+    <dt>Does it cause water retention?</dt><dd>Generally not, again unlike hGH.</dd>
+    <dt>Can I use it with a GLP-1?</dt><dd>People do. Unstudied, and the GLP-1 will dominate the result.</dd>
+    <dt>How long before it works?</dt><dd>Four to six weeks for anything measurable, if at all.</dd>
+    <dt>Is the topical gel any good?</dt><dd>Weak. Absorption is poor.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Fragment</dt><dd>a short piece of a larger protein, here the fat-burning tail of hGH</dd>
+    <dt>Lipolysis</dt><dd>breakdown of stored fat</dd>
+    <dt>Lipogenesis</dt><dd>creation of new fat</dd>
+    <dt>IGF-1</dt><dd>the growth factor hGH raises; the fragment does not</dd>
+    <dt>Beta-3 adrenergic</dt><dd>a receptor on fat cells that triggers breakdown</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Intra-articular</dt><dd>into the joint itself</dd>
+    <dt>Phase 2b</dt><dd>a mid-stage trial testing dose and effect in patients</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Phase 2b randomised trial of AOD9604 in obesity, 2007 (twelve weeks, 536 participants)</li>
+      <li>Heffernan et al., AOD9604 mechanism and beta-3 adrenergic signalling</li>
+      <li>Intra-articular AOD9604 in knee osteoarthritis, small trial</li>
+      <li>Topical 1% AOD9604 gel studies</li>
+      <li>Metabolic Pharmaceuticals development summaries</li>
+      <li>FDA briefing documents on peptide compounding, 2026</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Doses above 500 mcg are the only ones with trial support; everything at community doses is extrapolation. Purity of grey-market product is unverified. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

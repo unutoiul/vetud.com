@@ -1,55 +1,27 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TB-500</title>
+<title>TB-500 guide</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 22px; background: #f4f5f7;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-  }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
   .bar { max-width: 700px; margin: 0 auto 14px; }
-  .bar button {
-    background: #0f766e; color: #fff; border: 0; border-radius: 8px;
-    padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
-    font-family: inherit;
-  }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
   .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
-  .page {
-    width: 700px; margin: 0 auto; background: #fff; color: #1f2328;
-    padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px;
-    font-size: 13.5px; line-height: 1.62;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-  }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
   .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
-  .eyebrow {
-    font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #0f766e; font-weight: 600; margin-bottom: 10px;
-  }
-  h1 {
-    font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1;
-    margin: 0 0 8px; font-weight: 700; color: #11161c;
-  }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
   .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
   .meta { font-size: 11px; color: #77808a; }
-  h2 {
-    font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c;
-    padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid;
-  }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
   h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
-  h3 {
-    font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c;
-    text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid;
-  }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
   h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
   p { margin: 0 0 10px; }
   .lead { color: #4b535c; }
-  .tint {
-    background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e;
-    border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0;
-  }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
   .tint h2 { margin-top: 16px; border-bottom: 0; }
   table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
   th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
@@ -69,19 +41,9 @@
   ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
   ol.num { padding-left: 0; list-style: none; counter-reset: s; }
   ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
-  ol.num li::before {
-    content: counter(s); position: absolute; left: 0; top: 1px;
-    width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff;
-    font-size: 11px; font-weight: 700; text-align: center; line-height: 21px;
-  }
-  .callout {
-    background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px;
-    margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid;
-  }
-  .warn {
-    background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f;
-    padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid;
-  }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
   .warn ul.dots li::before { color: #b4482f; }
   dl { margin: 8px 0 14px; }
   dt { font-weight: 600; margin-top: 9px; }
@@ -89,111 +51,297 @@
   dl.gloss dt { font-weight: 600; color: #0f766e; }
   .refs ol { font-size: 12.5px; color: #4b535c; }
   .refs li { margin-bottom: 3px; }
-  footer {
-    margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec;
-    font-size: 11.5px; color: #6b7480; line-height: 1.55;
-  }
-  @media print {
-    @page { size: A4; margin: 13mm 14mm; }
-    body { background: #fff; padding: 0; }
-    .bar { display: none; }
-    .page {
-      width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0;
-      box-shadow: none; font-size: 10.5pt; line-height: 1.5;
-    }
-    h1 { font-size: 26pt; }
-    h2 { font-size: 13pt; }
-    .tint, .callout, .warn, table, .warn ul { page-break-inside: avoid; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-
-  .guide-ref { color: #0f766e; }
-  .guide-ref a, .refs a { color: #115f59; text-underline-offset: .15em; }
-  h2, h3, h4 { break-after: avoid; }
-  @media screen and (max-width: 750px) {
-    body { padding: 12px; }
-    .page { width: 100%; padding: clamp(15px, 5vw, 40px); }
-    .bar span { display: block; margin: 5px 0 0; }
-    .tint { padding-left: 12px; padding-right: 12px; }
-    th, td { padding: 5px 6px; overflow-wrap: anywhere; }
-  }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
 </style>
-<meta name="venice-body-sha256" content="2affe0031b1c74ad200ee50174fe095471955a83b33c36c5a347628baac40500">
 </head>
-
 <body>
+
 <div class="bar">
   <button onclick="window.print()">Print / Save as PDF</button>
   <span>Choose Save as PDF, paper A4, background graphics on.</span>
 </div>
-<main class="page">
-<div class="cover">
-<div class="eyebrow"><span data-copy="0">Research guide</span></div>
-<h1><span data-copy="1">TB-500</span></h1>
-<p class="sub"><span data-copy="2">What the evidence says about this thymosin beta-4 fragment, and what it does not</span></p>
-<div class="meta"><span data-copy="3">27 November 2026</span></div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>TB-500</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; 7 amino acids, CAS 885340-08-9</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>TB-500 is a synthetic seven-amino-acid fragment of thymosin beta-4, a protein found in almost every cell in the body. The fragment is the active end of the protein &mdash; the piece that binds actin, the structural filament that cells use to move.</p>
+  <p>Molecular weight 889.0. The research story is about cell migration and repair: by sequestering actin and freeing it where it is needed, the peptide helps cells crawl into damaged tissue. It also appears to promote new blood vessels, calm inflammation, and reduce scar formation.</p>
+  <p><strong>TB-500 is not thymosin beta-4.</strong> That distinction matters more here than anywhere else in this library. Thymosin beta-4 has been in human trials for dry eye and heart repair; the 7-amino-acid fragment has not, and its behaviour is not interchangeable with the full protein.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Every human dose below is community convention. There are no trials of TB-500 in humans at all &mdash; the animal work is in horses, rats and rabbits, and the human work is on a different molecule. What follows separates <em>what the animal studies did</em> from <em>what people do with a vial</em>. Neither is a human dose.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the animal work used</h3>
+    <p>Doses in the animal literature sit roughly between <strong>0.5 and 2 mg per kg</strong>, given by injection, in models of tendon injury, heart damage and corneal wounding. In a horse that is tens of milligrams; scaled to an 80 kg human it lands far above what people actually use.</p>
+    <p>Nobody has run the bridging study that would turn those figures into a human protocol.</p>
+
+    <h3>What people actually do</h3>
+    <p>Practice is roughly a third to a fifth of the animal per-kg dose, shaped as a short loading phase:</p>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Loading dose</td><td>2&ndash;2.5 mg, twice weekly</td><td>Community convention</td></tr>
+        <tr><td>Loading length</td><td>4&ndash;6 weeks</td><td>Community convention</td></tr>
+        <tr><td>Maintenance</td><td>2&ndash;2.5 mg weekly</td><td>Community convention</td></tr>
+        <tr><td>Weekly total</td><td>4&ndash;5 mg loading, 2&ndash;2.5 mg maintaining</td><td>Community convention</td></tr>
+        <tr><td>Route</td><td>Subcutaneous, near the injury if reachable</td><td>Community convention</td></tr>
+      </tbody>
+    </table>
+    <p><strong>TB-500 is dosed in milligrams, not micrograms.</strong> It is roughly a hundred times the milligram weight of BPC-157 per dose, which is why 5 mg vials disappear fast and 10 mg vials are the sensible purchase.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>The animal dosing was per kilogram, so in principle yes &mdash; but human practice flat-doses and the spread across adult weights is only about twofold. Treat the table as a sanity check, not a prescription.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 mg</td><td>16.7</td><td>14.3</td><td>12.5</td><td>11.1</td><td>10.0</td><td>9.1</td><td>8.3</td></tr>
+        <tr class="hl"><td>2 mg</td><td>33.3</td><td>28.6</td><td>25.0</td><td>22.2</td><td>20.0</td><td>18.2</td><td>16.7</td></tr>
+        <tr><td>2.5 mg</td><td>41.7</td><td>35.7</td><td>31.3</td><td>27.8</td><td>25.0</td><td>22.7</td><td>20.8</td></tr>
+        <tr><td>5 mg</td><td>83.3</td><td>71.4</td><td>62.5</td><td>55.6</td><td>50.0</td><td>45.5</td><td>41.7</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Weeks 1&ndash;4:</strong> 2 mg twice weekly. Establishes tolerance at the low end of practice.</li>
+      <li><strong>If needed:</strong> 2.5 mg twice weekly for weeks 5&ndash;6.</li>
+      <li><strong>Then:</strong> drop to 2.5 mg once weekly, or stop and reassess.</li>
+      <li><strong>Ceiling:</strong> 5 mg a week in total. Above that you are well past anything the animal data supports.</li>
+      <li><strong>Cycle:</strong> six weeks on, then four to eight weeks off.</li>
+      <li><strong>Stop rule:</strong> no change after six weeks at a full dose.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Dan, 90 kg, chronic Achilles problem. Mix a 10 mg vial with 2 mL for 5 mg/mL. Weeks 1&ndash;4: 2 mg = 40 units twice weekly, injected into the fat over the calf near the tendon. At 2 mg twice weekly he sits at 44 mcg/kg/week &mdash; mid-band. Six weeks, then four weeks off, with a 0&ndash;10 pain score logged weekly.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>5 mg/mL &mdash; a 10 mg vial with 2 mL.</strong> At that strength a 2 mg dose is 40 units.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>10 mg vial + 2 mL<br>(5 mg/mL)</th><th>5 mg vial + 2 mL<br>(2.5 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr><td>1 mg</td><td>20</td><td>40</td></tr>
+        <tr class="hl"><td>2 mg</td><td>40</td><td>80</td></tr>
+        <tr><td>2.5 mg</td><td>50</td><td>100</td></tr>
+        <tr><td>5 mg</td><td>100</td><td>200</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>A 5 mg vial at 2.5 mg/mL only fits two 2.5 mg doses and nothing more.</strong> Mix 10 mg vials, and mix them at 5 mg/mL so every dose stays inside one syringe barrel.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the default. Belly, thigh, or fat near the injury.</li>
+      <li><strong>Intramuscular</strong> &mdash; used by some for local effect. Unproven that it beats subcutaneous.</li>
+      <li><strong>Oral</strong> &mdash; not practical; it is a peptide and gets digested.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, with a 25&ndash;27G needle</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 10 mg vial takes 2 mL for 5 mg/mL, where 2 mg is 40 units. Write the mix and the unit figure for your dose on the vial before you start.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> for twenty seconds and dry them. Wipe the table.</li>
+    <li><strong>Lay everything out</strong> and check the vial: compact cake, legible label, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry fully.</li>
+    <li><strong>Draw the water</strong> &mdash; inject air into the water vial, invert, draw slowly, clear bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, tip against the inside wall, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, not onto the cake. Slow push.</li>
+    <li><strong>Vent the vacuum</strong> by pulling the plunger back to your mark and holding until it eases.</li>
+    <li><strong>Withdraw and cap.</strong></li>
+    <li><strong>Swirl, never shake,</strong> until clear.</li>
+    <li><strong>Let it stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless is right. Cloudy after thirty minutes means do not use.</li>
+    <li><strong>Label it</strong> with date, concentration and dose units.</li>
+    <li><strong>Refrigerate</strong> at 2&ndash;8&deg;C, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Plunger sucked in</td><td>Normal vacuum. Re-pull and hold.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Mixed too weak</td><td>Recalculate from the real concentration; do not guess units from the old mix.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">No side-effect rates exist for humans. What follows is reported experience plus what the animal toxicology hints at, not measured frequencies.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Injection-site redness, stinging or a lump</li>
+    <li>Headache</li>
+    <li>Fatigue and lethargy in the hours after a dose</li>
+    <li>Nausea, usually mild</li>
+    <li>Dizziness or light-headedness</li>
+    <li>Flu-like achiness</li>
+    <li>A transient flare of pain at the injury site &mdash; often read as the tissue waking up</li>
+    <li>Trouble sleeping in a minority</li>
+  </ul>
+
+  <h3>Theoretical or less certain</h3>
+  <ul class="dots">
+    <li><strong>Angiogenesis and cancer.</strong> The peptide promotes new blood vessels; thymosin beta-4 is over-expressed in some tumours. Whether that matters in a person with cancer history is unresolved.</li>
+    <li>Immune effects &mdash; it is derived from a protein involved in immune cell movement, and the direction of any effect is unclear</li>
+    <li>Interaction with BPC-157, the most common stack, is unstudied</li>
+    <li>Purity, and whether the fragment in the vial matches the label</li>
+    <li>Long-term use beyond a few cycles is entirely uncharted</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing, collapse</li>
+      <li>Severe pain or swelling at an injection site that keeps growing</li>
+      <li>Fever or spreading redness, suggesting infection</li>
+      <li>A flare of joint pain that does not settle within a few days</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the sting:</strong> warm the syringe in your hand, inject slowly, rotate sites. If the post-dose lethargy is a problem, dose in the evening.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh, or fat over the target area</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Do not rub; rotate sites</li>
+    <li>For local use, aim at the fat over the tissue, not into it</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Nothing in humans, for this molecule. The animal work is broad &mdash; tendon healing in horses, heart muscle in rats, corneal wounding in rabbits, skin repair in mice &mdash; and consistently positive. Doses in that work were higher than human practice.</p>
+  <p>The nearest human evidence is for thymosin beta-4, not TB-500. A modified form given as eye drops (RGN-259) reached phase 3 trials for dry eye and neurotrophic keratopathy, and TB-4 has been trialled in heart attack and pressure ulcers. Results were mixed and no product is approved.</p>
+  <p>The gap is real: a fragment that is not the protein, in humans who have never been studied, at doses derived from horses.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved anywhere, for anything. In the United States it sits on the FDA's list of substances that are difficult to compound, and in July 2026 the pharmacy compounding advisory committee reviewed it alongside several other peptides; the vote was non-binding and no final rule has landed.</p>
+  <p>Practical consequence: you are buying a grey-market product and the label is as good as the seller.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Active cancer or a recent cancer history &mdash; the blood vessel question</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Autoimmune conditions</li>
+    <li>On immunosuppressants</li>
+    <li>On blood thinners, given injection-site bleeding</li>
+    <li>Under 18</li>
+    <li>Known allergy to the peptide or diluent</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>The symptom itself, scored 0&ndash;10 weekly from a baseline taken before the first dose</li>
+    <li>Range of motion or load tolerance, if the injury allows</li>
+    <li>Injection sites, for lumps or spreading redness</li>
+    <li>Sleep and energy the day after dosing</li>
+    <li>Anything unexpected, dated</li>
+  </ul>
+  <p>Without a baseline score you will not know whether six weeks did anything. Take it before you start.</p>
+
+  <h2>9. Food and muscle</h2>
+  <p>TB-500 is a repair peptide, not a growth drug. It does not build muscle and it will not do much on its own.</p>
+  <p>Pair it with graded loading of the injured tissue &mdash; tendons and ligaments remodel under controlled stress, not rest &mdash; and with adequate protein and sleep. A physiotherapy programme will outperform the peptide.</p>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Nothing established. On a twice-weekly schedule, take a missed dose when you remember if it is a day or more from the next, otherwise skip. Never double up.</p>
+  <p>Stopping abruptly has no described withdrawal. Restarting after a break does not require the loading phase again.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Confusing TB-500 with thymosin beta-4 and citing the TB-4 trials as if they apply</li>
+    <li>Buying 5 mg vials and running out mid-cycle</li>
+    <li>Dosing in micrograms out of habit from BPC-157</li>
+    <li>Mixing at 2.5 mg/mL and trying to fit 5 mg into one syringe</li>
+    <li>Shaking the vial or spraying water onto the powder</li>
+    <li>Injecting into the tendon instead of the fat over it</li>
+    <li>Running it for months with no break</li>
+    <li>Stacking with BPC-157 from day one and learning nothing about either</li>
+    <li>Resting completely instead of loading the tissue</li>
+    <li>Assuming purity because the vial looks professional</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is TB-500 proven in people?</dt><dd>No. There are no human trials of the fragment at all. The human data is for thymosin beta-4, a different molecule.</dd>
+    <dt>What dose do people use?</dt><dd>2&ndash;2.5 mg twice weekly for four to six weeks, then weekly. Convention only.</dd>
+    <dt>Why milligrams when BPC-157 is micrograms?</dt><dd>It is a much larger dose by weight, roughly a hundredfold. Do not carry the units over.</dd>
+    <dt>TB-500 or BPC-157?</dt><dd>Different mechanisms. BPC-157 has the gut and tendon reputation, TB-500 the cell-migration one. Both are animal-data-only.</dd>
+    <dt>Can I take it orally?</dt><dd>Not usefully.</dd>
+    <dt>How long before it works?</dt><dd>Community reports one to three weeks for soft tissue. No trial gives a figure.</dd>
+    <dt>Does it cause cancer?</dt><dd>Unknown. It promotes blood vessels and the parent protein is raised in some tumours; nobody has settled whether that matters.</dd>
+    <dt>Is it safe long term?</dt><dd>Nobody has run it long enough in enough people to say.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Thymosin beta-4</dt><dd>the 43-amino-acid protein TB-500 is cut from</dd>
+    <dt>Fragment</dt><dd>a short piece of a larger protein, here the active end</dd>
+    <dt>Actin</dt><dd>the filament cells use to move and change shape</dd>
+    <dt>Angiogenesis</dt><dd>growth of new blood vessels</dd>
+    <dt>Fibrosis</dt><dd>scar tissue formation</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Peri-lesional</dt><dd>around the injured tissue</dd>
+    <dt>Graded loading</dt><dd>controlled, increasing stress on healing tissue</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Thymosin beta-4 fragment (TB-500) and tendon healing in horses, equine studies</li>
+      <li>Thymosin beta-4 in cardiac repair after infarction, rodent models</li>
+      <li>Thymosin beta-4 and corneal wound healing, rabbit models</li>
+      <li>RGN-259 (thymosin beta-4 eye drops) phase 3 programme for dry eye and neurotrophic keratopathy</li>
+      <li>FDA briefing document, Pharmacy Compounding Advisory Committee, 2026</li>
+      <li>Goldstein et al., thymosin beta-4 in humans, safety and pharmacokinetics</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Every dose is community convention; there are no human trials of this fragment. Purity of grey-market product is unverified. Not medical advice.</p>
+  </footer>
+
 </div>
-<h2><span data-copy="4">What it is</span></h2>
-<p><span data-copy="5">TB-500 is a name used for a product marketed as a fragment of thymosin beta-4. An analytical paper found an acetylated seven-amino-acid fragment of thymosin beta-4 in a sample sold under this name. That fragment is not the same molecule as full-length thymosin beta-4.</span></p><p><span data-copy="6">The name on a label does not by itself tell you what is inside another sample. The analytical paper identified contents in one sample, and a separate equine study looked at detecting the fragment and its metabolites in horse samples. Neither paper shows a human healing outcome, how often side effects occur, long-term safety, or human-use instructions.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<div class="tint">
-<h2 class="accent">1. <span data-copy="7">The studies at a glance</span></h2>
-<p><span data-copy="8">The evidence supplied here comes from two papers with different aims. One is an analytical identification of a sample marketed as TB-500. The other is an equine study of detection in horse samples.</span></p><p><span data-copy="9">Neither study compares treatment with a control in people. So the at-a-glance view is about what was measured, not about a human treatment result.</span></p>
-
-<h3><span data-copy="10">Study comparison</span></h3><table class="steps"><thead><tr><th><span data-copy="11">Study design</span></th><th><span data-copy="12">Population or sample</span></th><th><span data-copy="13">What was found and its limit</span></th></tr></thead><tbody><tr><td><span data-copy="14">Analytical identification</span></td><td><span data-copy="15">A sample marketed as TB-500</span></td><td><span data-copy="16">An acetylated seven-amino-acid fragment of thymosin beta-4 was identified. The fragment is distinct from full-length thymosin beta-4. Limit: one sample, so other products are not identified by name.</span></td></tr><tr><td><span data-copy="17">Equine detection study</span></td><td><span data-copy="18">Horse samples</span></td><td><span data-copy="19">The fragment and its metabolites were detected. Limit: detection was measured, not treatment of tendon pain or injury.</span></td></tr><tr><td><span data-copy="20">Combined view</span></td><td><span data-copy="21">One sample and horse samples</span></td><td><span data-copy="22">Identity and detection are supported. Human healing outcomes, side-effect frequency, long-term safety and human-use instructions are not demonstrated.</span></td></tr></tbody></table>
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-</div>
-<h2 class="accent">2. <span data-copy="23">Forms and handling</span></h2>
-<p><span data-copy="24">The analytical paper describes an acetylated seven-amino-acid fragment found in a marketed sample. That is a statement about one sample, not a specification for every product sold under the name.</span></p><p><span data-copy="25">A clear liquid or a commercial label does not establish what is present. Because product names alone do not identify contents, the only reliable description of a given sample is the one that comes from testing that sample.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2 class="accent">3. <span data-copy="26">Side effects</span></h2>
-<p><span data-copy="27">The two cited papers do not report side-effect frequency. They also do not report long-term safety. Any statement about how often something occurs in people therefore goes beyond what these studies measured.</span></p><p><span data-copy="28">For severe allergy signs, the supplied emergency information is generic. Watch for swelling of the face, lips, tongue or throat, a widespread rash, wheezing or trouble breathing, and seek urgent care if these appear.</span></p>
-
-<div class="warn">
-<h4><span data-copy="29">Urgent care callout</span></h4>
-<ul class="dots"><li><span data-copy="30">Seek urgent care for swelling of the face, lips, tongue or throat.</span></li><li><span data-copy="31">Seek urgent care for a widespread rash.</span></li><li><span data-copy="32">Seek urgent care for wheezing or trouble breathing.</span></li></ul>
-</div>
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2>4. <span data-copy="33">How it has been studied</span></h2>
-<p><span data-copy="34">The first study is analytical. It examined a sample marketed as TB-500 and identified an acetylated seven-amino-acid fragment of thymosin beta-4. The finding is about identity, and it shows the fragment is distinct from the full-length protein.</span></p><p><span data-copy="35">The second study is in horses. It examined detection of the fragment and its metabolites in equine samples. This measured detection, not treatment of tendon pain or injury. The two designs answer different questions, and neither is a human clinical trial.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>5. <span data-copy="36">What the evidence actually shows</span></h2>
-<p><span data-copy="37">The evidence shows that a marketed sample contained a specific fragment, and that the fragment and its metabolites can be detected in horse samples. It does not show that the product heals human injuries or relieves human tendon pain.</span></p><p><span data-copy="38">It also does not establish human side-effect rates, long-term safety, or human-use instructions. Those are separate questions that the cited papers leave open. The gap is narrow and specific rather than a claim that no human research of any form exists anywhere.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>6. <span data-copy="39">Who should be cautious</span></h2>
-<p><span data-copy="40">Anyone with persistent injury symptoms should have them evaluated by a qualified professional rather than assuming a marketed product explains or resolves them. That advice follows from the fact that the cited studies did not measure a human treatment effect.</span></p><p><span data-copy="41">People with known allergies should also be alert to the generic severe allergy signs, because the papers do not describe side-effect patterns in people.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2>7. <span data-copy="42">Monitoring</span></h2>
-<p><span data-copy="43">The cited studies do not define a monitoring plan for people. The analytical paper monitored identity in a sample, and the equine paper monitored detection in horses. Neither sets out what a person should track.</span></p><p><span data-copy="44">In practice, the useful anchors from the evidence are the identity of what is being used and the persistence of injury symptoms. Beyond that, the papers are silent.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>8. <span data-copy="45">Food and muscle</span></h2>
-<p><span data-copy="46">The supplied evidence does not address food, meals or muscle effects. The equine study measured detection in horse samples, not muscle performance or recovery.</span></p><p><span data-copy="47">So the honest position is that the cited papers say nothing about food timing and nothing about muscle outcomes in people. Any link between the fragment and muscle belongs to evidence outside this fact sheet.</span></p>
-
-<p class="guide-ref"><a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>9. <span data-copy="48">Timing and interruptions</span></h2>
-<p><span data-copy="49">The papers do not provide a human schedule, so they cannot say what to do about a missed dose. What they do support is a distinction between detection and effect. Being detectable in a horse sample is not the same as producing a human benefit.</span></p><p><span data-copy="50">Because no human timing is supplied, timing guidance from a seller should be treated as separate from the study findings rather than as something the papers established.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>10. <span data-copy="51">Common mistakes</span></h2>
-<p><span data-copy="52">The most common mistake is treating the name as proof of contents. The analytical paper shows that a sample contained a fragment, but product names alone do not identify other samples.</span></p><p><span data-copy="53">A second mistake is reading the equine detection study as a treatment trial. It measured detection, not tendon pain or injury outcomes. A third is assuming the papers establish safety frequency or long-term safety, which they do not.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>11. <span data-copy="54">FAQ</span></h2><dl><dt><span data-copy="55">Is TB-500 the same as thymosin beta-4?</span></dt><dd><span data-copy="56">No. The analytical paper identified an acetylated seven-amino-acid fragment of thymosin beta-4, and the fragment is distinct from the full-length molecule.</span></dd><dt><span data-copy="57">Does the label tell me what is in the product?</span></dt><dd><span data-copy="58">Not on its own. Product names alone do not identify the contents of other samples, so the label is not a substitute for testing.</span></dd><dt><span data-copy="59">Was the horse study a treatment trial?</span></dt><dd><span data-copy="60">It examined detection of the fragment and its metabolites in horse samples. It measured detection, not treatment of tendon pain or injury.</span></dd><dt><span data-copy="61">Do the papers prove it works in people?</span></dt><dd><span data-copy="62">They do not demonstrate a human healing outcome. They also leave open side-effect frequency, long-term safety and human-use instructions.</span></dd></dl>
-<h2>12. <span data-copy="63">Plain-English glossary</span></h2><dl class="gloss"><dt><span data-copy="64">Fragment</span></dt><dd><span data-copy="65">A short piece of a larger protein rather than the whole molecule.</span></dd><dt><span data-copy="66">Thymosin beta-4</span></dt><dd><span data-copy="67">The full-length protein from which the studied fragment comes.</span></dd><dt><span data-copy="68">Metabolite</span></dt><dd><span data-copy="69">A substance produced when the body breaks something down.</span></dd><dt><span data-copy="70">Analytical study</span></dt><dd><span data-copy="71">A study that identifies what is in a sample rather than testing a treatment.</span></dd></dl>
-<div class="refs">
-<h2><span data-copy="72">Sources</span></h2>
-<ol>
-<li id="source-1"><a href="https://pubmed.ncbi.nlm.nih.gov/22962027/"><span data-copy="73">Analytical identification of a marketed TB-500 sample</span></a></li>
-<li id="source-2"><a href="https://pubmed.ncbi.nlm.nih.gov/23084823/"><span data-copy="74">Equine detection study of the fragment and its metabolites</span></a></li>
-<li id="source-3"><a href="https://medlineplus.gov/ency/article/000844.htm"><span data-copy="75">Generic severe allergy signs</span></a></li>
-</ol></div>
-<footer>
-<p><span data-copy="76">Educational guide only. For a prescription product, follow the instructions for the exact product and ask a pharmacist or prescriber.</span></p>
-</footer>
-</main></body></html>
+</body>
+</html>

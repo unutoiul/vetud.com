@@ -1,55 +1,27 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Semaglutide</title>
+<title>Semaglutide guide</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 22px; background: #f4f5f7;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-  }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
   .bar { max-width: 700px; margin: 0 auto 14px; }
-  .bar button {
-    background: #0f766e; color: #fff; border: 0; border-radius: 8px;
-    padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
-    font-family: inherit;
-  }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
   .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
-  .page {
-    width: 700px; margin: 0 auto; background: #fff; color: #1f2328;
-    padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px;
-    font-size: 13.5px; line-height: 1.62;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-  }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
   .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
-  .eyebrow {
-    font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #0f766e; font-weight: 600; margin-bottom: 10px;
-  }
-  h1 {
-    font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1;
-    margin: 0 0 8px; font-weight: 700; color: #11161c;
-  }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
   .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
   .meta { font-size: 11px; color: #77808a; }
-  h2 {
-    font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c;
-    padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid;
-  }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
   h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
-  h3 {
-    font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c;
-    text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid;
-  }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
   h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
   p { margin: 0 0 10px; }
   .lead { color: #4b535c; }
-  .tint {
-    background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e;
-    border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0;
-  }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
   .tint h2 { margin-top: 16px; border-bottom: 0; }
   table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
   th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
@@ -69,19 +41,9 @@
   ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
   ol.num { padding-left: 0; list-style: none; counter-reset: s; }
   ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
-  ol.num li::before {
-    content: counter(s); position: absolute; left: 0; top: 1px;
-    width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff;
-    font-size: 11px; font-weight: 700; text-align: center; line-height: 21px;
-  }
-  .callout {
-    background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px;
-    margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid;
-  }
-  .warn {
-    background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f;
-    padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid;
-  }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
   .warn ul.dots li::before { color: #b4482f; }
   dl { margin: 8px 0 14px; }
   dt { font-weight: 600; margin-top: 9px; }
@@ -89,112 +51,349 @@
   dl.gloss dt { font-weight: 600; color: #0f766e; }
   .refs ol { font-size: 12.5px; color: #4b535c; }
   .refs li { margin-bottom: 3px; }
-  footer {
-    margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec;
-    font-size: 11.5px; color: #6b7480; line-height: 1.55;
-  }
-  @media print {
-    @page { size: A4; margin: 13mm 14mm; }
-    body { background: #fff; padding: 0; }
-    .bar { display: none; }
-    .page {
-      width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0;
-      box-shadow: none; font-size: 10.5pt; line-height: 1.5;
-    }
-    h1 { font-size: 26pt; }
-    h2 { font-size: 13pt; }
-    .tint, .callout, .warn, table, .warn ul { page-break-inside: avoid; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
-
-  .guide-ref { color: #0f766e; }
-  .guide-ref a, .refs a { color: #115f59; text-underline-offset: .15em; }
-  h2, h3, h4 { break-after: avoid; }
-  @media screen and (max-width: 750px) {
-    body { padding: 12px; }
-    .page { width: 100%; padding: clamp(15px, 5vw, 40px); }
-    .bar span { display: block; margin: 5px 0 0; }
-    .tint { padding-left: 12px; padding-right: 12px; }
-    th, td { padding: 5px 6px; overflow-wrap: anywhere; }
-  }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
 </style>
-<meta name="venice-body-sha256" content="5cb6e46f750d58604eb2672b6033e8a369a20e9060c2720d21b5eb4dcc4b6515">
 </head>
-
 <body>
+
 <div class="bar">
   <button onclick="window.print()">Print / Save as PDF</button>
   <span>Choose Save as PDF, paper A4, background graphics on.</span>
 </div>
-<main class="page">
-<div class="cover">
-<div class="eyebrow"><span data-copy="0">Research guide</span></div>
-<h1><span data-copy="1">Semaglutide</span></h1>
-<p class="sub"><span data-copy="2">What the trial evidence shows, where it stops, and what to check before you rely on it</span></p>
-<div class="meta"><span data-copy="3">27 November 2026</span></div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>Semaglutide</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; prescription drug sold as a research peptide &middot; 31 amino acids, CAS 910463-68-2</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Semaglutide is a synthetic 31-amino-acid peptide that mimics GLP-1, one of the gut hormones released after eating. It slows stomach emptying, sharpens the signal that says you are full, and drives insulin release in a glucose-dependent way. It is a single-receptor agonist, where tirzepatide hits two.</p>
+  <p>Molecular weight 4113.58. An unusual amino acid at position 8 blocks the enzyme that would otherwise destroy it within minutes, and a C18 fatty diacid chain binds it to albumin, stretching the half-life to about a week. That is the whole trick, and it is the reason a hormone that lives two minutes in nature becomes a weekly injection.</p>
+  <p>It is a <em>prescription drug</em> &mdash; Ozempic and Rybelsus for type 2 diabetes, Wegovy for weight management and cardiovascular risk &mdash; that is also sold as a lyophilised research vial. Same dual identity as tirzepatide, same caveats.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Semaglutide doses come from large randomised trials, so the ladder below is real: the numbers were tested in thousands of people. What was <em>not</em> tested is a vial you mixed yourself. What follows separates <em>what a published trial did</em> from <em>what people do with a vial</em>, and the two are not the same thing.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>The doses on record</h3>
+    <p>For weight management the label runs <strong>0.25 mg weekly for four weeks, then 0.5, 1.0, 1.7 and finally 2.4 mg</strong> &mdash; each step held at least four weeks. For diabetes the ceiling is 2 mg. The 0.25 mg starting dose is purely a tolerance dose; nobody is expected to lose much on it.</p>
+    <p>Four-week steps exist because steady state takes about four weeks. Stepping faster stacks an un-cleared dose on top of the previous one and the nausea arrives all at once.</p>
+    <table class="steps">
+      <thead><tr><th>Weeks</th><th>Dose</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>1&ndash;4</td><td>0.25 mg</td><td>Tolerance only</td></tr>
+        <tr><td>5&ndash;8</td><td>0.5 mg</td><td>First maintenance dose</td></tr>
+        <tr><td>9&ndash;12</td><td>1.0 mg</td><td>Second maintenance dose</td></tr>
+        <tr><td>13&ndash;16</td><td>1.7 mg</td><td>Optional step (weight indication)</td></tr>
+        <tr><td>17+</td><td>2.4 mg</td><td>Maximum labelled dose</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Semaglutide punishes impatience harder than tirzepatide does.</strong> Per kilogram of weight lost it produces more nausea and more vomiting, and the 2.4 mg ceiling is genuinely rough for a sizeable minority. In the trials around 15&ndash;20% of people on the highest dose had vomiting; a meaningful number stopped for that reason.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Approach</th><th>What it looks like</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Label-faithful</td><td>0.25 mg weekly, +1 step every 4 weeks</td><td>Matches the trials</td></tr>
+        <tr><td>Slow</td><td>Hold each step 6&ndash;8 weeks</td><td>Fewer GI effects</td></tr>
+        <tr><td>Low-and-hold</td><td>Stay at 0.5&ndash;1.0 mg indefinitely</td><td>Most people lose well below the ceiling</td></tr>
+        <tr><td>Split</td><td>Half a weekly dose every 3&ndash;4 days</td><td>Smoother levels; not how trials ran</td></tr>
+      </tbody>
+    </table>
+    <p>Low-and-hold is underrated. Plenty of people lose steadily at 0.5 mg and never need to climb. The ceiling is a limit, not a target.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>The label is flat. Exposure per kilogram does vary roughly twofold across adult weights, which is why a light person often feels 1.0 mg far more than a heavy one does &mdash; and why lighter people benefit most from the slow approach.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>0.25 mg</td><td>4.2</td><td>3.6</td><td>3.1</td><td>2.8</td><td>2.5</td><td>2.3</td><td>2.1</td></tr>
+        <tr><td>0.5 mg</td><td>8.3</td><td>7.1</td><td>6.3</td><td>5.6</td><td>5.0</td><td>4.5</td><td>4.2</td></tr>
+        <tr><td>1.0 mg</td><td>16.7</td><td>14.3</td><td>12.5</td><td>11.1</td><td>10.0</td><td>9.1</td><td>8.3</td></tr>
+        <tr><td>1.7 mg</td><td>28.3</td><td>24.3</td><td>21.3</td><td>18.9</td><td>17.0</td><td>15.5</td><td>14.2</td></tr>
+        <tr><td>2.4 mg</td><td>40.0</td><td>34.3</td><td>30.0</td><td>26.7</td><td>24.0</td><td>21.8</td><td>20.0</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only. Flat dosing is correct.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Weeks 1&ndash;4:</strong> 0.25 mg weekly. Nothing more.</li>
+      <li><strong>Week 5:</strong> 0.5 mg. Hold until side effects settle and suppression is steady.</li>
+      <li><strong>Then:</strong> one step at a time, 6&ndash;8 weeks apart if you can be bothered. Move up when loss has genuinely stalled for three weeks, not when the calendar says so.</li>
+      <li><strong>Ceiling:</strong> 2.4 mg. Many people never reach it, and some do better on 1.0 mg than 2.4.</li>
+      <li><strong>Duration:</strong> open-ended, chronic drug.</li>
+      <li><strong>Stop rule:</strong> persistent vomiting or inability to eat, then drop back a step rather than push through.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Priya, 78 kg. Mix at 2.5 mg/mL. Weeks 1&ndash;4 at 0.25 mg = 10 units. She is queasy on days 1&ndash;2 but fine by day 4, appetite is blunted, and she loses 2 kg. Week 5 goes to 0.5 mg = 20 units and she stays there eight weeks because it is working. She reaches 1.0 mg at week 13, never goes higher, and hits target weight in seven months.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Two mixes. The 2.5 mg/mL one on the left is the right default: it puts the whole ladder between 10 and 96 units, so one 1 mL syringe covers every dose from start to ceiling.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>10 mg vial<br>+ 4 mL<br>(2.5 mg/mL)</th><th>20 mg vial<br>+ 4 mL<br>(5 mg/mL)</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>0.25 mg</td><td>10</td><td>5</td></tr>
+        <tr><td>0.5 mg</td><td>20</td><td>10</td></tr>
+        <tr><td>1.0 mg</td><td>40</td><td>20</td></tr>
+        <tr><td>1.7 mg</td><td>68</td><td>34</td></tr>
+        <tr><td>2.4 mg</td><td>96</td><td>48</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>Do not mix stronger than 5 mg/mL.</strong> At 10 mg/mL a 0.25 mg start dose is 2.5 units, which is guesswork on a standard syringe. At 2.5 mg/mL every dose is comfortably readable.</p>
+    <p>A 10 mg vial at 2.5 mg/mL gives <strong>forty 0.25 mg doses, or four full 2.4 mg doses</strong> &mdash; but not both, obviously.</p>
+
+    <h3>The oral form, briefly</h3>
+    <p>Oral semaglutide is a real approved product (Rybelsus), not a marketing gimmick &mdash; but the rules are strict and the absorption is terrible without them.</p>
+    <ul class="dots">
+      <li><strong>Empty stomach</strong>, on waking, before anything else</li>
+      <li><strong>No more than 120 mL of plain water</strong> to swallow it</li>
+      <li><strong>Wait 30 minutes</strong> before food, coffee, or any other drink or pill</li>
+      <li>Doses are 3, 7 and 14 mg <strong>daily</strong>, and are <strong>not</strong> interchangeable with weekly injected milligrams &mdash; 14 mg oral is roughly 0.5 mg weekly injected in effect</li>
+      <li>Bioavailability is well under 1%; a tablet taken with breakfast is largely wasted</li>
+    </ul>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the default. Abdomen, thigh or upper arm.</li>
+      <li><strong>Pen</strong> &mdash; fixed dose, no mixing, expensive.</li>
+      <li><strong>Vial</strong> &mdash; you mix and measure. Cheaper per milligram, more error-prone.</li>
+      <li><strong>Oral</strong> &mdash; approved, but strict and weaker per milligram.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing. Fifteen uninterrupted minutes at a clear table the first time.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water (not sterile water &mdash; no preservative, so a multi-dose vial will not keep)</li>
+    <li>One mixing syringe, 5 mL, with a 25&ndash;27G needle</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G, for dosing</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 10 mg vial takes 4 mL to reach 2.5 mg/mL, where 0.25 mg is 10 units. A 20 mg vial takes 4 mL to reach 5 mg/mL. Write the mix and your current units on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> for twenty seconds and dry them on a clean towel. Wipe the table.</li>
+    <li><strong>Lay everything out</strong> and check the vial: compact cake at the bottom, legible label, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> with separate alcohol swabs, ten seconds each, and <strong>let them dry fully</strong>.</li>
+    <li><strong>Draw the water.</strong> Pull air to your volume, inject it into the water vial, invert, and draw slowly. Clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong> so the tip rests against the inside wall, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, not onto the cake. Slow push.</li>
+    <li><strong>Vent the vacuum</strong> by pulling the plunger back to your mark and holding until the pull eases.</li>
+    <li><strong>Withdraw and cap</strong> the needle.</li>
+    <li><strong>Swirl, never shake.</strong> Roll it between your palms until the liquid is clear.</li>
+    <li><strong>Let it stand</strong> five to fifteen minutes, swirling occasionally.</li>
+    <li><strong>Check it.</strong> Clear and colourless is right. Cloudy after half an hour means do not use it.</li>
+    <li><strong>Label it</strong> with date, concentration and dose units.</li>
+    <li><strong>Refrigerate</strong> at 2&ndash;8&deg;C. Never freeze. Keep it dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes. Foam collapses on its own.</td></tr>
+      <tr><td>Plunger sucked in</td><td>Normal vacuum. Re-pull and hold.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject; draw through a fresh needle or discard.</td></tr>
+      <tr><td>Mixed too strong</td><td>Recalculate from the real concentration and write the corrected units on the vial.</td></tr>
+      <tr><td>Lost count of the water volume</td><td>Discard and start a fresh vial. Guessing here means guessing your dose.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder cool and dark, frozen for long-term. Mixed, refrigerate and use within four weeks. Semaglutide is reasonably stable in solution, but four weeks is the working limit and less is safer.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Counted, real, and more common than with tirzepatide for the same amount of weight lost. Gastrointestinal effects are close to expected rather than exceptional &mdash; the STEP-1 data had nausea in 44% on 2.4 mg.</p>
+
+  <h3>From the trials</h3>
+  <p>STEP-1, on 2.4 mg weekly: nausea 44%, diarrhoea 30%, vomiting 24%, constipation 24%, abdominal pain 20%, fatigue 11%, dyspepsia 10%, burping 9%, hair loss 6%. Most mild to moderate, worst in the first weeks and after each increase. Around 7% stopped because of them.</p>
+  <p>Other reported effects: injection-site reactions, dizziness, low blood sugar with insulin or a sulfonylurea, loss of lean mass, and a rise in resting heart rate of a few beats.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Sulphur burps, reflux, and a sour taste</li>
+    <li>Constipation bad enough to need fibre, magnesium or a laxative</li>
+    <li>Food and alcohol aversion, taste distortion</li>
+    <li>Cold intolerance, low mood, flatness</li>
+    <li>Hair shedding months two to four</li>
+    <li>Facial hollowing and loose skin with fast loss</li>
+    <li>Injection-site stinging or bruising</li>
+    <li>Rebound appetite and weight on stopping</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Delayed gastric emptying, relevant to anaesthesia and reflux</li>
+    <li>Gallstones and gallbladder inflammation &mdash; higher rate than tirzepatide</li>
+    <li>Worsening of existing diabetic retinopathy with a rapid A1c drop</li>
+    <li>Reduced absorption of oral medicines, including the contraceptive pill, in some people</li>
+    <li>Purity of a grey-market vial versus a pharmacy pen</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Severe persistent abdominal pain boring through to the back &mdash; pancreatitis</li>
+      <li>Right upper abdominal pain, fever or yellowing &mdash; gallbladder</li>
+      <li>Vomiting for more than a day, or cannot keep fluids down &mdash; dehydration and kidney strain</li>
+      <li>Bloating with no bowel movement and no gas &mdash; possible ileus or obstruction</li>
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing, collapse</li>
+      <li>Low blood sugar symptoms if you also take insulin or a sulfonylurea</li>
+      <li>New neck lump or swelling &mdash; thyroid</li>
+      <li>Sudden vision change</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the GI load:</strong> small low-fat meals, stop at the first fullness cue, protein first, fibre and fluid for constipation, and inject in the evening. If a step is rough, hold the previous dose longer. Do not step up while still nauseous from the last increase.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh, back of the upper arm</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, push in at 90 degrees, or 45 if you are lean</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Do not rub; rotate sites</li>
+    <li>Same day each week, and note the day</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Extensive. STEP-1 randomised 1,961 adults with obesity to 2.4 mg or placebo over 68 weeks: <strong>14.9% weight loss versus 2.4%</strong>. SELECT, in 17,604 adults with cardiovascular disease and overweight, cut major cardiovascular events by <strong>20%</strong> &mdash; the first hard-outcome proof for this class. SUSTAIN and PIONEER established the diabetes and oral versions.</p>
+  <p>Where it loses: SURMOUNT-5 put semaglutide 2.4 mg against tirzepatide and semaglutide came second, 13.7% versus 20.2% at 72 weeks. It also produces more GI side effects per kilogram lost.</p>
+  <p>Where the evidence thins: nothing on healthy normal-weight adults, nothing past about four years, and nothing on the low-and-hold or split schedules people use with vials. Weight regain after stopping is well documented and substantial &mdash; roughly two-thirds of lost weight returns within a year in the extension data.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Fully approved. Ozempic and Rybelsus for type 2 diabetes, Wegovy for weight management and cardiovascular risk reduction. Not a grey-area peptide.</p>
+  <p>The supply picture is the same as tirzepatide: the FDA declared the shortage over in February 2025, compounding copies wound down, and what circulates now is largely imported or grey-market. Compounded semaglutide salts (sodium, acetate) were common during the shortage and are close to, but not identical with, the base peptide.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Personal or family history of medullary thyroid carcinoma or MEN2</li>
+    <li>History of pancreatitis</li>
+    <li>Gallbladder disease</li>
+    <li>Diabetic retinopathy &mdash; get an eye check first</li>
+    <li>Severe gastroparesis or other motility disorder</li>
+    <li>Type 1 diabetes &mdash; works, not approved</li>
+    <li>On insulin or a sulfonylurea &mdash; hypoglycaemia risk</li>
+    <li>Pregnancy, breastfeeding, or planning pregnancy</li>
+    <li>Age under 18 outside a supervised programme</li>
+    <li>Existing eating disorder</li>
+    <li>Surgery planned &mdash; discuss delayed emptying</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Weight weekly, same conditions</li>
+    <li>Waist at the navel, monthly</li>
+    <li>Appetite and actual intake</li>
+    <li>Bowel habit and hydration</li>
+    <li>Strength and grip &mdash; lean mass proxy</li>
+    <li>Resting heart rate</li>
+    <li>Any abdominal pain, dated</li>
+    <li>Bloods if possible: HbA1c, kidney function, lipase if pain</li>
+    <li>Eye review if diabetic</li>
+  </ul>
+
+  <h2>9. Food and muscle</h2>
+  <p>Lean mass loss is significant and largely preventable. Semaglutide makes eating feel optional, which is exactly when people under-eat protein.</p>
+  <ul class="dots">
+    <li>Protein: <strong>1.6 g per kg of target body weight</strong> daily, front-loaded</li>
+    <li>Resistance training twice weekly minimum</li>
+    <li>Fibre and fluid for the constipation</li>
+    <li>Small low-fat meals; stop at the first fullness cue</li>
+    <li>Limit alcohol, which worsens nausea and reflux</li>
+    <li>Eat on the clock once appetite disappears</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Take a missed weekly dose within five days; beyond that, skip it. Never double up.</p>
+  <p>After two or more missed weeks, restart at the last tolerated dose or one step below &mdash; the label says restart at 0.25 mg if two or more weeks are missed at the higher doses. Jumping straight back to 2.4 mg after a month off is unpleasant.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Starting above 0.25 mg</li>
+    <li>Stepping up weekly instead of every four weeks</li>
+    <li>Quitting at week two, during the tolerance phase</li>
+    <li>Climbing to 2.4 mg when 0.5 mg was working</li>
+    <li>Taking the oral tablet with breakfast, or with coffee</li>
+    <li>Treating oral and injected milligrams as interchangeable</li>
+    <li>Mixing at 10 mg/mL and trying to measure 2.5-unit doses</li>
+    <li>Injecting a cold vial</li>
+    <li>Stopping at a high dose and restarting there</li>
+    <li>No protein, no lifting, then blaming the drug for muscle loss</li>
+    <li>No plan for after the last injection</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is semaglutide proven in people?</dt><dd>Yes &mdash; large randomised trials including a cardiovascular outcome trial with 17,604 participants.</dd>
+    <dt>What dose do people use?</dt><dd>0.25 mg weekly to start, stepping every four weeks to a 2.4 mg maximum for weight. 2 mg for diabetes.</dd>
+    <dt>Semaglutide or tirzepatide?</dt><dd>Tirzepatide wins head to head on weight and is gentler per kilogram lost. Semaglutide has longer outcome data and a cardiovascular indication.</dd>
+    <dt>Do I have to reach 2.4 mg?</dt><dd>No. Many people do well at 0.5&ndash;1.0 mg and stay there.</dd>
+    <dt>Can I use the oral tablets instead?</dt><dd>Only with the empty-stomach, 120 mL water, 30-minute rules. Oral and injected milligrams are not equivalent.</dd>
+    <dt>What happens when I stop?</dt><dd>Appetite returns and roughly two-thirds of lost weight comes back within a year.</dd>
+    <dt>Will it make me lose muscle?</dt><dd>It will if you do not eat protein and lift.</dd>
+    <dt>Can I drink alcohol?</dt><dd>Yes, but less, and it worsens nausea.</dd>
+    <dt>Is compounded semaglutide the same?</dt><dd>Close, not identical &mdash; and salt forms differ from the base peptide.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>GLP-1</dt><dd>a gut hormone released after eating that drives fullness and insulin</dd>
+    <dt>Incretin</dt><dd>the class of hormone GLP-1 belongs to</dd>
+    <dt>Half-life</dt><dd>time for blood levels to halve &mdash; about a week here, hence weekly dosing</dd>
+    <dt>Steady state</dt><dd>where each dose replaces what has cleared; about four weeks</dd>
+    <dt>Titration</dt><dd>stepping the dose up gradually</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Gastroparesis</dt><dd>slowed stomach emptying</dd>
+    <dt>Lean mass</dt><dd>everything that is not fat</dd>
+    <dt>Bioavailability</dt><dd>how much of a dose actually reaches the blood</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+    <dt>Salt form</dt><dd>the peptide paired with sodium or acetate for stability; slightly different from the base</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Wilding et al., Once-weekly semaglutide in adults with overweight or obesity (STEP-1), New England Journal of Medicine, 2021 (PMID 33567185)</li>
+      <li>Lincoff et al., Semaglutide and cardiovascular outcomes in obesity without diabetes (SELECT), New England Journal of Medicine, 2023 (PMID 37952131)</li>
+      <li>Aronne et al., Tirzepatide versus semaglutide for obesity (SURMOUNT-5), New England Journal of Medicine, 2025</li>
+      <li>FDA prescribing information, Ozempic, Wegovy and Rybelsus</li>
+      <li>FDA, resolution of semaglutide shortage and compounding wind-down, February 2025</li>
+      <li>STEP-1 and SELECT extension data on weight regain after withdrawal</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Doses follow the labelled schedule and published trial arms. Compounded, salt-form and grey-market product are not identical to pharmacy product, and purity is unverified. Not medical advice.</p>
+  </footer>
+
 </div>
-<h2><span data-copy="4">What it is</span></h2>
-<p><span data-copy="5">Semaglutide is a prescription medicine that activates the GLP-1 receptor. That receptor action can increase insulin release when blood glucose is high, affect appetite and slow gastric emptying. It comes as distinct prescription injection and oral tablet products, and the products carry different directions.</span></p><p><span data-copy="6">Because the products differ, the exact product matters more than the name on the box. Confirm which product you have with the prescriber or pharmacist, then follow the instructions supplied with that product. The evidence below describes what was studied, not a personal forecast.</span></p>
-
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a></p>
-<div class="tint">
-<h2 class="accent">1. <span data-copy="7">The studies at a glance</span></h2>
-<p><span data-copy="8">Two large randomised trials anchor the evidence, and they asked different questions. STEP 1 tested weight change in adults with overweight or obesity and no diabetes. SELECT tested cardiovascular outcomes in adults with overweight or obesity and established cardiovascular disease, also without diabetes.</span></p><p><span data-copy="9">Both trials compared semaglutide injection with placebo, and both gave lifestyle intervention to both groups. Neither trial answers questions about the oral tablet, about people with diabetes, or about how a single person will respond.</span></p>
-
-<h3><span data-copy="10">How the two key trials compare</span></h3><table class="steps"><thead><tr><th><span data-copy="11">Study and population</span></th><th><span data-copy="12">Design and follow-up</span></th><th><span data-copy="13">Main finding</span></th></tr></thead><tbody><tr><td><span data-copy="14">STEP 1, 1,961 adults with overweight or obesity and no diabetes</span></td><td><span data-copy="15">Randomised comparison of semaglutide injection with placebo, lifestyle intervention in both groups, 68 weeks</span></td><td><span data-copy="16">Mean weight change of minus 14.9 percent with semaglutide against minus 2.4 percent with placebo</span></td></tr><tr><td><span data-copy="17">SELECT, 17,604 adults with overweight or obesity and established cardiovascular disease, no diabetes</span></td><td><span data-copy="18">Randomised comparison of semaglutide injection with placebo, lifestyle intervention in both groups, mean 39.8 months</span></td><td><span data-copy="19">Cardiovascular composite in 6.5 percent with semaglutide against 8.0 percent with placebo</span></td></tr><tr><td><span data-copy="20">What the findings answer</span></td><td><span data-copy="21">Adults with overweight or obesity, with or without established cardiovascular disease, and no diabetes</span></td><td><span data-copy="22">Average group effects for the studied injection, not individual forecasts and not other formulations</span></td></tr></tbody></table>
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-</div>
-<h2 class="accent">2. <span data-copy="23">Forms and handling</span></h2>
-<p><span data-copy="24">The injection and the tablet are separate prescription products with separate directions. Handling guidance for one does not transfer to the other, so read the instructions for the exact product in hand and ask a pharmacist or prescriber when something is unclear.</span></p><p><span data-copy="25">The supplied evidence does not describe storage, device technique or tablet handling in detail. That is a narrow gap, and the product&#x27;s own instructions fill it better than any general summary can.</span></p>
-
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2 class="accent">3. <span data-copy="26">Side effects</span></h2>
-<p><span data-copy="27">Digestive effects are the ones the evidence names, including nausea, diarrhea, vomiting and constipation. These are common enough to plan around, and they often shape how tolerable the medicine feels early on.</span></p><p><span data-copy="28">Some symptoms deserve prompt care rather than patience. Persistent severe abdominal pain, or repeated vomiting that prevents you staying hydrated, should be checked quickly. Trouble breathing, swelling of the throat or tongue, or collapse are emergencies.</span></p>
-
-<div class="warn">
-<h4><span data-copy="29">When to seek urgent care</span></h4>
-<ul class="dots"><li><span data-copy="30">Persistent severe abdominal pain</span></li><li><span data-copy="31">Repeated vomiting that prevents you staying hydrated</span></li><li><span data-copy="32">Trouble breathing</span></li><li><span data-copy="33">Swelling of the throat or tongue</span></li><li><span data-copy="34">Collapse</span></li></ul>
-</div>
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a> <a href="#source-4" aria-label="Source 4">[4]</a></p>
-<h2>4. <span data-copy="35">How it has been studied</span></h2>
-<p><span data-copy="36">STEP 1 enrolled 1,961 adults with overweight or obesity and no diabetes. Everyone received lifestyle intervention, and the trial ran to 68 weeks. Mean weight change was a fall of 14.9 percent with semaglutide injection against 2.4 percent with placebo.</span></p><p><span data-copy="37">SELECT enrolled 17,604 adults with overweight or obesity and established cardiovascular disease, again without diabetes. Over a mean 39.8 months, the composite of death from cardiovascular causes, nonfatal heart attack or nonfatal stroke occurred in 6.5 percent with semaglutide and 8.0 percent with placebo.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>5. <span data-copy="38">What the evidence actually shows</span></h2>
-<p><span data-copy="39">In the studied injection, the evidence shows meaningful average weight loss in adults with overweight or obesity and no diabetes, and fewer cardiovascular composite events in adults who already had cardiovascular disease. Both findings come from randomised comparisons against placebo with lifestyle intervention in both groups.</span></p><p><span data-copy="40">The limits are as important as the findings. Averages describe groups, not individuals, and the results should not be generalised to all patients or to other formulations. Body weight alone also does not describe strength or body composition.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<h2>6. <span data-copy="41">Who should be cautious</span></h2>
-<p><span data-copy="42">The trials studied adults with overweight or obesity, and SELECT specifically required established cardiovascular disease. People with diabetes were not in either trial, so the evidence here says little about them directly.</span></p><p><span data-copy="43">Anyone managing digestive symptoms, diabetes medicines or blood sugar monitoring should discuss tolerance with a care team. The supplied evidence does not list other groups to avoid, which is a narrow gap rather than an all-clear.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2>7. <span data-copy="44">Monitoring</span></h2>
-<p><span data-copy="45">The evidence supports watching digestive tolerance and staying alert to the urgent symptoms above. For people also managing diabetes medicines and blood sugar, the care team is the right place to discuss monitoring.</span></p><p><span data-copy="46">The supplied material does not specify a monitoring schedule or which tests to expect. Follow the instructions for the exact product and raise changes with a prescriber or pharmacist.</span></p>
-
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a> <a href="#source-4" aria-label="Source 4">[4]</a></p>
-<h2>8. <span data-copy="47">Food and muscle</span></h2>
-<p><span data-copy="48">Semaglutide slows gastric emptying, which helps explain why digestive effects feature so prominently. Both trials paired the medicine with lifestyle intervention, so the results reflect that combination rather than the medicine alone.</span></p><p><span data-copy="49">Weight change figures do not tell you how much of any loss was fat or muscle. Judging strength and body composition needs more than a scale, and the supplied evidence does not quantify it.</span></p>
-
-<p class="guide-ref"><a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2>9. <span data-copy="50">Timing and interruptions</span></h2>
-<p><span data-copy="51">Timing rules differ between the injection and the tablet, so there is no single answer that covers both. The exact product&#x27;s instructions are the place to check, and a prescriber is the person to ask about interruptions.</span></p><p><span data-copy="52">The supplied evidence gives no missed-dose windows, starting steps or maximums. Treat any general timing advice as a prompt to read your own product&#x27;s directions rather than a substitute for them.</span></p>
-
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a></p>
-<h2>10. <span data-copy="53">Common mistakes</span></h2>
-<p><span data-copy="54">The most common mistake is treating the injection and the tablet as interchangeable. They are distinct products with different directions, so technique and timing borrowed from the other form can mislead.</span></p><p><span data-copy="55">Two more mistakes stand out. Reading a group average as a personal forecast ignores how wide individual responses are. Waiting too long on severe abdominal pain or repeated vomiting that blocks hydration delays care that the symptom pattern warrants.</span></p>
-
-<p class="guide-ref"><a href="#source-3" aria-label="Source 3">[3]</a> <a href="#source-4" aria-label="Source 4">[4]</a> <a href="#source-1" aria-label="Source 1">[1]</a></p>
-<h2>11. <span data-copy="56">FAQ</span></h2><dl><dt><span data-copy="57">Does this guide tell me my dose?</span></dt><dd><span data-copy="58">No. It describes what was studied. The exact product&#x27;s instructions and a pharmacist or prescriber cover the practical detail.</span></dd><dt><span data-copy="59">Can I apply the trial results to the tablet?</span></dt><dd><span data-copy="60">Only cautiously. Both trials used the injection, so the tablet is outside what these findings directly tested.</span></dd><dt><span data-copy="61">Do the results apply if I have diabetes?</span></dt><dd><span data-copy="62">Not directly. Neither trial enrolled people with diabetes, so the evidence here is silent on that group.</span></dd><dt><span data-copy="63">Is the weight figure a prediction for me?</span></dt><dd><span data-copy="64">No. It is a group average from one trial, and individual responses vary widely around it.</span></dd></dl>
-<h2>12. <span data-copy="65">Plain-English glossary</span></h2><dl class="gloss"><dt><span data-copy="66">Placebo</span></dt><dd><span data-copy="67">A comparison treatment with no active medicine, used so researchers can see what the medicine adds.</span></dd><dt><span data-copy="68">Composite outcome</span></dt><dd><span data-copy="69">A single measure that counts the first of several events, such as death from cardiovascular causes, heart attack or stroke.</span></dd><dt><span data-copy="70">Gastric emptying</span></dt><dd><span data-copy="71">How quickly the stomach passes its contents onward, which semaglutide slows.</span></dd><dt><span data-copy="72">Randomised trial</span></dt><dd><span data-copy="73">A study where participants are assigned by chance to one treatment or another, which makes the groups fairer to compare.</span></dd></dl>
-<div class="refs">
-<h2><span data-copy="74">Sources</span></h2>
-<ol>
-<li id="source-1"><a href="https://pubmed.ncbi.nlm.nih.gov/33567185/"><span data-copy="75">STEP 1 trial, PubMed</span></a></li>
-<li id="source-2"><a href="https://pubmed.ncbi.nlm.nih.gov/37952131/"><span data-copy="76">SELECT trial, PubMed</span></a></li>
-<li id="source-3"><a href="https://medlineplus.gov/druginfo/meds/a618008.html"><span data-copy="77">MedlinePlus medicine information</span></a></li>
-<li id="source-4"><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/symptoms-causes"><span data-copy="78">NIDDK, pancreatitis symptoms</span></a></li>
-</ol></div>
-<footer>
-<p><span data-copy="79">Educational guide drawn from the supplied evidence. Confirm your exact product with a pharmacist or prescriber.</span></p>
-</footer>
-</main></body></html>
+</body>
+</html>

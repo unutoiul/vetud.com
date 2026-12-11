@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Decapeptide-12 guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>Decapeptide-12</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; cosmetic ingredient, not a drug &middot; 10 amino acids, CAS 1176306-10-7</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Decapeptide-12 is a ten-amino-acid peptide sold as a skin-lightening ingredient, best known under the trade name Lumixyl. It was designed by researchers at Stanford as a fragment modelled on the active site of tyrosinase, the enzyme that starts melanin production.</p>
+  <p>Molecular weight 1373.6. Because it resembles the enzyme's own substrate region, it competes with it and slows pigment production. It also appears to reduce tyrosinase-related protein activity. It does not bleach, exfoliate or peel &mdash; it turns the tap down.</p>
+  <p>It is a <strong>cosmetic</strong>, not a drug. It appears in serums and creams, has no approval anywhere, and the evidence for it is largely manufacturer data.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> This one is <strong>topical first</strong> &mdash; if you are buying a vial and planning to inject, you are working against the grain of how it is normally used. The dose is a <em>concentration in a base</em>, not a milligram on a syringe. And it does nothing without daily sunscreen, because pigment production is a race the sun wins.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What cosmetic work uses</h3>
+    <p>Serums are formulated at <strong>0.01% to 0.1%</strong> &mdash; that is 0.1 to 1 mg per millilitre of base. Applied twice daily to the target area. Higher than 0.1% is not obviously better and irritates more.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Concentration</td><td>0.05&ndash;0.1%</td><td>0.5&ndash;1 mg per mL of serum</td></tr>
+        <tr><td>Application</td><td>Twice daily, thin layer</td><td>Target area only</td></tr>
+        <tr><td>Duration</td><td>8&ndash;12 weeks</td><td>Pigment cycles are slow</td></tr>
+        <tr><td>Injection</td><td>200&ndash;500 mcg, 2&ndash;3 times weekly</td><td>Rare; no established dose</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Twelve weeks is not padding.</strong> A full melanocyte cycle takes about four weeks and pigment sits above it. Nothing visible happens before week six.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>Not for topical use. If injecting, the spread is small and nobody has settled a dose.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>200 mcg</td><td>3.3</td><td>2.9</td><td>2.5</td><td>2.2</td><td>2.0</td><td>1.8</td><td>1.7</td></tr>
+        <tr><td>500 mcg</td><td>8.3</td><td>7.1</td><td>6.3</td><td>5.6</td><td>5.0</td><td>4.5</td><td>4.2</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Weeks 1&ndash;2:</strong> 0.05%, once daily, to check for irritation.</li>
+      <li><strong>Weeks 3&ndash;12:</strong> 0.05&ndash;0.1%, twice daily, plus SPF 50 every morning.</li>
+      <li><strong>Ceiling:</strong> 0.1%. Above that, irritation without benefit.</li>
+      <li><strong>Duration:</strong> twelve weeks, then a break or a maintenance frequency.</li>
+      <li><strong>Stop rule:</strong> stinging that persists more than ten minutes after applying.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Hana, 30 mL serum base, wants a 0.1% product. That needs 30 mg of peptide &mdash; a 10 mg vial will make a 0.033% serum in 30 mL, so buy three vials or make a smaller batch. Dissolve into 2 mL of base first, then stir that into the rest. Apply a pea-sized amount to the cheek patches twice daily, sunscreen every morning, photograph in the same light weekly.
+    </div>
+
+    <h3>Making a serum: the concentration table</h3>
+    <p>Percent means grams per 100 mL. 0.1% is 1 mg per mL.</p>
+    <table class="grid">
+      <thead><tr><th>Target strength</th><th>Per 10 mL base</th><th>Per 30 mL base</th><th>Per 50 mL base</th></tr></thead>
+      <tbody>
+        <tr><td>0.01%</td><td>1 mg</td><td>3 mg</td><td>5 mg</td></tr>
+        <tr class="hl"><td>0.05%</td><td>5 mg</td><td>15 mg</td><td>25 mg</td></tr>
+        <tr><td>0.1%</td><td>10 mg</td><td>30 mg</td><td>50 mg</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Peptide weight needed. A 10 mg vial makes 10 mL at 0.1%.</p>
+    <p><strong>Start with small batches.</strong> A 10 mL batch at 0.05% uses half a vial and is enough for a month at twice daily on the face. Large batches sit around oxidising.</p>
+
+    <h3>The units table, if injecting</h3>
+    <p>Mix at <strong>2 mg/mL &mdash; a 10 mg vial with 5 mL.</strong> At that strength 200 mcg is 10 units.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>10 mg vial + 5 mL<br>(2 mg/mL)</th><th>10 mg vial + 2 mL<br>(5 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>200 mcg</td><td>10</td><td>4</td></tr>
+        <tr><td>500 mcg</td><td>25</td><td>10</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Topical serum or cream</strong> &mdash; the route it was designed for. Start here.</li>
+      <li><strong>Subcutaneous</strong> &mdash; used by some for a systemic effect. Unstudied.</li>
+      <li><strong>Oral</strong> &mdash; not practical.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Making the serum, step by step</h2>
+  <p class="lead">A clean bench, a small batch, and a base that will not fight the peptide. Ten minutes of work, and label everything.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of peptide</li>
+    <li>A base: hyaluronic serum, simple glycerin gel, or a plain moisturiser</li>
+    <li>Bacteriostatic water for the initial dissolve</li>
+    <li>Two syringes, 1 mL and 10 mL</li>
+    <li>Alcohol swabs</li>
+    <li>A 10 mL amber pump bottle</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the strength before you open anything.</strong> For a 10 mL batch at 0.05% you need 5 mg of peptide. Write the strength and the date on the bottle.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the bench.</li>
+    <li><strong>Swab the vial stopper</strong> and let it dry.</li>
+    <li><strong>Dissolve the powder</strong> in 1 mL of bacteriostatic water; swirl, do not shake.</li>
+    <li><strong>Draw the volume</strong> that contains your target weight, using the concentration table.</li>
+    <li><strong>Add it to 1&ndash;2 mL of base</strong> in a small cup and stir gently.</li>
+    <li><strong>Combine with the rest of the base</strong>, stirring slowly. Do not whip air into it.</li>
+    <li><strong>Decant</strong> into the amber pump bottle.</li>
+    <li><strong>Label</strong> with strength, date and "keep cool".</li>
+    <li><strong>Patch test</strong> on the inner forearm for 24 hours before the face.</li>
+    <li><strong>Store</strong> in the fridge, away from light.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Serum separates</td><td>Shake the bottle before each use; separation is cosmetic.</td></tr>
+      <tr><td>Peptide will not dissolve</td><td>Swirl longer in the water before adding to base.</td></tr>
+      <tr><td>Serum smells off</td><td>Discard and make a fresh batch; water-based serums have no preservative.</td></tr>
+      <tr><td>Stinging on application</td><td>Dilute to 0.05% and rebuild tolerance.</td></tr>
+      <tr><td>Colour change in the bottle</td><td>Oxidation. Discard.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Made-up serum refrigerated and used within four weeks &mdash; a water-based serum without preservative will grow things after that.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">A cosmetic ingredient with a mild profile. Irritation is the main issue and it is dose-related.</p>
+
+  <h3>Reported</h3>
+  <ul class="dots">
+    <li>Stinging or tingling on application, especially on broken or freshly exfoliated skin</li>
+    <li>Redness</li>
+    <li>Dryness or flaking</li>
+    <li>Itching</li>
+    <li>Contact dermatitis in a minority</li>
+    <li>Increased sun sensitivity of treated skin</li>
+    <li>Injection-site stinging, if injecting</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Whether it can cause paradoxical darkening with UV exposure &mdash; reported with most lighteners</li>
+    <li>Long-term effect on normal skin pigment</li>
+    <li>Interaction with retinoids, acids and vitamin C, commonly stacked</li>
+    <li>Purity and whether a cheap vial is the right decapeptide at all</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Spreading rash or blistering</li>
+      <li>Skin that stays red and sore for days</li>
+      <li>A patch of skin going darker rather than lighter after eight weeks</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing irritation:</strong> drop to 0.05% or once daily, apply to dry skin, buffer with moisturiser on top, and separate from acids and retinoids by thirty minutes.</p>
+
+  <h2>4. Applying it</h2>
+  <ul class="dots">
+    <li>Clean, dry skin, morning and evening</li>
+    <li>Thin layer to the target area only &mdash; a pea-sized amount covers the face</li>
+    <li>Let it dry for a minute before the next product</li>
+    <li>Moisturiser on top, then sunscreen in the morning</li>
+    <li>Do not apply to broken or freshly waxed skin</li>
+    <li>Keep away from the eye margin</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Thin, and mostly from the manufacturer. The in vitro work is coherent &mdash; it inhibits tyrosinase competitively and reduces melanin output in cultured melanocytes &mdash; and there are small split-face and open-label cosmetic studies showing improvement in melasma and post-inflammatory hyperpigmentation.</p>
+  <p>None of it is a large randomised trial, none is independent, and cosmetic studies routinely combine the peptide with sunscreen and other actives, which makes attribution hard.</p>
+  <p>Where the evidence thins: everything about injection, everything long term, and anything comparing it with hydroquinone, tranexamic acid or cysteamine.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>A cosmetic ingredient. No approval, no drug status, no standardised labelling. Sold as a raw material or as a finished serum, and the cosmetic market is not quality-controlled the way pharmacy is.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Sensitive or reactive skin</li>
+    <li>Rosacea</li>
+    <li>Eczema, especially active</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied, though cosmetics of this type are generally considered low risk</li>
+    <li>Anyone on prescription retinoids or strong acids</li>
+    <li>Recent chemical peel, laser or microneedling &mdash; wait a week</li>
+    <li>Known contact allergy to a cosmetic ingredient</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Photographs weekly, same light, same position, no makeup</li>
+    <li>Irritation score, 0&ndash;10, after each application</li>
+    <li>Sun exposure and sunscreen use</li>
+    <li>Any new dark patch</li>
+    <li>A note of every other active in the routine, so you know what did what</li>
+  </ul>
+
+  <h2>9. Sunscreen, and why it decides the outcome</h2>
+  <p>Lightening a pigment patch while UV keeps driving new pigment is like bailing a boat with the tap running.</p>
+  <ul class="dots">
+    <li>SPF 50 every morning, two finger-lengths for the face</li>
+    <li>Reapply at midday if outdoors</li>
+    <li>Tinted formulas with iron oxide block visible light, which drives melasma specifically</li>
+    <li>A hat, and shade at peak hours</li>
+    <li>No sunbed during a course</li>
+  </ul>
+
+  <h2>10. Missed applications</h2>
+  <p>Apply when you remember; if it is nearly the next application, skip. No rebound. Consistency matters more than precision here.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Injecting when a serum would have done</li>
+    <li>Mixing at 0.5% and burning the face</li>
+    <li>No sunscreen, then blaming the peptide</li>
+    <li>Judging at week three</li>
+    <li>Stacking with retinol, glycolic acid and vitamin C all at once</li>
+    <li>Making a 50 mL batch that oxidises before it is used</li>
+    <li>Using it on melasma while still on the combined pill that caused it</li>
+    <li>No before photographs, so improvement is invisible</li>
+    <li>Assuming cosmetic means tested</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Does it work?</dt><dd>Probably, mildly. Small manufacturer studies, no independent trials.</dd>
+    <dt>What strength?</dt><dd>0.05&ndash;0.1%. Higher irritates without adding benefit.</dd>
+    <dt>Topical or injectable?</dt><dd>Topical. That is what it was designed for.</dd>
+    <dt>How long until it works?</dt><dd>Six to twelve weeks, and only with sunscreen.</dd>
+    <dt>Will it lighten beyond my natural tone?</dt><dd>No. It removes excess pigment, not baseline colour.</dd>
+    <dt>Can I use it with retinol?</dt><dd>Yes, thirty minutes apart. Build up slowly.</dd>
+    <dt>Does it fade?</dt><dd>The effect reverses if you stop and keep getting sun.</dd>
+    <dt>Is it better than hydroquinone?</dt><dd>Gentler, slower, no prescription. Not obviously stronger.</dd>
+    <dt>Can I use it on melasma?</dt><dd>Yes, alongside sunscreen and with the hormonal trigger addressed.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Tyrosinase</dt><dd>the enzyme that starts melanin production; this peptide inhibits it</dd>
+    <dt>Melanin</dt><dd>the pigment that darkens skin</dd>
+    <dt>Melanocyte</dt><dd>the cell that makes melanin</dd>
+    <dt>Melasma</dt><dd>hormone-driven patches of facial pigment</dd>
+    <dt>Post-inflammatory hyperpigmentation</dt><dd>dark marks left after spots or injury</dd>
+    <dt>Competitive inhibitor</dt><dd>a molecule that blocks an enzyme by occupying its site</dd>
+    <dt>Iron oxide</dt><dd>a tinted sunscreen ingredient that blocks visible light</dd>
+    <dt>Patch test</dt><dd>a small 24-hour trial on the inner forearm</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>In vitro work on decapeptide-12 and tyrosinase inhibition</li>
+      <li>Split-face cosmetic studies in melasma and post-inflammatory hyperpigmentation</li>
+      <li>Manufacturer formulation and stability data (Lumixyl)</li>
+      <li>Reviews of peptide actives in cosmetic pigmentation</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>A cosmetic ingredient with manufacturer-led evidence only. Strengths and batches are community convention. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

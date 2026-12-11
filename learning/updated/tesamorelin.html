@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tesamorelin guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>Tesamorelin</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; approved drug, also sold as a research peptide &middot; 44 amino acids, CAS 218949-48-5</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Tesamorelin is a synthetic forty-four-amino-acid analogue of growth hormone releasing hormone. It acts on the pituitary to make it release your own growth hormone, and it does so more powerfully and predictably than the small secretagogues.</p>
+  <p>Molecular weight 5135.9. Unlike ipamorelin, it is a GHRH analogue rather than a ghrelin agonist, so the mechanism is different, the effect is larger, and the side-effect profile is heavier.</p>
+  <p>It is <strong>approved</strong> &mdash; the FDA licensed it in 2010 as Egrifta for excess visceral fat in people with HIV, and the indication is genuinely narrow. Everything outside that population is off-label or community use.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Tesamorelin is the only compound here with an approval that is about fat, and the approved target is <strong>visceral fat specifically</strong> &mdash; the deep abdominal fat around the organs, not subcutaneous fat you can pinch. If your goal is a flatter stomach of pinched fat, the results will be less impressive than the marketing implies.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the label says</h3>
+    <p><strong>2 mg subcutaneously once daily</strong>, in the abdomen, rotating sites. The vial is 1 mg and is reconstituted with 1.1 mL of the supplied diluent, giving 1 mg/mL. Two vials per day at the labelled dose &mdash; which is the practical reason the newer single-dose presentation exists.</p>
+    <p>There is no titration. You start at 2 mg and stay there, or drop to 1 mg if the side effects are too much.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Label-faithful</td><td>2 mg daily</td><td>The trials</td></tr>
+        <tr><td>Cost-saving</td><td>1 mg daily</td><td>Below every trial dose</td></tr>
+        <tr><td>Reduced-frequency</td><td>2 mg, 5 days on 2 off</td><td>Community convention</td></tr>
+        <tr><td>Timing</td><td>Evening, fasted</td><td>Rides the nocturnal pulse</td></tr>
+        <tr><td>Duration</td><td>12&ndash;26 weeks</td><td>Trials ran 26&ndash;52 weeks</td></tr>
+      </tbody>
+    </table>
+    <p><strong>This is not a short cycle drug.</strong> Visceral fat responds over months, and stopping reverses it within a year in most people.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>The label is flat at 2 mg regardless of weight. The per-kg spread is therefore wide and explains why lighter people get more side effects at the same dose.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>1 mg</td><td>16.7</td><td>14.3</td><td>12.5</td><td>11.1</td><td>10.0</td><td>9.1</td><td>8.3</td></tr>
+        <tr><td>2 mg</td><td>33.3</td><td>28.6</td><td>25.0</td><td>22.2</td><td>20.0</td><td>18.2</td><td>16.7</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Weeks 1&ndash;2:</strong> 1 mg daily. Establishes tolerance at half the label dose.</li>
+      <li><strong>Week 3 onward:</strong> 2 mg daily if tolerated.</li>
+      <li><strong>Duration:</strong> twelve weeks minimum, twenty-six if you can afford it and it is working.</li>
+      <li><strong>Ceiling:</strong> 2 mg. Nothing above it has been tested.</li>
+      <li><strong>Stop rule:</strong> persistent hand numbness, marked ankle swelling, or no waist change by week twelve.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Peter, 92 kg, waist 108 cm, deep abdominal fat. Mix a 5 mg vial with 2.5 mL for 2 mg/mL. Weeks 1&ndash;2: 1 mg = 50 units. Week 3: 2 mg = 100 units, evening, fasted. Waist measured weekly. At week twelve he is down 4 cm. He continues to week twenty-six, then stops and measures monthly to see how much returns.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>2 mg/mL &mdash; a 5 mg vial with 2.5 mL.</strong> At that strength 1 mg is 50 units and 2 mg is 100 units, exactly one syringe.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>5 mg vial + 2.5 mL<br>(2 mg/mL)</th><th>10 mg vial + 5 mL<br>(2 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>1 mg</td><td>50</td><td>50</td></tr>
+        <tr><td>1.5 mg</td><td>75</td><td>75</td></tr>
+        <tr><td>2 mg</td><td>100</td><td>100</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>2 mg/mL is the sweet spot</strong> &mdash; the label dose lands exactly on a full 1 mL syringe. A 5 mg vial gives two and a half 2 mg doses; buy 10 mg vials for a run.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous, abdomen</strong> &mdash; the labelled route and site.</li>
+      <li><strong>Intramuscular</strong> &mdash; works, used by some, not the label.</li>
+      <li><strong>Oral</strong> &mdash; not practical.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Tesamorelin gels easily, so go slowly and use the full water volume.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 5 mg vial takes 2.5 mL for 2 mg/mL, where 1 mg is 50 units. Write the mix and the units on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong> &mdash; slow, in a steady stream.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Stand</strong> ten to twenty minutes, swirling.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration and units.</li>
+    <li><strong>Refrigerate</strong>, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Powder gelling into a blob</td><td>Swirl gently for longer; do not stir with the needle.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand thirty minutes.</td></tr>
+      <tr><td>Still cloudy after forty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Mixed too strong</td><td>Recalculate and rewrite the units.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder refrigerated, not frozen, and dark. Mixed, refrigerate and use within four weeks &mdash; tesamorelin is less stable than most and the labelled product says use immediately.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Heavier than ipamorelin, and counted, because the trials were large. The growth hormone effects are visible: fluid, joints, nerves.</p>
+
+  <h3>From the trials</h3>
+  <ul class="dots">
+    <li><strong>Injection-site reactions</strong> &mdash; very common, sometimes with nodules and bleeding</li>
+    <li><strong>Arthralgia</strong> &mdash; joint pain, common</li>
+    <li><strong>Peripheral oedema</strong> &mdash; ankle and hand swelling</li>
+    <li><strong>Carpal tunnel syndrome</strong> &mdash; new or worsened, a recognised effect of raised GH</li>
+    <li>Paraesthesia &mdash; tingling in the hands</li>
+    <li>Muscle pain</li>
+    <li>Nausea</li>
+    <li>Rising IGF-1, which is the mechanism and the risk at once</li>
+    <li>Small rises in fasting glucose</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Whether long-term IGF-1 elevation matters for cancer risk &mdash; the label advises care in anyone with a history</li>
+    <li>Rebound visceral fat after stopping, which is well documented</li>
+    <li>Effect on subcutaneous fat, which is small</li>
+    <li>Interaction with other peptides</li>
+    <li>Purity of grey-market product versus the licensed one</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Severe joint pain or a joint that swells and will not settle</li>
+      <li>Marked hand numbness or weakness that persists through the day</li>
+      <li>Rapid weight gain with breathlessness &mdash; fluid</li>
+      <li>Severe site pain with a growing lump</li>
+      <li>A new lump anywhere, given the IGF-1 question</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the load:</strong> drop to 1 mg if joints or hands complain, inject slowly into a warm site, rotate widely, and dose in the evening so the drowsiness is useful.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Site: abdomen, two fingers clear of the navel, alternating sides daily</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Rotate widely; nodules form if you reuse sites</li>
+    <li>Evening, fasted, same time each day</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Real, and narrow. The trials behind approval ran 26 to 52 weeks in people with HIV-associated lipodystrophy and showed roughly <strong>15&ndash;18% reductions in visceral adipose tissue</strong> against placebo, with modest improvements in triglycerides and, in some analyses, cognitive measures.</p>
+  <p>Outside that population the data is thinner: some work in general abdominal obesity and in non-alcoholic fatty liver, mostly small. It does reduce visceral fat in non-HIV adults too, but the effect size and the certainty are lower.</p>
+  <p>What it does not do: much for subcutaneous fat, much for total weight, or anything lasting after you stop. Where the evidence thins: no long-term outcome trial, no mortality data, and nothing at all on healthy lean adults.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Approved in the US as Egrifta and Egrifta SV for HIV-associated abdominal fat excess. It is also compounded and sold as a research peptide, which is how most non-HIV users get it.</p>
+  <p>Practical consequence: unlike most of this library, there is a real labelled product to compare against, so a suspiciously cheap vial is worth suspicion.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Active or past cancer &mdash; the label advises monitoring IGF-1</li>
+    <li>Diabetes &mdash; it can raise fasting glucose</li>
+    <li>Carpal tunnel syndrome</li>
+    <li>Known pituitary disease or hypopituitarism</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Disrupted pituitary anatomy</li>
+    <li>Under 18</li>
+    <li>On insulin or a sulfonylurea</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Waist at the navel, weekly &mdash; the primary measure here</li>
+    <li>Weight, weekly average</li>
+    <li>Hand numbness and grip, first thing in the morning</li>
+    <li>Ankle swelling</li>
+    <li>Fasting glucose, monthly if you can</li>
+    <li>IGF-1 at baseline and around week eight, if accessible</li>
+    <li>Injection sites, for nodules</li>
+    <li>Photographs, monthly</li>
+  </ul>
+  <p>Waist circumference is the right primary endpoint. This drug works on the fat inside, and the scale barely moves.</p>
+
+  <h2>9. Food and training</h2>
+  <p>Tesamorelin shifts visceral fat, but a surplus still buries it.</p>
+  <ul class="dots">
+    <li>Protein 1.6 g per kg of target weight</li>
+    <li>Resistance training twice weekly, plus daily walking</li>
+    <li>Moderate deficit, and less alcohol &mdash; alcohol is the single biggest driver of visceral fat</li>
+    <li>Fasted evening dosing; nothing within two hours either side</li>
+    <li>Sleep, which visceral fat responds to strongly</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Take a missed dose the same day if you remember; otherwise skip. Never double up. No withdrawal, but visceral fat returns over months after stopping.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Expecting subcutaneous fat loss and judging by the mirror</li>
+    <li>Buying a four-week supply for a twelve-week effect</li>
+    <li>Judging by the scale instead of the tape</li>
+    <li>Mixing too strong and pushing 2 mg past a 1 mL syringe</li>
+    <li>Reusing one injection site until a nodule forms</li>
+    <li>Ignoring tingling hands until it is carpal tunnel</li>
+    <li>Never checking IGF-1 or glucose</li>
+    <li>Stopping abruptly and expecting the result to hold</li>
+    <li>Drinking heavily through the cycle</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is it proven?</dt><dd>Yes, for visceral fat in HIV lipodystrophy, over 26&ndash;52 weeks. Thinner evidence elsewhere.</dd>
+    <dt>What dose?</dt><dd>2 mg daily is the label. 1 mg is a reasonable cost compromise.</dd>
+    <dt>Will it flatten my stomach?</dt><dd>It reduces fat around the organs. If your fat is pinchable, expect less.</dd>
+    <dt>How long until it works?</dt><dd>Eight to twelve weeks for measurable waist change.</dd>
+    <dt>What happens when I stop?</dt><dd>Visceral fat returns, largely within a year.</dd>
+    <dt>Does it build muscle?</dt><dd>No. It is a fat drug that happens to work through GH.</dd>
+    <dt>Can I use it with a GLP-1?</dt><dd>People do. Unstudied, and it is a lot of cost stacked together.</dd>
+    <dt>Is it safe long term?</dt><dd>Two years of data in HIV populations. Beyond that, open.</dd>
+    <dt>Does it raise blood sugar?</dt><dd>Slightly, in some people. Monitor if diabetic.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>GHRH</dt><dd>growth hormone releasing hormone, which this drug mimics</dd>
+    <dt>Visceral fat</dt><dd>fat packed around the abdominal organs</dd>
+    <dt>Subcutaneous fat</dt><dd>fat under the skin, the pinchable kind</dd>
+    <dt>Lipodystrophy</dt><dd>abnormal fat distribution, here excess abdominal fat</dd>
+    <dt>IGF-1</dt><dd>the growth factor GH raises; the main thing to monitor</dd>
+    <dt>Peripheral oedema</dt><dd>fluid collecting in ankles and hands</dd>
+    <dt>Carpal tunnel</dt><dd>nerve compression at the wrist, worsened by GH</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Falutz et al., tesamorelin in HIV-associated lipodystrophy, randomised trials, New England Journal of Medicine, 2007</li>
+      <li>Longer-term 52-week extension studies of tesamorelin</li>
+      <li>FDA prescribing information, Egrifta and Egrifta SV</li>
+      <li>Studies of tesamorelin in non-HIV abdominal obesity</li>
+      <li>Work on tesamorelin and hepatic fat in NAFLD</li>
+      <li>Label warnings on IGF-1 monitoring and malignancy</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>The 2 mg dose and the 26&ndash;52 week durations are the tested ones; everything else is extrapolation. Purity of grey-market product is unverified. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

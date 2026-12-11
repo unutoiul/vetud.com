@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>5-Amino-1MQ guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research compound guide &middot; plain language</div>
+    <h1>5-Amino-1MQ</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; research chemical, not an approved drug &middot; small molecule, not a peptide, CAS 1175231-37-4</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>5-Amino-1MQ is not a peptide. It is a small quinolone-based molecule, sold alongside peptides because it is bought by the same people for the same reason, but its chemistry is entirely different &mdash; a few hundred daltons, stable, orally active, no fridge needed before mixing.</p>
+  <p>It inhibits an enzyme called NNMT, nicotinamide N-methyltransferase. NNMT consumes methyl groups and NAD+, and it is overactive in fat tissue and in the liver of people with obesity. Block it and two things happen: the cell keeps more NAD+ available, and the methylation load drops.</p>
+  <p>In fat cells that translates into more lipolysis and less fat accumulation. In mice it reduced fat mass and improved metabolic markers <em>without a change in diet</em> &mdash; which is exactly the result that sells a compound.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Everything known about 5-Amino-1MQ comes from <strong>mice</strong>. There is not one human trial. The dose below is a rough scaling from mouse work, and the honest position is that nobody knows whether it does anything in people at all. Treat every milligram as a guess with a plausible rationale.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the mouse work used</h3>
+    <p>The key study dosed mice at roughly <strong>5&ndash;25 mg per kg per day</strong>, orally, and saw reduced fat mass and improved glucose handling. Crude scaling to a human lands somewhere around 50&ndash;150 mg a day &mdash; which is exactly where community practice sits, though the conversion is far from rigorous.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Dose</td><td>50&ndash;100 mg daily</td><td>Rough scaling from mice</td></tr>
+        <tr><td>Upper end</td><td>150 mg daily</td><td>Community convention</td></tr>
+        <tr><td>Route</td><td>Oral capsule</td><td>Mouse route was oral</td></tr>
+        <tr><td>Timing</td><td>Morning, with or without food</td><td>Community convention</td></tr>
+        <tr><td>Cycle</td><td>4&ndash;8 weeks</td><td>Community convention</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Start at 50 mg.</strong> The jump to 150 mg buys very little and the compound has a stimulant edge that catches people out.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>In principle yes, since the mouse dose was per kilogram, but the scaling is too crude for the table to mean much. It is here for orientation.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>50 mg</td><td>0.83</td><td>0.71</td><td>0.63</td><td>0.56</td><td>0.50</td><td>0.45</td><td>0.42</td></tr>
+        <tr><td>100 mg</td><td>1.67</td><td>1.43</td><td>1.25</td><td>1.11</td><td>1.00</td><td>0.91</td><td>0.83</td></tr>
+        <tr><td>150 mg</td><td>2.50</td><td>2.14</td><td>1.88</td><td>1.67</td><td>1.50</td><td>1.36</td><td>1.25</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Milligrams per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Week 1:</strong> 50 mg daily, morning.</li>
+      <li><strong>Week 2&ndash;4:</strong> 50&ndash;100 mg daily, depending on how you feel.</li>
+      <li><strong>Ceiling:</strong> 150 mg. There is no reason to go past it.</li>
+      <li><strong>Cycle:</strong> six weeks, then stop and see whether anything regresses.</li>
+      <li><strong>Stop rule:</strong> jitteriness or poor sleep that does not settle in a week.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Nadia, 72 kg, 50 mg capsule each morning with breakfast for six weeks, waist measured weekly. Nothing in the first fortnight, mild appetite reduction by week three, 1.5 cm off the waist by week six. She stops there, waits a month, and decides whether the effect was big enough to repeat &mdash; which is the only way to find out if it works for her.
+    </div>
+
+    <h3>If you are injecting it</h3>
+    <p>Most people take capsules, but vials exist and are used subcutaneously.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>100 mg vial + 2 mL<br>(50 mg/mL)</th><th>100 mg vial + 4 mL<br>(25 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>25 mg</td><td>50</td><td>100</td></tr>
+        <tr><td>50 mg</td><td>100</td><td>200</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Oral</strong> &mdash; the sensible default, and the route the mouse work used. Cheap, no needles, no fridge.</li>
+      <li><strong>Subcutaneous</strong> &mdash; used by some. No evidence it is better; the volumes are large.</li>
+      <li><strong>Sublingual</strong> &mdash; occasionally sold. Unstudied.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Handling it</h2>
+  <p class="lead">Capsules need nothing but a dry shelf. If you are working from a vial, the mixing routine is the same as for any powder.</p>
+
+  <h3>What you need for a vial</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, then withdraw and cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Check it.</strong> Clear, faint yellow at most.</li>
+    <li><strong>Label</strong> with date, concentration and units.</li>
+    <li><strong>Refrigerate.</strong></li>
+  </ol>
+
+  <p><strong>Storage:</strong> capsules at room temperature, dry and dark. Powder frozen. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">No human data, so this is entirely report-based. The pattern that emerges is a stimulant-ish edge plus gut upset.</p>
+
+  <h3>Reported</h3>
+  <ul class="dots">
+    <li>Jitteriness, or a wired feeling after dosing</li>
+    <li>Insomnia if taken late in the day</li>
+    <li>Reduced appetite, sometimes marked</li>
+    <li>Nausea</li>
+    <li>Headache</li>
+    <li>Loose stools or cramping</li>
+    <li>Injection-site reactions, if injecting</li>
+    <li>A dip in energy in the late afternoon on higher doses</li>
+  </ul>
+
+  <h3>Theoretical</h3>
+  <ul class="dots">
+    <li><strong>Methyl-group drain.</strong> NNMT consumes methyl groups; blocking it may shift methylation balance. Nobody has measured this in people.</li>
+    <li><strong>Cancer.</strong> NNMT is elevated in several tumours, and whether inhibiting it helps or hurts is open.</li>
+    <li>Interaction with drugs metabolised by methylation pathways &mdash; unstudied</li>
+    <li>Purity: as a small molecule it is cheap to make and easy to get wrong</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Palpitations or a resting pulse that stays high</li>
+      <li>Severe unremitting headache</li>
+      <li>Fever or spreading redness at an injection site</li>
+    </ul>
+  </div>
+
+  <h2>4. Taking it</h2>
+  <ul class="dots">
+    <li>Morning, with breakfast, so any jitteriness lands in daylight</li>
+    <li>Swallow capsules whole with water</li>
+    <li>If injecting: abdomen or thigh, rotate sites, inject slowly</li>
+    <li>Do not take a second dose to "catch up"</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>One good mouse paper and a lot of extrapolation. The 2020 work in <em>Nature Metabolism</em> showed that NNMT inhibition, and 5-Amino-1MQ specifically, reduced adipocyte size, cut fat mass and improved glucose tolerance in obese mice &mdash; without changing their food intake.</p>
+  <p>That last detail is why the compound got attention: it appeared to work on fat independently of appetite. If it translated, it would be unusual. It has not been tested in humans, so it has not translated yet.</p>
+  <p>Where the evidence thins: everything after the mouse. No human pharmacokinetics, no human dose, no safety data, no comparison with anything.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>A research chemical, sold as such. Not approved, not on any compounding list, no pharmacopoeia entry. In most jurisdictions it is legal to buy for personal research.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Active cancer or recent history</li>
+    <li>Anxiety disorders or sensitivity to stimulants</li>
+    <li>Arrhythmia or on cardiac medication</li>
+    <li>Thyroid disease</li>
+    <li>On regular prescription medication</li>
+    <li>Under 18</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Waist at the navel, weekly</li>
+    <li>Weight, weekly average</li>
+    <li>Sleep quality and time to fall asleep</li>
+    <li>Resting heart rate, if you feel wired</li>
+    <li>Appetite, and whether you are actually eating less</li>
+    <li>Photographs, monthly</li>
+  </ul>
+
+  <h2>9. Food and training</h2>
+  <p>If it works at all, it works as an adjunct. The mouse study controlled diet; you should not.</p>
+  <ul class="dots">
+    <li>Protein 1.6 g per kg of target weight</li>
+    <li>Resistance training twice weekly</li>
+    <li>A moderate deficit</li>
+    <li>Methyl-donor foods &mdash; eggs, leafy greens, legumes &mdash; as a hedge on the methylation question</li>
+    <li>Caffeine earlier in the day, since the compound already has an edge</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Take a missed dose when you remember the same day. Skip if it is nearly time for the next. No withdrawal described.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Starting at 150 mg</li>
+    <li>Dosing in the evening and losing sleep</li>
+    <li>Expecting peptide-scale results from a compound with zero human data</li>
+    <li>Buying powder without a milligram-accurate scale for capsules</li>
+    <li>Running it for months with no break and no measurements</li>
+    <li>Stacking it with three other fat-loss compounds and learning nothing</li>
+    <li>Assuming mouse results transfer</li>
+    <li>Taking it with a large coffee and calling the jitters a side effect of something else</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Does it work in people?</dt><dd>Unknown. It works in mice. Nobody has tested humans.</dd>
+    <dt>Is it a peptide?</dt><dd>No. It is a small molecule, taken orally.</dd>
+    <dt>What dose?</dt><dd>50&ndash;100 mg daily is the community range, scaled crudely from mouse work.</dd>
+    <dt>How does it work?</dt><dd>It blocks NNMT, which spares NAD+ and reduces methylation load in fat cells.</dd>
+    <dt>Will it raise NAD+ like NMN?</dt><dd>Different mechanism, different tissue. Not comparable.</dd>
+    <dt>Can I stack it with a GLP-1?</dt><dd>People do. Unstudied.</dd>
+    <dt>Do I need to inject?</dt><dd>No. Capsules are the sensible route.</dd>
+    <dt>How long before it works?</dt><dd>Three to four weeks for anything, if at all.</dd>
+    <dt>Is it safe?</dt><dd>No safety data exists. Reported effects are mild.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>NNMT</dt><dd>the enzyme this compound inhibits</dd>
+    <dt>Methylation</dt><dd>a chemical tagging process that NNMT consumes</dd>
+    <dt>NAD+</dt><dd>a cellular energy currency that NNMT also consumes</dd>
+    <dt>Adipocyte</dt><dd>a fat cell</dd>
+    <dt>Lipolysis</dt><dd>breakdown of stored fat</dd>
+    <dt>Small molecule</dt><dd>a compound of low molecular weight, usually orally active</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Neelakantan et al., NNMT inhibition and 5-Amino-1MQ in obese mice, Nature Metabolism, 2020</li>
+      <li>Kannt et al., NNMT as a metabolic target</li>
+      <li>Reviews of NNMT in adipose tissue and liver</li>
+      <li>Supplier monographs and community dosing reports</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>No human trials exist. Every dose is scaled from mouse work, and safety is unknown. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>
