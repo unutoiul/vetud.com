@@ -188,7 +188,7 @@ function BookCheckoutForm({ token }: { token: string }) {
         endIcon={status === "sending" ? undefined : <Icon name="arrowRight" />}
         sx={{ mt: 2, minHeight: 52, borderRadius: "8px", fontSize: 16, fontWeight: 700 }}
       >
-        {status === "sending" ? ct("Opening secure checkout...") : ct("Continue to Stripe checkout")}
+        {status === "sending" ? ct("Opening secure checkout...") : ct("Download PDF")}
       </Button>
 
       <Typography

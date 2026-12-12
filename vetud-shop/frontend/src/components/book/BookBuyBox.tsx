@@ -9,7 +9,7 @@ import { useEffect, useState } from "react"
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { educationHref } from "@/lib/config"
 import Icon from "../brand/Icon"
-import { BOOK, vetudBookUrl } from "./book"
+import { vetudBookUrl } from "./book"
 
 /**
  * The buy button on the shop's book page. The book is paid for on vetud.com only (owner,
@@ -44,7 +44,7 @@ export default function BookBuyBox() {
         endIcon={<Icon name="arrowRight" />}
         sx={{ minHeight: 52, borderRadius: "8px", fontSize: 16, fontWeight: 700 }}
       >
-        {ct.template("Buy the PDF for {v0}", { v0: BOOK.price }, { translateValues: false })}
+        {ct("Download PDF")}
       </Button>
 
       <Typography
