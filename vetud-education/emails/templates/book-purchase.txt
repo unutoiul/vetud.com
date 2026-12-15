@@ -1,8 +1,8 @@
 Your book is ready
 
-Thank you for your order. Your PDF opens in Google Drive: use the download arrow at the top to save it.
+Thank you for your order. Open the link and your PDF downloads straight away.
 
 Download your book (PDF):
-https://drive.google.com/file/d/1HCUgh2FktnYaoV8YnMHO9-CGCdhHVpdr/view
+{{{DOWNLOAD_URL}}}
 
 Keep this email to download it again any time. Need help? Just reply.

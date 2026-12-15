@@ -14,7 +14,6 @@ import Icon from "../brand/Icon"
 import { useLanguage } from "../common/language"
 import { AppLink } from "../common/links"
 import { bookOfferEmail, startBookCheckout } from "./book"
-import { BOOK_BUY_FORM_ID } from "./BookCoverButton"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -92,7 +91,6 @@ function BookCheckoutForm({ token }: { token: string }) {
   return (
     <Box
       component="form"
-      id={BOOK_BUY_FORM_ID}
       aria-label={ct("Buy the PDF")}
       onSubmit={pay}
       noValidate

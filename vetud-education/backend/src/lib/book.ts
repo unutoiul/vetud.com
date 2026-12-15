@@ -12,11 +12,10 @@ import Stripe from "stripe"
  * 4. Stripe's webhook (api/hooks/stripe-book) emails the buyer (template book-purchase).
  * The site itself has no download button.
  *
- * Since 2026-12-12 (owner) the book-purchase template links straight to the PDF on Google Drive: the
- * link is written in vetud-education/emails/templates/book-purchase.*, and the file must be shared as
- * "Anyone with the link" with downloads allowed. The webhook still passes DOWNLOAD_URL, which the
- * template ignores. GET /book/download (in emails sent before that day) works once BOOK_DOWNLOAD_URL
- * below is set to the same Drive link.
+ * Since 2026-12-15 the PDF is sent from this server again: the Google Drive link used from 2026-12-12
+ * let people read the book online but blocked downloads for anyone but the owner. The file sits in
+ * private/peptides-explained.pdf: .gitignore keeps it out of the public repo and .railwayignore lets
+ * `railway up` upload it. The book-purchase template's button is DOWNLOAD_URL (GET /book/download).
  *
  * There is no order table: the paid Stripe Checkout Session is the proof of purchase, and its id is
  * the key in the emailed download link (GET /book/download?session_id=…).

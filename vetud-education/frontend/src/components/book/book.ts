@@ -14,10 +14,10 @@ export const BOOK = {
   width: 1086,
   height: 1448,
   /** The cover photo with its background cut away (transparent WebP), shown floating with a drop shadow. */
-  cutout: { src: "/images/book/peptides-the-complete-guide-cutout.webp", width: 1022, height: 1406 },
+  cutout: { src: "/images/book/peptides-the-complete-guide-v2-cutout.webp", width: 1022, height: 1406 },
   scene: {
-    preview: "/images/book/peptides-guide-in-the-lab.webp",
-    detail: "/images/book/peptides-guide-in-the-lab-detail.webp",
+    preview: "/images/book/peptides-guide-in-the-lab-v2.webp",
+    detail: "/images/book/peptides-guide-in-the-lab-v2-detail.webp",
     width: 2574,
     height: 1716,
   },

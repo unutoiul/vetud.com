@@ -1,0 +1,3 @@
+# `railway up` skips what .gitignore hides; this file overrides that for the paid book's PDF,
+# which .gitignore keeps out of the public repo. GET /book/download sends it to paying buyers.
+!/private/peptides-explained.pdf

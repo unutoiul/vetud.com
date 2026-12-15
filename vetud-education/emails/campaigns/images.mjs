@@ -18,7 +18,7 @@ const jpeg = { quality: 72, mozjpeg: true, chromaSubsampling: "4:4:4" }
 
 // The book on the lab bench, as on the book page, cropped closer to the book so the cover is still
 // large on a phone. 1200×900 (4:3), shown at 600×450.
-await sharp(path.join(BOOK, "peptides-guide-in-the-lab-detail.webp"))
+await sharp(path.join(BOOK, "peptides-guide-in-the-lab-v2-detail.webp"))
   .extract({ left: 143, top: 0, width: 2288, height: 1716 })
   .resize(1200, 900)
   .jpeg(jpeg)

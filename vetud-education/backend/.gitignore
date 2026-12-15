@@ -29,3 +29,7 @@ build
 
 # The root .gitignore hides .env*; this file holds no secrets and documents the settings.
 !.env.template
+
+# The paid book's PDF: the repo is public, so it never goes to git. .railwayignore lets
+# `railway up` upload it anyway, and GET /book/download sends it to paying buyers only.
+/private/*.pdf
