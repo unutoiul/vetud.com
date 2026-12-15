@@ -22,19 +22,19 @@ type ProductGalleryProps = {
 export default function ProductGallery({ title, images, aspectRatio }: ProductGalleryProps) {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
-  const { format } = useProductSelection()
+  const { format, version, source, setFormat } = useProductSelection()
   const [selected, setSelected] = useState(() =>
     Math.max(
       0,
       images.findIndex((image) => image.format && image.format === format),
     ),
   )
-  // Choosing a format in the purchase panel brings up that format's photo.
-  const [shownFormat, setShownFormat] = useState(format)
-  if (format !== shownFormat) {
-    setShownFormat(format)
+  // Choosing a format in the purchase panel (even the one already chosen) brings up that format's photo.
+  const [shownVersion, setShownVersion] = useState(version)
+  if (version !== shownVersion) {
+    setShownVersion(version)
     const index = images.findIndex((image) => image.format && image.format === format)
-    if (index >= 0) setSelected(index)
+    if (source === "panel" && index >= 0 && images[selected]?.format !== format) setSelected(index)
   }
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const active = images[selected] ?? images[0]
@@ -56,7 +56,14 @@ export default function ProductGallery({ title, images, aspectRatio }: ProductGa
         : index === 0
           ? "Front view"
           : "Alternate view")
-  const advance = (direction: number) => setSelected((value) => (value + direction + images.length) % images.length)
+  // Showing a photo of a format (thumbnail, arrows or swipe) selects that format in the purchase panel; the
+  // gallery stays on this photo (a second photo of the same format doesn't jump back to the first).
+  const show = (index: number) => {
+    setSelected(index)
+    const photoFormat = images[index]?.format
+    if (photoFormat && photoFormat !== format) setFormat(photoFormat, "gallery")
+  }
+  const advance = (direction: number) => show((selected + direction + images.length) % images.length)
 
   return (
     <Box
@@ -133,7 +140,7 @@ export default function ProductGallery({ title, images, aspectRatio }: ProductGa
           {images.map((image, index) => (
             <ButtonBase
               key={image.url}
-              onClick={() => setSelected(index)}
+              onClick={() => show(index)}
               aria-label={act("photoView", { photo: translateAction(act, viewLabel(image, index)) })}
               aria-pressed={index === selected}
               sx={{

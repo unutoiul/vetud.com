@@ -61,7 +61,8 @@ export default function PurchasePanel({
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
   const { addItem, cart, cartReady, pending, error, clearError, region } = useStore()
-  const { setFormat } = useProductSelection()
+  // The format is shared with the gallery: choosing one here shows its photo, choosing a photo there picks it here.
+  const { format: pickedFormat, version, source, setFormat } = useProductSelection()
   const variants = sortedVariants(product)
   // Research-use notice by default; per product from its metadata (notice_title / notice_text).
   const notice = readProductNotice(product.metadata)
@@ -88,18 +89,27 @@ export default function PurchasePanel({
   const money = useMoney()
 
   // Keep the other choices when that combination exists; otherwise take the first variant with the new value.
-  const choose = (title: string, value: string) => {
+  const select = (title: string, value: string) => {
     const matching = variantsWith(product, title, value)
     const next =
       findVariant(product, { ...selection, [title]: value }) ?? matching.find(isVariantInStock) ?? matching[0]
-    if (!next) return
+    if (!next) return false
     setVariantId(next.id)
     setQuantity(1)
     setAdded(false)
-    if (title === FORMAT_OPTION) {
-      setFormat(value)
-      setExtras({})
-    }
+    if (title === FORMAT_OPTION) setExtras({})
+    return true
+  }
+  const choose = (title: string, value: string) => {
+    if (select(title, value) && title === FORMAT_OPTION) setFormat(value, "panel")
+  }
+  // A photo chosen in the gallery selects its format here, when this product is sold in that format.
+  const [followedVersion, setFollowedVersion] = useState(version)
+  if (version !== followedVersion) {
+    setFollowedVersion(version)
+    const offered = options.find((option) => option.title === FORMAT_OPTION)?.values ?? []
+    if (source === "gallery" && pickedFormat && pickedFormat !== format && offered.includes(pickedFormat))
+      select(FORMAT_OPTION, pickedFormat)
   }
   const lowestPrice = (title: string, value: string) => {
     const prices = variantsWith(product, title, value).flatMap((item) => variantPrice(item) ?? [])

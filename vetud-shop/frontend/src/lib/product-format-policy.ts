@@ -21,19 +21,30 @@ export function preparationAddOnsAllowed(product: Pick<HttpTypes.StoreProduct, "
  */
 const VIAL_OR_SPRAY_ONLY = new Set(["decapeptide-12", "pt-141"])
 
+/**
+ * Sold as a nasal spray in place of the pen kit box, so a "Pen kit box" still in the catalog (a stale
+ * response, or before the backend has renamed it) is never offered: Selank and Semax (2026-11-05),
+ * PT-141 and DSIP (owner, 2026-12-16: "be consistent on how we sell the sprays with Semax").
+ */
+const SPRAY_INSTEAD_OF_PEN_KIT = new Set(["selank", "semax", "pt-141", "dsip"])
+
 /** Whether a product's format (option value or variant title) is withdrawn for that product. */
 export function isWithdrawnFormat(handle: string | null | undefined, format: string) {
-  return !!handle && VIAL_OR_SPRAY_ONLY.has(handle) && isUnsupportedInjectionFormat(format)
+  if (!handle) return false
+  if (VIAL_OR_SPRAY_ONLY.has(handle)) return isUnsupportedInjectionFormat(format)
+  return SPRAY_INSTEAD_OF_PEN_KIT.has(handle) && /pen kit/i.test(format)
 }
 
 /** Apply the product-specific exclusions above, including stale responses. */
 export function reviewedProductFormats(product: HttpTypes.StoreProduct): HttpTypes.StoreProduct {
-  if (!product.handle || !VIAL_OR_SPRAY_ONLY.has(product.handle)) return product
+  if (!product.handle || !(VIAL_OR_SPRAY_ONLY.has(product.handle) || SPRAY_INSTEAD_OF_PEN_KIT.has(product.handle)))
+    return product
   return {
     ...product,
     variants: (product.variants ?? []).filter(
       (variant) =>
-        !isUnsupportedInjectionFormat(
+        !isWithdrawnFormat(
+          product.handle,
           variant.options?.find((option) => option.option?.title === "Format")?.value ?? variant.title ?? "",
         ),
     ),

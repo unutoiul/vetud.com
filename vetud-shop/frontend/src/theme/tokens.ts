@@ -123,6 +123,8 @@ export const brand = {
   stone150: "#d1e5da",
   teal725: "#315f50",
   teal850: "#173139",
+  // Rating stars (homepage proof line and customer reviews).
+  star: "#f2a516",
 } as const
 
 /** Solid merchandising accents keep the two product labels distinct on white cards. */

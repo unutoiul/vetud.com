@@ -147,6 +147,18 @@ test("original galleries are restored while Decapeptide-12 stays vial-only", () 
     ],
   )
   assert.equal(images.getProductThumbnail("pt-141", null, "Nasal spray · 10 mg"), "/images/products/pt-141-front.webp")
+  // DSIP since 2026-12-16: sold like Semax, with the spray (white photo, then the night scene) in place of the pen kit box.
+  assert.deepEqual(
+    images.getProductImages({ handle: "dsip" }).map((i) => [i.format, i.url]),
+    [
+      ["Dual-chamber vial", "/images/products/dsip-pen.webp"],
+      ["Vial", "/images/products/dsip-vial.webp"],
+      ["Nasal spray", "/images/products/dsip-front.webp"],
+      ["Nasal spray", "/images/products/dsip-spray-scene.webp"],
+      [undefined, "/images/products/reusable-dual-chamber-pen.webp"],
+    ],
+  )
+  assert.equal(images.getProductThumbnail("dsip", null, "Nasal spray · 5 mg"), "/images/products/dsip-front.webp")
   assert.equal(
     images.getProductThumbnail("bpc-157", "/historic-order-photo.webp", "Historical kit · 5 mg"),
     "/historic-order-photo.webp",
@@ -176,4 +188,38 @@ test("PT-141 is sold as a nasal spray and a vial only, even from a stale catalog
   )
   assert.equal(formats.shortAvailability(current), "Nasal spray / Vial · 10 mg")
   assert.equal(formats.shortAvailability(stale), "Vial · 10 mg")
+})
+
+test("DSIP is sold like Semax: a stale pen kit box is never offered, the spray is", () => {
+  const stale = {
+    handle: "dsip",
+    variants: [
+      variant("box", "Pen kit box", "5 mg"),
+      variant("cartridge", "Dual-chamber vial", "5 mg"),
+      variant("vial", "Vial", "5 mg"),
+    ],
+  }
+  assert.deepEqual(
+    policy.reviewedProductFormats(stale).variants.map((v) => v.id),
+    ["cartridge", "vial"],
+  )
+  const current = {
+    handle: "dsip",
+    variants: [
+      variant("spray", "Nasal spray", "5 mg"),
+      variant("cartridge", "Dual-chamber vial", "5 mg"),
+      variant("vial", "Vial", "5 mg"),
+    ],
+  }
+  assert.deepEqual(
+    policy.reviewedProductFormats(current).variants.map((v) => v.id),
+    ["spray", "cartridge", "vial"],
+  )
+  // Semax keeps all three formats.
+  assert.deepEqual(
+    policy
+      .reviewedProductFormats({ ...current, handle: "semax" })
+      .variants.map((v) => v.id),
+    ["spray", "cartridge", "vial"],
+  )
 })

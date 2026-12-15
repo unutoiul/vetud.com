@@ -4,9 +4,11 @@ import { getTranslations } from "next-intl/server"
 import Icon from "@/components/brand/Icon"
 import { ButtonLink } from "@/components/common/links"
 import CollectionCarousel from "@/components/home/CollectionCarousel"
+import CustomerReviews from "@/components/home/CustomerReviews"
 import HomeCatalog from "@/components/home/HomeCatalog"
+import StoreProof from "@/components/home/StoreProof"
+import TrustBar from "@/components/home/TrustBar"
 import Section from "@/components/common/Section"
-import SectionHeading from "@/components/common/SectionHeading"
 import { getCollectionResearch } from "@/content/collection-research"
 import { getPageLocalization } from "@/i18n/metadata"
 import { getContentTranslator } from "@/i18n/server-content"
@@ -15,9 +17,9 @@ import { categoryFacets } from "@/lib/catalog-filters"
 import { listCatalogProducts, listCategories } from "@/lib/medusa/products"
 import { sortProducts } from "@/lib/product"
 import { localizedWebsiteStructuredData } from "@/lib/storefront-seo"
-import { brand, gutter } from "@/theme/tokens"
+import { gutter } from "@/theme/tokens"
 
-/** The home page: the collection, then the whole catalog by category. */
+/** The home page: the collection, shipping facts, the whole catalog by category, then customer reviews. */
 export default async function ShopHome() {
   const ct = await getContentTranslator()
   const act = await getTranslations("Actions")
@@ -36,10 +38,8 @@ export default async function ShopHome() {
         component="section"
         aria-label={ct("Research collection")}
         sx={{
-          position: "relative",
-          isolation: "isolate",
           overflow: "clip",
-          bgcolor: brand.mintWash,
+          bgcolor: "brand.mintWash",
           px: gutter,
           pt: { xs: 4, md: 6 },
           pb: { xs: 4, md: 5 },
@@ -47,40 +47,6 @@ export default async function ShopHome() {
           borderColor: "divider",
         }}
       >
-        {/* Static molecular linework echoes the packaging without adding video or motion. */}
-        <Box
-          component="svg"
-          viewBox="0 0 1600 850"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-          focusable="false"
-          sx={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            zIndex: -1,
-            pointerEvents: "none",
-            color: brand.cyan,
-          }}
-        >
-          <ellipse cx="800" cy="560" rx="750" ry="240" fill={brand.mintLight} />
-          <g fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".45">
-            <path d="M-70 300 60 225 190 300v150L60 525-70 450Zm260 0 130-75 130 75v150l-130 75-130-75m-130 75v150l130 75 130-75V525M450 300l130-75 130 75M1320 100l130 75v150l-130 75-130-75V175Zm130 225 130 75v150l-130 75-130-75V400m260 150 130 75M1190 175l-130-75m260 450-130 75v150" />
-            <ellipse cx="800" cy="610" rx="720" ry="145" />
-            <ellipse cx="800" cy="610" rx="610" ry="110" />
-          </g>
-          <g fill={brand.cyan} opacity=".55">
-            <circle cx="60" cy="225" r="6" />
-            <circle cx="190" cy="450" r="8" />
-            <circle cx="320" cy="225" r="5" />
-            <circle cx="320" cy="675" r="6" />
-            <circle cx="1190" cy="175" r="7" />
-            <circle cx="1450" cy="325" r="8" />
-            <circle cx="1320" cy="550" r="6" />
-            <circle cx="1190" cy="775" r="5" />
-          </g>
-        </Box>
         <Box sx={{ maxWidth: 1600, mx: "auto" }}>
           {products.length ? (
             <CollectionCarousel
@@ -92,27 +58,46 @@ export default async function ShopHome() {
               {ct("Our catalog is being updated. Contact us for availability.")}
             </Typography>
           )}
-          <Box sx={{ display: "flex", justifyContent: "center", mt: 3 }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", sm: "row" },
+              justifyContent: "center",
+              alignItems: "center",
+              gap: { xs: 2, sm: 3 },
+              mt: 3,
+            }}
+          >
             <ButtonLink href="/shop" variant="contained" endIcon={<Icon name="arrowUpRight" />}>
               {act("shopCatalog")}
             </ButtonLink>
+            <StoreProof />
           </Box>
         </Box>
       </Box>
 
+      <TrustBar region={region} />
+
       {products.length ? (
-        <Section tone="white" tight>
-          <SectionHeading
-            eyebrow="Shop by category"
-            title="Find the right material."
-            description="Choose a category to see its products."
-          />
+        <Section tone="white" tight aria-labelledby="home-products-title">
+          <Typography
+            id="home-products-title"
+            variant="h3"
+            component="h2"
+            sx={{ fontSize: { xs: 26, md: 32 }, mb: { xs: 2.5, md: 4 } }}
+          >
+            {ct("Shop all products")}
+          </Typography>
           <HomeCatalog
             products={sortProducts(products, "relevance")}
             categories={categoryFacets(categories, products)}
           />
         </Section>
       ) : null}
+
+      <CustomerReviews
+        productTitles={Object.fromEntries(products.map((product) => [product.handle, product.title]))}
+      />
     </>
   )
 }

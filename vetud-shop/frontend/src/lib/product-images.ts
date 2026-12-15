@@ -28,9 +28,9 @@ const NO_PEN_KIT = new Set(["bacteriostatic-water"])
 /**
  * Sold as a nasal spray in place of the pen kit box: the spray's own photo, box left and bottle
  * right (<handle>-front.webp, from prepare-product-images.mjs), replaces the pen kit box photos.
- * PT-141 since 2026-12-16 (owner's photos, assets/vetud_nasal_spray).
+ * PT-141 and DSIP since 2026-12-16 (owner's photos, assets/vetud_nasal_spray).
  */
-const NASAL_SPRAYS = new Set(["selank", "semax", "pt-141"])
+const NASAL_SPRAYS = new Set(["selank", "semax", "pt-141", "dsip"])
 
 /** Sold as nasal spray and vial only (owner, 2026-12-16): no dual-chamber vial or reusable pen photos. */
 const SPRAY_AND_VIAL_ONLY = new Set(["pt-141"])
@@ -40,6 +40,10 @@ const SPRAY_SCENES: Record<string, { url: string; alt: string }> = {
   "pt-141": {
     url: "/images/products/pt-141-spray-scene.webp",
     alt: "PT-141 nasal spray: the VETUD box, the spray bottle and its cap on a rock by a mountain lake",
+  },
+  dsip: {
+    url: "/images/products/dsip-spray-scene.webp",
+    alt: "DSIP nasal spray: the VETUD box, the spray bottle and its cap by a mountain lake at night",
   },
 }
 
