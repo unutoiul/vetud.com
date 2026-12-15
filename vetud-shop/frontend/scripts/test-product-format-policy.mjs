@@ -137,6 +137,20 @@ test("original galleries are restored while Decapeptide-12 stays vial-only", () 
     images.getProductImages({ handle: "selank" }).some((i) => i.format === "Nasal spray"),
     true,
   )
+  // PT-141: nasal spray (white photo, then the lake scene) in place of the pen kit box since 2026-12-16.
+  const pt141 = images.getProductImages({ handle: "pt-141" })
+  assert.deepEqual(
+    pt141.filter((i) => i.format === "Nasal spray").map((i) => i.url),
+    ["/images/products/pt-141-front.webp", "/images/products/pt-141-spray-scene.webp"],
+  )
+  assert.equal(
+    pt141.some((i) => i.format === "Pen kit box"),
+    false,
+  )
+  assert.equal(
+    images.getProductThumbnail("pt-141", null, "Nasal spray · 10 mg"),
+    "/images/products/pt-141-front.webp",
+  )
   assert.equal(
     images.getProductThumbnail("bpc-157", "/historic-order-photo.webp", "Historical kit · 5 mg"),
     "/historic-order-photo.webp",

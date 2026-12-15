@@ -15,12 +15,11 @@ export const SITE_URL = "https://www.vetud.com"
 const BOOK_COVER_URL = `${SITE_URL}/images/book/peptides-the-complete-guide-email.jpg?v=2`
 const BOOK_TITLE = "Peptides: The Complete Guide"
 /**
- * The book at the top of the readers' book emails: on clean white, lit from the upper left, with a soft
- * cast shadow. Window-blind shadows fall on the wall BEHIND the book only; the book itself is untouched
- * (owner, 2026-12-16: "clean, shadows behind the book, something cool but not on top of the book").
- * Made from the site's book cutout; 1200x680, shown at 598x339; its edges are pure white, so it melts
- * into the card. The navy version (peptides-complete-guide-hero.jpg) stays online for the emails
- * already sent with it.
+ * The book at the top of the readers' book emails: the book alone on pure white, no shadows (owner,
+ * 2026-12-16, after a navy version, a decorated one and two with shadows: "remove the shadows, make the
+ * book look clean"). Made from the site's book cutout; 1200x680, shown at 598x339, so it melts into the
+ * white card. The navy version (peptides-complete-guide-hero.jpg) stays online for the emails already
+ * sent with it.
  */
 const BOOK_HERO_URL = `${SITE_URL}/brand/email/book/peptides-complete-guide-hero-clean.jpg`
 export const LOGO_URL = `${SITE_URL}/brand/email/vetud-science-lab-logo.png`
@@ -72,9 +71,9 @@ function bookSummary(link) {
   </td></tr>`
 }
 
-/** The readers' book emails open with the book itself, large, under the logo. */
+/** The readers' book emails open with the book itself, large, at the very top (no logo row). */
 function bookHero(link) {
-  return `<tr><td bgcolor="#ffffff" align="center" style="padding:8px 0 0;background-color:#ffffff;">
+  return `<tr><td bgcolor="#ffffff" align="center" style="padding:16px 0 0;background-color:#ffffff;">
     <a href="${link.href}" style="text-decoration:none;"><img src="${BOOK_HERO_URL}" width="598" height="339" alt="${link.label}" style="display:block;width:100%;max-width:598px;height:auto;border:0;outline:none;text-decoration:none;color:#15265e;font-family:${FONT};font-size:15px;line-height:22px;"></a>
   </td></tr>
   <tr><td bgcolor="#ffffff" align="center" style="padding:6px 32px 28px;background-color:#ffffff;border-bottom:1px solid #e8edf4;">
@@ -84,8 +83,16 @@ function bookHero(link) {
   </td></tr>`
 }
 
+/** The VETUD Science Lab logo across the top of every email except the readers' book emails. */
+function logoRow() {
+  return `  <tr><td style="padding:24px 32px 20px;border-bottom:3px solid #15265e;">
+    <a href="${SITE_URL}" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="46" alt="VETUD Science Lab" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;"></a>
+  </td></tr>`
+}
+
 function layout({ lang, preheader, rows, unsubscribe, bookLink, audience }) {
-  // The owner's alerts keep the small cover strip; readers get the book large.
+  // The owner's alerts keep the logo and the small cover strip. Readers' book emails open straight on the
+  // book, large, with no logo above it (owner, 2026-12-16: "remove the logo from the email header, not needed").
   const hero = bookLink && audience !== "owner"
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -103,9 +110,7 @@ function layout({ lang, preheader, rows, unsubscribe, bookLink, audience }) {
 <tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;">
-  <tr><td style="padding:24px 32px 20px;border-bottom:${hero ? "1px solid #e8edf4" : "3px solid #15265e"};">
-    <a href="${SITE_URL}" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="46" alt="VETUD Science Lab" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;"></a>
-  </td></tr>
+${hero ? "" : logoRow()}
 ${bookLink ? (hero ? bookHero(bookLink) : bookSummary(bookLink)) + "\n" : ""}${rows.trim()}${unsubscribe ? unsubscribeHtml(lang) : ""}
 </table>
 <!--[if mso]></td></tr></table><![endif]-->

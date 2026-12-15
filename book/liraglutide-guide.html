@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liraglutide guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>Liraglutide</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; approved drug, also sold as a research peptide &middot; 31 amino acids, CAS 204656-20-2</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Liraglutide is a GLP-1 receptor agonist &mdash; a synthetic thirty-one-amino-acid version of a gut hormone released after eating. It slows stomach emptying, drives fullness and prompts insulin release. It is the direct predecessor of semaglutide and the first of this class to be widely used for weight.</p>
+  <p>Molecular weight 3751.2. A C16 fatty acid chain binds it to albumin and stretches the half-life to about thirteen hours, which makes it a <strong>once-daily</strong> injection rather than weekly. That is its main practical difference from semaglutide and the main reason it has been overtaken.</p>
+  <p>It is <strong>approved</strong> &mdash; Victoza for type 2 diabetes, Saxenda for weight management &mdash; and it is also sold as a lyophilised vial. Same dual identity as the other incretins, same caveats.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Liraglutide works, and it works less well than semaglutide, which is less effective than tirzepatide. The honest case for it is <strong>daily control</strong>: smoother levels, easier step-down if you react, and no week-long hangover from a dose that was too much. The cost is a needle every day and roughly half the weight loss of the newer drugs.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the label says</h3>
+    <p>Start at <strong>0.6 mg once daily for one week</strong>, then 1.2 mg, then step up by 0.6 mg weekly as tolerated to <strong>3.0 mg</strong> for weight, or 1.8 mg for diabetes. Each step is held at least a week.</p>
+    <p>One week is shorter than the four weeks the weekly drugs use &mdash; appropriate, because a daily drug reaches steady state in two to three days.</p>
+    <table class="steps">
+      <thead><tr><th>Week</th><th>Dose</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0.6 mg</td><td>Tolerance only</td></tr>
+        <tr><td>2</td><td>1.2 mg</td><td>First maintenance dose</td></tr>
+        <tr><td>3</td><td>1.8 mg</td><td>Diabetes ceiling; still climbing for weight</td></tr>
+        <tr><td>4</td><td>2.4 mg</td><td>Weight indication</td></tr>
+        <tr><td>5+</td><td>3.0 mg</td><td>Maximum labelled dose</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Most of the benefit is well below 3.0 mg.</strong> In the SCALE trial the 3.0 mg arm lost 8% of body weight; the lower doses were not much worse and were far better tolerated.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Approach</th><th>What it looks like</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Label-faithful</td><td>0.6 mg weekly steps to 3.0 mg</td><td>Matches the trials</td></tr>
+        <tr><td>Slow</td><td>Two weeks per step</td><td>Fewer GI effects</td></tr>
+        <tr><td>Low-and-hold</td><td>Stay at 1.2&ndash;1.8 mg</td><td>Most of the effect, less nausea</td></tr>
+        <tr><td>Bridge</td><td>Use it while sourcing a weekly drug</td><td>Daily control, cheap per month</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Does body weight matter?</h3>
+    <p>No &mdash; flat dosing, as with the whole class. The per-kg spread explains why lighter people feel each step harder.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>0.6 mg</td><td>10.0</td><td>8.6</td><td>7.5</td><td>6.7</td><td>6.0</td><td>5.5</td><td>5.0</td></tr>
+        <tr><td>1.2 mg</td><td>20.0</td><td>17.1</td><td>15.0</td><td>13.3</td><td>12.0</td><td>10.9</td><td>10.0</td></tr>
+        <tr><td>1.8 mg</td><td>30.0</td><td>25.7</td><td>22.5</td><td>20.0</td><td>18.0</td><td>16.4</td><td>15.0</td></tr>
+        <tr><td>2.4 mg</td><td>40.0</td><td>34.3</td><td>30.0</td><td>26.7</td><td>24.0</td><td>21.8</td><td>20.0</td></tr>
+        <tr><td>3.0 mg</td><td>50.0</td><td>42.9</td><td>37.5</td><td>33.3</td><td>30.0</td><td>27.3</td><td>25.0</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Week 1:</strong> 0.6 mg daily. Tolerance only.</li>
+      <li><strong>Then:</strong> a step every one to two weeks, and stop climbing when appetite is controlled.</li>
+      <li><strong>Ceiling:</strong> 3.0 mg. Many people never need past 1.8 mg.</li>
+      <li><strong>Duration:</strong> open-ended, chronic drug.</li>
+      <li><strong>Stop rule:</strong> persistent vomiting, or inability to eat protein &mdash; step down rather than push.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Nina, 82 kg, 5 mg/mL vial mix. Week 1 at 0.6 mg = 12 units daily. Week 2 at 1.2 mg = 24 units, where appetite drops sharply. She holds there three weeks because it is working, then goes to 1.8 mg = 36 units. She never exceeds 1.8 mg and loses 9 kg in five months &mdash; roughly what 3.0 mg would have given, with far less nausea.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>5 mg/mL &mdash; a 10 mg vial with 2 mL.</strong> At that strength 0.6 mg is 12 units and 3.0 mg is 60 units, all inside one syringe.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>10 mg vial + 2 mL<br>(5 mg/mL)</th><th>5 mg vial + 2 mL<br>(2.5 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>0.6 mg</td><td>12</td><td>24</td></tr>
+        <tr><td>1.2 mg</td><td>24</td><td>48</td></tr>
+        <tr><td>1.8 mg</td><td>36</td><td>72</td></tr>
+        <tr><td>2.4 mg</td><td>48</td><td>96</td></tr>
+        <tr><td>3.0 mg</td><td>60</td><td>&mdash;</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>At 5 mg/mL a 10 mg vial lasts about two weeks at 1.8 mg.</strong> Daily drugs burn vials fast &mdash; that is the main cost of this one compared with a weekly drug.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the only route. Abdomen, thigh or upper arm.</li>
+      <li><strong>Pen</strong> &mdash; fixed dose, no mixing.</li>
+      <li><strong>Vial</strong> &mdash; cheaper per milligram, more error-prone, and daily.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 10 mg vial takes 2 mL for 5 mg/mL, where 0.6 mg is 12 units. Write the mix and the units for every step on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration and the units for each dose step.</li>
+    <li><strong>Refrigerate</strong>, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Lost track of the step you are on</td><td>Write the step number on the vial; daily drugs make this easy to lose.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Counted, and heavier than semaglutide at comparable weight loss. Gastrointestinal effects are near-universal at the top dose.</p>
+
+  <h3>From the trials</h3>
+  <p>At 3.0 mg: nausea around 40%, diarrhoea around 20%, constipation around 20%, vomiting around 15%, headache, dyspepsia, fatigue, dizziness, and low blood sugar with insulin or a sulfonylurea. Around 10% discontinue for GI reasons &mdash; the highest of any drug in this class.</p>
+  <p>Also reported: injection-site reactions, hair loss, and loss of lean mass.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Nausea that peaks an hour after the shot and eases by evening</li>
+    <li>Sulphur burps and reflux</li>
+    <li>Constipation needing fibre or magnesium</li>
+    <li>Food aversion and taste change</li>
+    <li>Cold intolerance, flat mood</li>
+    <li>Hair shedding months two to four</li>
+    <li>Injection-site stinging</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Gallstones, and a higher rate than tirzepatide</li>
+    <li>Delayed gastric emptying, relevant to anaesthesia</li>
+    <li>Reduced absorption of oral medicines, including the contraceptive pill</li>
+    <li>Mood change in either direction</li>
+    <li>Purity of a grey-market vial</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Severe persistent abdominal pain boring through to the back &mdash; pancreatitis</li>
+      <li>Right upper abdominal pain, fever or yellowing &mdash; gallbladder</li>
+      <li>Vomiting for more than a day, or cannot keep fluids down</li>
+      <li>Bloating with no bowel movement and no gas</li>
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Low blood sugar symptoms if you take insulin or a sulfonylurea</li>
+      <li>New neck lump &mdash; thyroid</li>
+      <li>Sudden vision change</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the GI load:</strong> small low-fat meals, stop at the first fullness cue, inject in the evening so the peak lands in sleep, and hold each step longer if it is rough. The daily schedule is an advantage here &mdash; a bad reaction clears in a day, not a week.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh, back of the upper arm</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Rotate sites; do not rub</li>
+    <li>Same time each day, evening preferred</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Substantial. The SCALE trial randomised adults with obesity to 3.0 mg or placebo over 56 weeks: <strong>8.0% weight loss versus 2.6%</strong>. LEADER, in type 2 diabetes, showed a 13% reduction in major cardiovascular events. That cardiovascular result is real and is more than semaglutide's competitors can all claim.</p>
+  <p>Where it loses: head to head against semaglutide it is clearly weaker &mdash; roughly half the weight loss for the same effort &mdash; and against tirzepatide weaker again. Its advantage is granularity, not power.</p>
+  <p>Where the evidence thins: nothing at community low-and-hold doses, and nothing comparing daily liraglutide with weekly semaglutide in a way that would make it the better choice.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Approved. Victoza for diabetes, Saxenda for weight. The shortage resolved in 2024 and compounding copies wound down through 2025, so what circulates now is imported or grey-market.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Personal or family history of medullary thyroid carcinoma or MEN2</li>
+    <li>History of pancreatitis</li>
+    <li>Gallbladder disease</li>
+    <li>Diabetic retinopathy &mdash; get an eye check first</li>
+    <li>Severe gastroparesis</li>
+    <li>Type 1 diabetes &mdash; works, not approved</li>
+    <li>On insulin or a sulfonylurea</li>
+    <li>Pregnancy, breastfeeding, or planning pregnancy</li>
+    <li>Under 18 outside supervision</li>
+    <li>Surgery planned &mdash; discuss delayed emptying</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Weight weekly, same conditions</li>
+    <li>Waist at the navel, monthly</li>
+    <li>Appetite and actual intake</li>
+    <li>Bowel habit and hydration</li>
+    <li>Strength and grip &mdash; lean mass proxy</li>
+    <li>Any abdominal pain, dated</li>
+    <li>Bloods if possible: HbA1c, kidney function, lipase if pain</li>
+  </ul>
+
+  <h2>9. Food and muscle</h2>
+  <p>Lean mass loss is significant and largely preventable.</p>
+  <ul class="dots">
+    <li>Protein: <strong>1.6 g per kg of target body weight</strong> daily, front-loaded</li>
+    <li>Resistance training twice weekly minimum</li>
+    <li>Fibre and fluid for constipation</li>
+    <li>Small low-fat meals; stop at the first fullness cue</li>
+    <li>Limit alcohol, which worsens nausea</li>
+    <li>Eat on the clock once appetite disappears</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Take a missed daily dose when you remember, provided it is more than twelve hours before the next. Never double up.</p>
+  <p>After three or more missed days, restart one or two steps down. The daily rhythm makes recovery easier than with a weekly drug.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Starting above 0.6 mg</li>
+    <li>Stepping up before the nausea from the last step has settled</li>
+    <li>Climbing to 3.0 mg when 1.2 mg was working</li>
+    <li>Judging it in week one</li>
+    <li>Mixing too weak and injecting 2 mL per dose</li>
+    <li>Buying a 10 mg vial and thinking it will last a month</li>
+    <li>No protein and no lifting, then blaming the drug for muscle loss</li>
+    <li>Stopping at 3.0 mg and restarting there after a fortnight off</li>
+    <li>Comparing it directly with semaglutide and concluding it does not work</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is it proven?</dt><dd>Yes &mdash; large trials including a cardiovascular outcome study.</dd>
+    <dt>What dose do people use?</dt><dd>0.6 mg daily for a week, then 0.6 mg steps to 3.0 mg maximum.</dd>
+    <dt>Liraglutide or semaglutide?</dt><dd>Semaglutide is roughly twice as effective per month and weekly. Liraglutide is smoother and cheaper per dose.</dd>
+    <dt>Why daily?</dt><dd>Thirteen-hour half-life. It cannot be dosed weekly.</dd>
+    <dt>Do I have to reach 3.0 mg?</dt><dd>No. Most people do well below it.</dd>
+    <dt>What happens when I stop?</dt><dd>Appetite returns and weight comes back.</dd>
+    <dt>Will it make me lose muscle?</dt><dd>If you do not eat protein and lift, yes.</dd>
+    <dt>Can I drink alcohol?</dt><dd>Yes, less, and it worsens nausea.</dd>
+    <dt>Is it still available compounded?</dt><dd>Rarely. Mostly imported or grey-market now.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>GLP-1</dt><dd>a gut hormone released after eating that drives fullness and insulin</dd>
+    <dt>Incretin</dt><dd>the hormone class GLP-1 belongs to</dd>
+    <dt>Half-life</dt><dd>time for blood levels to halve &mdash; about thirteen hours here, hence daily dosing</dd>
+    <dt>Titration</dt><dd>stepping the dose up gradually</dd>
+    <dt>Steady state</dt><dd>where each dose replaces what has cleared; two to three days</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Gastroparesis</dt><dd>slowed stomach emptying</dd>
+    <dt>Lean mass</dt><dd>everything that is not fat</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Pi-Sunyer et al., liraglutide 3.0 mg in weight management (SCALE), New England Journal of Medicine, 2015 (PMID 26244932)</li>
+      <li>Marso et al., liraglutide and cardiovascular outcomes in type 2 diabetes (LEADER), New England Journal of Medicine, 2016 (PMID 27295427)</li>
+      <li>LEAD programme trials in type 2 diabetes</li>
+      <li>FDA prescribing information, Victoza and Saxenda</li>
+      <li>FDA shortage resolution and compounding wind-down, 2024&ndash;2025</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Doses follow the labelled schedule and published trial arms. Imported and grey-market vials are not identical to pharmacy product. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

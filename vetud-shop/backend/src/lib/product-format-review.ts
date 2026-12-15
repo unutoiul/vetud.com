@@ -2,7 +2,8 @@
 export const PRODUCT_FORMAT_REVIEW = "selective-formats-2026-11-09-v3"
 export const RESEARCH_VIAL_CONTENTS =
   "One sealed glass vial of research material. No diluent, pen or needles are included. For laboratory research only; not for human or veterinary use."
-export const NASAL_RESEARCH_HANDLES = ["selank", "semax"] as const
+/** Sold as a nasal spray in place of the pen kit box (PT-141 since 2026-12-16, owner). */
+export const NASAL_RESEARCH_HANDLES = ["selank", "semax", "pt-141"] as const
 export const RESEARCH_WATER_SUBTITLE =
   "Water-based diluent with a bacteriostatic preservative, for laboratory research."
 export const OPTIONAL_VIAL_ACCESSORIES_SCOPE = "optional-laboratory-vial"

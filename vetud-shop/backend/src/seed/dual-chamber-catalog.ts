@@ -485,12 +485,24 @@ export const boxSku = (product: DualChamberProduct, amount: string) =>
 /**
  * Selank and Semax (owner's request, 2026-11-05): their boxed format is the 10 ml nasal spray in its
  * VETUD box, not the pen kit box. Same amounts, prices and SKUs as the pen kit box it replaces.
+ * PT-141 joined on 2026-12-16 (owner: "remove injection and add the spray option, a bit bigger price"):
+ * same SKU, priced by NASAL_SPRAY_PRICES below.
  */
 export const NASAL_SPRAY = {
   title: "Nasal spray",
   revision: "nasal-spray-format-2026-11-05-v1",
-  handles: ["selank", "semax"],
+  handles: ["selank", "semax", "pt-141"],
   contents: "VETUD box with one 10 ml nasal spray bottle",
+} as const
+
+/**
+ * Regular USD prices of nasal sprays that differ from the pen kit box they replaced (handle → amount →
+ * USD). PT-141's pen kit box was US$121 (vial 41, dual-chamber vial 81); the owner asked for the spray
+ * "a bit bigger". Other currencies and the storewide sale follow from USD (sync-currency-prices, sales job).
+ */
+export const NASAL_SPRAY_PRICES = {
+  revision: "nasal-spray-prices-2026-12-16-v1",
+  usd: { "pt-141": { "10 mg": 131 } } as Record<string, Record<string, number>>,
 } as const
 
 const PEN_KIT_FORM = "Dual-chamber vial, vial or pen kit box"

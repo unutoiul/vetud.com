@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Epitalon guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>Epitalon</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; 4 amino acids, CAS 307297-39-8</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Epitalon is a four-amino-acid peptide &mdash; alanine, glutamic acid, aspartic acid, glycine &mdash; also written AEDG. It was developed in the 1990s at the St Petersburg Institute of Bioregulation and Gerontology, and it is the flagship of the Russian peptide-bioregulation school.</p>
+  <p>Molecular weight 390.3. The claims attached to it are large: telomerase activation, telomere elongation, pineal gland regulation, restored melatonin rhythm, and a longer life. The evidence is small and comes almost entirely from a few laboratories.</p>
+  <p>It is sold as a research peptide and is popular for annual "longevity" courses. It is also one of the cheapest compounds here, which is part of its appeal.</p>
+
+  <div class="callout">
+    <strong>Read this before the dose section.</strong> Be clear about what is and is not established. <strong>Telomerase activation is real in cell culture.</strong> Telomere elongation has been reported in human cells and in small human studies. <strong>Whether any of that means a longer or healthier life is entirely unproven.</strong> There is no outcome trial of any kind.
+  </div>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>What the research used</h3>
+    <p>The published work used doses in the range of <strong>5 to 10 mcg per kg</strong> in animals, and small human studies used roughly <strong>5&ndash;10 mg per day for 10 to 20 days</strong>, given subcutaneously or intravenously. Short courses, repeated annually.</p>
+    <p>That is a strange ratio &mdash; milligrams for a four-amino-acid peptide &mdash; and it reflects how poorly characterised the pharmacokinetics are.</p>
+
+    <h3>What people actually do</h3>
+    <table class="steps">
+      <thead><tr><th>Element</th><th>Common practice</th><th>Evidence behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Dose</td><td>5&ndash;10 mg daily</td><td>Roughly the human study range</td></tr>
+        <tr><td>Duration</td><td>10&ndash;20 days</td><td>Matches the studies</td></tr>
+        <tr><td>Frequency</td><td>Once or twice a year</td><td>Community convention</td></tr>
+        <tr><td>Timing</td><td>Evening</td><td>Because of the melatonin/pineal claims</td></tr>
+        <tr><td>Route</td><td>Subcutaneous</td><td>Community convention</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Twenty days at 10 mg is 200 mg.</strong> Check what you are buying before you start a course, because a 10 mg vial lasts one day.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>The animal work was per kilogram, but human practice flat-doses and the range is narrow.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>5 mg</td><td>83.3</td><td>71.4</td><td>62.5</td><td>55.6</td><td>50.0</td><td>45.5</td><td>41.7</td></tr>
+        <tr><td>10 mg</td><td>166.7</td><td>142.9</td><td>125.0</td><td>111.1</td><td>100.0</td><td>90.9</td><td>83.3</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>Days 1&ndash;10:</strong> 5 mg daily, evening. Establishes tolerance at the low end.</li>
+      <li><strong>Days 11&ndash;20:</strong> 10 mg daily if the first ten days were uneventful.</li>
+      <li><strong>Then:</strong> stop. Ten to twenty days is a course, not a schedule.</li>
+      <li><strong>Repeat:</strong> no more than once or twice a year.</li>
+      <li><strong>Stop rule:</strong> vivid dreams or poor sleep that persist beyond three nights.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Ines, 66 kg, 5 mg/mL mix. She injects 5 mg = 100 units each evening for ten nights, then 10 mg = 200 units for ten more. Twenty vials of 10 mg &mdash; two hundred milligrams total &mdash; for one course, repeated the following year with sleep and energy scores logged each time.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>5 mg/mL &mdash; a 10 mg vial with 2 mL.</strong> At that strength 5 mg is 100 units.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>10 mg vial + 2 mL<br>(5 mg/mL)</th><th>20 mg vial + 4 mL<br>(5 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>5 mg</td><td>100</td><td>100</td></tr>
+        <tr><td>10 mg</td><td>200</td><td>200</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>Every dose exceeds a 1 mL syringe at 10 mg.</strong> Draw twice or use a 2 mL syringe. At 5 mg/mL a 10 mg vial is one day of the course.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the practical route, belly or thigh.</li>
+      <li><strong>Intravenous</strong> &mdash; used in the Russian studies, impractical at home.</li>
+      <li><strong>Oral</strong> &mdash; sold as tablets, poorly absorbed.</li>
+      <li><strong>Sublingual</strong> &mdash; used by some, unstudied.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G, plus a 2 mL syringe</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 10 mg vial takes 2 mL for 5 mg/mL, where 5 mg is 100 units. Write the mix and the units on the vial.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration and units.</li>
+    <li><strong>Refrigerate</strong>, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Dose will not fit one syringe</td><td>Draw twice or use a 2 mL syringe.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks &mdash; which matters, because a vial is consumed in a day or two anyway.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">Reported as mild, which fits a four-amino-acid peptide. Nothing is counted.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Injection-site stinging or a lump, often significant at these volumes</li>
+    <li>Drowsiness after an evening dose</li>
+    <li>Vivid or intense dreams</li>
+    <li>Headache</li>
+    <li>Nausea, mild</li>
+    <li>Dizziness</li>
+    <li>Sleep disruption in a minority, paradoxically</li>
+    <li>Fatigue</li>
+  </ul>
+
+  <h3>Theoretical</h3>
+  <ul class="dots">
+    <li><strong>Telomerase and cancer.</strong> Telomerase is active in most tumours; whether activating it more is helpful or risky is unresolved.</li>
+    <li>Pineal and melatonin effects &mdash; the mechanism claimed, never measured properly in humans</li>
+    <li>Autoimmune conditions &mdash; unstudied</li>
+    <li>Purity: a four-amino-acid peptide is trivial to synthesise and easy to under-fill</li>
+    <li>No long-term data, by definition &mdash; the whole premise is long-term</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Severe site pain or swelling that keeps growing</li>
+      <li>Fever or spreading redness</li>
+      <li>A sleep pattern that stays broken for more than a week after stopping</li>
+    </ul>
+  </div>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front or outer thigh</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees</li>
+    <li>Inject slowly &mdash; 1&ndash;2 mL is a lot of volume</li>
+    <li>Rotate widely; split large doses across two sites</li>
+    <li>Evening, for the claimed pineal effect</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Cell and animal work, from a narrow group of laboratories. In cultured human cells, Epitalon induced telomerase activity and extended replicative lifespan. In animal models it restored melatonin rhythm in old animals and, in one series, extended lifespan modestly.</p>
+  <p>In humans: small studies reporting telomere length changes and, in one case, improved melatonin in elderly subjects. Sample sizes were tiny, follow-up short, and independent replication is close to absent.</p>
+  <p>Where the evidence thins: everything. No outcome trial, no mortality data, no replication outside the originating groups, and no plausible mechanism for how a four-amino-acid peptide reaches a telomere intact.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved anywhere. Sold as a research peptide, grey-market. It was part of the 2026 compounding review without resolution.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Active cancer or recent history &mdash; the telomerase question</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Autoimmune conditions</li>
+    <li>On melatonin or sleep medication</li>
+    <li>Shift work, where sleep timing is already unstable</li>
+    <li>Under 18</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Sleep: onset, wakings, how rested on waking</li>
+    <li>Dream intensity</li>
+    <li>Energy, scored daily</li>
+    <li>Injection sites</li>
+    <li>Blood pressure, if you react</li>
+    <li>Anything you intend to compare year to year &mdash; write it down, because the value is in the repeat</li>
+  </ul>
+
+  <h2>9. Sleep, light and the pineal claim</h2>
+  <p>If the mechanism is real, it runs through the pineal gland and melatonin. So the light environment is not incidental.</p>
+  <ul class="dots">
+    <li>Dim light for the last hour before bed</li>
+    <li>No screens in bed</li>
+    <li>Dark, cool room</li>
+    <li>Morning daylight within an hour of waking</li>
+    <li>No caffeine after midday</li>
+    <li>Fixed wake time, including weekends</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>Take it the same evening if you remember. Never double up. Stopping mid-course has no withdrawal.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Buying five vials for a twenty-day course &mdash; you need twenty</li>
+    <li>Dosing in the morning and losing the evening rationale</li>
+    <li>Mixing at 10 mg/mL and guessing 5-unit doses</li>
+    <li>Trying to fit 10 mg into a 1 mL syringe</li>
+    <li>Running it continuously rather than in courses</li>
+    <li>Expecting visible change &mdash; nothing here is visible</li>
+    <li>No sleep or energy baseline</li>
+    <li>Repeating it annually without recording anything, so nothing accumulates</li>
+    <li>Assuming telomerase means longer life</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Does it work?</dt><dd>In cells, on telomerase, yes. In people, on anything measurable, unproven.</dd>
+    <dt>What dose?</dt><dd>5&ndash;10 mg daily for 10&ndash;20 days, once or twice a year.</dd>
+    <dt>Will it lengthen my telomeres?</dt><dd>Reported in small studies. Not established.</dd>
+    <dt>Will it make me live longer?</dt><dd>Unknown. Nobody has run the trial.</dd>
+    <dt>Why only short courses?</dt><dd>That is how the studies were designed, and telomerase activation is assumed to be something to pulse.</dd>
+    <dt>Can I take it orally?</dt><dd>Tablets exist and absorb poorly. Injection is the studied route.</dd>
+    <dt>Does it help sleep?</dt><dd>The pineal claim says it should. Reports are mixed.</dd>
+    <dt>Is it safe long term?</dt><dd>No long-term data exists.</dd>
+    <dt>Can I take it with other peptides?</dt><dd>People stack it with NAD+ and SS-31. Unstudied.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>Telomere</dt><dd>the protective cap at the end of a chromosome, which shortens with cell division</dd>
+    <dt>Telomerase</dt><dd>the enzyme that rebuilds telomeres</dd>
+    <dt>AEDG</dt><dd>the four-amino-acid sequence of Epitalon</dd>
+    <dt>Pineal gland</dt><dd>the small brain gland that makes melatonin</dd>
+    <dt>Melatonin</dt><dd>the hormone that sets the sleep rhythm</dd>
+    <dt>Bioregulation</dt><dd>the Russian school of low-dose peptide therapeutics</dd>
+    <dt>Replicative lifespan</dt><dd>how many times a cell can divide before it stops</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Khavinson et al., Epitalon and telomerase activity in human somatic cells</li>
+      <li>Khavinson et al., peptide bioregulators and melatonin in ageing animals</li>
+      <li>Small human studies of Epitalon and telomere length</li>
+      <li>Reviews of the St Petersburg peptide bioregulation literature</li>
+      <li>FDA compounding review documents, 2026</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Doses follow the small human studies; everything else is extrapolation from cell and animal work. No outcome data exists. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>

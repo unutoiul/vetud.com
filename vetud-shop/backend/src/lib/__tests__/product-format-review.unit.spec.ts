@@ -36,6 +36,11 @@ describe("research product format review", () => {
     expect(catalogFormatAllowed("selank", "Pen kit box")).toBe(false)
     expect(catalogFormatAllowed("selank", "Nasal spray")).toBe(true)
     expect(catalogFormatAllowed("semax", "Nasal spray")).toBe(true)
+    // PT-141: nasal spray in place of the pen kit box since 2026-12-16; vial and dual-chamber vial stay.
+    expect(catalogFormatAllowed("pt-141", "Pen kit box")).toBe(false)
+    expect(catalogFormatAllowed("pt-141", "Nasal spray")).toBe(true)
+    expect(catalogFormatAllowed("pt-141", "Dual-chamber vial")).toBe(true)
+    expect(catalogFormatAllowed("pt-141", "Vial")).toBe(true)
     expect(catalogFormatAllowed("decapeptide-12", "Nasal spray")).toBe(false)
   })
 

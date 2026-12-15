@@ -109,7 +109,7 @@
   "book-purchase": {
     "name": "VETUD Edu · Complete Guide purchase",
     "alias": "vetud-edu-book-purchase",
-    "subject": "Your book is ready: Peptides, The Complete Guide",
+    "subject": "Your PDF book is ready: Peptides, The Complete Guide",
     "bookLink": { "href": "{{{DOWNLOAD_URL}}}", "label": "Download your copy of Peptides: The Complete Guide" },
     "preheader": "Thank you for your order. Your PDF is one tap away.",
     "variables": ["DOWNLOAD_URL"],
@@ -118,7 +118,7 @@
   "book-offer": {
     "name": "VETUD Edu · Complete Guide offer",
     "alias": "vetud-edu-book-offer",
-    "subject": "Your link to Peptides: The Complete Guide",
+    "subject": "Your link to the PDF book: Peptides, The Complete Guide",
     "bookLink": { "href": "{{{BUY_URL}}}", "label": "View Peptides: The Complete Guide for US$4.99" },
     "preheader": "Get the PDF for US$4.99. The link works for 30 days.",
     "variables": [
@@ -129,7 +129,7 @@
   "book-checkout-started": {
     "name": "VETUD Edu · Book checkout started",
     "alias": "vetud-edu-book-checkout-started",
-    "subject": "Your order for Peptides: The Complete Guide",
+    "subject": "Your PDF book order: Peptides, The Complete Guide",
     "bookLink": { "href": "{{{BUY_URL}}}", "label": "Return to your book order" },
     "preheader": "Already paid? Your link is on its way. Not yet? Finish any time in the next 30 days.",
     "variables": [

@@ -28,8 +28,17 @@ const NO_PEN_KIT = new Set(["bacteriostatic-water"])
 /**
  * Sold as a nasal spray in place of the pen kit box: the spray's own photo, box left and bottle
  * right (<handle>-front.webp, from prepare-product-images.mjs), replaces the pen kit box photos.
+ * PT-141 since 2026-12-16 (owner's photos, assets/vetud_nasal_spray).
  */
-const NASAL_SPRAYS = new Set(["selank", "semax"])
+const NASAL_SPRAYS = new Set(["selank", "semax", "pt-141"])
+
+/** A second spray photo, in a setting, shown after the white one (product handle → photo). */
+const SPRAY_SCENES: Record<string, { url: string; alt: string }> = {
+  "pt-141": {
+    url: "/images/products/pt-141-spray-scene.webp",
+    alt: "PT-141 nasal spray: the VETUD box, the spray bottle and its cap on a rock by a mountain lake",
+  },
+}
 
 /** The unlabelled VETUD Peptide Series box, closed and open, for products without their own box photo. */
 const GENERIC_CLOSED_BOX = "/images/products/generic-closed.webp"
@@ -49,6 +58,10 @@ const formatPhotos = (handle: string, title: string) => {
         format: "Nasal spray",
       }
     : undefined
+  const scene =
+    spray && Object.hasOwn(SPRAY_SCENES, handle)
+      ? { ...SPRAY_SCENES[handle], label: "Nasal spray", format: "Nasal spray" }
+      : undefined
   const openBox = named
     ? {
         url: `/images/products/${named}-open.webp`,
@@ -107,19 +120,20 @@ const formatPhotos = (handle: string, title: string) => {
       : openBox
         ? { url: openBox.url, alt: openBox.alt }
         : { url: REUSABLE_PEN_IMAGE, alt: REUSABLE_PEN_ALT },
+    scene,
   }
 }
 
 export type FormatPhotos = ReturnType<typeof formatPhotos>
 
 const formatPhotography = (handle: string, title: string): ProductPhotography => {
-  const { pen, box, openBox, vial, reusable } = formatPhotos(handle, title)
+  const { pen, box, scene, openBox, vial, reusable } = formatPhotos(handle, title)
   return {
     aspectRatio: "1 / 1",
     images:
       handle === "decapeptide-12"
         ? [vial]
-        : [pen, vial, ...(box ? [box] : []), ...(openBox ? [openBox] : []), reusable],
+        : [pen, vial, ...(box ? [box] : []), ...(scene ? [scene] : []), ...(openBox ? [openBox] : []), reusable],
   }
 }
 

@@ -13,7 +13,7 @@ import {
   updateProductOptionValuesOnProductStep,
   updateProductsWorkflow,
 } from "@medusajs/medusa/core-flows"
-import { boxFormat, boxSku, DUAL_CHAMBER_PRODUCTS, PEN_KIT_BOX } from "../seed/dual-chamber-catalog"
+import { boxFormat, boxSku, DUAL_CHAMBER_PRODUCTS, NASAL_SPRAY_PRICES, PEN_KIT_BOX } from "../seed/dual-chamber-catalog"
 import { usdPrice } from "./import-dual-chamber-catalog"
 import { catalogFormatAllowed } from "../lib/product-format-review"
 
@@ -62,7 +62,7 @@ const planPenKitBoxesStep = createStep("plan-pen-kit-boxes", async (_input: Reco
     const format = row?.options?.find((option) => option.title === "Format")
     if (!row || !format)
       throw new MedusaError(MedusaError.Types.NOT_FOUND, `Import the dual-chamber catalog first: ${product.handle}`)
-    // Selank and Semax get the nasal spray instead (see NASAL_SPRAY).
+    // Selank, Semax and PT-141 get the nasal spray instead (see NASAL_SPRAY).
     const box = boxFormat(product.handle)
     const previous = (format.values ?? []).map((value) => value.value)
     if (!previous.includes(box.title))
@@ -75,7 +75,7 @@ const planPenKitBoxesStep = createStep("plan-pen-kit-boxes", async (_input: Reco
         manage_inventory: false,
         allow_backorder: false,
         options: { Format: box.title, Amount: offer.amount },
-        prices: usdPrice(offer.usd + PEN_KIT_BOX.premium),
+        prices: usdPrice(NASAL_SPRAY_PRICES.usd[product.handle]?.[offer.amount] ?? offer.usd + PEN_KIT_BOX.premium),
         metadata: { format: "box" },
       })),
     )

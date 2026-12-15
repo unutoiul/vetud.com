@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CJC-1295 guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 22px; background: #f4f5f7; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  .bar { max-width: 700px; margin: 0 auto 14px; }
+  .bar button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .bar span { font-size: 12px; color: #6b7280; margin-left: 10px; }
+  .page { width: 700px; margin: 0 auto; background: #fff; color: #1f2328; padding: 46px 54px 40px; border: 1px solid #e2e5e9; border-radius: 6px; font-size: 13.5px; line-height: 1.62; box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .cover { border-bottom: 3px solid #0f766e; padding-bottom: 18px; margin-bottom: 26px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f766e; font-weight: 600; margin-bottom: 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; color: #11161c; }
+  .sub { font-size: 14px; color: #4b535c; margin: 0 0 14px; }
+  .meta { font-size: 11px; color: #77808a; }
+  h2 { font-family: Georgia, serif; font-size: 19px; margin: 30px 0 10px; color: #11161c; padding-bottom: 5px; border-bottom: 1px solid #e6e9ec; page-break-after: avoid; }
+  h2.accent { color: #0f766e; border-bottom-color: #cfe4e1; }
+  h3 { font-size: 13px; font-weight: 600; margin: 18px 0 6px; color: #11161c; text-transform: uppercase; letter-spacing: 0.05em; page-break-after: avoid; }
+  h4 { font-size: 13px; margin: 0 0 6px; color: #8a3b2e; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  .lead { color: #4b535c; }
+  .tint { background: #f7fbfa; border: 1px solid #dceae8; border-left: 3px solid #0f766e; border-radius: 4px; padding: 4px 20px 14px; margin: 22px 0; }
+  .tint h2 { margin-top: 16px; border-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e7; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f2; font-weight: 600; font-size: 11.5px; color: #14504a; }
+  .grid td:not(:first-child), .grid th:not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+  .grid.left td, .grid.left th { text-align: left; }
+  tr.hl td { background: #fdf6ec; font-weight: 600; }
+  .steps td:first-child { font-weight: 600; width: 110px; }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  ul.dots { list-style: none; padding-left: 0; }
+  ul.dots li { padding-left: 16px; position: relative; }
+  ul.dots li::before { content: "\2022"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+  ul.tight li { margin-bottom: 6px; }
+  ul.check { list-style: none; padding-left: 0; columns: 2; column-gap: 24px; }
+  ul.check li { padding-left: 20px; position: relative; break-inside: avoid; margin-bottom: 5px; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: #0f766e; font-size: 13px; }
+  ol.num { padding-left: 0; list-style: none; counter-reset: s; }
+  ol.num li { counter-increment: s; position: relative; padding-left: 32px; margin-bottom: 9px; }
+  ol.num li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 21px; }
+  .callout { background: #eef3f2; border-left: 3px solid #0f766e; padding: 11px 14px; margin: 14px 0; border-radius: 3px; font-size: 13px; page-break-inside: avoid; }
+  .warn { background: #fdf3f0; border: 1px solid #f2d8d0; border-left: 3px solid #b4482f; padding: 11px 14px 6px; margin: 16px 0; border-radius: 3px; page-break-inside: avoid; }
+  .warn ul.dots li::before { color: #b4482f; }
+  dl { margin: 8px 0 14px; }
+  dt { font-weight: 600; margin-top: 9px; }
+  dd { margin: 2px 0 0; }
+  dl.gloss dt { font-weight: 600; color: #0f766e; }
+  .refs ol { font-size: 12.5px; color: #4b535c; }
+  .refs li { margin-bottom: 3px; }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid #e6e9ec; font-size: 11.5px; color: #6b7480; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Choose Save as PDF, paper A4, background graphics on.</span>
+</div>
+
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">Research peptide guide &middot; plain language</div>
+    <h1>CJC-1295</h1>
+    <p class="sub">Dosing, mixing, side effects and what the evidence actually supports</p>
+    <div class="meta">Prepared 11 December 2026 &middot; investigational peptide, not an approved drug &middot; GHRH analogue, CAS 863288-34-0</div>
+  </div>
+
+  <h2>What it is</h2>
+  <p>CJC-1295 is a synthetic analogue of growth hormone releasing hormone, engineered to resist the enzyme that destroys GHRH within minutes. It tells the pituitary to release your own growth hormone.</p>
+  <p>Molecular weight 3647.2. The version sold as CJC-1295 with DAC carries a maleimide group that attaches covalently to albumin in the blood, giving it a half-life of six to eight days. Without that group, the same peptide lasts minutes.</p>
+  <div class="callout">
+    <strong>The single most important thing about this compound: there are two of them.</strong> "CJC-1295 with DAC" is a weekly drug. "CJC-1295 without DAC" &mdash; also sold as Mod GRF 1-29 &mdash; is a short-acting drug dosed several times a day. They have different doses, different schedules and different behaviour, and sellers blur the line constantly. Read the label before you calculate anything.
+  </div>
+  <p>There is human pharmacokinetic data on the DAC form, including a study showing dose-dependent IGF-1 elevation over weeks. There is no body-composition trial.</p>
+
+  <div class="tint">
+    <h2 class="accent">1. Dosing</h2>
+
+    <h3>Which version do you have?</h3>
+    <table class="steps">
+      <thead><tr><th>Version</th><th>Half-life</th><th>Schedule</th><th>Dose</th></tr></thead>
+      <tbody>
+        <tr><td>With DAC</td><td>6&ndash;8 days</td><td>Once or twice weekly</td><td>1&ndash;2 mg per week</td></tr>
+        <tr><td>Without DAC (Mod GRF 1-29)</td><td>Minutes</td><td>1&ndash;3 times daily</td><td>100 mcg per dose</td></tr>
+      </tbody>
+    </table>
+    <p><strong>If you dose a DAC product like the short form, you will stack a week of drug on top of itself and the side effects arrive together.</strong> If you dose a short-form product weekly, you will get one pulse and nothing else.</p>
+
+    <h3>What the study used</h3>
+    <p>The human work gave the DAC form by subcutaneous injection at doses from about 30 to 120 mcg per kg, once, and measured IGF-1 for weeks afterwards. IGF-1 rose dose-dependently and stayed elevated &mdash; that is the whole finding.</p>
+
+    <h3>What people actually do</h3>
+    <p>For the DAC form: 1&ndash;2 mg weekly, usually split across two injections, evening, fasted, for eight to twelve weeks. The short form is usually paired with a ghrelin secretagogue and dosed 100 mcg before bed.</p>
+
+    <h3>Does body weight matter?</h3>
+    <p>The study was per kilogram, but human practice is flat. The spread is modest.</p>
+    <table class="grid">
+      <thead>
+        <tr><th>Dose</th><th>60 kg</th><th>70 kg</th><th>80 kg</th><th>90 kg</th><th>100 kg</th><th>110 kg</th><th>120 kg</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>1 mg/wk</td><td>16.7</td><td>14.3</td><td>12.5</td><td>11.1</td><td>10.0</td><td>9.1</td><td>8.3</td></tr>
+        <tr><td>2 mg/wk</td><td>33.3</td><td>28.6</td><td>25.0</td><td>22.2</td><td>20.0</td><td>18.2</td><td>16.7</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Micrograms per kg per week, for reference only.</p>
+
+    <h3>What I would suggest as a starting shape</h3>
+    <ul class="tight">
+      <li><strong>DAC form, weeks 1&ndash;2:</strong> 1 mg weekly, split into two 500 mcg injections.</li>
+      <li><strong>Weeks 3&ndash;8:</strong> 2 mg weekly if tolerated, still split.</li>
+      <li><strong>Cycle:</strong> eight weeks, then four to eight off. The long half-life means it needs a break more than a daily peptide does.</li>
+      <li><strong>Ceiling:</strong> 2 mg a week. Above that, IGF-1 climbs faster than benefit.</li>
+      <li><strong>Stop rule:</strong> numb hands, or ankle swelling.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worked example.</strong> Ben, 90 kg, has the DAC product. Mix a 5 mg vial with 2 mL for 2.5 mg/mL. He injects 500 mcg = 20 units Monday and Thursday, evening, fasted. That is 1 mg a week, deliberately below the community ceiling for the first fortnight. Two vials cover eight weeks.
+    </div>
+
+    <h3>The units table</h3>
+    <p>Mix at <strong>2.5 mg/mL &mdash; a 5 mg vial with 2 mL.</strong> At that strength 500 mcg is 20 units.</p>
+    <table class="grid">
+      <thead><tr><th>Dose</th><th>5 mg vial + 2 mL<br>(2.5 mg/mL)</th><th>2 mg vial + 2 mL<br>(1 mg/mL)</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>500 mcg</td><td>20</td><td>50</td></tr>
+        <tr><td>1 mg</td><td>40</td><td>100</td></tr>
+        <tr><td>2 mg</td><td>80</td><td>200</td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Units on a U-100 insulin syringe, where 100 units = 1 mL.</p>
+    <p><strong>A 5 mg vial is two and a half weeks at 2 mg.</strong> Buy vials to cover the whole cycle before you start &mdash; running dry mid-cycle is the most common way this compound gets abandoned.</p>
+
+    <h3>Routes, briefly</h3>
+    <ul class="dots">
+      <li><strong>Subcutaneous</strong> &mdash; the only practical route. Abdomen or thigh, fasted.</li>
+      <li><strong>Intravenous</strong> &mdash; used in the pharmacokinetic work, impractical.</li>
+      <li><strong>Oral</strong> &mdash; useless.</li>
+    </ul>
+  </div>
+
+  <h2 class="accent">2. Mixing the vial, step by step</h2>
+  <p class="lead">Freeze-dried powder has to be dissolved before use. Slow hands, clean surface, no rushing.</p>
+
+  <h3>What you need</h3>
+  <ul class="check">
+    <li>Your vial of powder</li>
+    <li>Bacteriostatic water</li>
+    <li>One mixing syringe, 3 mL, 25&ndash;27G</li>
+    <li>Alcohol swabs</li>
+    <li>U-100 insulin syringes, 29&ndash;31G</li>
+    <li>A sharps container</li>
+    <li>A marker pen</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fix the concentration before you open anything.</strong> A 5 mg vial takes 2 mL for 2.5 mg/mL, where 500 mcg is 20 units. Write the mix and the units on the vial, and write "DAC" or "no DAC" on it too.
+  </div>
+
+  <h3>The steps</h3>
+  <ol class="num">
+    <li><strong>Wash your hands</strong> and wipe the table.</li>
+    <li><strong>Check the vial</strong>: powder present, label legible, expiry in date.</li>
+    <li><strong>Swab both stoppers</strong> and let them dry.</li>
+    <li><strong>Draw the water</strong>, clear the bubbles.</li>
+    <li><strong>Change the needle</strong> if you have a spare.</li>
+    <li><strong>Enter at 45 degrees</strong>, then straighten.</li>
+    <li><strong>Run the water down the glass</strong>, slow push.</li>
+    <li><strong>Vent the vacuum</strong>, hold, withdraw, cap.</li>
+    <li><strong>Swirl until clear.</strong> Never shake.</li>
+    <li><strong>Stand</strong> five to fifteen minutes.</li>
+    <li><strong>Check it.</strong> Clear and colourless.</li>
+    <li><strong>Label</strong> with date, concentration, units and the version.</li>
+    <li><strong>Refrigerate</strong>, dark.</li>
+  </ol>
+
+  <h3>Troubleshooting</h3>
+  <table class="grid left">
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Water sprayed onto the powder</td><td>Swirl longer; discard if solid remains after thirty minutes.</td></tr>
+      <tr><td>Heavy foam</td><td>Let it stand twenty minutes.</td></tr>
+      <tr><td>Still cloudy after thirty minutes</td><td>Do not inject.</td></tr>
+      <tr><td>Particles or floaters</td><td>Do not inject.</td></tr>
+      <tr><td>Uncertain which version it is</td><td>Check the vial label for "DAC", "with DAC" or "Mod GRF 1-29". If it is still unclear, treat it as the short form.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Storage:</strong> powder frozen and dark. Mixed, refrigerate and use within four weeks.</p>
+
+  <h2 class="accent">3. Side effects</h2>
+  <p class="lead">All growth-hormone mediated: fluid, joints, nerves. The long half-life makes each one last longer than with a secretagogue you can stop in an hour.</p>
+
+  <h3>Reported in community use</h3>
+  <ul class="dots">
+    <li>Flushing and a head rush shortly after injection</li>
+    <li>Water retention and puffiness, especially ankles and face</li>
+    <li>Joint ache</li>
+    <li>Hand numbness and tingling</li>
+    <li>Headache</li>
+    <li>Fatigue and lethargy the day after</li>
+    <li>Injection-site stinging or a lump</li>
+    <li>Increased hunger</li>
+    <li>Aching in old injuries</li>
+  </ul>
+
+  <h3>Less certain</h3>
+  <ul class="dots">
+    <li>Rising IGF-1 with sustained use, and the cancer question that hangs on it</li>
+    <li>Carpal tunnel-type pressure if IGF-1 climbs high</li>
+    <li>Glucose effects &mdash; GH opposes insulin</li>
+    <li>Desensitisation with continuous use</li>
+    <li>Purity: the DAC chemistry is more demanding than a plain peptide and is often got wrong</li>
+  </ul>
+
+  <div class="warn">
+    <h4>Serious &mdash; stop and get help</h4>
+    <ul class="dots">
+      <li>Hives, lip or tongue swelling, throat tightness, trouble breathing</li>
+      <li>Marked hand numbness or weakness that persists through the day</li>
+      <li>Rapid weight gain with breathlessness &mdash; fluid</li>
+      <li>Severe site pain with a growing lump</li>
+      <li>Fever or spreading redness</li>
+    </ul>
+  </div>
+
+  <p><strong>Reducing the load:</strong> drop to 1 mg a week, dose in the evening, inject slowly, and rotate sites widely.</p>
+
+  <h2>4. Injecting</h2>
+  <ul class="dots">
+    <li>Sites: abdomen two fingers clear of the navel, front thigh</li>
+    <li>Swab and let it dry</li>
+    <li>Pinch a fold, 90 degrees, or 45 if lean</li>
+    <li>Inject slowly; count to five before withdrawing</li>
+    <li>Rotate sites; do not rub</li>
+    <li>Evening, fasted, at least two hours after eating</li>
+  </ul>
+
+  <h2>5. What the evidence actually shows</h2>
+  <p>Pharmacology only. The human study established that the DAC form raises IGF-1 in a dose-dependent way and keeps it up for days &mdash; which is exactly what a long-acting GHRH analogue should do, and is a genuine, measurable effect.</p>
+  <p>Beyond that: nothing. No body-composition trial, no strength trial, no long-term safety work, and nothing at all on the short form in humans.</p>
+  <p>The honest summary: it reliably raises IGF-1, and nobody has shown that this produces visible muscle, better recovery or slower ageing.</p>
+
+  <h2>6. Regulatory status</h2>
+  <p>Not approved. Sold as a research peptide, grey-market. Both the DAC and non-DAC versions are unregulated and frequently mislabelled.</p>
+
+  <h2>7. Who should be cautious</h2>
+  <ul class="dots">
+    <li>Active cancer or recent history &mdash; the IGF-1 question</li>
+    <li>Diabetes or pre-diabetes</li>
+    <li>Known pituitary disease</li>
+    <li>Carpal tunnel syndrome</li>
+    <li>Pregnancy or breastfeeding &mdash; unstudied</li>
+    <li>Thyroid disease</li>
+    <li>Under 18</li>
+  </ul>
+
+  <h2>8. Monitoring</h2>
+  <ul class="dots">
+    <li>Hand numbness on waking</li>
+    <li>Ankle swelling</li>
+    <li>Body weight, weekly average</li>
+    <li>Sleep quality</li>
+    <li>Fasting glucose, if you can</li>
+    <li>IGF-1 at baseline and around week six, if accessible</li>
+    <li>Injection sites</li>
+  </ul>
+
+  <h2>9. Food, sleep and training</h2>
+  <p>It amplifies what you already do, and does nothing on its own.</p>
+  <ul class="dots">
+    <li>Protein 1.6 g per kg of target weight</li>
+    <li>Resistance training three times weekly</li>
+    <li>Seven to nine hours of sleep</li>
+    <li>Fasted dosing, and no carbohydrate within thirty minutes either side</li>
+    <li>Limit alcohol, which flattens the natural GH pulse</li>
+  </ul>
+
+  <h2>10. Missed doses and interruptions</h2>
+  <p>With a week-long half-life, a missed day is minor. Take it when you remember and shift the second injection of the week later. Never double up.</p>
+  <p>Stopping needs no taper, but the fluid and joint effects clear over about a week.</p>
+
+  <h2>11. Common mistakes</h2>
+  <ul class="dots">
+    <li>Not knowing whether the vial has DAC</li>
+    <li>Dosing the DAC form daily</li>
+    <li>Dosing the short form weekly</li>
+    <li>Starting at 2 mg a week and swelling up</li>
+    <li>Buying one vial for an eight-week cycle</li>
+    <li>Dosing after a meal and blunting the response</li>
+    <li>Stacking with ipamorelin and never testing either alone</li>
+    <li>Running it continuously for months</li>
+    <li>Ignoring numb hands</li>
+    <li>Never checking IGF-1</li>
+  </ul>
+
+  <h2>12. FAQ</h2>
+  <dl>
+    <dt>Is it proven?</dt><dd>At raising IGF-1, yes. At changing your body, no.</dd>
+    <dt>What dose?</dt><dd>1&ndash;2 mg a week with DAC. 100 mcg one to three times daily without it.</dd>
+    <dt>How do I tell which I have?</dt><dd>The label says "DAC" or "Mod GRF 1-29". If it does not, assume the short form.</dd>
+    <dt>Why does the half-life matter so much?</dt><dd>It decides the schedule, and the two versions cannot be substituted.</dd>
+    <dt>Can I take it orally?</dt><dd>No.</dd>
+    <dt>How long before it works?</dt><dd>Sleep and fluid changes within two weeks; anything else is slow and arguable.</dd>
+    <dt>Does it cause cancer?</dt><dd>Unknown. It raises IGF-1, which is raised in some tumours.</dd>
+    <dt>Can I stack it with ipamorelin?</dt><dd>Commonly done, and mechanistically sensible. Unstudied.</dd>
+    <dt>Can I use it long term?</dt><dd>Eight to twelve weeks on, four to eight off is the convention.</dd>
+  </dl>
+
+  <h2>13. Plain-English glossary</h2>
+  <dl class="gloss">
+    <dt>GHRH</dt><dd>growth hormone releasing hormone, which this mimics</dd>
+    <dt>DAC</dt><dd>drug affinity complex &mdash; the group that binds albumin and extends half-life</dd>
+    <dt>Mod GRF 1-29</dt><dd>the short-acting version, no DAC</dd>
+    <dt>Half-life</dt><dd>time for blood levels to halve</dd>
+    <dt>IGF-1</dt><dd>the growth factor GH raises; the main thing to watch</dd>
+    <dt>Desensitisation</dt><dd>reduced response after continuous stimulation</dd>
+    <dt>Subcutaneous</dt><dd>into the fat under the skin</dd>
+    <dt>Lyophilised</dt><dd>freeze-dried into powder</dd>
+    <dt>U-100 syringe</dt><dd>insulin syringe marked 0&ndash;100 units, where 100 units = 1 mL</dd>
+  </dl>
+
+  <div class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Teichman et al., CJC-1295 with DAC in healthy volunteers: pharmacokinetics and IGF-1, Journal of Clinical Endocrinology and Metabolism, 2006</li>
+      <li>Work on GHRH analogues and GRF(1-29) stability</li>
+      <li>Comparative pharmacology of long- and short-acting GHRH analogues</li>
+      <li>Community dosing reports for both versions</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>Only the DAC form has human pharmacokinetic data; every dose is extrapolation. Sellers routinely mislabel which version they are shipping. Not medical advice.</p>
+  </footer>
+
+</div>
+</body>
+</html>
