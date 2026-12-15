@@ -5,4 +5,5 @@ Thank you for your order. Open the link and your PDF downloads straight away.
 Download your book (PDF):
 {{{DOWNLOAD_URL}}}
 
-Keep this email to download it again any time. Need help? Just reply.
+Keep this email to download the book again any time.
+Need help? Just reply to this email.

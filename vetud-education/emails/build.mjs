@@ -10,8 +10,15 @@ import { fileURLToPath } from "node:url"
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 export const SITE_URL = "https://www.vetud.com"
-const BOOK_COVER_URL = `${SITE_URL}/images/book/peptides-the-complete-guide-email.jpg`
+/** ?v=2: the new cover (2026-12-15) replaced the file in place; a new address keeps mail apps' image caches from showing the old one. */
+const BOOK_COVER_URL = `${SITE_URL}/images/book/peptides-the-complete-guide-email.jpg?v=2`
 const BOOK_TITLE = "Peptides: The Complete Guide"
+/**
+ * The book floating on navy, at the top of the readers' book emails (2026-12-16). 1200x680, shown at
+ * 600x340; its edges are the cell's navy, so it melts into it. Made from the site's book cutout.
+ */
+const BOOK_HERO_URL = `${SITE_URL}/brand/email/book/peptides-complete-guide-hero.jpg`
+const NAVY = "#15265e"
 export const LOGO_URL = `${SITE_URL}/brand/email/vetud-science-lab-logo.png`
 const FONT = "Manrope,'Helvetica Neue',Arial,Helvetica,sans-serif"
 const NOTICE = {
@@ -59,7 +66,21 @@ function bookSummary(link) {
   </td></tr>`
 }
 
-function layout({ lang, preheader, rows, unsubscribe, bookLink }) {
+/** The readers' book emails open with the book itself, large, under the logo. */
+function bookHero(link) {
+  return `<tr><td bgcolor="${NAVY}" align="center" style="padding:0;background-color:${NAVY};">
+    <a href="${link.href}" style="text-decoration:none;"><img src="${BOOK_HERO_URL}" width="598" height="339" alt="${link.label}" style="display:block;width:100%;max-width:598px;height:auto;border:0;outline:none;text-decoration:none;color:#ffffff;font-family:${FONT};font-size:15px;line-height:22px;"></a>
+  </td></tr>
+  <tr><td bgcolor="${NAVY}" align="center" style="padding:2px 32px 30px;background-color:${NAVY};">
+    <p style="margin:0 0 8px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8fd3e6;">PDF edition</p>
+    <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:34px;color:#ffffff;">${BOOK_TITLE}</p>
+    <p style="margin:8px 0 0;font-family:${FONT};font-size:15px;line-height:22px;color:#c5d3ea;">The peptides people ask about most, in plain language.</p>
+  </td></tr>`
+}
+
+function layout({ lang, preheader, rows, unsubscribe, bookLink, audience }) {
+  // The owner's alerts keep the small cover strip; readers get the book large.
+  const hero = bookLink && audience !== "owner"
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -76,10 +97,10 @@ function layout({ lang, preheader, rows, unsubscribe, bookLink }) {
 <tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;">
-  <tr><td style="padding:24px 32px 20px;border-bottom:3px solid #15265e;">
+  <tr><td style="padding:24px 32px 20px;${hero ? "" : "border-bottom:3px solid #15265e;"}">
     <a href="${SITE_URL}" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="46" alt="VETUD Science Lab" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;"></a>
   </td></tr>
-${bookLink ? bookSummary(bookLink) + "\n" : ""}${rows.trim()}
+${bookLink ? (hero ? bookHero(bookLink) : bookSummary(bookLink)) + "\n" : ""}${rows.trim()}
   <tr><td style="padding:0 32px 28px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;">
       <p style="margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">${NOTICE[lang]}</p>
@@ -105,7 +126,14 @@ export function buildAll() {
     const lang = meta.lang ?? "en"
     const rows = readFileSync(path.join(ROOT, "templates", `${name}.html`), "utf8")
     const unsubscribe = forReaders(meta)
-    const html = layout({ lang, preheader: meta.preheader, rows, unsubscribe, bookLink: meta.bookLink })
+    const html = layout({
+      lang,
+      preheader: meta.preheader,
+      rows,
+      unsubscribe,
+      bookLink: meta.bookLink,
+      audience: meta.audience,
+    })
     const text = plainText(readFileSync(path.join(ROOT, "templates", `${name}.txt`), "utf8"), lang, unsubscribe)
     const variables = variablesOf(meta)
     const problems = []
@@ -122,7 +150,7 @@ export function buildAll() {
     if (/pep\.company/i.test(text)) problems.push("the text version mentions the shop")
     if (/pep.company/i.test(html.replace(/href="[^"]*"/g, ""))) problems.push("loads something from the shop")
     for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g))
-      if (src !== LOGO_URL && !(meta.bookLink && src === BOOK_COVER_URL))
+      if (src !== LOGO_URL && !(meta.bookLink && (src === BOOK_COVER_URL || src === BOOK_HERO_URL)))
         problems.push(`Unexpected template image: ${src}`)
     if (Buffer.byteLength(html) > MAX_BYTES)
       problems.push(`HTML is ${Buffer.byteLength(html)} bytes, over Gmail's clipping limit`)

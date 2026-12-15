@@ -2,9 +2,12 @@ Peptides: The Complete Guide
 
 Here’s your book link
 
-Explore the research behind 32 peptides in plain language. The PDF costs US$4.99, paid once with Stripe. After payment, we’ll email your download link.
+Explore the research behind today’s most talked-about peptides, from semaglutide to GHK-Cu, in plain language. Pay once with Stripe, and we’ll email your download link straight after.
 
-Get the book for US$4.99
+Peptides: The Complete Guide (PDF edition): US$4.99
+One-time payment, tax included. Secure checkout by Stripe.
+
+Get the book for US$4.99:
 {{{BUY_URL}}}
 
-This purchase link works for 30 days. If you didn’t request it, you can ignore this email.
+This link works for 30 days. If you didn’t ask for it, you can ignore this email.

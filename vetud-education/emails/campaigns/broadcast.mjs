@@ -32,6 +32,8 @@ const name = process.argv[2]
 const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"))
 const campaign = manifest[name]
 if (!campaign) throw new Error(`Name a campaign from campaigns.json: ${Object.keys(manifest).join(", ")}`)
+// Resend won't save a draft without a segment to send to.
+if (!campaign.segmentId) throw new Error(`${name}: set segmentId in campaigns.json to a segment in the VETUD Resend account`)
 
 const html = readFileSync(path.join(HERE, `${name}.html`), "utf8")
 const text = readFileSync(path.join(HERE, `${name}.txt`), "utf8")
