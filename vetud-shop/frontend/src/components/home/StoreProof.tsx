@@ -18,6 +18,7 @@ export default async function StoreProof({ size = "small" }: { size?: keyof type
   if (!rating || !ordersShipped) return null
   const orders = new Intl.NumberFormat(ct.locale).format(ordersShipped)
   const { star, text } = SIZES[size]
+  const full = ct.template("from over {v0} orders shipped to customers", { v0: orders }, { translateValues: false })
   return (
     <Box
       sx={{
@@ -35,7 +36,19 @@ export default async function StoreProof({ size = "small" }: { size?: keyof type
         <Box component="strong" sx={{ fontWeight: 700 }}>
           {ct.template("{v0} stars", { v0: rating }, { translateValues: false })}
         </Box>{" "}
-        {ct.template("from over {v0} orders shipped to customers", { v0: orders }, { translateValues: false })}
+        {size === "bar" ? (
+          <>
+            {/* Phones get the shorter line so the bar stays one row. */}
+            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+              {full}
+            </Box>
+            <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
+              {ct.template("from over {v0} orders shipped", { v0: orders }, { translateValues: false })}
+            </Box>
+          </>
+        ) : (
+          full
+        )}
       </Typography>
     </Box>
   )
