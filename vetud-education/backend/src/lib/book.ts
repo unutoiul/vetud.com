@@ -29,6 +29,7 @@ import Stripe from "stripe"
  *   <backend>/hooks/stripe-book (checkout.session.completed, checkout.session.async_payment_succeeded).
  * - BOOK_DOWNLOAD_URL (optional): where the PDF is hosted (Google Drive, Dropbox…). The emailed link
  *   checks the payment, then forwards there.
+ * - BOOK_FALLBACK_KEY: the key in the book-purchase template's fallback link (see bookFallbackKeyMatches).
  * - BOOK_PDF_PATH (optional): otherwise the PDF is sent from this server: by default
  *   `private/peptides-explained.pdf` in this backend folder, which is not served publicly.
  */
@@ -137,6 +138,19 @@ export function bookDownloadLink(sessionId: string) {
 export function hostedBookUrl(): string | null {
   const url = process.env.BOOK_DOWNLOAD_URL?.trim()
   return url && /^https?:\/\//i.test(url) ? url : null
+}
+
+/**
+ * The book-purchase template's fallback link (owner, 2026-12-16). A real purchase email always carries
+ * the buyer's own link (DOWNLOAD_URL, checked against the Stripe payment), but Resend's "Send test" can't
+ * fill it in, so the template falls back to /book/download?key=<BOOK_FALLBACK_KEY>, which sends the PDF
+ * with no payment check. The key is only on Railway, in this folder's .env (gitignored) and in the Resend
+ * template: change it on Railway and republish book-purchase to retire old test links.
+ */
+export function bookFallbackKeyMatches(key: string): boolean {
+  const expected = process.env.BOOK_FALLBACK_KEY?.trim()
+  if (!expected || expected.length < 32 || key.length !== expected.length) return false
+  return timingSafeEqual(Buffer.from(key), Buffer.from(expected))
 }
 
 /** The PDF on the server. The server runs from .medusa/server, two folders below this one. */
