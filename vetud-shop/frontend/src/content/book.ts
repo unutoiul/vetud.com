@@ -4,7 +4,7 @@ import type { IconName } from "@/components/brand/Icon"
  * The 26 guides in "Peptides: The Complete Guide", the $4.99 PDF book, as listed on its page in the shop
  * (/<country>/book). Since 2026-12-16 the topics, order and names follow the PDF itself (repo book/index.html,
  * its seven sections), so the page lists exactly what buyers get; vetud.com's copy
- * (vetud-education/frontend/src/content/book.ts) still has the older list. Each line is a plain, one-breath
+ * (vetud-education/frontend/src/content/book.ts) has the same list. Each line is a plain, one-breath
  * description for readers with no science background: no doses, no promises. Names link to the free guide on
  * vetud.com (Melanotan I and II share one there). `status` follows that guide or the PDF's own status line;
  * the two supplements have none.

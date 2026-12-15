@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Box from "@mui/material/Box"
-import { BOOK_PEPTIDE_COUNT, BOOK_TOPICS, bookPeptideStatus } from "@/content/book"
+import { BOOK_CHAPTERS, BOOK_PEPTIDE_COUNT, BOOK_TOPICS, NASAL_SPRAY_STEPS, bookPeptideStatus } from "@/content/book"
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { brand } from "@/theme/tokens"
 import Icon from "../brand/Icon"
@@ -17,7 +17,21 @@ const SERIF = 'Georgia, "Times New Roman", serif'
 const container = { width: "min(calc(100% - 2 * clamp(20px, 5vw, 72px)), 1184px)", mx: "auto" } as const
 const heading = { m: 0, fontFamily: SERIF, fontWeight: 400, lineHeight: 1.08, letterSpacing: "-.046em" } as const
 const h2 = { ...heading, fontSize: "clamp(34px, 3.45vw, 50px)" } as const
+const h3 = { ...heading, fontSize: "clamp(26px, 2.4vw, 34px)" } as const
 const body = { m: 0, color: "brand.slate625", lineHeight: 1.65 } as const
+const numberBadge = {
+  display: "grid",
+  placeItems: "center",
+  flex: "none",
+  width: 30,
+  height: 30,
+  border: "1px solid",
+  borderColor: "brand.slate225",
+  borderRadius: "50%",
+  color: "brand.teal725",
+  fontSize: 13,
+  fontWeight: 700,
+} as const
 const iconTile = {
   display: "grid",
   placeItems: "center",
@@ -110,7 +124,7 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
             }}
           >
             {ct(
-              "A plain-language guide to 26 peptides, from semaglutide to GHK-Cu. Learn what each one does and how far the research has come.",
+              "A plain-language guide to 26 peptides, from semaglutide to GHK-Cu: what each one does, how to mix it, its side effects and what the research really shows.",
             )}
           </Box>
           <Box sx={{ mt: "4px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 12px", [PHONE]: { mt: "12px" } }}>
@@ -229,24 +243,161 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
         aria-labelledby="contents-title"
         sx={{ py: "clamp(46px, 6vw, 84px)", borderTop: "1px solid", borderColor: "brand.slate125" }}
       >
+        <Box sx={container}>
+          <Box component="h2" id="contents-title" sx={h2}>
+            {ct("Inside the book")}
+          </Box>
+          <Box
+            component="p"
+            sx={{ ...body, mt: "16px", maxWidth: "62ch", fontSize: "clamp(16px, 1.2vw, 18px)", [PHONE]: { mt: "10px" } }}
+          >
+            {ct(
+              "26 guides, one for each compound, and a step-by-step how-to for making a nasal spray. Every guide follows the same chapters, so the mixing steps, the side effects and the safety notes are always in the same place.",
+            )}
+          </Box>
+
+          <Box component="h3" sx={{ ...h3, mt: "clamp(30px, 3.4vw, 46px)" }}>
+            {ct("What every guide covers")}
+          </Box>
+          <Box
+            component="ol"
+            sx={{
+              m: "18px 0 0",
+              p: 0,
+              listStyle: "none",
+              display: "grid",
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              gap: "12px",
+              "@media (max-width:1023px)": { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
+              [PHONE]: { gridTemplateColumns: "minmax(0, 1fr)", gap: "8px" },
+            }}
+          >
+            {BOOK_CHAPTERS.map((chapter, index) => (
+              <Box
+                component="li"
+                key={chapter.title}
+                sx={{
+                  display: "flex",
+                  gap: "14px",
+                  alignItems: "flex-start",
+                  p: "18px 18px 20px",
+                  border: "1px solid",
+                  borderColor: "brand.slate125",
+                  borderRadius: "14px",
+                  [PHONE]: { p: "14px 14px 16px", gap: "12px" },
+                }}
+              >
+                <Box component="span" aria-hidden="true" sx={numberBadge}>
+                  {index + 1}
+                </Box>
+                <div>
+                  <Box component="h4" sx={{ m: 0, fontSize: 17, fontWeight: 650, lineHeight: "30px" }}>
+                    {ct(chapter.title)}
+                  </Box>
+                  <Box component="p" sx={{ ...body, mt: "2px", fontSize: 14, lineHeight: 1.55 }}>
+                    {ct(chapter.text)}
+                  </Box>
+                </div>
+              </Box>
+            ))}
+          </Box>
+
+          {/* The book's separate nasal-spray how-to, the part readers ask about most. */}
+          <Box
+            component="section"
+            aria-labelledby="nasal-spray-title"
+            sx={{
+              mt: "clamp(28px, 3vw, 40px)",
+              display: "grid",
+              gridTemplateColumns: "minmax(0, .8fr) minmax(0, 1.2fr)",
+              gap: "clamp(20px, 4vw, 56px)",
+              p: "clamp(24px, 3.4vw, 44px)",
+              borderRadius: "18px",
+              bgcolor: "brand.teal850",
+              color: "brand.white",
+              [PHONE]: { gridTemplateColumns: "minmax(0, 1fr)", gap: "18px" },
+            }}
+          >
+            <div>
+              <Box
+                component="p"
+                sx={{
+                  m: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  color: "brand.cyan",
+                  fontSize: 14,
+                  fontWeight: 650,
+                  "& svg": { fontSize: 18 },
+                }}
+              >
+                <Icon name="flask" />
+                {ct("Bonus how-to")}
+              </Box>
+              <Box component="h3" id="nasal-spray-title" sx={{ ...h3, mt: "10px", color: "brand.white" }}>
+                {ct("Making and storing a nasal spray")}
+              </Box>
+              <Box component="p" sx={{ ...body, mt: "12px", color: "brand.onNavyMuted", fontSize: 15 }}>
+                {ct(
+                  "A separate step-by-step guide to turning a peptide vial into a nasal spray that gives the same amount with every press.",
+                )}
+              </Box>
+            </div>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: "none",
+                display: "grid",
+                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                gap: "14px 24px",
+                alignContent: "center",
+                "@media (max-width:1023px)": { gridTemplateColumns: "minmax(0, 1fr)" },
+              }}
+            >
+              {NASAL_SPRAY_STEPS.map((step) => (
+                <Box
+                  component="li"
+                  key={step}
+                  sx={{
+                    display: "flex",
+                    gap: "10px",
+                    alignItems: "flex-start",
+                    color: "brand.white",
+                    fontSize: 15,
+                    lineHeight: 1.5,
+                    "& svg": { flex: "none", mt: "2px", fontSize: 18, color: "brand.cyan" },
+                  }}
+                >
+                  <Icon name="check" />
+                  {ct(step)}
+                </Box>
+              ))}
+            </Box>
+          </Box>
+        </Box>
+
         <Box
           sx={{
             ...container,
+            mt: "clamp(40px, 5vw, 72px)",
             display: "grid",
             gridTemplateColumns: "minmax(0, .85fr) minmax(0, 1.65fr)",
             gap: "clamp(32px, 6vw, 90px)",
-            [PHONE]: { gridTemplateColumns: "minmax(0, 1fr)", gap: "22px" },
+            [PHONE]: { gridTemplateColumns: "minmax(0, 1fr)", gap: "18px" },
           }}
         >
           <div>
-            <Box component="h2" id="contents-title" sx={h2}>
-              {ct("Inside the book")}
+            <Box component="h3" sx={h3}>
+              {ct.template("The {v0} guides", { v0: BOOK_PEPTIDE_COUNT }, { translateValues: false })}
             </Box>
             <Box
               component="p"
-              sx={{ ...body, mt: "16px", maxWidth: "34ch", [PHONE]: { mt: "10px", maxWidth: "50ch" } }}
+              sx={{ ...body, mt: "12px", maxWidth: "34ch", [PHONE]: { mt: "8px", maxWidth: "50ch" } }}
             >
-              {ct("Browse by topic to see the peptides, their research status and a free guide to each one.")}
+              {ct("Grouped as in the book. Open a topic to see each compound, its research status and its free guide.")}
             </Box>
           </div>
           <Box sx={{ borderTop: "1px solid", borderColor: "brand.slate125" }}>
@@ -313,7 +464,9 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
                       [NARROW]: { gridColumn: 2 },
                     }}
                   >
-                    {ct.template("{v0} peptides", { v0: topic.peptides.length }, { translateValues: false })}
+                    {topic.peptides.length === 1
+                      ? ct("1 guide")
+                      : ct.template("{v0} guides", { v0: topic.peptides.length }, { translateValues: false })}
                   </Box>
                   <Icon
                     name="chevronDown"
@@ -339,9 +492,9 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
                   }}
                 >
                   {topic.peptides.map((peptide) => {
-                    const status = bookPeptideStatus(peptide.slug)
+                    const status = bookPeptideStatus(peptide)
                     return (
-                      <li key={peptide.slug}>
+                      <li key={peptide.name}>
                         <Box
                           sx={{
                             display: "flex",
