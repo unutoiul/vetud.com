@@ -1,6 +1,7 @@
-// Builds the shop's Resend email templates: one shared VETUD Peptide Series layout (logo header, footer
-// with the shop link and, for customers, unsubscribe) around each template's body in templates/.
-// Output goes to dist/. No research-use notice in the footer since 2026-12-16 (owner: "remove this").
+// Builds the shop's Resend email templates: one shared VETUD Peptide Series layout (logo header and, for
+// customers, an unsubscribe line at the bottom) around each template's body in templates/.
+// Output goes to dist/. No research-use notice and no "VETUD Peptide Series · vetudpeptides.com" line in the
+// footer since 2026-12-16 (owner: "remove this", then "remove it in all of the emails").
 // Usage: node build.mjs        (checks and writes dist/<name>.html and dist/<name>.txt)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -27,7 +28,13 @@ const forCustomers = (meta) => meta.audience !== "owner"
 /** The variables a template declares in Resend: its own, plus UNSUBSCRIBE_URL for customer emails. */
 export const variablesOf = (meta) => [...meta.variables, ...(forCustomers(meta) ? ["UNSUBSCRIBE_URL"] : [])]
 
-const UNSUBSCRIBE_HTML = `\n      <p style="margin:8px 0 0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">Don&#39;t want these emails? <a href="{{{UNSUBSCRIBE_URL}}}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">Unsubscribe</a></p>`
+/** The customers' footer: only the unsubscribe line, under a thin rule. The owner's emails have none. */
+const UNSUBSCRIBE_HTML = `
+  <tr><td style="padding:0 32px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;">
+      <p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">Don&#39;t want these emails? <a href="{{{UNSUBSCRIBE_URL}}}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">Unsubscribe</a></p>
+    </td></tr></table>
+  </td></tr>`
 
 function layout({ preheader, rows, unsubscribe }) {
   return `<!DOCTYPE html>
@@ -49,12 +56,7 @@ function layout({ preheader, rows, unsubscribe }) {
   <tr><td style="padding:24px 32px 20px;border-bottom:3px solid #15265e;">
     <a href="${SHOP_URL}" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="46" alt="VETUD Peptide Series" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;"></a>
   </td></tr>
-${rows.trim()}
-  <tr><td style="padding:0 32px 28px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;">
-      <p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">VETUD Peptide Series &middot; <a href="${SHOP_URL}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">vetudpeptides.com</a></p>${unsubscribe ? UNSUBSCRIBE_HTML : ""}
-    </td></tr></table>
-  </td></tr>
+${rows.trim()}${unsubscribe ? UNSUBSCRIBE_HTML : ""}
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr></table>
@@ -64,8 +66,8 @@ ${rows.trim()}
 }
 
 function plainText(body, unsubscribe) {
-  const footer = unsubscribe ? "\n\nDon't want these emails? Unsubscribe: {{{UNSUBSCRIBE_URL}}}" : ""
-  return `${body.trim()}\n\n${"-".repeat(40)}\n\nVETUD Peptide Series · ${SHOP_URL}${footer}\n`
+  const footer = unsubscribe ? `\n\n${"-".repeat(40)}\n\nDon't want these emails? Unsubscribe: {{{UNSUBSCRIBE_URL}}}` : ""
+  return `${body.trim()}${footer}\n`
 }
 
 /** Every template, built and checked: { name, id, subject, html, text }. */

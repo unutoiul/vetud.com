@@ -1,0 +1,92 @@
+@page {
+  size: 7in 10.5in;
+  margin: 0.62in 0.60in 0.68in;
+  @top-left { content: "PEPTIDES"; color: #536b70; font: bold 8pt Calibri, sans-serif; letter-spacing: 1.4pt; }
+  @bottom-left { content: "Contents"; font: bold 9pt Calibri, sans-serif; color: #006c6c; }
+  @bottom-right { content: counter(page); font: bold 9pt Calibri, sans-serif; color: #344950; }
+}
+@page jacket {
+  margin: 0;
+  @top-left { content: none; } @bottom-left { content: none; } @bottom-right { content: none; }
+}
+@page contents {
+  @top-right { content: "Contents"; color: #536b70; font: 9pt Calibri, sans-serif; }
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 11.2pt/1.32 Calibri, sans-serif; color: #1d2c36; }
+#jacket { page: jacket; width: 7in; height: 10.5in; margin: 0; }
+#jacket img { width: 100%; height: 100%; display: block; }
+.directory, .chapter { break-before: page; }
+.directory { page: contents; }
+h1, h2 { font-family: Georgia, serif; color: #092c40; font-weight: normal; }
+h1 { font-size: 33pt; line-height: 1.12; margin: 4pt 0 6pt; letter-spacing: -1.1pt; }
+h2 { font-size: 17pt; line-height: 1.18; margin: 17pt 0 6pt; letter-spacing: -.25pt; }
+h2.accent { color: #006968; }
+h3 { color: #163e4d; font-size: 12pt; line-height: 1.18; margin: 11pt 0 4pt; }
+h4 { font-size: 11pt; margin: 0 0 4pt; color: #833b2c; }
+h1, h2, h3, h4, dt { break-after: avoid; }
+.cover { border-bottom: 1.6pt solid #aa8642; padding: 6pt 0 12pt; margin-bottom: 13pt; break-inside: avoid; }
+.eyebrow { color: #006968; font-size: 9pt; font-weight: 700; letter-spacing: .65pt; }
+.sub { font-size: 12pt; color: #405862; margin: 3pt 0 6pt; }
+.meta { font-size: 9.3pt; color: #4f656b; }
+p, ul, ol, dl { margin: 0 0 6pt; }
+p, dd { widows: 2; orphans: 2; }
+.lead { color: #405862; }
+strong, dt { font-weight: 700; }
+.callout, .warn, .formula {
+  padding: 8pt 11pt; margin: 8pt 0; border-left: 2.3pt solid #26797a;
+  background: #eef6f4; break-inside: avoid;
+}
+.warn { background: #fcf0e9; border-color: #af5843; }
+.formula { font-weight: 700; }
+.callout > :last-child, .warn > :last-child { margin-bottom: 0; }
+ul, ol { padding-left: 15pt; }
+li { margin-bottom: 2.5pt; break-inside: avoid; }
+li::marker { color: #237172; font-weight: bold; }
+.check { list-style-type: "☐   "; }
+dt { margin: 6pt 0 1pt; }
+dd { margin: 0 0 4pt; }
+.gloss dt { color: #006968; }
+table { width: 100%; border-collapse: collapse; font-size: 9.7pt; line-height: 1.2; margin: 6pt 0 8pt; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; break-after: avoid; }
+td, th { vertical-align: top; text-align: left; padding: 4pt 5pt; border: .55pt solid #c8d8d9; }
+th { background: #e3efee; color: #184c50; font-weight: bold; }
+tr.hl td { background: #faf1df; font-weight: bold; }
+tr.no td { background: #fcf4ef; }
+.steps td:first-child { font-weight: bold; }
+.grid:not(.left) td:not(:first-child), .grid:not(.left) th:not(:first-child) { text-align: center; }
+table.wide { font-size: 9pt; } table.wide td, table.wide th { padding: 4pt 2.5pt; }
+.refs ol { font-size: 10.2pt; color: #374c57; }
+footer { font-size: 9.6pt; color: #4b6269; margin-top: 12pt; border-top: .65pt solid #b4c5c7; padding-top: 7pt; break-inside: avoid; }
+.directory .cover { margin-bottom: 10pt; }
+.directory h2 { font: bold 13pt/1.16 Calibri, sans-serif; color: #144651; margin: 11pt 0 2pt; }
+.directory ul { padding: 0; list-style: none; margin: 0; }
+.directory li { margin: 0; padding: 4pt 0; border-bottom: .5pt solid #dae3e1; }
+.directory li a { display: grid; grid-template-columns: 111pt 1fr 22pt; align-items: baseline;
+  column-gap: 6pt; text-decoration: none; color: #006968; font-size: 11pt; font-weight: bold; line-height: 1.2; }
+.directory .description { color: #44565c; font-size: 9.4pt; font-weight: normal; }
+.directory .folio { text-align: right; font-variant-numeric: tabular-nums; }
+.dir-cont { font: normal 26pt/1.1 Georgia, serif; color: #092c40; margin: 4pt 0 12pt; padding-bottom: 10pt; border-bottom: 1.6pt solid #aa8642; }
+.directory li { padding: 5.3pt 0; }
+.directory li a { font-size: 11.5pt; }
+.directory .description { font-size: 10pt; }
+.directory h2 { font-size: 14pt; }
+@page contents-start {
+  @top-right { content: "Contents"; color: #536b70; font: 9pt Calibri, sans-serif; }
+  @bottom-left { content: "Contents, continued"; }
+}
+#contents { page: contents-start; }
+table.short { break-inside: avoid; }
+.chapter.compact { line-height: 1.30; }
+.compact li { margin-bottom: 1.8pt; }
+.compact dt { margin-top: 5pt; }
+.compact p, .compact ul, .compact ol, .compact dl { margin-bottom: 5pt; }
+.compact h2 { margin-top: 15pt; }
+.compact h3 { margin-top: 9pt; }
+.compact td, .compact th { padding-top: 3.5pt; padding-bottom: 3.5pt; }
+.closer p, .closer ul, .closer ol { margin-bottom: 4.6pt; }
+.closer dt { margin-top: 4pt; }
+.closer .callout, .closer .warn { margin: 6pt 0; }
+.closer .short { break-inside: auto; }

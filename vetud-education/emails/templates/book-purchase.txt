@@ -1,9 +1,14 @@
-Your book is ready
+Your PDF is ready to download
 
-Thank you for your order. Open the link and your PDF downloads straight away.
+Thank you for your order. Your book is a PDF file: open the link below and it downloads to your phone, tablet or computer. It's yours to keep and read any time, even offline. No app or account needed.
 
-Download your book (PDF):
+Download the PDF:
 {{{DOWNLOAD_URL}}}
 
-Keep this email to download the book again any time.
-Need help? Just reply to this email.
+File: Peptides - The Complete Guide - VETUD.pdf
+Format: PDF, about 5 MB
+
+Where to find it after the download
+- iPhone or iPad: tap Download if Safari asks. The PDF goes to the Files app, in Downloads.
+- Android: it saves to your Downloads folder. Open it from the notification or the Files app.
+- Computer: it saves to your Downloads folder and opens in any PDF reader or browser.

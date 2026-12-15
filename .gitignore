@@ -18,6 +18,7 @@ next-env.d.ts
 
 # the paid book's PDF and its build output (the repo is public)
 book/*.pdf
+!book/build/
 book/build/out/
 
 # uploads stored by Medusa's local file provider

@@ -110,8 +110,8 @@
     "name": "VETUD Edu · Complete Guide purchase",
     "alias": "vetud-edu-book-purchase",
     "subject": "Your PDF book is ready: Peptides, The Complete Guide",
-    "bookLink": { "href": "{{{DOWNLOAD_URL}}}", "label": "Download your copy of Peptides: The Complete Guide" },
-    "preheader": "Thank you for your order. Your PDF is one tap away.",
+    "bookLink": { "href": "{{{DOWNLOAD_URL}}}", "label": "Download the PDF of Peptides: The Complete Guide" },
+    "preheader": "Thank you for your order. Download your PDF and keep it on any device.",
     "variables": ["DOWNLOAD_URL"],
     "id": "5f20a685-51b5-488c-b559-2b5a6a78c59a"
   },
