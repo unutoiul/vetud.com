@@ -12,6 +12,7 @@ import WelcomeExperience from "@/components/welcome/WelcomeExperience"
 import AccountProvider from "@/components/account/AccountProvider"
 import Footer from "@/components/layout/Footer"
 import Header from "@/components/layout/Header"
+import ProofBar from "@/components/layout/ProofBar"
 import SaleBannerSlot from "@/components/layout/SaleBannerSlot"
 import StoreProvider from "@/components/store/StoreProvider"
 import { BASE_URL, PRERENDERED_COUNTRIES, SITE } from "@/lib/config"
@@ -119,6 +120,7 @@ export default async function CountryLayout({ children }: LayoutProps<"/[country
                 <Suspense fallback={null}>
                   <SaleBannerSlot />
                 </Suspense>
+                <ProofBar />
                 <Header catalog={catalog} />
                 <Box component="main" id="main" sx={{ minHeight: "60vh" }}>
                   {children}

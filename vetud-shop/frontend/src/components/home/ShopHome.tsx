@@ -6,7 +6,6 @@ import { ButtonLink } from "@/components/common/links"
 import CollectionCarousel from "@/components/home/CollectionCarousel"
 import CustomerReviews from "@/components/home/CustomerReviews"
 import HomeCatalog from "@/components/home/HomeCatalog"
-import StoreProof from "@/components/home/StoreProof"
 import TrustBar from "@/components/home/TrustBar"
 import Section from "@/components/common/Section"
 import { getCollectionResearch } from "@/content/collection-research"
@@ -58,20 +57,11 @@ export default async function ShopHome() {
               {ct("Our catalog is being updated. Contact us for availability.")}
             </Typography>
           )}
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: { xs: "column", sm: "row" },
-              justifyContent: "center",
-              alignItems: "center",
-              gap: { xs: 2, sm: 3 },
-              mt: 3,
-            }}
-          >
+          {/* The star proof line sits in the bar on top of the header now (layout/ProofBar, owner 2026-12-16). */}
+          <Box sx={{ display: "flex", justifyContent: "center", mt: 3 }}>
             <ButtonLink href="/shop" variant="contained" endIcon={<Icon name="arrowUpRight" />}>
               {act("shopCatalog")}
             </ButtonLink>
-            <StoreProof />
           </Box>
         </Box>
       </Box>
