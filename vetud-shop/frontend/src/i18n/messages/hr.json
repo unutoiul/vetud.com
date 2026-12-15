@@ -606,6 +606,8 @@
     "formatDetail4": "Prah i BAC voda u jednom dvokomornom ulošku",
     "formatDetail5": "Liofilizirani prah u zatvorenoj bočici, najniža cijena",
     "formatDetail6": "Deset bočica od 10 ml u prozirnom plastičnom podlošku, najbolja cijena po bočici",
+    "setSaveBadge": "Uštedite {percent}",
+    "setSaving": "Uštedite {amount} ({percent}) u odnosu na kupnju {count} komada zasebno",
     "removeFromCart": "Ukloni {product} iz košarice",
     "payAmount": "Platite {amount}",
     "moreItems": "Prikaži više ({count})",

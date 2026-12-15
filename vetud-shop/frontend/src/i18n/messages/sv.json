@@ -606,6 +606,8 @@
     "formatDetail4": "Pulver och BAC-vatten i en tvåkammarpatron",
     "formatDetail5": "Frystorkat pulver i förseglad flaska, lägsta pris",
     "formatDetail6": "Tio flaskor på 10 ml i en genomskinlig plastbricka, bästa pris per flaska",
+    "setSaveBadge": "Spara {percent}",
+    "setSaving": "Du sparar {amount} ({percent}) jämfört med att köpa {count} st. var för sig",
     "removeFromCart": "Ta bort {product} från vagnen",
     "payAmount": "Betala {amount}",
     "moreItems": "Visa mer ({count})",

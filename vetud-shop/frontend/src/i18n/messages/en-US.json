@@ -606,6 +606,8 @@
     "formatDetail4": "Powder and BAC water in one two-chamber cartridge",
     "formatDetail5": "Freeze-dried powder in a sealed vial, the lowest price",
     "formatDetail6": "Ten 10 ml vials in a clear plastic tray, the best price per vial",
+    "setSaveBadge": "Save {percent}",
+    "setSaving": "You save {amount} ({percent}) compared with buying {count} separately",
     "removeFromCart": "Remove {product} from cart",
     "payAmount": "Pay {amount}",
     "moreItems": "Show more ({count})",

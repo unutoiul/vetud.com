@@ -606,6 +606,8 @@
     "formatDetail4": "Pó e água BAC em um cartucho de duas câmaras",
     "formatDetail5": "Pó liofilizado em frasco lacrado, o menor preço",
     "formatDetail6": "Dez frascos de 10 ml em bandeja de plástico transparente, o melhor preço por frasco",
+    "setSaveBadge": "Poupe {percent}",
+    "setSaving": "Poupa {amount} ({percent}) em comparação com a compra de {count} unidades em separado",
     "removeFromCart": "Remover {product} do carrinho",
     "payAmount": "Pague {amount}",
     "moreItems": "Mostrar mais ({count})",

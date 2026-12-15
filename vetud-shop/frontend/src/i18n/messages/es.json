@@ -606,6 +606,8 @@
     "formatDetail4": "Polvo y agua BAC en un cartucho de dos cámaras",
     "formatDetail5": "Polvo liofilizado en vial cerrado, el precio más bajo",
     "formatDetail6": "Diez frascos de 10 ml en una bandeja de plástico transparente, el mejor precio por frasco",
+    "setSaveBadge": "Ahorra {percent}",
+    "setSaving": "Ahorras {amount} ({percent}) frente a comprar {count} unidades por separado",
     "removeFromCart": "Quitar {product} del carrito",
     "payAmount": "Pagar {amount}",
     "moreItems": "Mostrar más ({count})",

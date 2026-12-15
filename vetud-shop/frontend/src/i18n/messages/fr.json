@@ -606,6 +606,8 @@
     "formatDetail4": "Poudre et eau bactériostatique dans une cartouche à deux chambres",
     "formatDetail5": "Poudre lyophilisée en flacon scellé, le prix le plus bas",
     "formatDetail6": "Dix flacons de 10 ml dans un plateau en plastique transparent, le meilleur prix par flacon",
+    "setSaveBadge": "Économisez {percent}",
+    "setSaving": "Vous économisez {amount} ({percent}) par rapport à l’achat de {count} unités séparément",
     "removeFromCart": "Retirer du panier : {product}",
     "payAmount": "Payer {amount}",
     "moreItems": "Afficher plus ({count})",

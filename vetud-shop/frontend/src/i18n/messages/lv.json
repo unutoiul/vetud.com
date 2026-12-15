@@ -606,6 +606,8 @@
     "formatDetail4": "Pulveris un BAC ūdens vienā divu kameru kārtridžā",
     "formatDetail5": "Liofilizēts pulveris noslēgtā flakonā, zemākā cena",
     "formatDetail6": "Desmit 10 ml flakoni caurspīdīgā plastmasas paliktnī, labākā cena par flakonu",
+    "setSaveBadge": "Ietaupiet {percent}",
+    "setSaving": "Jūs ietaupāt {amount} ({percent}), salīdzinot ar {count} gabalu iegādi atsevišķi",
     "removeFromCart": "Izņemiet {product} no groza",
     "payAmount": "Maksājiet {amount}",
     "moreItems": "Rādīt vairāk ({count})",

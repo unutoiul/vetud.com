@@ -606,6 +606,8 @@
     "formatDetail4": "Pulver und BAC-Wasser in einer Zweikammerkartusche",
     "formatDetail5": "Gefriergetrocknetes Pulver in einem verschlossenen Fläschchen, der niedrigste Preis",
     "formatDetail6": "Zehn Phiolen à 10 ml in einer klaren Kunststoffschale, der beste Preis pro Phiole",
+    "setSaveBadge": "{percent} sparen",
+    "setSaving": "Sie sparen {amount} ({percent}) gegenüber dem Einzelkauf von {count} Stück",
     "removeFromCart": "Entfernen Sie {product} aus dem Warenkorb",
     "payAmount": "Zahlen Sie {amount}",
     "moreItems": "Mehr anzeigen ({count})",

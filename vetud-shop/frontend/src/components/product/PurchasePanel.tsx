@@ -31,6 +31,7 @@ import {
   formatLine,
   readOptions,
   selectionOf,
+  setSaving,
   variantsWith,
 } from "@/lib/product-formats"
 import { useStore } from "../store/StoreProvider"
@@ -80,6 +81,9 @@ export default function PurchasePanel({
   const contents = format ? formatContents(product, format) : undefined
   const price = variantPrice(variant)
   const off = percentOff(price)
+  // A set (e.g. 10 vials of BAC water) is 20% less than its items bought one by one.
+  const saving = setSaving(product, variant)
+  const percent = (value: number) => new Intl.NumberFormat(ct.locale, { style: "percent" }).format(value / 100)
   const inStock = isVariantInStock(variant)
   const maxQuantity =
     variant?.manage_inventory && !variant.allow_backorder
@@ -179,13 +183,22 @@ export default function PurchasePanel({
                   py: 0.25,
                 }}
               >
-                {new Intl.NumberFormat(ct.locale, { style: "percent" }).format(off / 100)} {ct("off")}
+                {percent(off)} {ct("off")}
               </Typography>
             ) : null}
           </Stack>
         ) : (
           <Typography sx={{ fontSize: 20, fontWeight: 600 }}>{ct("Not available in your region")}</Typography>
         )}
+        {saving ? (
+          <Typography sx={{ mt: 0.5, fontSize: 14, fontWeight: 600, color: "brand.green675" }}>
+            {act("setSaving", {
+              amount: ct(money(saving.saved, saving.currencyCode)),
+              percent: percent(saving.percent),
+              count: saving.count,
+            })}
+          </Typography>
+        ) : null}
         {options.length > 1 && variant ? (
           <Typography sx={{ color: "text.secondary", fontSize: 14, mt: 0.25 }}>{ct(variant.title)}</Typography>
         ) : null}
@@ -218,6 +231,9 @@ export default function PurchasePanel({
                     const selected = value === format
                     const from = lowestPrice(option.title, value)
                     const line = formatLine(product, value)
+                    const formatSaving = variantsWith(product, option.title, value)
+                      .map((item) => setSaving(product, item))
+                      .find(Boolean)
                     return (
                       <Box
                         key={value}
@@ -265,9 +281,36 @@ export default function PurchasePanel({
                         <Box sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
                           <Typography
                             component="span"
-                            sx={{ display: "block", fontWeight: 700, fontSize: 15.5, color: "brand.ink" }}
+                            sx={{
+                              display: "flex",
+                              flexWrap: "wrap",
+                              alignItems: "center",
+                              columnGap: 1,
+                              rowGap: 0.5,
+                              fontWeight: 700,
+                              fontSize: 15.5,
+                              color: "brand.ink",
+                            }}
                           >
                             {ct(translateAction(act, value))}
+                            {formatSaving ? (
+                              <Box
+                                component="span"
+                                sx={{
+                                  fontSize: 11.5,
+                                  fontWeight: 700,
+                                  lineHeight: 1,
+                                  whiteSpace: "nowrap",
+                                  color: brand.white,
+                                  bgcolor: "brand.green675",
+                                  borderRadius: 999,
+                                  px: 1,
+                                  py: 0.5,
+                                }}
+                              >
+                                {act("setSaveBadge", { percent: percent(formatSaving.percent) })}
+                              </Box>
+                            ) : null}
                           </Typography>
                           {line ? (
                             <Typography

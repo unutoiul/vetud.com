@@ -606,6 +606,8 @@
     "formatDetail4": "Prášok a BAC voda v jednej dvojkomorovej kartuši",
     "formatDetail5": "Lyofilizovaný prášok v uzavretej liekovke, najnižšia cena",
     "formatDetail6": "Desať liekoviek po 10 ml v priehľadnom plastovom zásobníku, najlepšia cena za liekovku",
+    "setSaveBadge": "Ušetríte {percent}",
+    "setSaving": "Ušetríte {amount} ({percent}) oproti kúpe {count} kusov jednotlivo",
     "removeFromCart": "Odstráňte {product} z košíka",
     "payAmount": "Zaplaťte {amount}",
     "moreItems": "Zobraziť viac ({count})",

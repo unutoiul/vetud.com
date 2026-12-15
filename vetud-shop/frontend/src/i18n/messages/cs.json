@@ -606,6 +606,8 @@
     "formatDetail4": "Prášek a BAC voda v jedné dvoukomorové kartuši",
     "formatDetail5": "Lyofilizovaný prášek v uzavřené lahvičce, nejnižší cena",
     "formatDetail6": "Deset lahviček po 10 ml v průhledném plastovém zásobníku, nejlepší cena za lahvičku",
+    "setSaveBadge": "Ušetříte {percent}",
+    "setSaving": "Ušetříte {amount} ({percent}) oproti nákupu {count} kusů jednotlivě",
     "removeFromCart": "Odebrat {product} z košíku",
     "payAmount": "Zaplaťte {amount}",
     "moreItems": "Zobrazit více ({count})",

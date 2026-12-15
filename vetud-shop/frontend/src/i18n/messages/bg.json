@@ -606,6 +606,8 @@
     "formatDetail4": "Прах и BAC вода в един двукамерен патрон",
     "formatDetail5": "Лиофилизиран прах в запечатан флакон, най-ниска цена",
     "formatDetail6": "Десет флакона по 10 ml в прозрачна пластмасова тава, най-добрата цена за флакон",
+    "setSaveBadge": "Спестете {percent}",
+    "setSaving": "Спестявате {amount} ({percent}) спрямо покупката на {count} броя поотделно",
     "removeFromCart": "Премахнете {product} от количката",
     "payAmount": "Платете {amount}",
     "moreItems": "Покажи повече ({count})",

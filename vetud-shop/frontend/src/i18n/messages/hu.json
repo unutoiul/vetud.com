@@ -606,6 +606,8 @@
     "formatDetail4": "Por és BAC víz egy kétkamrás patronban",
     "formatDetail5": "Fagyasztva szárított por lezárt fiolában, a legalacsonyabb áron",
     "formatDetail6": "Tíz 10 ml-es fiola átlátszó műanyag tálcában, a legjobb ár fiolánként",
+    "setSaveBadge": "{percent} megtakarítás",
+    "setSaving": "{amount} ({percent}) megtakarítás {count} darab külön megvásárlásához képest",
     "removeFromCart": "Vegye ki a {product}-et a kosárból",
     "payAmount": "Fizessen {amount}",
     "moreItems": "Mutass többet ({count})",

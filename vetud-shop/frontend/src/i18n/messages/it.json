@@ -606,6 +606,8 @@
     "formatDetail4": "Polvere e acqua BAC in una cartuccia a due camere",
     "formatDetail5": "Polvere liofilizzata in una fiala sigillata, il prezzo più basso",
     "formatDetail6": "Dieci fiale da 10 ml in un vassoio di plastica trasparente, il miglior prezzo per fiala",
+    "setSaveBadge": "Risparmia il {percent}",
+    "setSaving": "Risparmi {amount} ({percent}) rispetto all’acquisto di {count} pezzi singoli",
     "removeFromCart": "Rimuovere {product} dal carrello",
     "payAmount": "Paga {amount}",
     "moreItems": "Mostra di più ({count})",

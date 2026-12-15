@@ -606,6 +606,8 @@
     "formatDetail4": "Poeder en BAC-water in één tweekamerpatroon",
     "formatDetail5": "Gevriesdroogd poeder in een afgesloten flesje, de laagste prijs",
     "formatDetail6": "Tien flacons van 10 ml in een doorzichtige plastic tray, de beste prijs per flacon",
+    "setSaveBadge": "Bespaar {percent}",
+    "setSaving": "Je bespaart {amount} ({percent}) ten opzichte van {count} stuks los kopen",
     "removeFromCart": "Verwijder de {product} uit de winkelwagen",
     "payAmount": "Betaal {amount}",
     "moreItems": "Meer weergeven ({count})",

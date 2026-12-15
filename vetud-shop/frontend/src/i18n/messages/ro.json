@@ -606,6 +606,8 @@
     "formatDetail4": "Pulbere și apă BAC într-un cartuş cu două camere",
     "formatDetail5": "Pulbere liofilizată într-un flacon sigilat, cel mai mic preț",
     "formatDetail6": "Zece flacoane de 10 ml într-o tavă transparentă de plastic, cel mai bun preț per flacon",
+    "setSaveBadge": "Economisiți {percent}",
+    "setSaving": "Economisiți {amount} ({percent}) față de cumpărarea a {count} bucăți separat",
     "removeFromCart": "Scoateți {product} din coș",
     "payAmount": "Plătiți {amount}",
     "moreItems": "Afișați mai multe ({count})",

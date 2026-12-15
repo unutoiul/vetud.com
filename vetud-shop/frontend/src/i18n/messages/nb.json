@@ -606,6 +606,8 @@
     "formatDetail4": "Pulver og BAC vann i en to-kammer patron",
     "formatDetail5": "Frysetørket pulver i forseglet hetteglass, den laveste prisen",
     "formatDetail6": "Ti hetteglass på 10 ml i et klart plastbrett, den beste prisen per hetteglass",
+    "setSaveBadge": "Spar {percent}",
+    "setSaving": "Du sparer {amount} ({percent}) sammenlignet med å kjøpe {count} stk. enkeltvis",
     "removeFromCart": "Fjern {product} fra handlekurven",
     "payAmount": "Betal {amount}",
     "moreItems": "Vis mer ({count})",

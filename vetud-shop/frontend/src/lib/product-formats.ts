@@ -1,5 +1,5 @@
 import type { HttpTypes } from "@medusajs/types"
-import { initialProductVariant, isVariantInStock, sortedVariants } from "./product"
+import { initialProductVariant, isVariantInStock, sortedVariants, variantPrice } from "./product"
 import { isWithdrawnFormat } from "./product-format-policy"
 
 type Variant = HttpTypes.StoreProductVariant
@@ -122,6 +122,25 @@ export function formatContents(product: HttpTypes.StoreProduct, format: string) 
 /** The format card's one-liner: metadata `format_line_pen` / `format_line_vial`, else the shared copy. */
 export function formatLine(product: HttpTypes.StoreProduct, format: string) {
   return formatMetadata(product, "format_line", format) ?? FORMAT_INFO[format]?.line
+}
+
+/**
+ * What a set saves against buying its items one by one (owner, 2026-12-16: a set is 20% off), or null
+ * when the variant isn't a set. The set variant's metadata says what it holds (`set_of`, `set_item_sku`,
+ * written by the backend); the saving comes from today's prices in the shopper's currency, sale
+ * included, so it is always what they actually pay: 10 × $12 = $120 against $96 saves $24 (20%).
+ */
+export function setSaving(product: HttpTypes.StoreProduct, variant: Variant | undefined) {
+  const count = Number(variant?.metadata?.set_of)
+  const itemSku = variant?.metadata?.set_item_sku
+  if (!variant || !Number.isInteger(count) || count < 2 || typeof itemSku !== "string") return null
+  const set = variantPrice(variant)
+  const item = variantPrice(product.variants?.find((candidate) => candidate.sku === itemSku))
+  if (!set || !item || set.currencyCode !== item.currencyCode) return null
+  const separately = Math.round(item.amount * count * 100) / 100
+  const saved = Math.round((separately - set.amount) * 100) / 100
+  if (!(saved > 0)) return null
+  return { count, separately, saved, percent: Math.round((saved / separately) * 100), currencyCode: set.currencyCode }
 }
 
 /** The product's boxed format, "Pen kit box" or "Nasal spray", if it has one. */

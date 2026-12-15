@@ -606,6 +606,8 @@
     "formatDetail4": "Pulber ja BAC vesi ühes kahekambrilises padrunis",
     "formatDetail5": "Külmkuivatatud pulber suletud viaalis, madalaim hind",
     "formatDetail6": "Kümme 10 ml viaali läbipaistval plastalusel, parim hind viaali kohta",
+    "setSaveBadge": "Säästa {percent}",
+    "setSaving": "Säästate {amount} ({percent}) võrreldes {count} tüki eraldi ostmisega",
     "removeFromCart": "Eemaldage {product} ostukorvist",
     "payAmount": "Maksa {amount}",
     "moreItems": "Kuva rohkem ({count})",

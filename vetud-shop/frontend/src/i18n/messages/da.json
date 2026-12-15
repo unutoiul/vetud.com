@@ -606,6 +606,8 @@
     "formatDetail4": "Pulver og BAC-vand i én to-kammer patron",
     "formatDetail5": "Frysetørret pulver i et forseglet hætteglas, den laveste pris",
     "formatDetail6": "Ti hætteglas à 10 ml i en klar plastbakke, den bedste pris pr. hætteglas",
+    "setSaveBadge": "Spar {percent}",
+    "setSaving": "Du sparer {amount} ({percent}) i forhold til at købe {count} stk. enkeltvis",
     "removeFromCart": "Fjern {product} fra kurven",
     "payAmount": "Betal {amount}",
     "moreItems": "Vis mere ({count})",

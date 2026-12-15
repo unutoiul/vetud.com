@@ -606,6 +606,8 @@
     "formatDetail4": "Proszek i woda BAC w jednym dwukomorowym kartridżu",
     "formatDetail5": "Liofilizowany proszek w zamkniętej fiolce, najniższa cena",
     "formatDetail6": "Dziesięć fiolek po 10 ml w przezroczystej plastikowej tacce, najlepsza cena za fiolkę",
+    "setSaveBadge": "Oszczędzasz {percent}",
+    "setSaving": "Oszczędzasz {amount} ({percent}) w porównaniu z zakupem {count} sztuk osobno",
     "removeFromCart": "Usuń {product} z koszyka",
     "payAmount": "Zapłać {amount}",
     "moreItems": "Pokaż więcej ({count})",

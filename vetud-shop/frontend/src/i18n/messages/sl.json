@@ -606,6 +606,8 @@
     "formatDetail4": "Prašek in BAC voda v eni dvoprekatni kartuši",
     "formatDetail5": "Liofiliziran prašek v zaprti viali, najnižja cena",
     "formatDetail6": "Deset vial po 10 ml v prozornem plastičnem podstavku, najboljša cena na vialo",
+    "setSaveBadge": "Prihranite {percent}",
+    "setSaving": "Prihranite {amount} ({percent}) v primerjavi z nakupom {count} kosov posamično",
     "removeFromCart": "Odstranite {product} iz košarice",
     "payAmount": "Plačajte {amount}",
     "moreItems": "Prikaži več ({count})",

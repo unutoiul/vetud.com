@@ -606,6 +606,8 @@
     "formatDetail4": "Jauhe ja BAC-vesi yhdessä kaksikammioisessa patruunassa",
     "formatDetail5": "Pakastekuivattu jauhe suljetussa injektiopullossa, halvin hinta",
     "formatDetail6": "Kymmenen 10 ml:n injektiopulloa kirkkaassa muovialustassa, paras hinta pulloa kohden",
+    "setSaveBadge": "Säästä {percent}",
+    "setSaving": "Säästät {amount} ({percent}) verrattuna {count} kappaleen ostamiseen erikseen",
     "removeFromCart": "Poista {product} ostoskorista",
     "payAmount": "Maksa {amount}",
     "moreItems": "Näytä lisää ({count})",
