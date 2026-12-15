@@ -11,6 +11,7 @@ import {
 import { createProductsWorkflow, updateProductsWorkflow } from "@medusajs/medusa/core-flows"
 import {
   boxFormat,
+  catalogDescription,
   DUAL_CHAMBER_PRODUCTS,
   DUAL_CHAMBER_REVISION,
   FORMATS,
@@ -85,7 +86,7 @@ function productInput(
     title: product.title,
     handle: product.handle,
     subtitle: product.summary,
-    description: product.description,
+    description: catalogDescription(product.handle, product.description),
     status: ProductStatus.PUBLISHED,
     category_ids: product.categories.map((handle) => {
       const id = context.categoryIds.get(handle)

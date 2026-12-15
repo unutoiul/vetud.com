@@ -17,6 +17,7 @@ type Variant = { id: string; title: string; options?: { value: string; option?: 
 type ProductRow = {
   id: string
   handle: string
+  description?: string | null
   thumbnail?: string | null
   metadata?: Record<string, unknown> | null
   variants?: Variant[]
@@ -30,14 +31,23 @@ type ProductRow = {
 const imageOrigin = () =>
   (process.env.PRODUCT_IMAGE_ORIGIN || process.env.STOREFRONT_URL || PRODUCT_IMAGE_ORIGIN).replace(/\/$/, "")
 
+/**
+ * The catalog's shared format sentence (FORMAT_LINE in seed/dual-chamber-catalog.ts), which offers the
+ * dual-chamber pen; once that's gone it names the spray and the vial instead (or the vial alone).
+ */
+const CARTRIDGE_LINE =
+  "Choose a dual-chamber pen, with the powder and bacteriostatic water kept in separate chambers of one cartridge, or a vial of freeze-dried powder."
+const SPRAY_LINE = "Choose the nasal spray, a 10 ml bottle in the VETUD box, or a vial of freeze-dried powder."
+const VIAL_LINE = "Supplied as a vial of freeze-dried powder."
+
 const formatOf = (variant: Variant) =>
   variant.options?.find((option) => option.option?.title === "Format")?.value ?? variant.title
 
 /**
  * Products in NO_DUAL_CHAMBER_HANDLES (PT-141, owner 2026-12-16) stop selling the dual-chamber vial:
- * its variants are soft-deleted (orders keep their lines), the pen copy leaves the metadata, and the
- * product's own photos become the nasal spray (if it has one) and the vial, so Admin, search and
- * emails no longer show the cartridge. Products already done are skipped.
+ * its variants are soft-deleted (orders keep their lines), the pen copy leaves the metadata and the
+ * description, and the product's own photos become the nasal spray (if it has one) and the vial, so
+ * Admin, search and emails no longer show the cartridge. Products already done are skipped.
  */
 const planDualChamberWithdrawalStep = createStep(
   "plan-dual-chamber-withdrawal",
@@ -47,6 +57,7 @@ const planDualChamberWithdrawalStep = createStep(
       fields: [
         "id",
         "handle",
+        "description",
         "thumbnail",
         "metadata",
         "variants.id",
@@ -69,10 +80,13 @@ const planDualChamberWithdrawalStep = createStep(
       ]
       const form = boxFormat(row.handle).form
       const metadataDone = row.metadata?.form === form && row.metadata?.contents_pen == null
-      if (!removed.length && metadataDone && row.thumbnail === urls[0]) continue
+      const description = (row.description ?? "").replace(CARTRIDGE_LINE, spray ? SPRAY_LINE : VIAL_LINE)
+      if (!removed.length && metadataDone && row.thumbnail === urls[0] && description === (row.description ?? ""))
+        continue
       variants.push(...removed.map((variant) => variant.id))
       products.push({
         id: row.id,
+        ...(description !== (row.description ?? "") ? { description } : {}),
         thumbnail: urls[0],
         images: urls.map((url) => ({ url })),
         metadata: {

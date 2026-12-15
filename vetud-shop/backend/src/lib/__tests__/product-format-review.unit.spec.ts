@@ -42,6 +42,11 @@ describe("research product format review", () => {
     expect(catalogFormatAllowed("pt-141", "Dual-chamber vial")).toBe(false)
     expect(catalogFormatAllowed("pt-141", "Vial")).toBe(true)
     expect(catalogFormatAllowed("selank", "Dual-chamber vial")).toBe(true)
+    // DSIP since 2026-12-16: sold like Semax (nasal spray, dual-chamber vial, vial).
+    expect(catalogFormatAllowed("dsip", "Pen kit box")).toBe(false)
+    expect(catalogFormatAllowed("dsip", "Nasal spray")).toBe(true)
+    expect(catalogFormatAllowed("dsip", "Dual-chamber vial")).toBe(true)
+    expect(catalogFormatAllowed("dsip", "Vial")).toBe(true)
     expect(catalogFormatAllowed("decapeptide-12", "Nasal spray")).toBe(false)
   })
 

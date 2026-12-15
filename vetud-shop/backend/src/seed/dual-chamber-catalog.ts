@@ -490,23 +490,32 @@ export const boxSku = (product: DualChamberProduct, amount: string) =>
  * Selank and Semax (owner's request, 2026-11-05): their boxed format is the 10 ml nasal spray in its
  * VETUD box, not the pen kit box. Same amounts, prices and SKUs as the pen kit box it replaces.
  * PT-141 joined on 2026-12-16 (owner: "remove injection and add the spray option, a bit bigger price"):
- * same SKU, priced by NASAL_SPRAY_PRICES below.
+ * same SKU, priced by NASAL_SPRAY_PRICES below. DSIP joined the same day (owner: "remove the pen and add
+ * only the spray, a bit higher price", sold "the same way as Semax"): spray, dual-chamber vial and vial.
  */
 export const NASAL_SPRAY = {
   title: "Nasal spray",
   revision: "nasal-spray-format-2026-11-05-v1",
-  handles: ["selank", "semax", "pt-141"],
+  handles: ["selank", "semax", "pt-141", "dsip"],
   contents: "VETUD box with one 10 ml nasal spray bottle",
 } as const
 
 /**
  * Regular USD prices of nasal sprays that differ from the pen kit box they replaced (handle → amount →
- * USD). PT-141's pen kit box was US$121 (vial 41, dual-chamber vial 81); the owner asked for the spray
- * "a bit bigger". Other currencies and the storewide sale follow from USD (sync-currency-prices, sales job).
+ * USD). PT-141's pen kit box was US$121 (vial 41, dual-chamber vial 81); its spray went live at 131
+ * on 2026-12-16, then the owner set it to US$66 the same day. DSIP's spray (owner, 2026-12-16, "a bit
+ * higher price"): its vial price + US$25, the same step as PT-141 (vial 31 → spray 56, vial 62 → spray 87;
+ * the pen kit box it replaces was 101 / 142). Selank's 5 mg spray was US$26, half of Semax's 53 although
+ * its other prices are within $2 of Semax's; the owner asked for it to be fixed (2026-12-16), so 53. Other
+ * currencies and the storewide sale follow from USD (sync-currency-prices, sales job).
  */
 export const NASAL_SPRAY_PRICES = {
-  revision: "nasal-spray-prices-2026-12-16-v1",
-  usd: { "pt-141": { "10 mg": 131 } } as Record<string, Record<string, number>>,
+  revision: "nasal-spray-prices-2026-12-16-v4",
+  usd: {
+    "pt-141": { "10 mg": 66 },
+    dsip: { "5 mg": 56, "10 mg": 87 },
+    selank: { "5 mg": 53 },
+  } as Record<string, Record<string, number>>,
 } as const
 
 const PEN_KIT_FORM = "Dual-chamber vial, vial or pen kit box"
@@ -522,3 +531,18 @@ export const boxFormat = (handle: string) =>
           : "Nasal spray or vial",
       }
     : { title: PEN_KIT_BOX.title, contents: PEN_KIT_BOX.contents, form: PEN_KIT_FORM }
+
+/**
+ * The format sentence of a nasal spray's description: the spray first, then what else the product is
+ * sold as (owner, 2026-12-16: the descriptions of Semax, Selank and DSIP should name the spray too).
+ */
+const sprayFormatLine = (handle: string) =>
+  catalogFormatAllowed(handle, FORMATS.pen)
+    ? "Choose the nasal spray, a 10 ml bottle in the VETUD box; a dual-chamber pen, with the powder and bacteriostatic water kept in separate chambers of one cartridge; or a vial of freeze-dried powder."
+    : "Choose the nasal spray, a 10 ml bottle in the VETUD box, or a vial of freeze-dried powder."
+
+/** A product's description as sold: nasal sprays name the spray in place of the catalog's format sentence. */
+export const catalogDescription = (handle: string, description: string) =>
+  (NASAL_SPRAY.handles as readonly string[]).includes(handle)
+    ? description.replace(FORMAT_LINE, sprayFormatLine(handle))
+    : description
