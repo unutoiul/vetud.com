@@ -21,7 +21,7 @@ function cacheFor(name: string) {
 }
 
 /**
- * Puts the styles of a big client-only part (the 18+ entry window, the welcome pop-up) in a style
+ * Puts the styles of a big client-only part (the 21+ entry window, the welcome pop-up) in a style
  * sheet of its own, which the browser adds in one go the first time that part appears.
  *
  * Without it, their new rules were written into MUI's shared sheet. Editing a sheet that

@@ -328,7 +328,13 @@ async function ProductContent({ params }: Pick<PageProps<"/[countryCode]/product
                 />
               ) : undefined
             }
-            formatsLabel={boxed === SPRAY_FORMAT ? "Vial, dual-chamber or nasal spray" : undefined}
+            formatsLabel={
+              boxed === SPRAY_FORMAT
+                ? hasPenFormats
+                  ? "Vial, dual-chamber or nasal spray"
+                  : "Vial or nasal spray"
+                : undefined
+            }
           />
         </Box>
       </Section>

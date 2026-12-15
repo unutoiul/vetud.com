@@ -10,6 +10,7 @@ import {
 } from "@medusajs/framework/workflows-sdk"
 import { createProductsWorkflow, updateProductsWorkflow } from "@medusajs/medusa/core-flows"
 import {
+  boxFormat,
   DUAL_CHAMBER_PRODUCTS,
   DUAL_CHAMBER_REVISION,
   FORMATS,
@@ -104,7 +105,7 @@ function productInput(
       form: onlyVial
         ? "Research vial"
         : nasal
-          ? "Nasal spray, dual-chamber vial or vial"
+          ? boxFormat(product.handle).form
           : product.handle === "bacteriostatic-water"
             ? "Dual-chamber vial or vial"
             : "Dual-chamber vial, vial or pen kit box",

@@ -77,13 +77,14 @@ export default function CountrySelect({ fullWidth }: { fullWidth?: boolean }) {
     router.refresh()
   }
 
+  const value = `${ct(region.currencyCode.toUpperCase())} · ${ct(countryCode.toUpperCase())}`
   return (
     <>
       <Button
         color="inherit"
         size="small"
         startIcon={<Icon name="globe" fontSize="small" />}
-        endIcon={<Icon name="chevronDown" sx={{ fontSize: 13 }} />}
+        endIcon={<Icon name="chevronDown" sx={{ fontSize: 13, transform: fullWidth ? "rotate(180deg)" : "none" }} />}
         onClick={(event) => open(event.currentTarget)}
         aria-haspopup="dialog"
         aria-expanded={Boolean(anchor)}
@@ -94,22 +95,36 @@ export default function CountrySelect({ fullWidth }: { fullWidth?: boolean }) {
         })}
         fullWidth={fullWidth}
         sx={{
-          minHeight: 44,
-          letterSpacing: "0.08em",
+          minHeight: fullWidth ? 48 : 44,
+          letterSpacing: fullWidth ? 0 : "0.08em",
           fontWeight: 600,
           justifyContent: fullWidth ? "flex-start" : "center",
-          "&:hover": { transform: "none" },
+          ...(fullWidth ? { px: 0, color: "brand.navy", "& .MuiButton-startIcon": { color: "text.secondary" } } : {}),
+          "&:hover": { transform: "none", ...(fullWidth ? { bgcolor: "transparent" } : {}) },
         }}
       >
-        {ct(region.currencyCode.toUpperCase())} · {ct(countryCode.toUpperCase())}
+        {fullWidth ? (
+          // The phone menu's footer row: what it is on the left, the current choice on the right.
+          <Stack direction="row" component="span" sx={{ flex: 1, alignItems: "center", justifyContent: "space-between" }}>
+            <Typography component="span" sx={{ fontSize: 14, fontWeight: 500, color: "text.secondary" }}>
+              {t("country")} · {t("currency")}
+            </Typography>
+            <Typography component="span" sx={{ fontSize: 14, fontWeight: 700, letterSpacing: "0.06em" }}>
+              {value}
+            </Typography>
+          </Stack>
+        ) : (
+          value
+        )}
       </Button>
       <Popover
         id="currency-country-panel"
         open={Boolean(anchor)}
         anchorEl={anchor}
         onClose={() => setAnchor(null)}
-        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        // At the bottom of the phone menu the panel opens upwards.
+        anchorOrigin={{ vertical: fullWidth ? "top" : "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: fullWidth ? "bottom" : "top", horizontal: "right" }}
         slotProps={{
           paper: {
             role: "dialog",

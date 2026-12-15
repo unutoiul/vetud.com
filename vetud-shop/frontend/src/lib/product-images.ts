@@ -32,6 +32,9 @@ const NO_PEN_KIT = new Set(["bacteriostatic-water"])
  */
 const NASAL_SPRAYS = new Set(["selank", "semax", "pt-141"])
 
+/** Sold as nasal spray and vial only (owner, 2026-12-16): no dual-chamber vial or reusable pen photos. */
+const SPRAY_AND_VIAL_ONLY = new Set(["pt-141"])
+
 /** A second spray photo, in a setting, shown after the white one (product handle → photo). */
 const SPRAY_SCENES: Record<string, { url: string; alt: string }> = {
   "pt-141": {
@@ -133,7 +136,9 @@ const formatPhotography = (handle: string, title: string): ProductPhotography =>
     images:
       handle === "decapeptide-12"
         ? [vial]
-        : [pen, vial, ...(box ? [box] : []), ...(scene ? [scene] : []), ...(openBox ? [openBox] : []), reusable],
+        : SPRAY_AND_VIAL_ONLY.has(handle)
+          ? [...(box ? [box] : []), ...(scene ? [scene] : []), vial]
+          : [pen, vial, ...(box ? [box] : []), ...(scene ? [scene] : []), ...(openBox ? [openBox] : []), reusable],
   }
 }
 

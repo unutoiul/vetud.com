@@ -1,6 +1,8 @@
 "use client"
 
 import Box from "@mui/material/Box"
+import MenuItem from "@mui/material/MenuItem"
+import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
 import { useTranslations } from "next-intl"
 import Image from "next/image"
@@ -100,43 +102,30 @@ const productLinkSx = {
   "&:hover, &:focus-visible": { bgcolor: "brand.mintWash" },
 }
 
-/** The category picker: hovering, focusing or clicking a category shows its products. */
+/** "All products" first, then each category, with translated names and product counts. */
+function useCategoryOptions(catalog: ProductMenuData) {
+  const act = useTranslations("Actions")
+  return [
+    { handle: undefined as string | undefined, name: act("allProducts"), count: catalog.products.length },
+    ...catalog.categories.map((category) => ({ ...category, name: translateAction(act, category.name) })),
+  ]
+}
+
+/** The desktop category list: hovering, focusing or clicking a category shows its products. */
 function CategoryPicker({
   catalog,
   active,
   onPick,
-  direction,
 }: {
   catalog: ProductMenuData
   active?: string
   onPick: (handle?: string) => void
-  direction: "column" | "row"
 }) {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
-  const options = [
-    { handle: undefined as string | undefined, name: act("allProducts"), count: catalog.products.length },
-    ...catalog.categories.map((category) => ({ ...category, name: translateAction(act, category.name) })),
-  ]
+  const options = useCategoryOptions(catalog)
   return (
-    <Box
-      role="group"
-      aria-label={act("productCategories")}
-      sx={
-        direction === "column"
-          ? { display: "grid", gap: 0.25 }
-          : {
-              display: "flex",
-              gap: 1,
-              overflowX: "auto",
-              mx: -3.5,
-              px: 3.5,
-              pb: 0.5,
-              scrollbarWidth: "none",
-              "&::-webkit-scrollbar": { display: "none" },
-            }
-      }
-    >
+    <Box role="group" aria-label={act("productCategories")} sx={{ display: "grid", gap: 0.25 }}>
       {options.map((option) => {
         const selected = option.handle === active
         return (
@@ -146,60 +135,90 @@ function CategoryPicker({
             type="button"
             aria-pressed={selected}
             onClick={() => onPick(option.handle)}
-            onMouseEnter={direction === "column" ? () => onPick(option.handle) : undefined}
-            onFocus={direction === "column" ? () => onPick(option.handle) : undefined}
-            sx={
-              direction === "column"
-                ? {
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 1.5,
-                    width: "100%",
-                    minHeight: 40,
-                    px: 1.5,
-                    border: 0,
-                    borderRadius: "8px",
-                    font: "inherit",
-                    fontSize: 14,
-                    fontWeight: selected ? 700 : 500,
-                    textAlign: "left",
-                    cursor: "pointer",
-                    bgcolor: selected ? "brand.mintWash" : "transparent",
-                    color: selected ? "brand.navy" : "text.primary",
-                    "&:focus-visible": { outline: "2px solid", outlineColor: "brand.blue", outlineOffset: -2 },
-                  }
-                : {
-                    flexShrink: 0,
-                    minHeight: 40,
-                    px: 1.75,
-                    border: "1px solid",
-                    borderColor: selected ? "brand.navy" : "divider",
-                    borderRadius: 999,
-                    font: "inherit",
-                    fontSize: 13.5,
-                    fontWeight: 600,
-                    whiteSpace: "nowrap",
-                    cursor: "pointer",
-                    bgcolor: selected ? "brand.navy" : "background.paper",
-                    color: selected ? brand.white : "text.primary",
-                    "&:focus-visible": { outline: "2px solid", outlineColor: "brand.blue", outlineOffset: 2 },
-                  }
-            }
+            onMouseEnter={() => onPick(option.handle)}
+            onFocus={() => onPick(option.handle)}
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 1.5,
+              width: "100%",
+              minHeight: 40,
+              px: 1.5,
+              border: 0,
+              borderRadius: "8px",
+              font: "inherit",
+              fontSize: 14,
+              fontWeight: selected ? 700 : 500,
+              textAlign: "left",
+              cursor: "pointer",
+              bgcolor: selected ? "brand.mintWash" : "transparent",
+              color: selected ? "brand.navy" : "text.primary",
+              "&:focus-visible": { outline: "2px solid", outlineColor: "brand.blue", outlineOffset: -2 },
+            }}
           >
             <span>{option.name}</span>
-            {direction === "column" ? (
-              <Typography
-                component="span"
-                sx={{ fontSize: 12, color: "text.secondary", fontVariantNumeric: "tabular-nums" }}
-              >
-                {ct(option.count)}
-              </Typography>
-            ) : null}
+            <Typography
+              component="span"
+              sx={{ fontSize: 12, color: "text.secondary", fontVariantNumeric: "tabular-nums" }}
+            >
+              {ct(option.count)}
+            </Typography>
           </Box>
         )
       })}
     </Box>
+  )
+}
+
+/**
+ * The phone menu's category choice: one compact field instead of a sideways-scrolling row of chips
+ * (12 categories didn't fit, and the owner dislikes sideways scrolling).
+ */
+function CategorySelect({
+  catalog,
+  active,
+  onPick,
+}: {
+  catalog: ProductMenuData
+  active?: string
+  onPick: (handle?: string) => void
+}) {
+  const ct = useContentTranslator()
+  const act = useTranslations("Actions")
+  const options = useCategoryOptions(catalog)
+  const ALL = "all"
+  return (
+    <TextField
+      select
+      fullWidth
+      size="small"
+      label={act("category")}
+      value={active ?? ALL}
+      onChange={(event) => onPick(event.target.value === ALL ? undefined : event.target.value)}
+      slotProps={{
+        select: {
+          renderValue: (value) => options.find((option) => (option.handle ?? ALL) === value)?.name,
+          MenuProps: { slotProps: { paper: { sx: { maxHeight: 400 } } } },
+        },
+      }}
+    >
+      {options.map((option) => (
+        <MenuItem
+          key={option.handle ?? ALL}
+          value={option.handle ?? ALL}
+          sx={{ display: "flex", justifyContent: "space-between", gap: 2, minHeight: 44 }}
+        >
+          <span>{option.name}</span>
+          <Typography
+            component="span"
+            sx={{ fontSize: 12, color: "text.secondary", fontVariantNumeric: "tabular-nums" }}
+          >
+            {ct(option.count)}
+          </Typography>
+        </MenuItem>
+      ))}
+    </TextField>
   )
 }
 
@@ -254,7 +273,7 @@ export function ProductMegaMenu({
           <Typography variant="eyebrow" component="p" sx={{ color: "brand.blue", px: 1.5, mb: 1.25 }}>
             {act("productCategories")}
           </Typography>
-          <CategoryPicker catalog={catalog} active={category} onPick={setCategory} direction="column" />
+          <CategoryPicker catalog={catalog} active={category} onPick={setCategory} />
         </Box>
         <Box sx={{ minWidth: 0 }}>
           <Box
@@ -375,7 +394,7 @@ export function ProductMegaMenu({
   )
 }
 
-/** The phone menu's product section: category chips, then that category's products. */
+/** The phone menu's product section: search, a category field, then that category's products. */
 export function ProductMenuSection({
   catalog,
   onNavigate,
@@ -404,7 +423,7 @@ export function ProductMenuSection({
           width: "100%",
           minHeight: 48,
           px: 2,
-          mb: 3,
+          mb: 3.5,
           border: "1px solid",
           borderColor: "divider",
           borderRadius: 999,
@@ -420,20 +439,25 @@ export function ProductMenuSection({
         <Icon name="search" sx={{ fontSize: 20 }} />
         {ct("Search products, codes or lot numbers")}
       </Box>
-      <Typography
-        id="menu-products-title"
-        component="h2"
-        sx={{ fontSize: 23, letterSpacing: "-.03em", fontWeight: 500, mb: 1.5 }}
-      >
-        {act("products")}
-      </Typography>
+      <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 2, mb: 2 }}>
+        <Typography
+          id="menu-products-title"
+          component="h2"
+          sx={{ fontSize: 21, letterSpacing: "-.02em", fontWeight: 600, color: "brand.navy" }}
+        >
+          {act("products")}
+        </Typography>
+        <Typography component="span" sx={{ fontSize: 13, color: "text.secondary", fontVariantNumeric: "tabular-nums" }}>
+          {ct(products.length)} {ct(products.length === 1 ? "product" : "products")}
+        </Typography>
+      </Box>
       {catalog.categories.length ? (
-        <CategoryPicker catalog={catalog} active={category} onPick={setCategory} direction="row" />
+        <CategorySelect catalog={catalog} active={category} onPick={setCategory} />
       ) : null}
       <Box
         component="ul"
         aria-live="polite"
-        sx={{ listStyle: "none", m: 0, mt: 1.5, p: 0, display: "grid", gap: 0.25 }}
+        sx={{ listStyle: "none", m: 0, mt: 2, p: 0, display: "grid", gap: 0.25 }}
       >
         {shown.map((product) => (
           <li key={product.id}>

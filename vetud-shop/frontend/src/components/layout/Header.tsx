@@ -19,7 +19,7 @@ import { LocalizedNextLink } from "../common/links"
 import { useStore } from "../store/StoreProvider"
 import CartAnnouncer from "../cart/CartAnnouncer"
 import CountrySelect from "./CountrySelect"
-import { EDUCATION_LINKS, HEADER_LINKS, NAV_LABEL_KEYS, SECONDARY_LINKS } from "./nav"
+import { EDUCATION_LINKS, HEADER_LINKS, NAV_LABEL_KEYS } from "./nav"
 import { ProductMegaMenu, ProductMenuSection } from "./ProductMenu"
 import SearchBox from "./SearchBox"
 import type { ProductMenuData } from "@/lib/product-menu"
@@ -344,6 +344,8 @@ export default function Header({ catalog }: { catalog: ProductMenuData }) {
           </Box>
         ) : null}
       </AppBar>
+      {/* The phone menu (owner, 2026-12-16: "clean it up"): products only, with the country and currency
+          pinned at the bottom. The page links, account and orders are in the footer. */}
       <Drawer
         anchor="right"
         open={menuOpen}
@@ -354,100 +356,45 @@ export default function Header({ catalog }: { catalog: ProductMenuData }) {
           id="mobile-navigation"
           component="nav"
           aria-label={act("mobileNav")}
-          sx={{ p: 3.5, pt: 4, pb: "max(28px, env(safe-area-inset-bottom))" }}
+          sx={{ flex: "1 0 auto", display: "flex", flexDirection: "column" }}
         >
-          <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 4 }}>
+          <Stack
+            direction="row"
+            sx={{
+              position: "sticky",
+              top: 0,
+              zIndex: 1,
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 2,
+              px: 3,
+              py: 1.75,
+              bgcolor: brand.paper,
+              borderBottom: "1px solid",
+              borderColor: "divider",
+            }}
+          >
             <Logo />
-            <IconButton aria-label={act("closeMenu")} onClick={() => setMenuOpen(false)}>
+            <IconButton aria-label={act("closeMenu")} onClick={() => setMenuOpen(false)} sx={{ mr: -1 }}>
               <Icon name="close" />
             </IconButton>
           </Stack>
-          <ProductMenuSection catalog={catalog} onNavigate={() => setMenuOpen(false)} onSearch={openSearch} />
+          <Box sx={{ px: 3, pt: 3, pb: 4 }}>
+            <ProductMenuSection catalog={catalog} onNavigate={() => setMenuOpen(false)} onSearch={openSearch} />
+          </Box>
           <Box
             sx={{
-              mt: 4,
-              pt: 2,
+              position: "sticky",
+              bottom: 0,
+              mt: "auto",
+              px: 3,
+              pt: 1.25,
+              pb: "max(12px, env(safe-area-inset-bottom))",
+              bgcolor: brand.paper,
               borderTop: "1px solid",
               borderColor: "divider",
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              columnGap: 2,
             }}
           >
-            {SECONDARY_LINKS.map((link) => (
-              <Box
-                key={link.href}
-                component={LocalizedNextLink}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                sx={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  minHeight: 44,
-                  fontSize: 14,
-                  color: "text.secondary",
-                  textDecoration: "none",
-                  "&:hover": { color: "brand.blue" },
-                }}
-              >
-                {t(NAV_LABEL_KEYS[link.href])}
-              </Box>
-            ))}
-            <Box
-              component="a"
-              href={LEARN_LINK.href}
-              sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 0.5,
-                minHeight: 44,
-                fontSize: 14,
-                color: "text.secondary",
-                textDecoration: "none",
-                "&:hover": { color: "brand.blue" },
-              }}
-            >
-              {t(LEARN_LINK.key)}
-              <Icon name="arrowUpRight" sx={{ fontSize: 15 }} />
-            </Box>
-          </Box>
-          <Box
-            component={LocalizedNextLink}
-            href="/account"
-            onClick={() => setMenuOpen(false)}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1.5,
-              mt: 3,
-              minHeight: 44,
-              color: "brand.navy",
-              textDecoration: "none",
-              fontWeight: 700,
-            }}
-          >
-            <Icon name="account" sx={{ fontSize: 20 }} />
-            {ct(customer ? act("yourAccount") : act("signInCreate"))}
-          </Box>
-          <Box
-            component={LocalizedNextLink}
-            href="/account/orders"
-            onClick={() => setMenuOpen(false)}
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1.5,
-              mt: 1,
-              minHeight: 44,
-              color: "brand.navy",
-              textDecoration: "none",
-              fontWeight: 700,
-            }}
-          >
-            <Icon name="package" sx={{ fontSize: 20 }} />
-            {act("ordersTracking")}
-          </Box>
-          <Box sx={{ mt: 3 }}>
             <CountrySelect fullWidth />
           </Box>
         </Box>

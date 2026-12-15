@@ -14,9 +14,21 @@ export function preparationAddOnsAllowed(product: Pick<HttpTypes.StoreProduct, "
   )
 }
 
-/** Apply only the product-specific Decapeptide-12 exclusion, including stale responses. */
+/**
+ * Products no longer sold in the pen kit box or the dual-chamber vial, hidden here too so a stale
+ * (cached) catalog response never offers them: Decapeptide-12 (vial only) and PT-141 (owner,
+ * 2026-12-16: nasal spray and vial only; the dual-chamber "doesn't really mix with bac water").
+ */
+const VIAL_OR_SPRAY_ONLY = new Set(["decapeptide-12", "pt-141"])
+
+/** Whether a product's format (option value or variant title) is withdrawn for that product. */
+export function isWithdrawnFormat(handle: string | null | undefined, format: string) {
+  return !!handle && VIAL_OR_SPRAY_ONLY.has(handle) && isUnsupportedInjectionFormat(format)
+}
+
+/** Apply the product-specific exclusions above, including stale responses. */
 export function reviewedProductFormats(product: HttpTypes.StoreProduct): HttpTypes.StoreProduct {
-  if (product.handle !== "decapeptide-12") return product
+  if (!product.handle || !VIAL_OR_SPRAY_ONLY.has(product.handle)) return product
   return {
     ...product,
     variants: (product.variants ?? []).filter(

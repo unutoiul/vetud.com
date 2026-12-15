@@ -59,7 +59,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Browser storage",
         paragraphs: [
-          "We keep your sign-in in your browser's local storage and your language choice in a cookie. When you confirm you are 18 or older, a cookie remembers that for a year so we don't ask again; it stores nothing else about you. We use no advertising cookies.",
+          "We keep your sign-in in your browser's local storage and your language choice in a cookie. When you confirm you are 21 or older, a cookie remembers that for a year so we don't ask again; it stores nothing else about you. We use no advertising cookies.",
           "We use Microsoft Clarity to see how people use the site (clicks, scrolling and recordings of visits) so we can improve it. Anything you type is hidden, and your account page is hidden in full. If your browser is set to a European time zone, Clarity uses no cookies; elsewhere it sets analytics cookies.",
         ],
       },
@@ -109,7 +109,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Your account",
         paragraphs: [
-          "Sign-in codes are sent to your email, so keep your email account secure. You are responsible for what is posted from your account. You must be at least 18 to create one.",
+          "Sign-in codes are sent to your email, so keep your email account secure. You are responsible for what is posted from your account. You must be at least 21 to create one.",
         ],
       },
       {

@@ -42,8 +42,15 @@ export function isUnverifiedInjectionFormat(format: string) {
   return /dual[ -]chamber|pen kit|injection pen/i.test(format)
 }
 
+/**
+ * Sold without the dual-chamber vial: PT-141 (owner, 2026-12-16: "remove the dual chamber too, because
+ * it doesn't really mix with bac water"), so only its nasal spray and vial remain.
+ */
+export const NO_DUAL_CHAMBER_HANDLES = ["pt-141"] as const
+
 export function catalogFormatAllowed(handle: string, format: string) {
   if (handle === "decapeptide-12") return format === "Vial"
+  if (/dual[ -]chamber/i.test(format) && (NO_DUAL_CHAMBER_HANDLES as readonly string[]).includes(handle)) return false
   if (format === "Vial" || /dual[ -]chamber/i.test(format)) return true
   const nasal = (NASAL_RESEARCH_HANDLES as readonly string[]).includes(handle)
   if (format === "Nasal spray") return nasal

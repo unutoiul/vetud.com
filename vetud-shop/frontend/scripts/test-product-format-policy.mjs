@@ -137,22 +137,43 @@ test("original galleries are restored while Decapeptide-12 stays vial-only", () 
     images.getProductImages({ handle: "selank" }).some((i) => i.format === "Nasal spray"),
     true,
   )
-  // PT-141: nasal spray (white photo, then the lake scene) in place of the pen kit box since 2026-12-16.
-  const pt141 = images.getProductImages({ handle: "pt-141" })
+  // PT-141 since 2026-12-16: nasal spray (white photo, then the lake scene) and vial only.
   assert.deepEqual(
-    pt141.filter((i) => i.format === "Nasal spray").map((i) => i.url),
-    ["/images/products/pt-141-front.webp", "/images/products/pt-141-spray-scene.webp"],
+    images.getProductImages({ handle: "pt-141" }).map((i) => [i.format, i.url]),
+    [
+      ["Nasal spray", "/images/products/pt-141-front.webp"],
+      ["Nasal spray", "/images/products/pt-141-spray-scene.webp"],
+      ["Vial", "/images/products/pt-141-vial.webp"],
+    ],
   )
-  assert.equal(
-    pt141.some((i) => i.format === "Pen kit box"),
-    false,
-  )
-  assert.equal(
-    images.getProductThumbnail("pt-141", null, "Nasal spray · 10 mg"),
-    "/images/products/pt-141-front.webp",
-  )
+  assert.equal(images.getProductThumbnail("pt-141", null, "Nasal spray · 10 mg"), "/images/products/pt-141-front.webp")
   assert.equal(
     images.getProductThumbnail("bpc-157", "/historic-order-photo.webp", "Historical kit · 5 mg"),
     "/historic-order-photo.webp",
   )
+})
+
+test("PT-141 is sold as a nasal spray and a vial only, even from a stale catalog response", () => {
+  const stale = {
+    handle: "pt-141",
+    variants: [
+      variant("box", "Pen kit box", "10 mg"),
+      variant("cartridge", "Dual-chamber vial", "10 mg"),
+      variant("vial", "Vial", "10 mg"),
+    ],
+  }
+  assert.deepEqual(
+    policy.reviewedProductFormats(stale).variants.map((v) => v.id),
+    ["vial"],
+  )
+  const current = {
+    handle: "pt-141",
+    variants: [variant("spray", "Nasal spray", "10 mg"), variant("vial", "Vial", "10 mg")],
+  }
+  assert.deepEqual(
+    policy.reviewedProductFormats(current).variants.map((v) => v.id),
+    ["spray", "vial"],
+  )
+  assert.equal(formats.shortAvailability(current), "Nasal spray / Vial · 10 mg")
+  assert.equal(formats.shortAvailability(stale), "Vial · 10 mg")
 })

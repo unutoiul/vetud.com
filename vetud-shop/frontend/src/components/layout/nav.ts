@@ -29,6 +29,7 @@ export const EDUCATION_LINKS = [
  */
 export const HEADER_LINKS: NavLink[] = [{ label: "Book", href: "/book" }]
 
+/** The strip under the desktop "Products" panel (the phone menu no longer lists them: owner, 2026-12-16). */
 export const SECONDARY_LINKS: NavLink[] = [
   { label: "Our standards", href: "/standards" },
   { label: "Lab documentation", href: "/documentation" },

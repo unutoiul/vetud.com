@@ -5,7 +5,11 @@ import { PRODUCT_IMAGE_ORIGIN } from "../lib/product-image-origin"
  * dual-chamber pen and as a vial at its own price. Artwork lives in the storefront at
  * /images/products/<handle>-pen.webp and <handle>-vial.webp (scripts/prepare-dual-chamber-images.mjs).
  */
-import { RESEARCH_WATER_SUBTITLE, reviewedResearchDescription } from "../lib/product-format-review"
+import {
+  catalogFormatAllowed,
+  RESEARCH_WATER_SUBTITLE,
+  reviewedResearchDescription,
+} from "../lib/product-format-review"
 
 export const DUAL_CHAMBER_REVISION = "dual-chamber-2026-11-04-v1"
 export const DUAL_CHAMBER_IMAGE_ORIGIN = PRODUCT_IMAGE_ORIGIN
@@ -507,8 +511,14 @@ export const NASAL_SPRAY_PRICES = {
 
 const PEN_KIT_FORM = "Dual-chamber vial, vial or pen kit box"
 
-/** A product's boxed format: the pen kit box, or the nasal spray for Selank and Semax. */
+/** A product's boxed format: the pen kit box, or the nasal spray for Selank, Semax and PT-141 (no dual-chamber vial). */
 export const boxFormat = (handle: string) =>
   (NASAL_SPRAY.handles as readonly string[]).includes(handle)
-    ? { title: NASAL_SPRAY.title, contents: NASAL_SPRAY.contents, form: "Nasal spray, dual-chamber vial or vial" }
+    ? {
+        title: NASAL_SPRAY.title,
+        contents: NASAL_SPRAY.contents,
+        form: catalogFormatAllowed(handle, FORMATS.pen)
+          ? "Nasal spray, dual-chamber vial or vial"
+          : "Nasal spray or vial",
+      }
     : { title: PEN_KIT_BOX.title, contents: PEN_KIT_BOX.contents, form: PEN_KIT_FORM }

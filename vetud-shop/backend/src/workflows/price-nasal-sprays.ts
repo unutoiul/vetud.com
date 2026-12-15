@@ -36,7 +36,13 @@ const setNasalSprayPricesStep = createStep(
     const query = container.resolve(ContainerRegistrationKeys.QUERY)
     const { data } = await query.graph({
       entity: "product",
-      fields: ["handle", "variants.id", "variants.title", "variants.price_set.prices.*", "variants.price_set.prices.price_rules.*"],
+      fields: [
+        "handle",
+        "variants.id",
+        "variants.title",
+        "variants.price_set.prices.*",
+        "variants.price_set.prices.price_rules.*",
+      ],
       filters: { handle: Object.keys(NASAL_SPRAY_PRICES.usd) },
     })
     const changes: PriceChange[] = []
