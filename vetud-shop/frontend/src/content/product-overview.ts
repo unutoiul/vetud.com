@@ -141,7 +141,7 @@ const OWN_OVERVIEWS: Record<string, Pick<ProductOverview, "summary" | "sections"
       },
       {
         title: "Research use",
-        text: "For laboratory work where the supplied diluent meets the study's requirements. Available as a bottle or a dual-chamber cartridge; refer to the selected format for package contents. This listing does not establish suitability for human or veterinary administration.",
+        text: "For laboratory work where the supplied diluent meets the study's requirements. Available as a single vial or a set of 10 vials; refer to the selected format for package contents. This listing does not establish suitability for human or veterinary administration.",
       },
     ],
     sources: [],

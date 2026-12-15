@@ -25,6 +25,14 @@ const PEN_KIT_BOXES: Record<string, string> = {
 /** Sold without a pen kit box, so no box photo. */
 const NO_PEN_KIT = new Set(["bacteriostatic-water"])
 
+/** Bacteriostatic water's second format (owner, 2026-12-16): ten vials in a clear plastic tray, in place of the dual-chamber cartridge. */
+const BAC_WATER_SET = {
+  url: "/images/products/bacteriostatic-water-set.webp",
+  alt: "Set of 10 VETUD bacteriostatic water vials, 10 ml each, in a clear plastic tray with a clear lid",
+  label: "Set of 10 vials",
+  format: "Set of 10 vials",
+}
+
 /**
  * Sold as a nasal spray in place of the pen kit box: the spray's own photo, box left and bottle
  * right (<handle>-front.webp, from prepare-product-images.mjs), replaces the pen kit box photos.
@@ -140,9 +148,11 @@ const formatPhotography = (handle: string, title: string): ProductPhotography =>
     images:
       handle === "decapeptide-12"
         ? [vial]
-        : SPRAY_AND_VIAL_ONLY.has(handle)
-          ? [...(box ? [box] : []), ...(scene ? [scene] : []), vial]
-          : [pen, vial, ...(box ? [box] : []), ...(scene ? [scene] : []), ...(openBox ? [openBox] : []), reusable],
+        : handle === "bacteriostatic-water"
+          ? [vial, BAC_WATER_SET]
+          : SPRAY_AND_VIAL_ONLY.has(handle)
+            ? [...(box ? [box] : []), ...(scene ? [scene] : []), vial]
+            : [pen, vial, ...(box ? [box] : []), ...(scene ? [scene] : []), ...(openBox ? [openBox] : []), reusable],
   }
 }
 

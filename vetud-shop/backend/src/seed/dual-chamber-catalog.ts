@@ -193,6 +193,8 @@ export const DUAL_CHAMBER_PRODUCTS: DualChamberProduct[] = [
     pen: [offer("600 mg", 98), offer("1500 mg", 178)],
     vial: [offer("600 mg", 68), offer("1500 mg", 118)],
   },
+  // Since 2026-12-16 sold as a vial and a set of 10 vials, without the cartridge below
+  // (workflows/bac-water-set.ts, migration vetud-product-35).
   {
     handle: "bacteriostatic-water",
     title: "Bacteriostatic Water (H2O)",

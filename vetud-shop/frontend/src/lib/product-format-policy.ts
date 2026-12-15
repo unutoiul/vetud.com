@@ -16,10 +16,11 @@ export function preparationAddOnsAllowed(product: Pick<HttpTypes.StoreProduct, "
 
 /**
  * Products no longer sold in the pen kit box or the dual-chamber vial, hidden here too so a stale
- * (cached) catalog response never offers them: Decapeptide-12 (vial only) and PT-141 (owner,
- * 2026-12-16: nasal spray and vial only; the dual-chamber "doesn't really mix with bac water").
+ * (cached) catalog response never offers them: Decapeptide-12 (vial only), PT-141 (owner,
+ * 2026-12-16: nasal spray and vial only; the dual-chamber "doesn't really mix with bac water") and
+ * bacteriostatic water (owner, 2026-12-16: a vial or a set of 10 vials, no cartridge).
  */
-const VIAL_OR_SPRAY_ONLY = new Set(["decapeptide-12", "pt-141"])
+const VIAL_OR_SPRAY_ONLY = new Set(["decapeptide-12", "pt-141", "bacteriostatic-water"])
 
 /**
  * Sold as a nasal spray in place of the pen kit box, so a "Pen kit box" still in the catalog (a stale

@@ -188,6 +188,7 @@ const ACTION_LABELS: Record<string, keyof typeof messages.Actions> = {
   "Dual-chamber pen": "dualChamber",
   "Pen kit box": "penKit",
   "Nasal spray": "nasalSpray",
+  "Set of 10 vials": "vialSet",
   Close: "close",
   Open: "open",
   Clear: "clear",
@@ -394,6 +395,7 @@ const ACTION_LABELS: Record<string, keyof typeof messages.Actions> = {
   "Powder and BAC water in one two-chamber cartridge. Refills the reusable pen": "formatDetail3",
   "Powder and BAC water in one two-chamber cartridge": "formatDetail4",
   "Freeze-dried powder in a sealed vial, the lowest price": "formatDetail5",
+  "Ten 10 ml vials in a clear plastic tray, the best price per vial": "formatDetail6",
 }
 
 export function translateAction(t: (key: keyof typeof messages.Actions) => string, label: string): string {

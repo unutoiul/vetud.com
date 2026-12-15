@@ -10,7 +10,7 @@ type Variant = HttpTypes.StoreProductVariant
  * Selank and Semax have the nasal spray in the pen kit box's place, so it shares the "box" key
  * (metadata `contents_box`).
  */
-export const FORMAT_INFO: Record<string, { line: string; key: "pen" | "box" | "vial" }> = {
+export const FORMAT_INFO: Record<string, { line: string; key: "pen" | "box" | "vial" | "set" }> = {
   "Pen kit box": {
     line: "The reusable pen with a dual-chamber vial, 12 needles and a booklet, in the VETUD box",
     key: "box",
@@ -23,6 +23,8 @@ export const FORMAT_INFO: Record<string, { line: string; key: "pen" | "box" | "v
   // The cartridge's name until 2026-11-04, kept so older carts and the catalog in between still read well.
   "Dual-chamber pen": { line: "Powder and BAC water in one two-chamber cartridge", key: "pen" },
   Vial: { line: "Sealed research vial; no diluent or administration supplies included", key: "vial" },
+  // Bacteriostatic water since 2026-12-16 (owner): ten 10 ml vials, metadata `contents_set`.
+  "Set of 10 vials": { line: "Ten 10 ml vials in a clear plastic tray, the best price per vial", key: "set" },
 }
 
 export const KIT_FORMAT = "Pen kit box"
@@ -112,7 +114,7 @@ function formatMetadata(product: HttpTypes.StoreProduct, prefix: string, format:
   return typeof value === "string" && value.trim() ? value.trim() : undefined
 }
 
-/** What's included in a format: product metadata `contents_pen` / `contents_box` / `contents_vial` (editable in Admin). */
+/** What's included in a format: product metadata `contents_pen` / `contents_box` / `contents_vial` / `contents_set` (editable in Admin). */
 export function formatContents(product: HttpTypes.StoreProduct, format: string) {
   return formatMetadata(product, "contents", format)
 }

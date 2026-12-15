@@ -11,6 +11,7 @@ const FORMAT_LABELS = new Set([
   "Dual-chamber pen",
   "Vial",
   "Nasal spray",
+  "Set of 10 vials",
   "Available amounts",
   "Formats and amounts",
 ])
