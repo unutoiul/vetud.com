@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import Box from "@mui/material/Box"
-import GlobalStyles from "@mui/material/GlobalStyles"
 import { BOOK_PEPTIDE_COUNT, BOOK_TOPICS, bookPeptideStatus } from "@/content/book"
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { brand } from "@/theme/tokens"
@@ -60,9 +59,6 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
 
   return (
     <Box component="article" aria-labelledby="book-title" sx={{ color: "brand.ink", bgcolor: "brand.white" }}>
-      {/* The support strip at the end takes the place of the site-wide footer invitation. */}
-      <GlobalStyles styles={{ "body [data-footer-invitation]": { display: "none" } }} />
-
       <Box
         component="section"
         sx={{

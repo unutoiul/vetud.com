@@ -4,7 +4,6 @@ import { useContentTranslator } from "@/i18n/use-content-translator"
 import type { HttpTypes } from "@medusajs/types"
 import Box from "@mui/material/Box"
 import IconButton from "@mui/material/IconButton"
-import Link from "@mui/material/Link"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { useEffect, useRef, useState } from "react"
@@ -16,7 +15,7 @@ import { brand } from "@/theme/tokens"
 import { hasFormats, shortAvailability } from "@/lib/product-formats"
 import { getProductImages } from "@/lib/product-images"
 import Icon from "../brand/Icon"
-import { LocalizedNextLink } from "../common/links"
+import { ButtonLink, LocalizedNextLink } from "../common/links"
 import ProductPhoto from "../product/ProductPhoto"
 import ProductBadges from "../product/ProductBadges"
 
@@ -26,6 +25,8 @@ import ProductBadges from "../product/ProductBadges"
  * so they're drawn at about the area's height, whatever the screen width.
  */
 const CAROUSEL_PHOTO_SIZES = "(max-width: 600px) 160px, (max-width: 900px) 190px, (max-width: 1200px) 220px, 240px"
+/** Lab supplies stay in the catalog but out of the carousel (BAC water: owner, 2026-12-16). */
+const NOT_IN_CAROUSEL = new Set(["u-100-syringes", "bacteriostatic-water"])
 
 export default function CollectionCarousel({
   products,
@@ -38,7 +39,7 @@ export default function CollectionCarousel({
   const t = useTranslations("Common")
   const money = useMoney()
   const photos = products.filter(
-    (product) => product.handle !== "u-100-syringes" && getProductImages(product).length > 0,
+    (product) => !NOT_IN_CAROUSEL.has(product.handle ?? "") && getProductImages(product).length > 0,
   )
   const count = photos.length
   const root = useRef<HTMLDivElement>(null)
@@ -78,6 +79,7 @@ export default function CollectionCarousel({
   const current = index % count
   const product = photos[current]
   const research = researchById[product.id]
+  const heroPrice = cheapestPrice(product)
   const select = (value: number) => {
     setPlaying(false)
     setIndex((value + count) % count)
@@ -154,44 +156,29 @@ export default function CollectionCarousel({
             <Typography sx={{ mt: 2, fontSize: 14, lineHeight: 1.75, color: "text.secondary", maxWidth: 520 }}>
               {ct(research.study)}
             </Typography>
-            <Stack direction="row" sx={{ mt: 2, alignItems: "center", flexWrap: "wrap", gap: 1.5 }}>
-              <Typography
-                sx={{
-                  fontSize: 12,
-                  fontWeight: 600,
-                  color: "brand.navySoft",
-                  bgcolor: "brand.mint",
-                  borderRadius: "6px",
-                  px: 1.25,
-                  py: 0.6,
-                }}
-              >
-                {ct(research.evidence)}
-              </Typography>
-              {research.source ? (
-                <Link
-                  href={research.source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${ct("Study source")}: ${ct(research.source.title)}`}
-                  sx={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 0.5,
-                    minHeight: 44,
-                    fontSize: 13,
-                    color: "brand.blue",
-                    textUnderlineOffset: "3px",
-                    "&:focus-visible": { outline: `2px solid ${brand.blue}`, outlineOffset: 3 },
-                  }}
-                >
-                  {ct("Study source")}
-                  <Icon name="arrowUpRight" sx={{ fontSize: 15 }} />
-                </Link>
-              ) : null}
-            </Stack>
           </>
         ) : null}
+        {/* One clear call to action for the product on show, with its starting price (owner, 2026-12-16:
+            replaced the "Human trial" label and the "Study source" link). */}
+        <Stack direction="row" sx={{ mt: 3, alignItems: "center", flexWrap: "wrap", columnGap: 2.5, rowGap: 1.5 }}>
+          <ButtonLink
+            href={`/products/${product.handle}`}
+            variant="contained"
+            endIcon={<Icon name="arrowRight" />}
+            aria-label={`${ct("Shop now")}: ${ct(product.title)}`}
+            sx={{ minHeight: 48, px: 3.5, fontSize: 15, fontWeight: 650 }}
+          >
+            {ct("Shop now")}
+          </ButtonLink>
+          {heroPrice ? (
+            <Typography sx={{ fontSize: 14, color: "text.secondary", fontVariantNumeric: "tabular-nums" }}>
+              {t("from")}{" "}
+              <Box component="span" sx={{ fontSize: 17, fontWeight: 700, color: "brand.navy" }}>
+                {ct(money(heroPrice.amount, heroPrice.currencyCode))}
+              </Box>
+            </Typography>
+          ) : null}
+        </Stack>
       </Box>
       <Box sx={{ minWidth: 0, overflow: "clip" }}>
         <Box

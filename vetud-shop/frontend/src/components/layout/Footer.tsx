@@ -87,47 +87,8 @@ export default async function Footer({ country }: { country: string }) {
         pb: 4,
       }}
     >
+      {/* No "Let's move science forward" banner above the columns (owner, 2026-12-16: removed everywhere). */}
       <Box sx={{ maxWidth: 1360, mx: "auto" }}>
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          sx={{
-            justifyContent: "space-between",
-            alignItems: { md: "center" },
-            gap: 3,
-            pb: { xs: 5, md: 7 },
-            mb: { xs: 5, md: 7 },
-            borderBottom: `1px solid ${brand.whiteA13}`,
-          }}
-        >
-          <Box>
-            <Typography
-              variant="mono"
-              component="p"
-              sx={{ fontSize: 10, letterSpacing: ".16em", color: "brand.onNavyMuted", mb: 2 }}
-            >
-              {t("tagline")}
-            </Typography>
-            <Typography
-              component="h2"
-              sx={{ fontSize: { xs: 30, md: 42 }, fontWeight: 400, letterSpacing: "-.045em", lineHeight: 1.2 }}
-            >
-              {t("title")}
-            </Typography>
-          </Box>
-          <ButtonLink
-            href="/contact"
-            variant="outlined"
-            endIcon={<Icon name="arrowUpRight" />}
-            sx={{
-              alignSelf: { xs: "flex-start", md: "center" },
-              borderColor: brand.whiteA33,
-              color: brand.white,
-              "&:hover": { bgcolor: brand.whiteA07, borderColor: brand.white },
-            }}
-          >
-            {t("talk")}
-          </ButtonLink>
-        </Stack>
         <Grid container spacing={{ xs: 5, md: 5 }} sx={{ pb: { xs: 6, md: 7 } }}>
           <Grid size={{ xs: 12, md: 4 }}>
             <Logo tone="light" />
