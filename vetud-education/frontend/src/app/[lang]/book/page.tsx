@@ -10,7 +10,7 @@ import { localizeMetadata } from "@/i18n/metadata"
 export async function generateMetadata(): Promise<Metadata> {
   return localizeMetadata({
     title: BOOK.title,
-    description: "32 peptides explained in detail, in plain language. A PDF book for $4.99.",
+    description: "26 peptides explained in detail, in plain language. A PDF book for $4.99.",
     robots: { index: false, follow: false },
     openGraph: {
       title: BOOK.title,

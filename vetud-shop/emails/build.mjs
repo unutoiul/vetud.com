@@ -1,5 +1,6 @@
-// Builds the shop's Resend email templates: one shared VETUD Peptide Series layout (logo header,
-// research-use footer) around each template's body in templates/. Output goes to dist/.
+// Builds the shop's Resend email templates: one shared VETUD Peptide Series layout (logo header, footer
+// with the shop link and, for customers, unsubscribe) around each template's body in templates/.
+// Output goes to dist/. No research-use notice in the footer since 2026-12-16 (owner: "remove this").
 // Usage: node build.mjs        (checks and writes dist/<name>.html and dist/<name>.txt)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -10,8 +11,6 @@ export const SHOP_URL = "https://www.vetudpeptides.com"
 /** Rendered from frontend/public/brand/vetud-logo.svg; mail apps don't show SVG. Served by the storefront. */
 export const LOGO_URL = `${SHOP_URL}/brand/email/vetud-peptide-series-logo.png`
 const FONT = "Manrope,'Helvetica Neue',Arial,Helvetica,sans-serif"
-const RESEARCH_USE =
-  "VETUD products are sold for laboratory research use only. Not for human or veterinary use. This email does not provide medical advice."
 /**
  * Every customer email ends with an unsubscribe link (owner request 2026-11-28); the backend fills in
  * UNSUBSCRIBE_URL with a signed link for the recipient. Until it does (or for an email sent some other
@@ -53,7 +52,6 @@ function layout({ preheader, rows, unsubscribe }) {
 ${rows.trim()}
   <tr><td style="padding:0 32px 28px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;">
-      <p style="margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">${RESEARCH_USE}</p>
       <p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">VETUD Peptide Series &middot; <a href="${SHOP_URL}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">vetudpeptides.com</a></p>${unsubscribe ? UNSUBSCRIBE_HTML : ""}
     </td></tr></table>
   </td></tr>
@@ -67,7 +65,7 @@ ${rows.trim()}
 
 function plainText(body, unsubscribe) {
   const footer = unsubscribe ? "\n\nDon't want these emails? Unsubscribe: {{{UNSUBSCRIBE_URL}}}" : ""
-  return `${body.trim()}\n\n${"-".repeat(40)}\n\n${RESEARCH_USE}\n\nVETUD Peptide Series · ${SHOP_URL}${footer}\n`
+  return `${body.trim()}\n\n${"-".repeat(40)}\n\nVETUD Peptide Series · ${SHOP_URL}${footer}\n`
 }
 
 /** Every template, built and checked: { name, id, subject, html, text }. */

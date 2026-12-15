@@ -11,5 +11,3 @@ One-time payment, tax included. Secure checkout by Stripe.
 
 Complete my order:
 {{{BUY_URL}}}
-
-If you didn’t start this order, you can ignore this email.

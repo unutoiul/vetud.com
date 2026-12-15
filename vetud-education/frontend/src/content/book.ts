@@ -3,7 +3,7 @@ import { getPeptide } from "./learn/peptides"
 import type { StatusId } from "./learn/categories"
 
 /**
- * The 32 peptides in "Peptides: The Complete Guide", the $4.99 PDF book (owner, 2026-11-27), as listed on its
+ * The 26 peptides in "Peptides: The Complete Guide", the $4.99 PDF book (owner, 2026-11-27), as listed on its
  * page (/book). Keep this list the same as the PDF in Google Drive. Each line is a plain, one-breath
  * description for readers with no science background: no doses, no promises, no personal use.
  * Approval status comes from the matching guide (content/learn), so the two never disagree.
@@ -39,22 +39,6 @@ export const BOOK_TOPICS: BookTopic[] = [
         name: "Liraglutide",
         description:
           "The older, once-a-day cousin of semaglutide, and the first medicine of its kind approved for weight management.",
-      },
-      {
-        slug: "cagrilintide",
-        name: "Cagrilintide",
-        description:
-          "A copy of amylin, another hormone that tells you you're full. Being tested together with semaglutide.",
-      },
-      {
-        slug: "survodutide",
-        name: "Survodutide",
-        description: "An experimental medicine with two hormone signals, studied for weight and for fat in the liver.",
-      },
-      {
-        slug: "mazdutide",
-        name: "Mazdutide",
-        description: "A two-signal weight medicine approved in China after a 48-week trial.",
       },
       {
         slug: "aod-9604",
@@ -117,17 +101,6 @@ export const BOOK_TOPICS: BookTopic[] = [
         description: "An approved medicine that raises growth hormone, used to reduce the deep fat around the organs.",
       },
       {
-        slug: "ghrp-2",
-        name: "GHRP-2",
-        description: "A growth-hormone releaser used in Japan as a test of how well the pituitary gland works.",
-      },
-      {
-        slug: "ghrp-6",
-        name: "GHRP-6",
-        description:
-          "One of the first growth-hormone releasers. It works through the same switch as the hunger hormone.",
-      },
-      {
         slug: "igf-1-lr3",
         name: "IGF-1 LR3",
         description: "A long-lasting lab version of IGF-1, the hormone that carries out much of growth hormone's work.",
@@ -168,11 +141,6 @@ export const BOOK_TOPICS: BookTopic[] = [
         description: "A copper-carrying peptide the body makes, used in skin care for its anti-aging claims.",
       },
       { slug: "ahk-cu", name: "AHK-Cu", description: "A close cousin of GHK-Cu, studied for hair growth." },
-      {
-        slug: "matrixyl",
-        name: "Matrixyl",
-        description: "A common anti-wrinkle peptide in face creams, tested against a plain moisturizer.",
-      },
       {
         slug: "argireline",
         name: "Argireline",

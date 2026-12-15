@@ -10,4 +10,4 @@ One-time payment, tax included. Secure checkout by Stripe.
 Get the book for US$4.99:
 {{{BUY_URL}}}
 
-This link works for 30 days. If you didn’t ask for it, you can ignore this email.
+This link works for 30 days.

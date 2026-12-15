@@ -36,7 +36,7 @@ export const BOOK = {
   id: "peptides-explained",
   title: "Peptides: The Complete Guide",
   name: "Peptides: The Complete Guide (PDF book)",
-  description: "32 peptides explained in detail. The download link is emailed after payment.",
+  description: "26 peptides explained in detail. The download link is emailed after payment.",
   currency: "usd",
   amount: 499,
   // Stripe tax code "Digital Books - downloaded - non subscription - with permanent rights". It belongs

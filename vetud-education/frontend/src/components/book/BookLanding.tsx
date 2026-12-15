@@ -114,7 +114,7 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
             }}
           >
             {ct(
-              "A plain-language guide to 32 peptides, from semaglutide to GHK-Cu. Learn what each one does and how far the research has come.",
+              "A plain-language guide to 26 peptides, from semaglutide to GHK-Cu. Learn what each one does and how far the research has come.",
             )}
           </Box>
           <Box sx={{ mt: "4px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 12px", [PHONE]: { mt: "12px" } }}>

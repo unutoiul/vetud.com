@@ -228,7 +228,7 @@ export default function BookPopup({
                   lineHeight: 1.6,
                 }}
               >
-                {ct("Explore the research behind 32 peptides. Enter your email to get the PDF.")}
+                {ct("Explore the research behind 26 peptides. Enter your email to get the PDF.")}
               </Typography>
 
               <Box

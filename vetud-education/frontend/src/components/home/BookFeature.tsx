@@ -105,7 +105,7 @@ export default async function BookFeature() {
             sx={{ mt: 2, color: brand.onNavyMuted, fontSize: { xs: 16, md: 17 }, lineHeight: 1.7, maxWidth: "54ch" }}
           >
             {ct(
-              "Social media is full of bold claims and forums are full of guesswork. This book gives you the facts on 32 peptides in plain words, so you can follow the conversation and ask better questions.",
+              "Social media is full of bold claims and forums are full of guesswork. This book gives you the facts on 26 peptides in plain words, so you can follow the conversation and ask better questions.",
             )}
           </Typography>
 
@@ -173,7 +173,7 @@ export default async function BookFeature() {
                 "&:hover": { textDecorationColor: "currentColor" },
               }}
             >
-              {ct("See all 32 peptides inside")}
+              {ct("See all 26 peptides inside")}
             </AppLink>
           </Box>
           <Typography

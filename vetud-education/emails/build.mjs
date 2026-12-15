@@ -1,5 +1,6 @@
-// Builds the education site's Resend email templates: one shared layout (logo header, education
-// notice footer) around each template's body in templates/. Output goes to dist/.
+// Builds the education site's Resend email templates: one shared layout (logo header, and for readers an
+// unsubscribe line at the bottom) around each template's body in templates/. Output goes to dist/.
+// No education notice or "VETUD · vetud.com" line in the footer (owner, 2026-12-16: "not needed").
 // The layout matches the shop's emails (vetud-shop/emails), with vetud.com links and never a link to
 // the shop. The logo is the VETUD Science Lab PNG served by vetud.com, so the owner can tell these emails
 // from the shop's, which carry the Peptide Series logo (owner, 2026-11-29).
@@ -14,17 +15,16 @@ export const SITE_URL = "https://www.vetud.com"
 const BOOK_COVER_URL = `${SITE_URL}/images/book/peptides-the-complete-guide-email.jpg?v=2`
 const BOOK_TITLE = "Peptides: The Complete Guide"
 /**
- * The book floating on navy, at the top of the readers' book emails (2026-12-16). 1200x680, shown at
- * 600x340; its edges are the cell's navy, so it melts into it. Made from the site's book cutout.
+ * The book at the top of the readers' book emails: on clean white, lit from the upper left, with a soft
+ * cast shadow. Window-blind shadows fall on the wall BEHIND the book only; the book itself is untouched
+ * (owner, 2026-12-16: "clean, shadows behind the book, something cool but not on top of the book").
+ * Made from the site's book cutout; 1200x680, shown at 598x339; its edges are pure white, so it melts
+ * into the card. The navy version (peptides-complete-guide-hero.jpg) stays online for the emails
+ * already sent with it.
  */
-const BOOK_HERO_URL = `${SITE_URL}/brand/email/book/peptides-complete-guide-hero.jpg`
-const NAVY = "#15265e"
+const BOOK_HERO_URL = `${SITE_URL}/brand/email/book/peptides-complete-guide-hero-clean.jpg`
 export const LOGO_URL = `${SITE_URL}/brand/email/vetud-science-lab-logo.png`
 const FONT = "Manrope,'Helvetica Neue',Arial,Helvetica,sans-serif"
-const NOTICE = {
-  en: "VETUD explains peptide research for education. It isn't medical advice.",
-  fr: "VETUD explique la recherche sur les peptides à des fins éducatives. Ce n'est pas un avis médical.",
-}
 const UNSUBSCRIBE = {
   en: { html: "Don&#39;t want these emails?", text: "Don't want these emails? Unsubscribe:", link: "Unsubscribe" },
   fr: {
@@ -49,9 +49,15 @@ const forReaders = (meta) => meta.audience !== "owner"
 /** The variables a template declares in Resend: its own, plus UNSUBSCRIBE_URL for readers' emails. */
 export const variablesOf = (meta) => [...meta.variables, ...(forReaders(meta) ? ["UNSUBSCRIBE_URL"] : [])]
 
+/** The readers' footer: only the unsubscribe line, under a thin rule. The owner's emails have none. */
 function unsubscribeHtml(lang) {
   const words = UNSUBSCRIBE[lang]
-  return `\n      <p style="margin:8px 0 0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">${words.html} <a href="{{{UNSUBSCRIBE_URL}}}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">${words.link}</a></p>`
+  return `
+  <tr><td style="padding:0 32px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;">
+      <p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">${words.html} <a href="{{{UNSUBSCRIBE_URL}}}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">${words.link}</a></p>
+    </td></tr></table>
+  </td></tr>`
 }
 
 function bookSummary(link) {
@@ -68,13 +74,13 @@ function bookSummary(link) {
 
 /** The readers' book emails open with the book itself, large, under the logo. */
 function bookHero(link) {
-  return `<tr><td bgcolor="${NAVY}" align="center" style="padding:0;background-color:${NAVY};">
-    <a href="${link.href}" style="text-decoration:none;"><img src="${BOOK_HERO_URL}" width="598" height="339" alt="${link.label}" style="display:block;width:100%;max-width:598px;height:auto;border:0;outline:none;text-decoration:none;color:#ffffff;font-family:${FONT};font-size:15px;line-height:22px;"></a>
+  return `<tr><td bgcolor="#ffffff" align="center" style="padding:8px 0 0;background-color:#ffffff;">
+    <a href="${link.href}" style="text-decoration:none;"><img src="${BOOK_HERO_URL}" width="598" height="339" alt="${link.label}" style="display:block;width:100%;max-width:598px;height:auto;border:0;outline:none;text-decoration:none;color:#15265e;font-family:${FONT};font-size:15px;line-height:22px;"></a>
   </td></tr>
-  <tr><td bgcolor="${NAVY}" align="center" style="padding:2px 32px 30px;background-color:${NAVY};">
-    <p style="margin:0 0 8px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8fd3e6;">PDF edition</p>
-    <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:34px;color:#ffffff;">${BOOK_TITLE}</p>
-    <p style="margin:8px 0 0;font-family:${FONT};font-size:15px;line-height:22px;color:#c5d3ea;">The peptides people ask about most, in plain language.</p>
+  <tr><td bgcolor="#ffffff" align="center" style="padding:6px 32px 28px;background-color:#ffffff;border-bottom:1px solid #e8edf4;">
+    <p style="margin:0 0 8px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1f7a90;">PDF edition</p>
+    <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:34px;color:#15265e;">${BOOK_TITLE}</p>
+    <p style="margin:8px 0 0;font-family:${FONT};font-size:15px;line-height:22px;color:#506174;">The peptides people ask about most, in plain language.</p>
   </td></tr>`
 }
 
@@ -97,16 +103,10 @@ function layout({ lang, preheader, rows, unsubscribe, bookLink, audience }) {
 <tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;">
-  <tr><td style="padding:24px 32px 20px;${hero ? "" : "border-bottom:3px solid #15265e;"}">
+  <tr><td style="padding:24px 32px 20px;border-bottom:${hero ? "1px solid #e8edf4" : "3px solid #15265e"};">
     <a href="${SITE_URL}" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="46" alt="VETUD Science Lab" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;"></a>
   </td></tr>
-${bookLink ? (hero ? bookHero(bookLink) : bookSummary(bookLink)) + "\n" : ""}${rows.trim()}
-  <tr><td style="padding:0 32px 28px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;">
-      <p style="margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">${NOTICE[lang]}</p>
-      <p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">VETUD &middot; <a href="${SITE_URL}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">vetud.com</a></p>${unsubscribe ? unsubscribeHtml(lang) : ""}
-    </td></tr></table>
-  </td></tr>
+${bookLink ? (hero ? bookHero(bookLink) : bookSummary(bookLink)) + "\n" : ""}${rows.trim()}${unsubscribe ? unsubscribeHtml(lang) : ""}
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr></table>
@@ -116,8 +116,8 @@ ${bookLink ? (hero ? bookHero(bookLink) : bookSummary(bookLink)) + "\n" : ""}${r
 }
 
 function plainText(body, lang, unsubscribe) {
-  const footer = unsubscribe ? `\n\n${UNSUBSCRIBE[lang].text} {{{UNSUBSCRIBE_URL}}}` : ""
-  return `${body.trim()}\n\n${"-".repeat(40)}\n\n${NOTICE[lang]}\n\nVETUD · ${SITE_URL}${footer}\n`
+  const footer = unsubscribe ? `\n\n${"-".repeat(40)}\n\n${UNSUBSCRIBE[lang].text} {{{UNSUBSCRIBE_URL}}}` : ""
+  return `${body.trim()}${footer}\n`
 }
 
 /** Every template, built and checked: { name, id, subject, html, text }. */

@@ -581,7 +581,7 @@ export default function WelcomeSplash({
                       lineHeight: 1.6,
                     }}
                   >
-                    {ct("Explore the research behind 32 peptides. Enter your email for a link to buy the PDF.")}
+                    {ct("Explore the research behind 26 peptides. Enter your email for a link to buy the PDF.")}
                   </Typography>
                 ) : null}
 
