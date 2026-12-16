@@ -1,12 +1,13 @@
-{{{HEADLINE}}}: {{{ORDER_NUMBER}}} · {{{ORDER_TOTAL}}}
+{{{HEADLINE}}}
+{{{ORDER_NUMBER}}} · {{{ORDER_TOTAL}}}
 
-{{{NEXT_STEP}}} Reply to this email to answer the buyer.
+{{{NEXT_STEP}}}
 
-Item:      {{{ITEM}}}
-Customer:  {{{NAME}}}, {{{CUSTOMER_EMAIL}}}, {{{PHONE}}}
-
+Item: {{{ITEM}}}
+Customer: {{{NAME}}}, {{{CUSTOMER_EMAIL}}}, {{{PHONE}}}
 Ship to:
 {{{SHIP_TO}}}
-
 Note: {{{NOTE}}}
 Payment: Collect&Exchange {{{PAYMENT_ID}}}
+
+Reply to this email to answer the buyer.

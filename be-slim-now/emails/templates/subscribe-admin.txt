@@ -1,5 +1,5 @@
-New subscriber: {{{SUBSCRIBER_EMAIL}}}
+New subscriber
+{{{SUBSCRIBER_EMAIL}}}
 
 Signed up for the discount code on the pen page on {{{SUBSCRIBED_AT}}}.
-
 They got the code by email and are in Resend, in the segment "VETUD Shop + BeSlimNow subscribers".

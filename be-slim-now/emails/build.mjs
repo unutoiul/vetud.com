@@ -41,6 +41,7 @@ function layout({ preheader, rows, unsubscribe }) {
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <title>VETUD Peptide Series</title>
+<style>@media only screen and (max-width:520px){.px{padding-left:20px!important;padding-right:20px!important}}</style>
 </head>
 <body style="margin:0;padding:0;background-color:#f3f7fc;">
 <div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#f3f7fc;">${preheader}</div>
@@ -48,11 +49,11 @@ function layout({ preheader, rows, unsubscribe }) {
 <tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;">
-  <tr><td style="padding:24px 32px 20px;border-bottom:3px solid #15265e;">
-    <img src="${LOGO_URL}" width="220" height="45" alt="BeSlimNow" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;">
+  <tr><td class="px" style="padding:22px 32px 18px;border-bottom:1px solid #e2e8f0;">
+    <img src="${LOGO_URL}" width="180" height="37" alt="BeSlimNow" style="display:block;width:180px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:20px;line-height:28px;font-weight:700;color:#15265e;">
   </td></tr>
 ${rows.trim()}
-  <tr><td style="padding:0 32px 28px;">
+  <tr><td class="px" style="padding:0 32px 28px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;">
       <p style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#67758b;">VETUD Peptide Series &middot; <a href="{{{SITE_URL}}}" style="font-family:${FONT};color:#3268aa;text-decoration:underline;">{{{SITE_URL}}}</a></p>${unsubscribe ? UNSUBSCRIBE_HTML : ""}
     </td></tr></table>

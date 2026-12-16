@@ -9,12 +9,11 @@ Tirzepatide (TZ-2): a dual GIP / GLP-1 receptor agonist.
 Retatrutide: a triple GIP / GLP-1 / glucagon agonist.
 
 HOW TO ORDER
-1. Choose Tirzepatide (TZ-2) or Retatrutide, and the strength (20 mg or 40 mg).
+1. Choose your pen and strength (20 mg or 40 mg).
 2. Fill in the short order form. It takes under a minute.
-3. Pay with the details in your confirmation. We ship discreetly, with tracking.
+3. Pay as shown in your confirmation. We ship discreetly, with tracking.
 
 Order a pen: {{{SITE_URL}}}
 
-QUESTIONS?
+Questions? Reply to this email, or message us:
 {{{CONTACT_LINKS}}}
-Or just reply to this email.

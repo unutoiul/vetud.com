@@ -1,15 +1,13 @@
-New order {{{ORDER_NUMBER}}} · {{{ORDER_TOTAL}}} · {{{PLACED_AT}}}
+New order · {{{PLACED_AT}}}
+{{{ORDER_NUMBER}}} · {{{ORDER_TOTAL}}}
 
-{{{NAME}}} ordered on the pen page. Their confirmation with payment details has been sent. Reply to this email to answer them.
+{{{NAME}}} ordered on the pen page. Reply to this email to answer them.
 
-Item:      {{{ITEM}}}, {{{QUANTITY}}} × {{{UNIT_PRICE}}} regular price
+Item: {{{ITEM}}}, {{{QUANTITY}}} × {{{UNIT_PRICE}}}
 Discounts: {{{SAVINGS}}}
-Total:     {{{ORDER_TOTAL}}}
-
-Customer:  {{{NAME}}}, {{{CUSTOMER_EMAIL}}}, {{{PHONE}}}
-Prefers:   {{{CONTACT_PREF}}}
-
+Total: {{{ORDER_TOTAL}}}
+Customer: {{{NAME}}}, {{{CUSTOMER_EMAIL}}}, {{{PHONE}}}
+Prefers: {{{CONTACT_PREF}}}
 Ship to:
 {{{SHIP_TO}}}
-
 Note: {{{NOTE}}}

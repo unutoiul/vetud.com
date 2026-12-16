@@ -1,8 +1,8 @@
-Here's your extra {{{PERCENT}}} off
+Your extra {{{PERCENT}}} off
 
 Type this code in the order form. {{{OFFER_LINE}}}
 
-    {{{CODE}}}
+YOUR CODE: {{{CODE}}}
 
 Choose your pen: {{{SITE_URL}}}/#products
 

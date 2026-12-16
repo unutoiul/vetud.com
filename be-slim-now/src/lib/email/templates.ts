@@ -56,7 +56,7 @@ function shared(order: OrderInput, orderNumber: string, withCode: boolean) {
     UNIT_PRICE: money(amounts.regular),
     // With the currency code, so "kr" or "$" can't be mistaken for another currency when paying.
     ORDER_TOTAL: formatPriceWithCode(amounts.total, country),
-    SAVINGS: savings ? `${savings}\nYou save ${money(amounts.saved)}` : "Regular price",
+    SAVINGS: savings || "Regular price",
     SHIP_TO: [order.name, order.address, `${order.postalCode} ${order.city}`, countryName(order.country)].join("\n"),
     CONTACT_PREF: contactPref,
   }
@@ -83,7 +83,7 @@ export function confirmationVariables(order: OrderInput, orderNumber: string, wi
   }
 }
 
-/** Our contact links: plain for the text part, clickable for the HTML part (escaped piece by piece). */
+/** Our contact links: plain for the text part, short clickable words for the HTML part (escaped piece by piece). */
 function contactVariables() {
   const links = contactLinks()
   return {
@@ -92,10 +92,9 @@ function contactVariables() {
     ),
     CONTACT_LINKS: links
       .map((link) => {
-        const text = escape(link.key === "email" ? link.value : link.href)
-        return `${escape(link.label)}: <a href="${escape(link.href)}" style="color:#3268aa;text-decoration:underline">${text}</a>`
+        return `<a href="${escape(link.href)}" style="color:#3268aa;text-decoration:underline">${escape(link.label)}</a>`
       })
-      .join("<br>"),
+      .join(" &middot; "),
   }
 }
 
