@@ -31,6 +31,8 @@ const modules: ModuleConfig[] = [
   { resolve: "./src/modules/forum" },
   // People who asked for new guides by email.
   { resolve: "./src/modules/email-list" },
+  // People who gave their address to buy the PDF book, and whether they have paid.
+  { resolve: "./src/modules/book-contact" },
   // Community photos. Files are written to `<server dir>/static` and served at /static;
   // on Railway that folder is a persistent volume.
   {

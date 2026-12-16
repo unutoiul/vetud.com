@@ -4,6 +4,7 @@ import type Stripe from "stripe"
 import { BOOK, bookDownloadLink, buyerEmail, isPaidBookSession, stripe } from "../../../lib/book"
 import { bookOwnerAlert, sendQuietly } from "../../../lib/book-emails"
 import { MARKETING_EVENTS, trackBookStep } from "../../../lib/marketing"
+import { recordBookContactQuietly } from "../../../lib/book-contacts"
 import { saveBookContactQuietly } from "../../../lib/resend-contacts"
 import { EmailTemplates } from "../../../modules/resend/templates"
 
@@ -64,13 +65,21 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           session.id,
         ),
       ])
-      // The buyer's Resend contact gets book_purchased "true" (owner request 2026-12-12). Not awaited.
-      void saveBookContactQuietly(req.scope, to, {
-        purchased: true,
+      // The sale is on record in our own database before we answer (owner request 2026-12-16), then the
+      // buyer's Resend contact gets book_purchased "true" (2026-12-12), which isn't awaited.
+      const contact = {
         locale: session.metadata?.locale,
         site: session.metadata?.site,
         country: session.metadata?.country,
+      }
+      await recordBookContactQuietly(req.scope, to, {
+        step: "paid",
+        ...contact,
+        sessionId: session.id,
+        amount: session.amount_total,
+        currency: session.currency,
       })
+      void saveBookContactQuietly(req.scope, to, { purchased: true, ...contact })
       // vetud.com sales only (the shop's are skipped in trackBookStep). Not awaited: Stripe wants a quick answer.
       void trackBookStep(req.scope, session.metadata?.site, {
         email: to,

@@ -17,8 +17,10 @@ import Stripe from "stripe"
  * private/peptides-explained.pdf: .gitignore keeps it out of the public repo and .railwayignore lets
  * `railway up` upload it. The book-purchase template's button is DOWNLOAD_URL (GET /book/download).
  *
- * There is no order table: the paid Stripe Checkout Session is the proof of purchase, and its id is
- * the key in the emailed download link (GET /book/download?session_id=…).
+ * The paid Stripe Checkout Session is the proof of purchase, and its id is the key in the emailed
+ * download link (GET /book/download?session_id=…). Every address that asks for the book, opens the
+ * checkout or pays is also a row in book_contact (modules/book-contact, lib/book-contacts.ts) with
+ * "purchased" yes or no, and a Resend contact with source + book_purchased (lib/resend-contacts.ts).
  *
  * The Stripe account has Managed Payments on: Stripe is the seller of record and handles sales tax and
  * VAT, which needs a product tax code and rules out Checkout's custom text.

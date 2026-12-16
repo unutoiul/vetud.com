@@ -29,6 +29,15 @@ jest.mock("resend", () => ({
           found.properties[key] = { type: "string", value: String(value) }
         return { data: { id: "c1" }, error: null }
       },
+      segments: {
+        add: async ({ email, segmentId }: any) => {
+          calls.push(`segment ${email} ${segmentId}`)
+          const found = contacts.get(email)
+          if (!found) return { data: null, error: { name: "not_found", message: "Contact not found" } }
+          if (!found.segments.includes(segmentId)) found.segments.push(segmentId)
+          return { data: { id: "c1" }, error: null }
+        },
+      },
     },
   })),
 }))
@@ -38,6 +47,7 @@ import { saveBookContact, saveBookContactQuietly } from "../resend-contacts"
 const value = (email: string, key: string) => contacts.get(email)?.properties[key]?.value
 
 beforeEach(() => {
+  delete process.env.RESEND_BOOK_SEGMENT_ID
   contacts.clear()
   calls.length = 0
   process.env.RESEND_API_KEY = "re_test"
@@ -119,5 +129,32 @@ describe("saveBookContactQuietly", () => {
     await expect(saveBookContactQuietly(scope, "fail@example.com", { purchased: true })).resolves.toBeUndefined()
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("Book contact for fail@example.com"))
     client.contacts.get = original
+  })
+})
+
+describe("saveBookContact with a book segment", () => {
+  it("puts a new contact in the segment", async () => {
+    process.env.RESEND_BOOK_SEGMENT_ID = "seg_book"
+    await saveBookContact("reader@example.com", { purchased: false, site: "education" })
+    expect(contacts.get("reader@example.com")?.segments).toEqual(["seg_book"])
+  })
+
+  it("adds an existing contact once and keeps its other segments", async () => {
+    process.env.RESEND_BOOK_SEGMENT_ID = "seg_book"
+    contacts.set("old@example.com", {
+      properties: { source: { type: "string", value: "VETUD shop pop-up" } },
+      unsubscribed: false,
+      segments: ["shop"],
+    })
+    await saveBookContact("old@example.com", { purchased: true, site: "education" })
+    await saveBookContact("old@example.com", { purchased: true, site: "education" })
+    expect(contacts.get("old@example.com")?.segments).toEqual(["shop", "seg_book"])
+    expect(value("old@example.com", "book_purchased")).toBe("true")
+    expect(value("old@example.com", "source")).toBe("VETUD shop pop-up")
+  })
+
+  it("does not touch segments when none is set", async () => {
+    await saveBookContact("reader@example.com", { purchased: false })
+    expect(calls.some((call) => call.startsWith("segment"))).toBe(false)
   })
 })
