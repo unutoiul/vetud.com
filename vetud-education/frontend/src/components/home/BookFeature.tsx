@@ -146,18 +146,21 @@ export default async function BookFeature() {
             <ButtonLink
               href="/book#buy"
               variant="contained"
-              size="large"
-              endIcon={<Icon name="arrowRight" />}
+              startIcon={<Icon name="download" />}
               sx={{
+                minHeight: 44,
+                py: 0.5,
+                px: 2.25,
                 bgcolor: brand.cyan,
                 color: brand.navyDeep,
+                fontSize: 15,
                 fontWeight: 700,
                 boxShadow: "none",
                 "&:hover": { bgcolor: brand.tealBright, boxShadow: "none" },
                 "&:focus-visible": { outline: `3px solid ${brand.onNavy}`, outlineOffset: 3 },
               }}
             >
-              {ct.template("Get the PDF for {v0}", { v0: BOOK.price }, { translateValues: false })}
+              {ct("Download the PDF")}
             </ButtonLink>
             <AppLink
               href="/book#contents"
@@ -192,59 +195,98 @@ export default async function BookFeature() {
           </Typography>
         </Box>
 
-        {/* The book cut out of its photo, floating on the navy band, large enough to read without zooming. */}
         <Box
           sx={{
             gridArea: "cover",
             alignSelf: "center",
             justifySelf: "center",
-            position: "relative",
+            display: "grid",
+            gap: { xs: 3, md: 4 },
             width: { xs: "min(100%, 330px)", sm: 370, md: "100%" },
             maxWidth: 450,
-            // A soft light behind the book and a shadow on the "floor" under it.
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              inset: "6% -16% 10%",
-              borderRadius: "50%",
-              background: `radial-gradient(closest-side, ${alpha(brand.cyan, 0.3)}, transparent)`,
-              filter: "blur(24px)",
-              pointerEvents: "none",
-            },
-            "&::after": {
-              content: '""',
-              position: "absolute",
-              left: "8%",
-              right: "4%",
-              bottom: "-4%",
-              height: "8%",
-              borderRadius: "50%",
-              background: `radial-gradient(closest-side, ${alpha(brand.navyDeep, 0.85)}, transparent)`,
-              filter: "blur(10px)",
-              pointerEvents: "none",
-            },
           }}
         >
+          {/* The book cut out of its photo, floating on the navy band, large enough to read without zooming. */}
           <Box
             sx={{
               position: "relative",
+              width: "100%",
+              // A soft light behind the book and a shadow on the "floor" under it.
+              "&::before": {
+                content: '""',
+                position: "absolute",
+                inset: "6% -16% 10%",
+                borderRadius: "50%",
+                background: `radial-gradient(closest-side, ${alpha(brand.cyan, 0.3)}, transparent)`,
+                filter: "blur(24px)",
+                pointerEvents: "none",
+              },
+              "&::after": {
+                content: '""',
+                position: "absolute",
+                left: "8%",
+                right: "4%",
+                bottom: "-4%",
+                height: "8%",
+                borderRadius: "50%",
+                background: `radial-gradient(closest-side, ${alpha(brand.navyDeep, 0.85)}, transparent)`,
+                filter: "blur(10px)",
+                pointerEvents: "none",
+              },
+            }}
+          >
+            <Box
+              sx={{
+                position: "relative",
+                zIndex: 1,
+                filter: `drop-shadow(0 26px 34px ${alpha(brand.navyDeep, 0.75)}) drop-shadow(0 6px 10px ${alpha(brand.navyDeep, 0.5)})`,
+                transition: "transform .35s ease",
+                "@media (hover: hover)": { "&:hover": { transform: "translateY(-6px)" } },
+                "@media (prefers-reduced-motion: reduce)": { transition: "none", "&:hover": { transform: "none" } },
+              }}
+            >
+              <Image
+                src={BOOK.cutout.src}
+                width={BOOK.cutout.width}
+                height={BOOK.cutout.height}
+                alt={BOOK.title}
+                sizes="(max-width: 599px) min(100vw, 330px), (max-width: 899px) 370px, 450px"
+                style={{ display: "block", width: "100%", height: "auto" }}
+              />
+              <BookCoverZoom />
+            </Box>
+          </Box>
+
+          {/* The big call to action under the cover: same cyan, larger, with a soft glow. */}
+          <ButtonLink
+            href="/book#buy"
+            variant="contained"
+            size="large"
+            fullWidth
+            startIcon={<Icon name="download" sx={{ fontSize: 26 }} />}
+            sx={{
+              position: "relative",
               zIndex: 1,
-              filter: `drop-shadow(0 26px 34px ${alpha(brand.navyDeep, 0.75)}) drop-shadow(0 6px 10px ${alpha(brand.navyDeep, 0.5)})`,
-              transition: "transform .35s ease",
-              "@media (hover: hover)": { "&:hover": { transform: "translateY(-6px)" } },
+              minHeight: 68,
+              borderRadius: "16px",
+              bgcolor: brand.cyan,
+              color: brand.navyDeep,
+              fontSize: { xs: 19, md: 21 },
+              fontWeight: 800,
+              letterSpacing: "-.01em",
+              boxShadow: `0 14px 34px ${alpha(brand.cyan, 0.38)}, inset 0 1px 0 ${alpha(brand.white, 0.5)}`,
+              transition: "transform .2s ease, box-shadow .2s ease, background-color .2s ease",
+              "&:hover": {
+                bgcolor: brand.tealBright,
+                boxShadow: `0 18px 40px ${alpha(brand.cyan, 0.5)}, inset 0 1px 0 ${alpha(brand.white, 0.5)}`,
+                transform: "translateY(-2px)",
+              },
+              "&:focus-visible": { outline: `3px solid ${brand.onNavy}`, outlineOffset: 3 },
               "@media (prefers-reduced-motion: reduce)": { transition: "none", "&:hover": { transform: "none" } },
             }}
           >
-            <Image
-              src={BOOK.cutout.src}
-              width={BOOK.cutout.width}
-              height={BOOK.cutout.height}
-              alt={BOOK.title}
-              sizes="(max-width: 599px) min(100vw, 330px), (max-width: 899px) 370px, 450px"
-              style={{ display: "block", width: "100%", height: "auto" }}
-            />
-            <BookCoverZoom />
-          </Box>
+            {ct("Download PDF")}
+          </ButtonLink>
         </Box>
 
         <Box

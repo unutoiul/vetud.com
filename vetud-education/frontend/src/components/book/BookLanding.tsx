@@ -127,7 +127,16 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
               "A plain-language guide to 26 peptides, from semaglutide to GHK-Cu: what each one does, how to mix it, its side effects and what the research really shows.",
             )}
           </Box>
-          <Box sx={{ mt: "4px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 12px", [PHONE]: { mt: "12px" } }}>
+          <Box
+            sx={{
+              mt: "4px",
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "2px 12px",
+              [PHONE]: { mt: "12px" },
+            }}
+          >
             <Box
               component="a"
               href="#buy"
@@ -147,7 +156,7 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
                 "&:focus-visible": { outline: `3px solid ${brand.teal725}`, outlineOffset: 3 },
               }}
             >
-              {ct.template("Get the PDF for {v0}", { v0: BOOK.price }, { translateValues: false })}
+              {ct("Download the PDF")}
             </Box>
             <Box component="a" href="#contents" sx={textLink}>
               {ct("Inside the book")}
@@ -249,7 +258,13 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
           </Box>
           <Box
             component="p"
-            sx={{ ...body, mt: "16px", maxWidth: "62ch", fontSize: "clamp(16px, 1.2vw, 18px)", [PHONE]: { mt: "10px" } }}
+            sx={{
+              ...body,
+              mt: "16px",
+              maxWidth: "62ch",
+              fontSize: "clamp(16px, 1.2vw, 18px)",
+              [PHONE]: { mt: "10px" },
+            }}
           >
             {ct(
               "26 guides, one for each compound, and a step-by-step how-to for making a nasal spray. Every guide follows the same chapters, so the mixing steps, the side effects and the safety notes are always in the same place.",
@@ -393,10 +408,7 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
             <Box component="h3" sx={h3}>
               {ct.template("The {v0} guides", { v0: BOOK_PEPTIDE_COUNT }, { translateValues: false })}
             </Box>
-            <Box
-              component="p"
-              sx={{ ...body, mt: "12px", maxWidth: "34ch", [PHONE]: { mt: "8px", maxWidth: "50ch" } }}
-            >
+            <Box component="p" sx={{ ...body, mt: "12px", maxWidth: "34ch", [PHONE]: { mt: "8px", maxWidth: "50ch" } }}>
               {ct("Grouped as in the book. Open a topic to see each compound, its research status and its free guide.")}
             </Box>
           </div>
