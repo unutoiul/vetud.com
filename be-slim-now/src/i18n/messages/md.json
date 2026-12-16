@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Încă {percent}% reducere cu codul dumneavoastră de abonat",
     "buy": "Cumpărați acum · {price}",
-    "nothingToPay": "Nu plătiți nimic acum. Datele de plată vin pe e-mail."
+    "paymentNote": "Plată securizată după plasarea comenzii"
   },
   "dualChamber": {
     "eyebrow": "Pen-ul VETUD cu dublă cameră",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Cum plătesc?",
-        "a": "După ce plasați comanda primiți imediat un e-mail cu datele de plată și numărul comenzii. Pe această pagină nu se încasează nimic. Folosiți numărul comenzii ca referință a plății."
+        "a": "Dacă plata online este disponibilă în țara dvs., vă ducem la o pagină de plată securizată imediat ce plasați comanda. Prima dată, furnizorul nostru de plăți vă cere codul fiscal și data nașterii, deoarece legea o impune. Dacă plata online nu este disponibilă, datele de plată sunt în e-mailul de confirmare: folosiți numărul comenzii ca referință a plății."
       },
       {
         "q": "Cât de repede expediați?",
@@ -394,7 +394,7 @@
     "perks": [
       "Puritate ≥99%, COA pentru fiecare lot",
       "Expediere în 24 h de la plată",
-      "Datele de plată pe e-mail, nimic de plătit acum"
+      "Plată securizată după plasarea comenzii"
     ],
     "title": "Unde să vă trimitem comanda?",
     "subtitle": "Fără cont, fără coș. Un formular scurt și gata.",
@@ -428,6 +428,26 @@
     "doneText": "Am trimis datele de plată la <b>{email}</b>. Total de plată: <b>{total}</b>.",
     "doneSpam": "Nu îl găsiți? Verificați dosarul spam sau scrieți-ne mai jos.",
     "doneButton": "Gata"
+  },
+  "pay": {
+    "unpaidTitle": "Finalizați plata",
+    "unpaidText": "Comanda {orderNumber} este rezervată pentru dvs. Plătiți pe pagina securizată și expediem în 24 de ore.",
+    "payButton": "Plătiți {total}",
+    "identityNote": "Pagina de plată aparține furnizorului nostru, Collect&Exchange. La prima plată vă cere codul fiscal, data nașterii și adresa, deoarece legea o impune. Noi nu vedem niciodată datele cardului dvs.",
+    "chooseMethod": "Cum doriți să plătiți?",
+    "card": "Card",
+    "pendingTitle": "Verificăm plata dvs.",
+    "pendingText": "Această pagină se actualizează singură imediat ce plata este confirmată. Nu ați terminat de plătit? Reveniți la pagina de plată.",
+    "continueButton": "Înapoi la pagina de plată",
+    "failedTitle": "Plata nu a reușit",
+    "failedText": "Comanda {orderNumber} este în continuare rezervată pentru dvs. Puteți încerca din nou.",
+    "tryAgain": "Încercați din nou",
+    "paidTitle": "Plată primită. Vă mulțumim!",
+    "paidText": "Pregătim comanda {orderNumber}. Pleacă în 24 de ore (zile lucrătoare), iar numărul de urmărire vi-l trimitem pe e-mail.",
+    "closedTitle": "Această comandă este închisă",
+    "closedText": "Comanda {orderNumber} a fost anulată sau rambursată. Nu vă așteptați la asta? Scrieți-ne.",
+    "unavailable": "Pagina de plată nu este disponibilă acum. Încercați din nou peste câteva minute sau scrieți-ne și vă ajutăm să plătiți.",
+    "backToSite": "Înapoi la site"
   },
   "promo": {
     "eyebrow": "Exclusiv pentru abonați",

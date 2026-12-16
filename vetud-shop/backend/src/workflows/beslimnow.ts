@@ -1,6 +1,8 @@
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { MedusaError } from "@medusajs/framework/utils"
 import { BESLIMNOW_MODULE } from "../modules/beslimnow"
 import type BeslimnowModuleService from "../modules/beslimnow/service"
+import type { BeslimnowPayment } from "../modules/beslimnow/service"
 
 /**
  * Saves rows sent by the BeSlimNow pen page (be-slim-now/), which shares this database but runs on
@@ -57,6 +59,40 @@ export const saveBeslimnowOrderWorkflow = createWorkflow(
   "save-beslimnow-order",
   function (input: SaveBeslimnowOrderInput) {
     return new WorkflowResponse(createBeslimnowOrderStep(input))
+  },
+)
+
+export type UpdateBeslimnowOrderInput = {
+  order_number: string
+  confirmation_sent?: boolean
+  payment?: BeslimnowPayment
+}
+
+/**
+ * Nothing to undo: both are facts that stay true (an email that went out, what the payment provider
+ * said), and this is the workflow's only step.
+ */
+const updateBeslimnowOrderStep = createStep(
+  "update-beslimnow-order",
+  async ({ order_number, confirmation_sent, payment }: UpdateBeslimnowOrderInput, { container }) => {
+    const service = container.resolve<BeslimnowModuleService>(BESLIMNOW_MODULE)
+    const [order] = await service.listBeslimnowOrders({ order_number }, { select: ["id"], take: 1 })
+    if (!order) throw new MedusaError(MedusaError.Types.NOT_FOUND, "No such order.")
+
+    if (confirmation_sent !== undefined) await service.updateBeslimnowOrders({ id: order.id, confirmation_sent })
+    const firstPaid = payment ? await service.recordOrderPayment(order_number, payment) : false
+
+    const updated = await service.retrieveBeslimnowOrder(order.id, {
+      select: ["order_number", "status", "payment_id", "payment_status", "payment_attempts", "paid_at"],
+    })
+    return new StepResponse({ order: updated, first_paid: firstPaid })
+  },
+)
+
+export const updateBeslimnowOrderWorkflow = createWorkflow(
+  "update-beslimnow-order",
+  function (input: UpdateBeslimnowOrderInput) {
+    return new WorkflowResponse(updateBeslimnowOrderStep(input))
   },
 )
 

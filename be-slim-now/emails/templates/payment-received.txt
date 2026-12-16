@@ -1,0 +1,14 @@
+Payment received. Thank you, {{{NAME}}}.
+
+We're packing your order now. It ships within 24 hours (business days), and we'll email you the tracking number.
+
+YOUR ORDER {{{ORDER_NUMBER}}}
+{{{ITEM}}}
+Paid: {{{ORDER_TOTAL}}}
+
+DELIVERY ADDRESS
+{{{SHIP_TO}}}
+
+QUESTIONS?
+{{{CONTACT_LINKS_TEXT}}}
+Or just reply to this email.

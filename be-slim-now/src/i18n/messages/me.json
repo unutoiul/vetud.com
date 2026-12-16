@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Dodatnih {percent} % popusta uz vaš pretplatnički kod",
     "buy": "Kupi sada · {price}",
-    "nothingToPay": "Sada ništa ne plaćate. Podaci za plaćanje stižu e-mailom."
+    "paymentNote": "Sigurno plaćanje nakon narudžbe"
   },
   "dualChamber": {
     "eyebrow": "VETUD pen sa dvije komore",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Kako se plaća?",
-        "a": "Nakon narudžbe odmah dobijate e-mail sa podacima za plaćanje i brojem narudžbe. Na ovoj stranici se ništa ne naplaćuje. Broj narudžbe upišite kao svrhu uplate."
+        "a": "Ako je za vašu zemlju dostupno online plaćanje, odmah nakon narudžbe vodimo vas na sigurnu stranicu za plaćanje. Prvi put naš pružalac usluga plaćanja tamo traži vaš poreski broj i datum rođenja, jer to zahtijeva zakon. Ako online plaćanje nije dostupno, podaci za plaćanje su u e-mailu sa potvrdom: kao poziv na broj upišite broj narudžbe."
       },
       {
         "q": "Koliko brzo šaljete?",
@@ -394,7 +394,7 @@
     "perks": [
       "Čistoća ≥99 %, COA za svaku seriju",
       "Šaljemo u roku od 24 h od plaćanja",
-      "Podaci za plaćanje e-mailom, sada ništa ne plaćate"
+      "Sigurno plaćanje nakon narudžbe"
     ],
     "title": "Gdje da pošaljemo?",
     "subtitle": "Bez naloga, bez korpe. Jedan kratki obrazac i gotovo.",
@@ -428,6 +428,26 @@
     "doneText": "Podatke za plaćanje poslali smo na <b>{email}</b>. Iznos za plaćanje: <b>{total}</b>.",
     "doneSpam": "Ne možete ga pronaći? Provjerite folder neželjene pošte ili nam se javite ispod.",
     "doneButton": "Gotovo"
+  },
+  "pay": {
+    "unpaidTitle": "Dovršite plaćanje",
+    "unpaidText": "Narudžba {orderNumber} je rezervisana za vas. Platite na sigurnoj stranici i šaljemo je u roku od 24 sata.",
+    "payButton": "Plati {total}",
+    "identityNote": "Stranica za plaćanje pripada našem pružaocu usluga, kompaniji Collect&Exchange. Pri prvom plaćanju traži poreski broj, datum rođenja i adresu, jer to zahtijeva zakon. Podatke vaše kartice nikada ne vidimo.",
+    "chooseMethod": "Kako želite platiti?",
+    "card": "Kartica",
+    "pendingTitle": "Provjeravamo vaše plaćanje",
+    "pendingText": "Ova stranica se sama osvježava čim plaćanje bude potvrđeno. Niste dovršili plaćanje? Vratite se na stranicu za plaćanje.",
+    "continueButton": "Nazad na stranicu za plaćanje",
+    "failedTitle": "Plaćanje nije uspjelo",
+    "failedText": "Narudžba {orderNumber} je i dalje rezervisana za vas. Možete pokušati ponovo.",
+    "tryAgain": "Pokušajte ponovo",
+    "paidTitle": "Plaćanje je primljeno. Hvala!",
+    "paidText": "Pakujemo narudžbu {orderNumber}. Šaljemo je u roku od 24 sata (radnim danima), a broj za praćenje šaljemo vam e-mailom.",
+    "closedTitle": "Ova narudžba je zatvorena",
+    "closedText": "Narudžba {orderNumber} je otkazana ili je novac vraćen. Niste to očekivali? Javite nam se.",
+    "unavailable": "Stranica za plaćanje trenutno nije dostupna. Pokušajte ponovo za nekoliko minuta ili nam se javite pa ćemo vam pomoći da platite.",
+    "backToSite": "Nazad na sajt"
   },
   "promo": {
     "eyebrow": "Ekskluzivno za pretplatnike",

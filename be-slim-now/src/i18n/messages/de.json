@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Zusätzlich {percent} % Rabatt mit Ihrem Abonnenten-Code",
     "buy": "Jetzt kaufen · {price}",
-    "nothingToPay": "Jetzt nichts bezahlen. Die Zahlungsdaten kommen per E-Mail."
+    "paymentNote": "Sichere Zahlung nach Ihrer Bestellung"
   },
   "dualChamber": {
     "eyebrow": "Der VETUD Zweikammer-Pen",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Wie bezahle ich?",
-        "a": "Nach Ihrer Bestellung erhalten Sie sofort eine E-Mail mit den Zahlungsdaten und Ihrer Bestellnummer. Auf dieser Seite wird nichts abgebucht. Geben Sie Ihre Bestellnummer als Verwendungszweck an."
+        "a": "Wenn die Online-Zahlung für Ihr Land verfügbar ist, führen wir Sie direkt nach der Bestellung auf eine sichere Zahlungsseite. Beim ersten Mal fragt unser Zahlungsanbieter dort nach Ihrer Steuer-ID und Ihrem Geburtsdatum, weil das Gesetz es verlangt. Ist die Online-Zahlung nicht verfügbar, finden Sie die Zahlungsdaten in Ihrer Bestätigungs-E-Mail: Geben Sie Ihre Bestellnummer als Verwendungszweck an."
       },
       {
         "q": "Wie schnell liefern Sie?",
@@ -394,7 +394,7 @@
     "perks": [
       "≥99 % Reinheit, COA zu jeder Charge",
       "Versand innerhalb von 24 h nach Zahlung",
-      "Zahlungsdaten per E-Mail, jetzt nichts bezahlen"
+      "Sichere Zahlung nach Ihrer Bestellung"
     ],
     "title": "Wohin dürfen wir liefern?",
     "subtitle": "Kein Konto, kein Warenkorb. Ein kurzes Formular, fertig.",
@@ -428,6 +428,26 @@
     "doneText": "Wir haben die Zahlungsdaten an <b>{email}</b> gesendet. Zu zahlen: <b>{total}</b>.",
     "doneSpam": "Nicht gefunden? Sehen Sie im Spam-Ordner nach oder schreiben Sie uns unten.",
     "doneButton": "Fertig"
+  },
+  "pay": {
+    "unpaidTitle": "Schließen Sie Ihre Zahlung ab",
+    "unpaidText": "Bestellung {orderNumber} ist für Sie reserviert. Zahlen Sie auf der sicheren Zahlungsseite, dann versenden wir innerhalb von 24 Stunden.",
+    "payButton": "{total} bezahlen",
+    "identityNote": "Die Zahlungsseite gehört unserem Anbieter Collect&Exchange. Bei der ersten Zahlung fragt er nach Steuer-ID, Geburtsdatum und Adresse, weil das Gesetz es verlangt. Ihre Kartendaten sehen wir nie.",
+    "chooseMethod": "Wie möchten Sie bezahlen?",
+    "card": "Karte",
+    "pendingTitle": "Ihre Zahlung wird geprüft",
+    "pendingText": "Diese Seite aktualisiert sich von selbst, sobald die Zahlung bestätigt ist. Noch nicht fertig bezahlt? Gehen Sie zurück zur Zahlungsseite.",
+    "continueButton": "Zurück zur Zahlungsseite",
+    "failedTitle": "Die Zahlung hat nicht geklappt",
+    "failedText": "Bestellung {orderNumber} ist weiterhin für Sie reserviert. Sie können es erneut versuchen.",
+    "tryAgain": "Erneut versuchen",
+    "paidTitle": "Zahlung erhalten. Vielen Dank!",
+    "paidText": "Wir packen Bestellung {orderNumber}. Sie wird innerhalb von 24 Stunden versendet (an Werktagen), die Sendungsnummer schicken wir Ihnen per E-Mail.",
+    "closedTitle": "Diese Bestellung ist abgeschlossen",
+    "closedText": "Bestellung {orderNumber} wurde storniert oder erstattet. Nicht das, was Sie erwartet haben? Schreiben Sie uns.",
+    "unavailable": "Die Zahlungsseite ist gerade nicht verfügbar. Bitte versuchen Sie es in ein paar Minuten erneut oder schreiben Sie uns, dann helfen wir Ihnen beim Bezahlen.",
+    "backToSite": "Zurück zur Website"
   },
   "promo": {
     "eyebrow": "Exklusiv für Abonnenten",

@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Mais {percent}% de desconto com o seu código de subscritor",
     "buy": "Comprar agora · {price}",
-    "nothingToPay": "Nada a pagar agora. Os dados de pagamento chegam por email."
+    "paymentNote": "Pagamento seguro depois de encomendar"
   },
   "dualChamber": {
     "eyebrow": "A caneta de dupla câmara VETUD",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Como pago?",
-        "a": "Depois de fazer a encomenda, recebe de imediato um email com os dados de pagamento e o número da encomenda. Nada é cobrado nesta página. Use o número da encomenda como referência do pagamento."
+        "a": "Se o pagamento online estiver disponível no seu país, levamo-lo a uma página de pagamento segura logo após a encomenda. Na primeira vez, o nosso prestador de pagamentos pede o seu número de contribuinte e a data de nascimento, porque a lei o exige. Se não estiver disponível, os dados de pagamento estão no email de confirmação: use o número da encomenda como referência."
       },
       {
         "q": "Com que rapidez enviam?",
@@ -394,7 +394,7 @@
     "perks": [
       "Pureza ≥99%, COA com cada lote",
       "Envio em 24 h após o pagamento",
-      "Dados de pagamento por email, nada a pagar agora"
+      "Pagamento seguro depois de encomendar"
     ],
     "title": "Para onde enviamos?",
     "subtitle": "Sem conta, sem carrinho. Um formulário curto e está feito.",
@@ -428,6 +428,26 @@
     "doneText": "Enviámos os dados de pagamento para <b>{email}</b>. Total a pagar: <b>{total}</b>.",
     "doneSpam": "Não o encontra? Veja na pasta de spam ou envie-nos uma mensagem abaixo.",
     "doneButton": "Concluído"
+  },
+  "pay": {
+    "unpaidTitle": "Conclua o pagamento",
+    "unpaidText": "A encomenda {orderNumber} está reservada para si. Pague na página segura e enviamos em 24 horas.",
+    "payButton": "Pagar {total}",
+    "identityNote": "A página de pagamento pertence ao nosso prestador, Collect&Exchange. No primeiro pagamento, ele pede o número de contribuinte, a data de nascimento e a morada, porque a lei o exige. Nunca vemos os dados do seu cartão.",
+    "chooseMethod": "Como prefere pagar?",
+    "card": "Cartão",
+    "pendingTitle": "Estamos a verificar o seu pagamento",
+    "pendingText": "Esta página atualiza-se sozinha assim que o pagamento for confirmado. Ainda não acabou de pagar? Volte à página de pagamento.",
+    "continueButton": "Voltar à página de pagamento",
+    "failedTitle": "O pagamento não foi concluído",
+    "failedText": "A encomenda {orderNumber} continua reservada para si. Pode tentar novamente.",
+    "tryAgain": "Tentar novamente",
+    "paidTitle": "Pagamento recebido. Obrigado!",
+    "paidText": "Estamos a preparar a encomenda {orderNumber}. Segue em 24 horas (dias úteis) e enviamos-lhe o número de seguimento por email.",
+    "closedTitle": "Esta encomenda está encerrada",
+    "closedText": "A encomenda {orderNumber} foi cancelada ou reembolsada. Não era o que esperava? Envie-nos uma mensagem.",
+    "unavailable": "A página de pagamento não está disponível neste momento. Tente novamente dentro de alguns minutos ou envie-nos uma mensagem e ajudamos a pagar.",
+    "backToSite": "Voltar ao site"
   },
   "promo": {
     "eyebrow": "Exclusivo para subscritores",

@@ -314,7 +314,7 @@ function ProductCard({ product }: { product: Product }) {
         >
           {format(t.buy, { price: money(sale) })}
         </Button>
-        <span style={{ textAlign: "center", fontSize: 12, color: colors.muted, marginTop: 10 }}>{t.nothingToPay}</span>
+        <span style={{ textAlign: "center", fontSize: 12, color: colors.muted, marginTop: 10 }}>{t.paymentNote}</span>
       </Flex>
     </article>
   )

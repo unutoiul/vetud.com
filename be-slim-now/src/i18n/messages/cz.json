@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Dalších {percent} % slevy s vaším odběratelským kódem",
     "buy": "Koupit · {price}",
-    "nothingToPay": "Nyní nic neplatíte. Platební údaje přijdou e-mailem."
+    "paymentNote": "Bezpečná platba po odeslání objednávky"
   },
   "dualChamber": {
     "eyebrow": "Dvoukomorové pero VETUD",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Jak zaplatím?",
-        "a": "Po odeslání objednávky vám hned přijde e-mail s platebními údaji a číslem objednávky. Na této stránce se nic neúčtuje. Do zprávy pro příjemce uveďte číslo objednávky."
+        "a": "Pokud je pro vaši zemi dostupná platba online, hned po odeslání objednávky vás přesměrujeme na zabezpečenou platební stránku. Při první platbě tam náš poskytovatel plateb požádá o daňové identifikační číslo a datum narození, protože to vyžaduje zákon. Pokud platba online dostupná není, platební údaje najdete v potvrzovacím e-mailu: jako referenci platby uveďte číslo objednávky."
       },
       {
         "q": "Jak rychle odesíláte?",
@@ -394,7 +394,7 @@
     "perks": [
       "Čistota ≥99 %, COA ke každé šarži",
       "Odeslání do 24 h od platby",
-      "Platební údaje e-mailem, nyní nic neplatíte"
+      "Bezpečná platba po odeslání objednávky"
     ],
     "title": "Kam vám to máme poslat?",
     "subtitle": "Žádný účet, žádný košík. Jeden krátký formulář a je hotovo.",
@@ -428,6 +428,26 @@
     "doneText": "Platební údaje jsme poslali na <b>{email}</b>. K úhradě: <b>{total}</b>.",
     "doneSpam": "Nemůžete ho najít? Podívejte se do spamu nebo nám napište níže.",
     "doneButton": "Hotovo"
+  },
+  "pay": {
+    "unpaidTitle": "Dokončete platbu",
+    "unpaidText": "Objednávka {orderNumber} je pro vás rezervovaná. Zaplaťte na zabezpečené stránce a odešleme ji do 24 hodin.",
+    "payButton": "Zaplatit {total}",
+    "identityNote": "Platební stránka patří našemu poskytovateli Collect&Exchange. Při první platbě požádá o daňové identifikační číslo, datum narození a adresu, protože to vyžaduje zákon. Údaje o vaší kartě nikdy nevidíme.",
+    "chooseMethod": "Jak chcete zaplatit?",
+    "card": "Karta",
+    "pendingTitle": "Ověřujeme vaši platbu",
+    "pendingText": "Tato stránka se sama aktualizuje, jakmile bude platba potvrzena. Ještě jste platbu nedokončili? Vraťte se na platební stránku.",
+    "continueButton": "Zpět na platební stránku",
+    "failedTitle": "Platba se nezdařila",
+    "failedText": "Objednávka {orderNumber} je pro vás stále rezervovaná. Můžete to zkusit znovu.",
+    "tryAgain": "Zkusit znovu",
+    "paidTitle": "Platba přijata. Děkujeme!",
+    "paidText": "Balíme objednávku {orderNumber}. Odešleme ji do 24 hodin (v pracovní dny) a číslo pro sledování zásilky vám pošleme e-mailem.",
+    "closedTitle": "Tato objednávka je uzavřená",
+    "closedText": "Objednávka {orderNumber} byla zrušena nebo vrácena. Nečekali jste to? Napište nám.",
+    "unavailable": "Platební stránka teď není dostupná. Zkuste to prosím za pár minut znovu nebo nám napište a s platbou vám pomůžeme.",
+    "backToSite": "Zpět na web"
   },
   "promo": {
     "eyebrow": "Exkluzivně pro odběratele",

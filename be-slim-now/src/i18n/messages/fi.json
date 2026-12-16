@@ -133,7 +133,7 @@
     ],
     "subscriberCode": "Lisäksi {percent} % alennus tilaajakoodillasi",
     "buy": "Osta nyt · {price}",
-    "nothingToPay": "Nyt ei makseta mitään. Maksutiedot tulevat sähköpostiin."
+    "paymentNote": "Turvallinen maksu tilauksen jälkeen"
   },
   "dualChamber": {
     "eyebrow": "VETUDin kaksikammioinen kynä",
@@ -320,7 +320,7 @@
     "items": [
       {
         "q": "Miten maksan?",
-        "a": "Tilauksen jälkeen saat heti sähköpostin, jossa ovat maksutiedot ja tilausnumerosi. Tällä sivulla ei veloiteta mitään. Käytä tilausnumeroa maksun viitteenä."
+        "a": "Jos verkkomaksu on käytössä maassasi, ohjaamme sinut turvalliselle maksusivulle heti tilauksen jälkeen. Ensimmäisellä kerralla maksupalvelumme kysyy siellä verotunnisteesi ja syntymäaikasi, koska laki vaatii sitä. Jos verkkomaksu ei ole käytössä, maksutiedot ovat vahvistussähköpostissa: käytä tilausnumeroa maksun viestinä."
       },
       {
         "q": "Kuinka nopeasti lähetätte?",
@@ -393,7 +393,7 @@
     "perks": [
       "Puhtaus ≥99 %, COA jokaiselle erälle",
       "Lähtee 24 tunnissa maksusta",
-      "Maksutiedot sähköpostiin, nyt ei makseta mitään"
+      "Turvallinen maksu tilauksen jälkeen"
     ],
     "title": "Minne lähetämme sen?",
     "subtitle": "Ei tiliä, ei ostoskoria. Yksi lyhyt lomake, ja valmista.",
@@ -427,6 +427,26 @@
     "doneText": "Lähetimme maksutiedot osoitteeseen <b>{email}</b>. Maksettavaa: <b>{total}</b>.",
     "doneSpam": "Etkö löydä sitä? Tarkista roskapostikansio tai lähetä meille viesti alla.",
     "doneButton": "Valmis"
+  },
+  "pay": {
+    "unpaidTitle": "Viimeistele maksu",
+    "unpaidText": "Tilaus {orderNumber} on varattu sinulle. Maksa turvallisella maksusivulla, niin lähetämme sen 24 tunnin kuluessa.",
+    "payButton": "Maksa {total}",
+    "identityNote": "Maksusivun tarjoaa palveluntarjoajamme Collect&Exchange. Ensimmäisellä maksukerralla se kysyy verotunnisteesi, syntymäaikasi ja osoitteesi, koska laki vaatii sitä. Me emme koskaan näe korttitietojasi.",
+    "chooseMethod": "Miten haluat maksaa?",
+    "card": "Kortti",
+    "pendingTitle": "Tarkistamme maksuasi",
+    "pendingText": "Tämä sivu päivittyy itsestään heti, kun maksu on vahvistettu. Jäikö maksu kesken? Palaa maksusivulle.",
+    "continueButton": "Takaisin maksusivulle",
+    "failedTitle": "Maksu ei onnistunut",
+    "failedText": "Tilaus {orderNumber} on yhä varattu sinulle. Voit yrittää uudelleen.",
+    "tryAgain": "Yritä uudelleen",
+    "paidTitle": "Maksu vastaanotettu. Kiitos!",
+    "paidText": "Pakkaamme tilausta {orderNumber}. Se lähtee 24 tunnin kuluessa (arkipäivisin), ja lähetämme seurantanumeron sähköpostiisi.",
+    "closedTitle": "Tämä tilaus on suljettu",
+    "closedText": "Tilaus {orderNumber} on peruttu tai hyvitetty. Etkö odottanut tätä? Lähetä meille viesti.",
+    "unavailable": "Maksusivu ei ole juuri nyt käytettävissä. Yritä uudelleen muutaman minuutin kuluttua tai lähetä meille viesti, niin autamme maksamisessa.",
+    "backToSite": "Takaisin sivustolle"
   },
   "promo": {
     "eyebrow": "Vain tilaajille",

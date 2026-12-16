@@ -1,6 +1,9 @@
 import "server-only"
-import { OFFER, PRODUCTS, SITE, contactLinks, strengthLabel } from "@/config/site"
+import { OFFER, PRODUCTS, SITE, contactLinks, strengthLabel, type ProductId, type Strength } from "@/config/site"
+import { MARKETS } from "@/config/markets"
+import type { Payment } from "@/lib/collectnexchange"
 import { countryName } from "@/lib/countries"
+import type { SavedOrder } from "@/lib/db"
 import { CONTACT_APP_LABELS, orderTotal, type OrderInput } from "@/lib/order"
 import { formatPrice, formatPriceWithCode, pricingCountry } from "@/lib/pricing"
 
@@ -8,7 +11,15 @@ import { formatPrice, formatPriceWithCode, pricingCountry } from "@/lib/pricing"
  * Turns an order or a subscription into each Resend template's variables. The wording and layout
  * live in emails/ (templates.json + templates/), never here.
  */
-export type EmailTemplate = "order-confirmation" | "order-admin" | "promo-code" | "subscribe-admin" | "new-client"
+export type EmailTemplate =
+  | "order-confirmation"
+  | "order-pay-online"
+  | "order-admin"
+  | "payment-received"
+  | "payment-admin"
+  | "promo-code"
+  | "subscribe-admin"
+  | "new-client"
 
 /** Values go into the template HTML as-is, so customer input must be escaped. */
 function escape(value: string) {
@@ -59,7 +70,6 @@ export function confirmationVariables(order: OrderInput, orderNumber: string, wi
   // The buyer's own contact choice (CONTACT_PREF) stays out of their email: it only goes to the owner.
   const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
   delete variables.CONTACT_PREF
-  const links = contactLinks()
   return {
     ...escapeAll({
       ...variables,
@@ -68,11 +78,18 @@ export function confirmationVariables(order: OrderInput, orderNumber: string, wi
         "Pay using the details below and put your order number in the payment reference. We ship as soon as the payment arrives.",
       PAYMENT_DETAILS:
         payment || "We'll send your payment details within a few hours, by email and on the app you chose.",
-      CONTACT_LINKS_TEXT: links
-        .map((link) => `${link.label}: ${link.key === "email" ? link.value : link.href}`)
-        .join("\n"),
     }),
-    // Clickable links for the HTML part, built here from our own contact settings (escaped piece by piece).
+    ...contactVariables(),
+  }
+}
+
+/** Our contact links: plain for the text part, clickable for the HTML part (escaped piece by piece). */
+function contactVariables() {
+  const links = contactLinks()
+  return {
+    CONTACT_LINKS_TEXT: escape(
+      links.map((link) => `${link.label}: ${link.key === "email" ? link.value : link.href}`).join("\n"),
+    ),
     CONTACT_LINKS: links
       .map((link) => {
         const text = escape(link.key === "email" ? link.value : link.href)
@@ -80,6 +97,60 @@ export function confirmationVariables(order: OrderInput, orderNumber: string, wi
       })
       .join("<br>"),
   }
+}
+
+/** The confirmation for an order that can be paid online: a button to its payment page instead of bank details. */
+export function payOnlineVariables(order: OrderInput, orderNumber: string, withCode: boolean, payUrl: string) {
+  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
+  delete variables.CONTACT_PREF
+  return { ...escapeAll({ ...variables, PAY_URL: payUrl }), ...contactVariables() }
+}
+
+/** A saved order for the payment emails, with the amount that was really charged. */
+function savedOrder(order: SavedOrder) {
+  const country = pricingCountry(order.country)
+  const total = new Intl.NumberFormat(MARKETS[country].locale, {
+    style: "currency",
+    currency: order.currency,
+    currencyDisplay: "code",
+    maximumFractionDigits: 0,
+  }).format(order.total)
+  return {
+    SITE_URL: SITE.url,
+    NAME: order.name,
+    ORDER_NUMBER: order.order_number,
+    ITEM: `${order.quantity} × ${PRODUCTS[order.product as ProductId].fullName} · ${strengthLabel(order.strength as Strength)}`,
+    ORDER_TOTAL: total,
+    SHIP_TO: [order.name, order.address, `${order.postal_code} ${order.city}`, countryName(order.country)].join("\n"),
+  }
+}
+
+/** The buyer's receipt. */
+export function paidVariables(order: SavedOrder) {
+  return { ...escapeAll(savedOrder(order)), ...contactVariables() }
+}
+
+/** The owner's go-ahead to ship, or the warning not to: a test payment, or an order paid twice. */
+export function paidAdminVariables(order: SavedOrder, payment: Payment, twice: boolean) {
+  const [headline, next] = payment.test
+    ? ["TEST payment", "This came from a test terminal: no money moved. Don't ship anything."]
+    : twice
+      ? [
+          "PAID TWICE",
+          "This order was already paid. Don't ship it again: ask Collect&Exchange to refund this second payment.",
+        ]
+      : order.status === "awaiting_payment"
+        ? ["Paid", "The payment has arrived. You can pack and ship this order."]
+        : ["Paid, check first", `This order was already marked "${order.status}" when the payment arrived.`]
+  return escapeAll({
+    ...savedOrder(order),
+    HEADLINE: headline,
+    NEXT_STEP: next,
+    CUSTOMER_EMAIL: order.email,
+    PHONE: order.phone,
+    NOTE: order.note || "None",
+    PAYMENT_ID: payment.id,
+  })
 }
 
 export function adminVariables(order: OrderInput, orderNumber: string, placedAt: Date, withCode: boolean) {

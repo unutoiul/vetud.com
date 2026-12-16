@@ -84,5 +84,62 @@
       "PRODUCTS_LINE",
       "CONTACT_LINKS"
     ]
+  },
+  "order-pay-online": {
+    "name": "VETUD Pens · Order, pay online (buyer)",
+    "alias": "vetud-pens-order-pay-online",
+    "subject": "Order {{{ORDER_NUMBER}}} received: finish your payment",
+    "preheader": "Your {{{ITEM}}} is reserved. Pay on the secure payment page.",
+    "variables": [
+      "SITE_URL",
+      "NAME",
+      "ORDER_NUMBER",
+      "ITEM",
+      "QUANTITY",
+      "UNIT_PRICE",
+      "ORDER_TOTAL",
+      "SAVINGS",
+      "SHIP_TO",
+      "PAY_URL",
+      "CONTACT_LINKS",
+      "CONTACT_LINKS_TEXT"
+    ]
+  },
+  "payment-received": {
+    "name": "VETUD Pens · Payment received (buyer)",
+    "alias": "vetud-pens-payment-received",
+    "subject": "Payment received for order {{{ORDER_NUMBER}}}",
+    "preheader": "We are packing your order. It ships within 24 hours.",
+    "variables": [
+      "SITE_URL",
+      "NAME",
+      "ORDER_NUMBER",
+      "ITEM",
+      "ORDER_TOTAL",
+      "SHIP_TO",
+      "CONTACT_LINKS",
+      "CONTACT_LINKS_TEXT"
+    ]
+  },
+  "payment-admin": {
+    "name": "VETUD Pens · Payment (store owner)",
+    "alias": "vetud-pens-payment-admin",
+    "subject": "{{{HEADLINE}}}: {{{ORDER_NUMBER}}} · {{{ORDER_TOTAL}}} · {{{NAME}}}",
+    "preheader": "{{{NEXT_STEP}}}",
+    "variables": [
+      "SITE_URL",
+      "HEADLINE",
+      "NEXT_STEP",
+      "NAME",
+      "ORDER_NUMBER",
+      "ITEM",
+      "ORDER_TOTAL",
+      "SHIP_TO",
+      "CUSTOMER_EMAIL",
+      "PHONE",
+      "NOTE",
+      "PAYMENT_ID"
+    ],
+    "audience": "owner"
   }
 }

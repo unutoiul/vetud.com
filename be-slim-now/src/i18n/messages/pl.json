@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Dodatkowe {percent}% zniżki z kodem subskrybenta",
     "buy": "Kup teraz · {price}",
-    "nothingToPay": "Teraz nic nie płacisz. Dane do płatności dostaniesz e-mailem."
+    "paymentNote": "Bezpieczna płatność po złożeniu zamówienia"
   },
   "dualChamber": {
     "eyebrow": "Dwukomorowy pen VETUD",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Jak zapłacić?",
-        "a": "Po złożeniu zamówienia od razu dostajesz e-mail z danymi do płatności i numerem zamówienia. Na tej stronie nic nie jest pobierane. Podaj numer zamówienia w tytule przelewu."
+        "a": "Jeśli płatność online jest dostępna w Twoim kraju, zaraz po złożeniu zamówienia przejdziesz na bezpieczną stronę płatności. Za pierwszym razem nasz operator płatności poprosi o numer identyfikacji podatkowej i datę urodzenia, bo wymaga tego prawo. Jeśli płatność online nie jest dostępna, dane do płatności znajdziesz w e-mailu z potwierdzeniem: w tytule przelewu podaj numer zamówienia."
       },
       {
         "q": "Jak szybko wysyłacie?",
@@ -394,7 +394,7 @@
     "perks": [
       "Czystość ≥99%, COA do każdej partii",
       "Wysyłka w 24 h od płatności",
-      "Dane do płatności e-mailem, teraz nic nie płacisz"
+      "Bezpieczna płatność po złożeniu zamówienia"
     ],
     "title": "Dokąd mamy wysłać?",
     "subtitle": "Bez konta, bez koszyka. Jeden krótki formularz i gotowe.",
@@ -428,6 +428,26 @@
     "doneText": "Wysłaliśmy dane do płatności na adres <b>{email}</b>. Do zapłaty: <b>{total}</b>.",
     "doneSpam": "Nie widzisz wiadomości? Sprawdź folder spam lub napisz do nas poniżej.",
     "doneButton": "Gotowe"
+  },
+  "pay": {
+    "unpaidTitle": "Dokończ płatność",
+    "unpaidText": "Zamówienie {orderNumber} jest dla Ciebie zarezerwowane. Zapłać na bezpiecznej stronie, a wyślemy je w ciągu 24 godzin.",
+    "payButton": "Zapłać {total}",
+    "identityNote": "Strona płatności należy do naszego operatora, Collect&Exchange. Przy pierwszej płatności prosi on o numer identyfikacji podatkowej, datę urodzenia i adres, bo wymaga tego prawo. Nigdy nie widzimy danych Twojej karty.",
+    "chooseMethod": "Jak chcesz zapłacić?",
+    "card": "Karta",
+    "pendingTitle": "Sprawdzamy Twoją płatność",
+    "pendingText": "Ta strona odświeży się sama, gdy tylko płatność zostanie potwierdzona. Płatność niedokończona? Wróć na stronę płatności.",
+    "continueButton": "Wróć na stronę płatności",
+    "failedTitle": "Płatność się nie powiodła",
+    "failedText": "Zamówienie {orderNumber} jest nadal dla Ciebie zarezerwowane. Możesz spróbować ponownie.",
+    "tryAgain": "Spróbuj ponownie",
+    "paidTitle": "Płatność otrzymana. Dziękujemy!",
+    "paidText": "Pakujemy zamówienie {orderNumber}. Wyślemy je w ciągu 24 godzin (w dni robocze), a numer śledzenia prześlemy e-mailem.",
+    "closedTitle": "To zamówienie jest zamknięte",
+    "closedText": "Zamówienie {orderNumber} zostało anulowane lub zwrócono za nie pieniądze. Coś się nie zgadza? Napisz do nas.",
+    "unavailable": "Strona płatności jest teraz niedostępna. Spróbuj ponownie za kilka minut lub napisz do nas, a pomożemy Ci zapłacić.",
+    "backToSite": "Wróć na stronę sklepu"
   },
   "promo": {
     "eyebrow": "Tylko dla subskrybentów",

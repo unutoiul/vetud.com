@@ -10,6 +10,8 @@
  * Google gets cookieless pings only (Consent Mode) and Clarity records without cookies. Elsewhere
  * both run normally, and anyone can change their mind from "Cookie settings" in the footer.
  * Nothing is shared for advertising anywhere: ad storage stays denied for both.
+ *
+ * Order pages (/order/…) are never measured or recorded: their address holds the buyer's private key.
  */
 
 const clean = (value: string | undefined, pattern: RegExp) => {
@@ -105,6 +107,9 @@ export function saveConsent(choice: Consent) {
   w.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: choice })
 }
 
+/** As source code, for the inline scripts below. */
+const PRIVATE_PAGE = "/^\\/order\\//"
+
 /**
  * The inline start-up code for each tracker. It sets the consent defaults before anything is
  * measured, then applies an answer saved on an earlier visit.
@@ -114,11 +119,11 @@ export function gaBootstrap(): string {
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(CONSENT_REGIONS)},wait_for_update:500});
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
 try{var saved=localStorage.getItem(${JSON.stringify(CONSENT_KEY)});if(saved==='granted'||saved==='denied')gtag('consent','update',{analytics_storage:saved});}catch(e){}
-gtag('js',new Date());gtag('config',${JSON.stringify(GA_ID)});`
+gtag('js',new Date());if(!${PRIVATE_PAGE}.test(location.pathname))gtag('config',${JSON.stringify(GA_ID)});`
 }
 
 /** Clarity stays off on a local copy of the site (localhost), so testing never shows up in the recordings. */
 export function clarityBootstrap(): string {
-  return `if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(CLARITY_ID)});
+  return `if(!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(location.hostname)&&!${PRIVATE_PAGE}.test(location.pathname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(CLARITY_ID)});
 try{var saved=localStorage.getItem(${JSON.stringify(CONSENT_KEY)});if(saved==='granted'||saved==='denied')window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:saved});}catch(e){}}`
 }

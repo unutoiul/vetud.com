@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "{percent}% zbritje shtesë me kodin tuaj të abonentit",
     "buy": "Blini tani · {price}",
-    "nothingToPay": "Nuk paguani asgjë tani. Të dhënat e pagesës vijnë me email."
+    "paymentNote": "Pagesë e sigurt pasi të bëni porosinë"
   },
   "dualChamber": {
     "eyebrow": "Stilolapsi VETUD me dy dhoma",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Si paguaj?",
-        "a": "Pasi të bëni porosinë, merrni menjëherë një email me të dhënat e pagesës dhe numrin e porosisë. Në këtë faqe nuk tarifohet asgjë. Përdorni numrin e porosisë si përshkrim të pagesës."
+        "a": "Nëse pagesa online është e disponueshme në vendin tuaj, ju dërgojmë në një faqe të sigurt pagese sapo të bëni porosinë. Herën e parë, ofruesi ynë i pagesave ju kërkon numrin tatimor dhe datën e lindjes, sepse këtë e kërkon ligji. Nëse nuk është e disponueshme, të dhënat e pagesës janë në email-in e konfirmimit: përdorni numrin e porosisë si referencë të pagesës."
       },
       {
         "q": "Sa shpejt dërgoni?",
@@ -394,7 +394,7 @@
     "perks": [
       "Pastërti ≥99%, COA për çdo seri",
       "Dërgim brenda 24 orësh pas pagesës",
-      "Të dhënat e pagesës me email, nuk paguani asgjë tani"
+      "Pagesë e sigurt pasi të bëni porosinë"
     ],
     "title": "Ku ta dërgojmë?",
     "subtitle": "Pa llogari, pa shportë. Një formular i shkurtër dhe mbaroi.",
@@ -428,6 +428,26 @@
     "doneText": "I dërguam të dhënat e pagesës në <b>{email}</b>. Për të paguar: <b>{total}</b>.",
     "doneSpam": "Nuk e gjeni? Kontrolloni dosjen e postës së padëshiruar ose na shkruani më poshtë.",
     "doneButton": "U krye"
+  },
+  "pay": {
+    "unpaidTitle": "Përfundoni pagesën",
+    "unpaidText": "Porosia {orderNumber} është e rezervuar për ju. Paguani në faqen e sigurt dhe e dërgojmë brenda 24 orëve.",
+    "payButton": "Paguani {total}",
+    "identityNote": "Faqja e pagesës i përket ofruesit tonë, Collect&Exchange. Në pagesën e parë ju kërkon numrin tatimor, datën e lindjes dhe adresën, sepse këtë e kërkon ligji. Ne nuk i shohim kurrë të dhënat e kartës suaj.",
+    "chooseMethod": "Si dëshironi të paguani?",
+    "card": "Kartë",
+    "pendingTitle": "Po kontrollojmë pagesën tuaj",
+    "pendingText": "Kjo faqe përditësohet vetë sapo pagesa të konfirmohet. Nuk e keni përfunduar pagesën? Kthehuni te faqja e pagesës.",
+    "continueButton": "Kthehu te faqja e pagesës",
+    "failedTitle": "Pagesa nuk u krye",
+    "failedText": "Porosia {orderNumber} është ende e rezervuar për ju. Mund të provoni përsëri.",
+    "tryAgain": "Provoni përsëri",
+    "paidTitle": "Pagesa u pranua. Faleminderit!",
+    "paidText": "Po e paketojmë porosinë {orderNumber}. Niset brenda 24 orëve (ditë pune) dhe numrin e gjurmimit jua dërgojmë me email.",
+    "closedTitle": "Kjo porosi është mbyllur",
+    "closedText": "Porosia {orderNumber} u anulua ose u rimbursua. Nuk e prisnit këtë? Na shkruani.",
+    "unavailable": "Faqja e pagesës nuk është e disponueshme tani. Provoni përsëri pas disa minutash ose na shkruani dhe do t'ju ndihmojmë të paguani.",
+    "backToSite": "Kthehu te faqja kryesore"
   },
   "promo": {
     "eyebrow": "Ekskluzive për abonentët",

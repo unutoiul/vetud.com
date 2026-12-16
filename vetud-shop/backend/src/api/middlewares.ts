@@ -27,6 +27,7 @@ import { StoreSetCheckoutEmailSchema } from "./store/carts/[id]/contact/validato
 import { StoreSignInCodeSchema } from "./store/sign-in-code/validators"
 import { requireBeslimnowSecret } from "./beslimnow/guard"
 import { BeslimnowOrderSchema } from "./beslimnow/orders/validators"
+import { BeslimnowOrderUpdateSchema } from "./beslimnow/orders/[order_number]/validators"
 import { BeslimnowSubscriberSchema } from "./beslimnow/subscribers/validators"
 
 export default defineMiddlewares({
@@ -143,6 +144,17 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/beslimnow/orders",
       middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowOrderSchema)],
+    },
+    {
+      // Its payment page reads an order back, and its payment webhook records what was paid.
+      method: ["GET"],
+      matcher: "/beslimnow/orders/:order_number",
+      middlewares: [requireBeslimnowSecret],
+    },
+    {
+      method: ["POST"],
+      matcher: "/beslimnow/orders/:order_number",
+      middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowOrderUpdateSchema)],
     },
     {
       method: ["POST"],

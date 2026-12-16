@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "{percent} % de remise en plus avec votre code abonné",
     "buy": "Acheter · {price}",
-    "nothingToPay": "Rien à payer maintenant. Les informations de paiement arrivent par e-mail."
+    "paymentNote": "Paiement sécurisé une fois la commande passée"
   },
   "dualChamber": {
     "eyebrow": "Le stylo double chambre VETUD",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Comment payer ?",
-        "a": "Après votre commande, vous recevez immédiatement un e-mail avec les informations de paiement et votre numéro de commande. Rien n’est débité sur cette page. Indiquez votre numéro de commande comme référence de paiement."
+        "a": "Si le paiement en ligne est disponible dans votre pays, nous vous dirigeons vers une page de paiement sécurisée dès que vous avez commandé. La première fois, notre prestataire de paiement y demande votre numéro fiscal et votre date de naissance, car la loi l’exige. Sinon, les informations de paiement sont dans votre e-mail de confirmation : indiquez votre numéro de commande comme référence du paiement."
       },
       {
         "q": "En combien de temps expédiez-vous ?",
@@ -394,7 +394,7 @@
     "perks": [
       "Pureté ≥99 %, COA pour chaque lot",
       "Expédié sous 24 h après paiement",
-      "Paiement indiqué par e-mail, rien à payer maintenant"
+      "Paiement sécurisé une fois la commande passée"
     ],
     "title": "Où devons-nous l’envoyer ?",
     "subtitle": "Pas de compte, pas de panier. Un court formulaire et c’est terminé.",
@@ -428,6 +428,26 @@
     "doneText": "Nous avons envoyé les informations de paiement à <b>{email}</b>. Total à payer : <b>{total}</b>.",
     "doneSpam": "Vous ne le trouvez pas ? Vérifiez vos courriers indésirables ou écrivez-nous ci-dessous.",
     "doneButton": "Terminé"
+  },
+  "pay": {
+    "unpaidTitle": "Finalisez votre paiement",
+    "unpaidText": "La commande {orderNumber} vous est réservée. Payez sur la page sécurisée et nous expédions dans les 24 heures.",
+    "payButton": "Payer {total}",
+    "identityNote": "La page de paiement appartient à notre prestataire, Collect&Exchange. Au premier paiement, il demande votre numéro fiscal, votre date de naissance et votre adresse, car la loi l’exige. Nous ne voyons jamais les données de votre carte.",
+    "chooseMethod": "Comment souhaitez-vous payer ?",
+    "card": "Carte",
+    "pendingTitle": "Vérification de votre paiement",
+    "pendingText": "Cette page se met à jour toute seule dès que le paiement est confirmé. Vous n’avez pas fini de payer ? Retournez à la page de paiement.",
+    "continueButton": "Retour à la page de paiement",
+    "failedTitle": "Le paiement n’a pas abouti",
+    "failedText": "La commande {orderNumber} vous est toujours réservée. Vous pouvez réessayer.",
+    "tryAgain": "Réessayer",
+    "paidTitle": "Paiement reçu. Merci !",
+    "paidText": "Nous préparons la commande {orderNumber}. Elle part dans les 24 heures (jours ouvrés) et nous vous enverrons le numéro de suivi par e-mail.",
+    "closedTitle": "Cette commande est clôturée",
+    "closedText": "La commande {orderNumber} a été annulée ou remboursée. Ce n’est pas ce que vous attendiez ? Écrivez-nous.",
+    "unavailable": "La page de paiement n’est pas disponible pour le moment. Réessayez dans quelques minutes ou écrivez-nous, nous vous aiderons à payer.",
+    "backToSite": "Retour au site"
   },
   "promo": {
     "eyebrow": "Exclusivité abonnés",

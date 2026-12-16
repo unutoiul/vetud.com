@@ -133,7 +133,7 @@
     ],
     "subscriberCode": "További {percent}% kedvezmény a feliratkozói kódjával",
     "buy": "Megveszem · {price}",
-    "nothingToPay": "Most nem kell fizetnie. A fizetési adatokat e-mailben kapja meg."
+    "paymentNote": "Biztonságos fizetés a rendelés leadása után"
   },
   "dualChamber": {
     "eyebrow": "A VETUD kétkamrás toll",
@@ -320,7 +320,7 @@
     "items": [
       {
         "q": "Hogyan fizetek?",
-        "a": "A rendelés leadása után azonnal kap egy e-mailt a fizetési adatokkal és a rendelésszámmal. Ezen az oldalon semmilyen terhelés nem történik. Közleményként a rendelésszámot adja meg."
+        "a": "Ha az Ön országában elérhető az online fizetés, a rendelés leadása után rögtön egy biztonságos fizetési oldalra irányítjuk. Az első alkalommal a fizetési szolgáltatónk ott elkéri az adóazonosítóját és a születési dátumát, mert ezt törvény írja elő. Ha az online fizetés nem érhető el, a fizetési adatokat a visszaigazoló e-mailben találja: a közleménybe írja be a rendelésszámát."
       },
       {
         "q": "Milyen gyorsan szállítanak?",
@@ -393,7 +393,7 @@
     "perks": [
       "≥99% tisztaság, COA minden tételhez",
       "Feladás a fizetéstől számított 24 órán belül",
-      "Fizetési adatok e-mailben, most nem kell fizetni"
+      "Biztonságos fizetés a rendelés leadása után"
     ],
     "title": "Hová küldjük?",
     "subtitle": "Nincs fiók, nincs kosár. Egy rövid űrlap, és kész.",
@@ -427,6 +427,26 @@
     "doneText": "A fizetési adatokat elküldtük a(z) <b>{email}</b> címre. Fizetendő: <b>{total}</b>.",
     "doneSpam": "Nem találja? Nézze meg a spam mappát, vagy írjon nekünk lent.",
     "doneButton": "Kész"
+  },
+  "pay": {
+    "unpaidTitle": "Fejezze be a fizetést",
+    "unpaidText": "A(z) {orderNumber} rendelést fenntartjuk Önnek. Fizessen a biztonságos oldalon, és 24 órán belül feladjuk.",
+    "payButton": "{total} fizetése",
+    "identityNote": "A fizetési oldal a szolgáltatónké, a Collect&Exchange cégé. Az első fizetésnél elkérik az adóazonosítóját, a születési dátumát és a címét, mert ezt törvény írja elő. A kártyaadatait mi soha nem látjuk.",
+    "chooseMethod": "Hogyan szeretne fizetni?",
+    "card": "Bankkártya",
+    "pendingTitle": "Ellenőrizzük a fizetést",
+    "pendingText": "Ez az oldal magától frissül, amint a fizetést megerősítették. Még nem fejezte be? Térjen vissza a fizetési oldalra.",
+    "continueButton": "Vissza a fizetési oldalra",
+    "failedTitle": "A fizetés nem sikerült",
+    "failedText": "A(z) {orderNumber} rendelést továbbra is fenntartjuk Önnek. Újra megpróbálhatja.",
+    "tryAgain": "Újrapróbálom",
+    "paidTitle": "A fizetés megérkezett. Köszönjük!",
+    "paidText": "Csomagoljuk a(z) {orderNumber} rendelést. 24 órán belül feladjuk (munkanapokon), a nyomkövetési számot e-mailben küldjük.",
+    "closedTitle": "Ez a rendelés lezárult",
+    "closedText": "A(z) {orderNumber} rendelést töröltük vagy visszatérítettük. Nem erre számított? Írjon nekünk.",
+    "unavailable": "A fizetési oldal most nem érhető el. Kérjük, próbálja újra néhány perc múlva, vagy írjon nekünk, és segítünk a fizetésben.",
+    "backToSite": "Vissza az oldalra"
   },
   "promo": {
     "eyebrow": "Csak feliratkozóknak",

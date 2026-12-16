@@ -1,6 +1,6 @@
 # VETUD Tirzepatide & Retatrutide pens: one-page order site
 
-One page that sells two products, Tirzepatide (TZ-2) and Retatrutide pens by VETUD, at 20 mg or 40 mg. There's no cart and no account: **Buy now** opens one short form, the buyer gets a confirmation email with payment details, and the owner gets an order alert. Every order and pop-up signup is also saved in the VETUD shop's database, in the tables `beslimnow_orders` and `beslimnow_subscribers` (every row marked `source = 'beslimnow'`). This site posts them to the shop's backend (`SHOP_API_URL/beslimnow/*` with `BESLIMNOW_API_SECRET`); the tables are defined in `vetud-shop/backend/src/modules/beslimnow`.
+One page that sells two products, Tirzepatide (TZ-2) and Retatrutide pens by VETUD, at 20 mg or 40 mg. There's no cart and no account: **Buy now** opens one short form, the buyer pays online or gets an email with payment details (see [Online payment](#online-payment-collectexchange)), and the owner gets an order alert. Every order and pop-up signup is also saved in the VETUD shop's database, in the tables `beslimnow_orders` and `beslimnow_subscribers` (every row marked `source = 'beslimnow'`). This site posts them to the shop's backend (`SHOP_API_URL/beslimnow/*` with `BESLIMNOW_API_SECRET`); the tables are defined in `vetud-shop/backend/src/modules/beslimnow`.
 
 On top of that:
 
@@ -34,6 +34,7 @@ npm run lint && npm run typecheck && npm run build
 | Hero: word timing and the three selling points under the headline | timing in `src/components/Hero.tsx` (`HEADLINE_START`, `WORD_GAP`); the points are `hero.offerPoint`, `hero.weightPoint` and `hero.appetitePoint` in the message files (the weight figure is retatrutide in `TRIAL_DATA`, `src/config/site.ts`); the pieces are in `src/components/animated.tsx` |
 | The order form / the pop-up | `src/components/OrderModal.tsx` / `src/components/PromoModal.tsx` |
 | Payment details in the buyer's email | env vars `PAYMENT_INSTRUCTIONS`, `PAYMENT_BANK_DETAILS`, `PAYMENT_CRYPTO_DETAILS` |
+| Online payment: when it's offered, what each result does | `src/lib/payment.ts`; the provider's API is in `src/lib/collectnexchange.ts`; the buyer's order page is `src/components/OrderPayment.tsx` (texts: `pay` in the message files) |
 | Email wording and layout | `emails/templates/*.html` + `.txt`, then `npm run emails:publish` |
 
 The server never trusts a price sent by the browser: `POST /api/order` works out the total from `src/config/site.ts` and the code from `PROMO_CODE`.
@@ -73,11 +74,31 @@ The headline rises in word by word, "50% off." counts up with a brighter green l
 
 The pop-up opens by itself after 12 seconds or when the mouse leaves the page, at most once every three days per browser, never over the order form, and never again once the visitor has the code.
 
+## Online payment (Collect&Exchange)
+
+With `COLLECTNEXCHANGE_TERMINAL_UUID` and `COLLECTNEXCHANGE_API_SECRET` set, a buyer goes from the order form straight to Collect&Exchange's payment page. Without them, or when the terminal doesn't take the buyer's country or currency (Collect&Exchange has no CZK, HUF or RON), the order works as before: payment details by email.
+
+1. `POST /api/order` saves the order, emails the buyer a link to their order page (`order-pay-online`) and sends them there.
+2. The order page, `/order/<number>?key=…`, opens the payment and shows its result: waiting, paid, failed with a retry, or closed. The key is signed with `BESLIMNOW_API_SECRET`, so changing that secret breaks the links already sent.
+3. Collect&Exchange reports the result to `POST /api/collectnexchange/webhook` (the address is sent with every payment, so there's nothing to set up on their side). The order page also asks them itself, so a lost report is still picked up when the buyer looks.
+4. The first time an order is paid, the buyer gets `payment-received` and the owner gets `payment-admin`. If the same order is paid twice, the owner is told to refund one. Refunds are made through the Collect&Exchange account manager; they have no API for it.
+
+Amounts are checked against the saved order before anything is marked paid. The result is stored on the order in the shop's database (`payment_status`, `payment_id`, `paid_at`).
+
+To set it up:
+
+1. In the Collect&Exchange Platform, open Acquiring → Terminals → the terminal. Copy its UUID, then create an API key (the secret is shown once). Leave the IP allowlist off: Vercel has no fixed address.
+2. Deploy the shop's backend first (it holds the payment columns), publish the three payment emails, then add the variables in Vercel and redeploy.
+3. Try it with a test terminal and `COLLECTNEXCHANGE_TEST_EMAILS` (a comma-separated list): only those buyers are offered online payment. A test terminal is never offered to anyone else. Then switch to the live terminal's two values and remove the list.
+
 ## Emails (Resend templates)
 
 All emails are Resend templates, built from `emails/` with the same VETUD Peptide Series layout as the shop's emails:
 
 - `order-confirmation` to the buyer: the order, the savings, the total, how to pay and the contact links. Reply-to is the site address (`SITE.email`, contact@beslimnow.com, forwarded to contact@vetud.com).
+- `order-pay-online` to a buyer who can pay online, in place of `order-confirmation`: the order and the link to their order page.
+- `payment-received` to the buyer, once their payment arrives.
+- `payment-admin` to `STORE_OWNER_EMAIL`: an order was paid online, or paid twice.
 - `order-admin` to `STORE_OWNER_EMAIL`: every field the buyer filled in. Reply-to is the buyer.
 - `promo-code` to a new subscriber: their code. Reply-to is the site address too.
 - `subscribe-admin` to `STORE_OWNER_EMAIL`: who subscribed.

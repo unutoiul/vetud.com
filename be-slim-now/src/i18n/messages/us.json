@@ -133,7 +133,7 @@
     ],
     "subscriberCode": "Extra {percent}% off with your subscriber code",
     "buy": "Buy now · {price}",
-    "nothingToPay": "Nothing to pay now. Payment details come by email."
+    "paymentNote": "Secure payment once your order is placed"
   },
   "dualChamber": {
     "eyebrow": "The VETUD dual-chamber pen",
@@ -320,7 +320,7 @@
     "items": [
       {
         "q": "How do I pay?",
-        "a": "After you place your order you get an email right away with the payment details and your order number. Nothing is charged on this page. Use your order number as the payment reference."
+        "a": "If online payment is available for your country, we take you to a secure payment page as soon as you place your order. The first time you pay there, our payment provider asks for your tax ID and date of birth, because the law requires it. If online payment isn't available, your confirmation email has the payment details: use your order number as the payment reference."
       },
       {
         "q": "How fast do you ship?",
@@ -393,7 +393,7 @@
     "perks": [
       "≥99% purity, COA with every lot",
       "Ships within 24 h of payment",
-      "Payment details by email, nothing to pay now"
+      "Secure payment once your order is placed"
     ],
     "title": "Where should we send it?",
     "subtitle": "No account, no cart. One short form and you're done.",
@@ -427,6 +427,26 @@
     "doneText": "We sent the payment details to <b>{email}</b>. Total to pay: <b>{total}</b>.",
     "doneSpam": "Can't find it? Check your spam folder or message us below.",
     "doneButton": "Done"
+  },
+  "pay": {
+    "unpaidTitle": "Finish your payment",
+    "unpaidText": "Order {orderNumber} is reserved for you. Pay on the secure payment page and we ship within 24 hours.",
+    "payButton": "Pay {total}",
+    "identityNote": "The payment page belongs to our provider, Collect&Exchange. The first time you pay, they ask for your tax ID, date of birth and address, because the law requires it. We never see your card details.",
+    "chooseMethod": "How would you like to pay?",
+    "card": "Card",
+    "pendingTitle": "Checking your payment",
+    "pendingText": "This page updates by itself as soon as the payment is confirmed. Not finished paying? Go back to the payment page.",
+    "continueButton": "Back to the payment page",
+    "failedTitle": "The payment didn't go through",
+    "failedText": "Order {orderNumber} is still reserved for you. You can try again.",
+    "tryAgain": "Try again",
+    "paidTitle": "Payment received. Thank you!",
+    "paidText": "We're packing order {orderNumber}. It ships within 24 hours (business days), and we'll email you the tracking number.",
+    "closedTitle": "This order is closed",
+    "closedText": "Order {orderNumber} was cancelled or refunded. Not what you expected? Message us.",
+    "unavailable": "The payment page isn't available right now. Please try again in a few minutes, or message us and we'll help you pay.",
+    "backToSite": "Back to the site"
   },
   "promo": {
     "eyebrow": "Subscriber exclusive",

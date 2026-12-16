@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Ytterligere {percent} % rabatt med abonnentkoden din",
     "buy": "Kjøp nå · {price}",
-    "nothingToPay": "Ingenting å betale nå. Betalingsinformasjonen kommer på e-post."
+    "paymentNote": "Sikker betaling når du har bestilt"
   },
   "dualChamber": {
     "eyebrow": "VETUD-pennen med to kamre",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Hvordan betaler jeg?",
-        "a": "Etter at du har lagt inn bestillingen, får du straks en e-post med betalingsinformasjonen og ordrenummeret ditt. Ingenting belastes på denne siden. Bruk ordrenummeret som betalingsreferanse."
+        "a": "Hvis nettbetaling er tilgjengelig i landet ditt, sender vi deg til en sikker betalingsside så snart du har bestilt. Første gang ber betalingsleverandøren vår der om skattenummer og fødselsdato, fordi loven krever det. Hvis nettbetaling ikke er tilgjengelig, står betalingsinformasjonen i bekreftelsen på e-post: bruk bestillingsnummeret som betalingsreferanse."
       },
       {
         "q": "Hvor raskt sender dere?",
@@ -394,7 +394,7 @@
     "perks": [
       "≥99 % renhet, COA for hver batch",
       "Sendes innen 24 timer etter betaling",
-      "Betalingsinformasjon på e-post, ingenting å betale nå"
+      "Sikker betaling når du har bestilt"
     ],
     "title": "Hvor skal vi sende den?",
     "subtitle": "Ingen konto, ingen handlekurv. Ett kort skjema, så er du ferdig.",
@@ -428,6 +428,26 @@
     "doneText": "Vi har sendt betalingsinformasjonen til <b>{email}</b>. Å betale: <b>{total}</b>.",
     "doneSpam": "Finner du den ikke? Sjekk søppelpostmappen eller skriv til oss nedenfor.",
     "doneButton": "Ferdig"
+  },
+  "pay": {
+    "unpaidTitle": "Fullfør betalingen",
+    "unpaidText": "Bestilling {orderNumber} er reservert til deg. Betal på den sikre betalingssiden, så sender vi innen 24 timer.",
+    "payButton": "Betal {total}",
+    "identityNote": "Betalingssiden tilhører leverandøren vår, Collect&Exchange. Første gang du betaler, ber de om skattenummer, fødselsdato og adresse, fordi loven krever det. Vi ser aldri kortopplysningene dine.",
+    "chooseMethod": "Hvordan vil du betale?",
+    "card": "Kort",
+    "pendingTitle": "Vi sjekker betalingen din",
+    "pendingText": "Siden oppdateres av seg selv så snart betalingen er bekreftet. Ikke ferdig med å betale? Gå tilbake til betalingssiden.",
+    "continueButton": "Tilbake til betalingssiden",
+    "failedTitle": "Betalingen gikk ikke gjennom",
+    "failedText": "Bestilling {orderNumber} er fortsatt reservert til deg. Du kan prøve igjen.",
+    "tryAgain": "Prøv igjen",
+    "paidTitle": "Betalingen er mottatt. Takk!",
+    "paidText": "Vi pakker bestilling {orderNumber}. Den sendes innen 24 timer (virkedager), og vi sender deg sporingsnummeret på e-post.",
+    "closedTitle": "Denne bestillingen er lukket",
+    "closedText": "Bestilling {orderNumber} er kansellert eller refundert. Ikke det du ventet? Skriv til oss.",
+    "unavailable": "Betalingssiden er ikke tilgjengelig akkurat nå. Prøv igjen om noen minutter, eller skriv til oss, så hjelper vi deg med å betale.",
+    "backToSite": "Tilbake til nettstedet"
   },
   "promo": {
     "eyebrow": "Kun for abonnenter",

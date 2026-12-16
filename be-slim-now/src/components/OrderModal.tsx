@@ -158,6 +158,8 @@ export default function OrderModal({
     // have re-rendered this component yet.
     const all = { ...form.getFieldsValue(true), ...values } as FormValues
     const submittedQuantity = Math.min(Math.max(Math.round(Number(all.quantity) || 1), 1), MAX_QUANTITY)
+    // On the way to the payment page the button keeps spinning, so nobody orders twice.
+    let leaving = false
     try {
       const res = await fetch("/api/order", {
         method: "POST",
@@ -172,6 +174,8 @@ export default function OrderModal({
       const data = (await res.json().catch(() => ({}))) as {
         orderNumber?: string
         total?: number
+        /** The order's payment page, when it can be paid online. */
+        payUrl?: string
         error?: string
         fields?: Record<string, string>
       }
@@ -184,6 +188,13 @@ export default function OrderModal({
         message.error(data.error || t.genericError)
         return
       }
+      if (data.payUrl) {
+        leaving = true
+        // A full page load on purpose: analytics already running here must not follow to the order's private page.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+        window.location.assign(`${data.payUrl}#pay`)
+        return
+      }
       setDone({
         orderNumber: data.orderNumber,
         email: all.email,
@@ -194,9 +205,18 @@ export default function OrderModal({
     } catch {
       message.error(t.noConnection)
     } finally {
-      setSubmitting(false)
+      if (!leaving) setSubmitting(false)
     }
   }
+
+  // Coming back with the browser's Back button can show the form as it was left: free the button.
+  useEffect(() => {
+    const onShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setSubmitting(false)
+    }
+    window.addEventListener("pageshow", onShow)
+    return () => window.removeEventListener("pageshow", onShow)
+  }, [])
 
   const selected = PRODUCTS[product]
   const contacts = contactLinks()

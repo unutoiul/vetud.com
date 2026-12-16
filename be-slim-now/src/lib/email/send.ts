@@ -15,7 +15,7 @@ type Email = {
 }
 
 /** Emails to the owner ("audience": "owner" in emails/templates.json): no unsubscribe link. */
-const OWNER_TEMPLATES = new Set<EmailTemplate>(["order-admin", "subscribe-admin"])
+const OWNER_TEMPLATES = new Set<EmailTemplate>(["order-admin", "payment-admin", "subscribe-admin"])
 
 /**
  * Customer emails get a signed unsubscribe link for the recipient (owner request 2026-11-28). Without

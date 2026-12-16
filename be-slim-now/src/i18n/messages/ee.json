@@ -133,7 +133,7 @@
     ],
     "subscriberCode": "Veel {percent}% soodsamalt sinu tellijakoodiga",
     "buy": "Osta kohe · {price}",
-    "nothingToPay": "Praegu pole midagi maksta. Makseandmed tulevad e-postiga."
+    "paymentNote": "Turvaline makse pärast tellimuse esitamist"
   },
   "dualChamber": {
     "eyebrow": "VETUDi kahekambriline pen",
@@ -320,7 +320,7 @@
     "items": [
       {
         "q": "Kuidas ma maksan?",
-        "a": "Pärast tellimust saad kohe e-kirja makseandmete ja tellimuse numbriga. Sellel lehel ei võeta raha. Kasuta makse selgituses tellimuse numbrit."
+        "a": "Kui sinu riigis saab veebis maksta, suuname su kohe pärast tellimuse esitamist turvalisele makselehele. Esimesel korral küsib meie makseteenuse pakkuja seal sinu maksukohustuslase numbrit ja sünnikuupäeva, sest seadus nõuab seda. Kui veebis maksta ei saa, leiad makseandmed kinnituskirjast: märgi makse selgitusse oma tellimuse number."
       },
       {
         "q": "Kui kiiresti te saadate?",
@@ -393,7 +393,7 @@
     "perks": [
       "Puhtus ≥99%, COA iga partii kohta",
       "Saadame 24 h jooksul pärast makset",
-      "Makseandmed e-postiga, praegu pole midagi maksta"
+      "Turvaline makse pärast tellimuse esitamist"
     ],
     "title": "Kuhu me selle saadame?",
     "subtitle": "Ei kontot, ei ostukorvi. Üks lühike vorm ja valmis.",
@@ -427,6 +427,26 @@
     "doneText": "Saatsime makseandmed aadressile <b>{email}</b>. Tasuda: <b>{total}</b>.",
     "doneSpam": "Ei leia? Vaata rämpsposti kausta või kirjuta meile allpool.",
     "doneButton": "Valmis"
+  },
+  "pay": {
+    "unpaidTitle": "Vii makse lõpule",
+    "unpaidText": "Tellimus {orderNumber} on sulle reserveeritud. Maksa turvalisel makselehel ja saadame selle teele 24 tunni jooksul.",
+    "payButton": "Maksa {total}",
+    "identityNote": "Makseleht kuulub meie teenusepakkujale Collect&Exchange. Esimesel maksel küsib ta maksukohustuslase numbrit, sünnikuupäeva ja aadressi, sest seadus nõuab seda. Meie sinu kaardiandmeid ei näe.",
+    "chooseMethod": "Kuidas soovid maksta?",
+    "card": "Kaart",
+    "pendingTitle": "Kontrollime sinu makset",
+    "pendingText": "See leht uueneb ise kohe, kui makse on kinnitatud. Makse jäi pooleli? Mine tagasi makselehele.",
+    "continueButton": "Tagasi makselehele",
+    "failedTitle": "Makse ei õnnestunud",
+    "failedText": "Tellimus {orderNumber} on sulle endiselt reserveeritud. Võid uuesti proovida.",
+    "tryAgain": "Proovi uuesti",
+    "paidTitle": "Makse on laekunud. Aitäh!",
+    "paidText": "Pakime tellimust {orderNumber}. Saadame selle teele 24 tunni jooksul (tööpäevadel) ja saadame jälgimiskoodi e-postiga.",
+    "closedTitle": "See tellimus on suletud",
+    "closedText": "Tellimus {orderNumber} tühistati või selle eest tagastati raha. Ei oodanud seda? Kirjuta meile.",
+    "unavailable": "Makseleht pole praegu saadaval. Proovi mõne minuti pärast uuesti või kirjuta meile ja aitame sul maksta.",
+    "backToSite": "Tagasi veebilehele"
   },
   "promo": {
     "eyebrow": "Ainult tellijatele",

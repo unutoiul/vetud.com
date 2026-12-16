@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Un {percent} % extra amb el teu codi de subscriptor",
     "buy": "Compra ara · {price}",
-    "nothingToPay": "Ara no pagues res. Les dades de pagament t'arriben per correu electrònic."
+    "paymentNote": "Pagament segur després de fer la comanda"
   },
   "dualChamber": {
     "eyebrow": "La ploma de doble cambra VETUD",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Com pago?",
-        "a": "En fer la comanda reps a l'instant un correu amb les dades de pagament i el número de comanda. En aquesta pàgina no es cobra res. Fes servir el número de comanda com a concepte del pagament."
+        "a": "Si el pagament en línia està disponible al teu país, et portem a una pàgina de pagament segura tan bon punt fas la comanda. La primera vegada, el nostre proveïdor de pagaments et demana el número d'identificació fiscal i la data de naixement, perquè la llei ho exigeix. Si no està disponible, trobaràs les dades de pagament al correu de confirmació: fes servir el número de comanda com a concepte."
       },
       {
         "q": "Quant trigueu a enviar?",
@@ -394,7 +394,7 @@
     "perks": [
       "Puresa ≥99 %, COA amb cada lot",
       "Enviament en 24 h després del pagament",
-      "Dades de pagament per correu, ara no pagues res"
+      "Pagament segur després de fer la comanda"
     ],
     "title": "On te l'enviem?",
     "subtitle": "Sense compte, sense cistella. Un formulari curt i llestos.",
@@ -428,6 +428,26 @@
     "doneText": "Hem enviat les dades de pagament a <b>{email}</b>. Total a pagar: <b>{total}</b>.",
     "doneSpam": "No el trobes? Revisa la carpeta de correu brossa o escriu-nos a sota.",
     "doneButton": "Fet"
+  },
+  "pay": {
+    "unpaidTitle": "Acaba el pagament",
+    "unpaidText": "La comanda {orderNumber} està reservada per a tu. Paga a la pàgina segura i l'enviem en 24 hores.",
+    "payButton": "Paga {total}",
+    "identityNote": "La pàgina de pagament és del nostre proveïdor, Collect&Exchange. En el primer pagament et demana el número d'identificació fiscal, la data de naixement i l'adreça, perquè la llei ho exigeix. Nosaltres no veiem mai les dades de la teva targeta.",
+    "chooseMethod": "Com vols pagar?",
+    "card": "Targeta",
+    "pendingTitle": "Estem comprovant el pagament",
+    "pendingText": "Aquesta pàgina s'actualitza sola quan es confirma el pagament. No has acabat de pagar? Torna a la pàgina de pagament.",
+    "continueButton": "Torna a la pàgina de pagament",
+    "failedTitle": "El pagament no s'ha completat",
+    "failedText": "La comanda {orderNumber} continua reservada per a tu. Ho pots tornar a provar.",
+    "tryAgain": "Torna-ho a provar",
+    "paidTitle": "Pagament rebut. Gràcies!",
+    "paidText": "Estem preparant la comanda {orderNumber}. Surt en 24 hores (dies laborables) i t'enviarem el número de seguiment per correu electrònic.",
+    "closedTitle": "Aquesta comanda està tancada",
+    "closedText": "La comanda {orderNumber} s'ha cancel·lat o reemborsat. No és el que esperaves? Escriu-nos.",
+    "unavailable": "La pàgina de pagament no està disponible ara mateix. Torna-ho a provar d'aquí a uns minuts o escriu-nos i t'ajudarem a pagar.",
+    "backToSite": "Torna al lloc web"
   },
   "promo": {
     "eyebrow": "Exclusiu per a subscriptors",

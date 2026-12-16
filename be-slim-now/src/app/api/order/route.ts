@@ -1,10 +1,11 @@
 import { randomInt } from "node:crypto"
 import { NextResponse, type NextRequest } from "next/server"
 import { CONTACTS } from "@/config/site"
-import { saveOrderRow } from "@/lib/db"
+import { saveOrderRow, updateOrderRow, type OrderRow } from "@/lib/db"
 import { sendTemplate } from "@/lib/email/send"
-import { adminVariables, confirmationVariables } from "@/lib/email/templates"
+import { adminVariables, confirmationVariables, payOnlineVariables } from "@/lib/email/templates"
 import { orderTotal, parseOrder } from "@/lib/order"
+import { orderPageUrl, paymentMethods } from "@/lib/payment"
 import { currencyOf, pricingCountry } from "@/lib/pricing"
 import { isPromoCode } from "@/lib/promo"
 import { limited } from "@/lib/rate-limit"
@@ -12,6 +13,9 @@ import { limited } from "@/lib/rate-limit"
 /**
  * One way to order: the form posts here, the order is saved in the shop database (table `beslimnow_orders`), the buyer
  * gets a confirmation with payment details and the owner gets an alert.
+ *
+ * Where the buyer can pay online (lib/payment.ts), the answer also has `payUrl`, the order's page,
+ * which takes them to the payment page; their email then has that link instead of bank details.
  */
 
 function orderNumber(date: Date) {
@@ -54,12 +58,54 @@ export async function POST(request: NextRequest) {
   const { total } = amounts
   const currency = currencyOf(pricingCountry(order.country))
 
+  const row: OrderRow = {
+    order_number: number,
+    placed_at: placedAt.toISOString(),
+    product: order.product,
+    strength: order.strength,
+    quantity: order.quantity,
+    currency,
+    unit_regular: amounts.regular,
+    unit_price: amounts.unit,
+    regular_total: amounts.regularTotal,
+    subtotal: amounts.subtotal,
+    code_discount: amounts.codeDiscount,
+    total,
+    promo_code: withCode ? order.promoCode.toUpperCase() : null,
+    name: order.name,
+    email: order.email,
+    phone: order.phone,
+    contact_app: order.contactApp,
+    contact_handle: order.contactHandle || null,
+    country: order.country,
+    address: order.address,
+    city: order.city,
+    postal_code: order.postalCode,
+    note: order.note || null,
+    research_use_confirmed: false,
+    confirmation_sent: false,
+  }
+
+  // The payment page reads the order back, so it has to be saved before the buyer is sent there. If
+  // that fails, the order goes on as one paid by the details in the email.
+  let payUrl: string | undefined
+  if (await paymentMethods({ email: order.email, currency, country: order.country })) {
+    try {
+      await saveOrderRow(row)
+      payUrl = orderPageUrl(number)
+    } catch (error) {
+      console.error(`[order ${number}] saving failed, so no online payment`, error)
+    }
+  }
+
   const owner = process.env.STORE_OWNER_EMAIL || CONTACTS.email
   const [buyer, admin] = await Promise.allSettled([
     sendTemplate({
-      template: "order-confirmation",
+      template: payUrl ? "order-pay-online" : "order-confirmation",
       to: order.email,
-      variables: confirmationVariables(order, number, withCode),
+      variables: payUrl
+        ? payOnlineVariables(order, number, withCode, payUrl)
+        : confirmationVariables(order, number, withCode),
       replyTo: CONTACTS.email,
     }),
     sendTemplate({
@@ -73,51 +119,29 @@ export async function POST(request: NextRequest) {
 
   // Saved even when the buyer's email failed (confirmation_sent false), so no order is lost. A
   // database problem never blocks the order: the owner alert still has every detail.
+  const confirmationSent = buyer.status === "fulfilled"
   try {
-    await saveOrderRow({
-      order_number: number,
-      placed_at: placedAt.toISOString(),
-      product: order.product,
-      strength: order.strength,
-      quantity: order.quantity,
-      currency,
-      unit_regular: amounts.regular,
-      unit_price: amounts.unit,
-      regular_total: amounts.regularTotal,
-      subtotal: amounts.subtotal,
-      code_discount: amounts.codeDiscount,
-      total,
-      promo_code: withCode ? order.promoCode.toUpperCase() : null,
-      name: order.name,
-      email: order.email,
-      phone: order.phone,
-      contact_app: order.contactApp,
-      contact_handle: order.contactHandle || null,
-      country: order.country,
-      address: order.address,
-      city: order.city,
-      postal_code: order.postalCode,
-      note: order.note || null,
-      research_use_confirmed: false,
-      confirmation_sent: buyer.status === "fulfilled",
-    })
+    if (!payUrl) await saveOrderRow({ ...row, confirmation_sent: confirmationSent })
+    else if (confirmationSent) await updateOrderRow(number, { confirmation_sent: true })
   } catch (error) {
     console.error(`[order ${number}] saving to the database failed`, error)
   }
 
   if (buyer.status === "rejected") {
     console.error(`[order ${number}] buyer confirmation failed`, buyer.reason)
-    return NextResponse.json(
-      {
-        error:
-          "We couldn't send your confirmation email. Please check the address, or message us to finish your order.",
-      },
-      { status: 502 },
-    )
+    // Someone paying online doesn't need the email to go on; without it nobody else could pay.
+    if (!payUrl)
+      return NextResponse.json(
+        {
+          error:
+            "We couldn't send your confirmation email. Please check the address, or message us to finish your order.",
+        },
+        { status: 502 },
+      )
   }
 
   console.info(
     `[order ${number}] ${order.quantity} × ${order.product} ${order.strength} to ${order.country}${withCode ? " +code" : ""} = ${total} ${currency}`,
   )
-  return NextResponse.json({ orderNumber: number, total, currency })
+  return NextResponse.json({ orderNumber: number, total, currency, payUrl })
 }

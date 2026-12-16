@@ -1,4 +1,5 @@
 import "server-only"
+import type { PaymentStatus } from "@/lib/collectnexchange"
 
 /**
  * Orders and pop-up signups are saved by the VETUD shop's backend, in its tables `beslimnow_orders`
@@ -16,20 +17,30 @@ function connection() {
   return url && secret ? { url, secret } : null
 }
 
+/** Whether orders are really saved. Online payment needs it: the payment page reads the order back. */
+export const databaseReady = () => connection() !== null
+
+function send(shop: { url: string; secret: string }, path: string, body?: Json) {
+  return fetch(`${shop.url}/beslimnow/${path}`, {
+    method: body ? "POST" : "GET",
+    headers: { "x-beslimnow-secret": shop.secret, ...(body && { "content-type": "application/json" }) },
+    body: body && JSON.stringify(body),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
+  })
+}
+
+const failure = async (path: string, res: Response) =>
+  new Error(`Shop /beslimnow/${path} ${res.status}: ${(await res.text()).slice(0, 300)}`)
+
 async function post(path: "orders" | "subscribers", body: Json) {
   const shop = connection()
   if (!shop) {
     console.info(`[db:dev] beslimnow_${path}\n${JSON.stringify(body, null, 2)}`)
     return
   }
-  const res = await fetch(`${shop.url}/beslimnow/${path}`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-beslimnow-secret": shop.secret },
-    body: JSON.stringify(body),
-    cache: "no-store",
-    signal: AbortSignal.timeout(10_000),
-  })
-  if (!res.ok) throw new Error(`Shop /beslimnow/${path} ${res.status}: ${(await res.text()).slice(0, 300)}`)
+  const res = await send(shop, path, body)
+  if (!res.ok) throw await failure(path, res)
 }
 
 /** One row per address; asking again only updates last_seen_at and times_subscribed. */
@@ -67,4 +78,40 @@ export type OrderRow = {
 
 export function saveOrderRow(row: OrderRow) {
   return post("orders", row)
+}
+
+/** An order as saved, with what is known about its online payment. */
+export type SavedOrder = OrderRow & {
+  status: "awaiting_payment" | "paid" | "shipped" | "cancelled"
+  /** How many times a payment was opened; 0 = never. */
+  payment_attempts: number
+  payment_id: string | null
+  payment_status: PaymentStatus | null
+  paid_at: string | null
+}
+
+/** The order, or null when there is none with that number. */
+export async function findOrderRow(orderNumber: string): Promise<SavedOrder | null> {
+  const shop = connection()
+  if (!shop) return null
+  const path = `orders/${encodeURIComponent(orderNumber)}`
+  const res = await send(shop, path)
+  if (res.status === 404) return null
+  if (!res.ok) throw await failure(path, res)
+  return ((await res.json()) as { order: SavedOrder }).order
+}
+
+type OrderUpdate = {
+  confirmation_sent?: boolean
+  payment?: { provider: string; id: string; attempt: number; status: PaymentStatus }
+}
+
+/** Records the confirmation email or a payment's status. `first_paid` is true once per order: when it became paid. */
+export async function updateOrderRow(orderNumber: string, update: OrderUpdate) {
+  const shop = connection()
+  if (!shop) throw new Error("No shop connection (SHOP_API_URL, BESLIMNOW_API_SECRET)")
+  const path = `orders/${encodeURIComponent(orderNumber)}`
+  const res = await send(shop, path, update)
+  if (!res.ok) throw await failure(path, res)
+  return (await res.json()) as { order: Pick<SavedOrder, "payment_id" | "status">; first_paid: boolean }
 }

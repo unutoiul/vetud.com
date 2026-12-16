@@ -2,9 +2,11 @@ import { model } from "@medusajs/framework/utils"
 
 /**
  * Every order from the BeSlimNow pen page (be-slim-now/, a separate site that shares this database).
- * Not a Medusa order: the page has its own form and takes payment by hand. `source` is always
- * "beslimnow" so a row's site is clear wherever it is read. Change `status` by hand as payment
- * arrives and parcels ship.
+ * Not a Medusa order: the page has its own form. `source` is always "beslimnow" so a row's site is
+ * clear wherever it is read.
+ *
+ * An order paid online (Collect&Exchange, be-slim-now/src/lib/payment.ts) moves to `paid` by itself.
+ * Change `status` by hand for payments taken another way, and as parcels ship.
  */
 const BeslimnowOrder = model
   .define(
@@ -40,6 +42,15 @@ const BeslimnowOrder = model
       research_use_confirmed: model.boolean(),
       // Whether the buyer's confirmation email went out (false = follow up by hand).
       confirmation_sent: model.boolean().default(false),
+      // Online payment; all empty for an order paid by hand.
+      payment_provider: model.text().nullable(),
+      // How many times the buyer opened a payment; the provider needs a new reference for each try.
+      payment_attempts: model.number().default(0),
+      // The provider's own ID of the payment that paid the order, or of the latest try.
+      payment_id: model.text().nullable(),
+      // "created", "pending", "paid", "failed", "expired", "canceled" or "refunded" (checked by the route).
+      payment_status: model.text().nullable(),
+      paid_at: model.dateTime().nullable(),
     },
   )
   .indexes([{ on: ["placed_at"] }, { on: ["email"] }, { on: ["status"] }])

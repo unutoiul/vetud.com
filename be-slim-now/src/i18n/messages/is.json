@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "{percent}% aukaafsláttur með áskrifendakóðanum þínum",
     "buy": "Kaupa núna · {price}",
-    "nothingToPay": "Ekkert að greiða núna. Greiðsluupplýsingar berast í tölvupósti."
+    "paymentNote": "Örugg greiðsla eftir að þú pantar"
   },
   "dualChamber": {
     "eyebrow": "VETUD penninn með tveimur hólfum",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Hvernig greiði ég?",
-        "a": "Eftir að þú pantar færðu strax tölvupóst með greiðsluupplýsingum og pöntunarnúmerinu þínu. Ekkert er gjaldfært á þessari síðu. Notaðu pöntunarnúmerið sem tilvísun greiðslunnar."
+        "a": "Ef hægt er að greiða á netinu í þínu landi förum við með þig á örugga greiðslusíðu um leið og þú pantar. Í fyrsta skipti biður greiðsluþjónustan okkar þar um kennitölu eða skattnúmer og fæðingardag, því lögin krefjast þess. Ef ekki er hægt að greiða á netinu eru greiðsluupplýsingarnar í staðfestingarpóstinum: notaðu pöntunarnúmerið sem skýringu greiðslu."
       },
       {
         "q": "Hversu fljótt sendið þið?",
@@ -394,7 +394,7 @@
     "perks": [
       "≥99% hreinleiki, COA með hverri lotu",
       "Sent innan 24 klst. frá greiðslu",
-      "Greiðsluupplýsingar í tölvupósti, ekkert að greiða núna"
+      "Örugg greiðsla eftir að þú pantar"
     ],
     "title": "Hvert eigum við að senda?",
     "subtitle": "Enginn aðgangur, engin karfa. Eitt stutt eyðublað og búið.",
@@ -428,6 +428,26 @@
     "doneText": "Við sendum greiðsluupplýsingarnar á <b>{email}</b>. Til greiðslu: <b>{total}</b>.",
     "doneSpam": "Finnurðu hann ekki? Athugaðu ruslpóstinn eða sendu okkur skilaboð hér að neðan.",
     "doneButton": "Lokið"
+  },
+  "pay": {
+    "unpaidTitle": "Ljúktu við greiðsluna",
+    "unpaidText": "Pöntun {orderNumber} er frátekin fyrir þig. Greiddu á öruggu greiðslusíðunni og við sendum innan 24 klukkustunda.",
+    "payButton": "Greiða {total}",
+    "identityNote": "Greiðslusíðan tilheyrir þjónustuaðila okkar, Collect&Exchange. Í fyrstu greiðslu biður hann um kennitölu eða skattnúmer, fæðingardag og heimilisfang, því lögin krefjast þess. Við sjáum aldrei kortaupplýsingarnar þínar.",
+    "chooseMethod": "Hvernig viltu greiða?",
+    "card": "Kort",
+    "pendingTitle": "Við erum að athuga greiðsluna",
+    "pendingText": "Síðan uppfærist sjálf um leið og greiðslan er staðfest. Ekki búin(n) að greiða? Farðu aftur á greiðslusíðuna.",
+    "continueButton": "Aftur á greiðslusíðuna",
+    "failedTitle": "Greiðslan tókst ekki",
+    "failedText": "Pöntun {orderNumber} er enn frátekin fyrir þig. Þú getur reynt aftur.",
+    "tryAgain": "Reyna aftur",
+    "paidTitle": "Greiðsla móttekin. Takk fyrir!",
+    "paidText": "Við erum að pakka pöntun {orderNumber}. Hún fer innan 24 klukkustunda (virka daga) og við sendum þér rakningarnúmerið í tölvupósti.",
+    "closedTitle": "Þessari pöntun er lokað",
+    "closedText": "Pöntun {orderNumber} var afturkölluð eða endurgreidd. Áttirðu ekki von á því? Sendu okkur skilaboð.",
+    "unavailable": "Greiðslusíðan er ekki aðgengileg núna. Reyndu aftur eftir nokkrar mínútur eða sendu okkur skilaboð og við hjálpum þér að greiða.",
+    "backToSite": "Aftur á vefinn"
   },
   "promo": {
     "eyebrow": "Aðeins fyrir áskrifendur",

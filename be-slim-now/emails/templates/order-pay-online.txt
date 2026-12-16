@@ -1,0 +1,21 @@
+Thank you, {{{NAME}}}. Your pens are reserved.
+
+If you haven't paid yet, finish your order on the secure payment page. We ship within 24 hours of payment, with tracking.
+
+PAY {{{ORDER_TOTAL}}}
+{{{PAY_URL}}}
+
+The first time you pay, our payment provider Collect&Exchange asks for your tax ID, date of birth and address. The law requires this check.
+
+YOUR ORDER {{{ORDER_NUMBER}}}
+{{{ITEM}}}
+{{{QUANTITY}}} × {{{UNIT_PRICE}}} regular price
+{{{SAVINGS}}}
+Total to pay: {{{ORDER_TOTAL}}}
+
+DELIVERY ADDRESS
+{{{SHIP_TO}}}
+
+QUESTIONS?
+{{{CONTACT_LINKS_TEXT}}}
+Or just reply to this email.

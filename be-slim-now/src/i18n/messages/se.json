@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Ytterligare {percent} % rabatt med din prenumerantkod",
     "buy": "Köp nu · {price}",
-    "nothingToPay": "Inget att betala nu. Betalningsuppgifterna kommer via e-post."
+    "paymentNote": "Säker betalning när du har beställt"
   },
   "dualChamber": {
     "eyebrow": "VETUD-pennan med dubbla kammare",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Hur betalar jag?",
-        "a": "När du har lagt din beställning får du direkt ett e-postmeddelande med betalningsuppgifterna och ditt ordernummer. Inget dras på den här sidan. Ange ditt ordernummer som betalningsreferens."
+        "a": "Om det går att betala online i ditt land skickar vi dig till en säker betalsida så snart du har beställt. Första gången ber vår betalleverantör där om ditt skattenummer och födelsedatum, eftersom lagen kräver det. Om det inte går att betala online finns betalningsuppgifterna i din orderbekräftelse via e-post: ange ditt ordernummer som betalningsreferens."
       },
       {
         "q": "Hur snabbt skickar ni?",
@@ -394,7 +394,7 @@
     "perks": [
       "≥99 % renhet, COA för varje batch",
       "Skickas inom 24 h efter betalning",
-      "Betalningsuppgifter via e-post, inget att betala nu"
+      "Säker betalning när du har beställt"
     ],
     "title": "Vart ska vi skicka den?",
     "subtitle": "Inget konto, ingen varukorg. Ett kort formulär och klart.",
@@ -428,6 +428,26 @@
     "doneText": "Vi har skickat betalningsuppgifterna till <b>{email}</b>. Att betala: <b>{total}</b>.",
     "doneSpam": "Hittar du det inte? Titta i skräpposten eller skriv till oss nedan.",
     "doneButton": "Klar"
+  },
+  "pay": {
+    "unpaidTitle": "Slutför din betalning",
+    "unpaidText": "Beställning {orderNumber} är reserverad åt dig. Betala på den säkra betalsidan så skickar vi inom 24 timmar.",
+    "payButton": "Betala {total}",
+    "identityNote": "Betalsidan tillhör vår leverantör Collect&Exchange. Första gången du betalar ber de om skattenummer, födelsedatum och adress, eftersom lagen kräver det. Vi ser aldrig dina kortuppgifter.",
+    "chooseMethod": "Hur vill du betala?",
+    "card": "Kort",
+    "pendingTitle": "Vi kontrollerar din betalning",
+    "pendingText": "Sidan uppdateras av sig själv så snart betalningen är bekräftad. Inte klar med betalningen? Gå tillbaka till betalsidan.",
+    "continueButton": "Tillbaka till betalsidan",
+    "failedTitle": "Betalningen gick inte igenom",
+    "failedText": "Beställning {orderNumber} är fortfarande reserverad åt dig. Du kan försöka igen.",
+    "tryAgain": "Försök igen",
+    "paidTitle": "Betalningen är mottagen. Tack!",
+    "paidText": "Vi packar beställning {orderNumber}. Den skickas inom 24 timmar (vardagar) och vi mejlar dig spårningsnumret.",
+    "closedTitle": "Den här beställningen är avslutad",
+    "closedText": "Beställning {orderNumber} har avbeställts eller återbetalats. Inte vad du väntade dig? Skriv till oss.",
+    "unavailable": "Betalsidan är inte tillgänglig just nu. Försök igen om några minuter eller skriv till oss så hjälper vi dig att betala.",
+    "backToSite": "Tillbaka till webbplatsen"
   },
   "promo": {
     "eyebrow": "Exklusivt för prenumeranter",

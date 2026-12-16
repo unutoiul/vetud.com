@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Dodatnih {percent} % popusta z vašo naročniško kodo",
     "buy": "Kupite zdaj · {price}",
-    "nothingToPay": "Zdaj ne plačate ničesar. Podatki za plačilo pridejo po e-pošti."
+    "paymentNote": "Varno plačilo po oddaji naročila"
   },
   "dualChamber": {
     "eyebrow": "Dvoprekatni peresnik VETUD",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Kako plačam?",
-        "a": "Po oddaji naročila takoj prejmete e-pošto s podatki za plačilo in številko naročila. Na tej strani se nič ne zaračuna. Kot sklic plačila navedite številko naročila."
+        "a": "Če je v vaši državi na voljo spletno plačilo, vas takoj po oddaji naročila preusmerimo na varno plačilno stran. Prvič vas naš ponudnik plačil tam prosi za davčno številko in datum rojstva, ker to zahteva zakon. Če spletno plačilo ni na voljo, so podatki za plačilo v potrditvenem e-sporočilu: kot sklic navedite številko naročila."
       },
       {
         "q": "Kako hitro pošiljate?",
@@ -394,7 +394,7 @@
     "perks": [
       "Čistost ≥99 %, COA za vsako serijo",
       "Pošljemo v 24 urah po plačilu",
-      "Podatki za plačilo po e-pošti, zdaj ne plačate ničesar"
+      "Varno plačilo po oddaji naročila"
     ],
     "title": "Kam naj pošljemo?",
     "subtitle": "Brez računa, brez košarice. En kratek obrazec in končano.",
@@ -428,6 +428,26 @@
     "doneText": "Podatke za plačilo smo poslali na <b>{email}</b>. Za plačilo: <b>{total}</b>.",
     "doneSpam": "Ga ne najdete? Preverite mapo z vsiljeno pošto ali nam pišite spodaj.",
     "doneButton": "Končano"
+  },
+  "pay": {
+    "unpaidTitle": "Dokončajte plačilo",
+    "unpaidText": "Naročilo {orderNumber} je rezervirano za vas. Plačajte na varni strani in poslali ga bomo v 24 urah.",
+    "payButton": "Plačajte {total}",
+    "identityNote": "Plačilna stran pripada našemu ponudniku Collect&Exchange. Ob prvem plačilu vas prosi za davčno številko, datum rojstva in naslov, ker to zahteva zakon. Podatkov vaše kartice nikoli ne vidimo.",
+    "chooseMethod": "Kako želite plačati?",
+    "card": "Kartica",
+    "pendingTitle": "Preverjamo vaše plačilo",
+    "pendingText": "Ta stran se osveži sama, takoj ko je plačilo potrjeno. Plačila še niste dokončali? Vrnite se na plačilno stran.",
+    "continueButton": "Nazaj na plačilno stran",
+    "failedTitle": "Plačilo ni uspelo",
+    "failedText": "Naročilo {orderNumber} je še vedno rezervirano za vas. Lahko poskusite znova.",
+    "tryAgain": "Poskusite znova",
+    "paidTitle": "Plačilo smo prejeli. Hvala!",
+    "paidText": "Pripravljamo naročilo {orderNumber}. Odpošljemo ga v 24 urah (ob delavnikih), številko za sledenje pa vam pošljemo po e-pošti.",
+    "closedTitle": "To naročilo je zaključeno",
+    "closedText": "Naročilo {orderNumber} je bilo preklicano ali povrnjeno. Tega niste pričakovali? Pišite nam.",
+    "unavailable": "Plačilna stran trenutno ni na voljo. Poskusite znova čez nekaj minut ali nam pišite in pomagali vam bomo pri plačilu.",
+    "backToSite": "Nazaj na spletno mesto"
   },
   "promo": {
     "eyebrow": "Ekskluzivno za naročnike",

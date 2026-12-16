@@ -133,7 +133,7 @@
     ],
     "subscriberCode": "Vēl {percent}% atlaide ar jūsu abonenta kodu",
     "buy": "Pirkt tagad · {price}",
-    "nothingToPay": "Tagad nekas nav jāmaksā. Maksājuma informācija pienāks e-pastā."
+    "paymentNote": "Droša apmaksa pēc pasūtījuma veikšanas"
   },
   "dualChamber": {
     "eyebrow": "VETUD divkameru pildspalva",
@@ -320,7 +320,7 @@
     "items": [
       {
         "q": "Kā es maksāju?",
-        "a": "Pēc pasūtījuma veikšanas jūs uzreiz saņemat e-pastu ar maksājuma informāciju un pasūtījuma numuru. Šajā lapā nekas netiek iekasēts. Maksājuma mērķī norādiet pasūtījuma numuru."
+        "a": "Ja jūsu valstī ir pieejama maksāšana tiešsaistē, uzreiz pēc pasūtījuma veikšanas novirzīsim jūs uz drošu maksājumu lapu. Pirmajā reizē mūsu maksājumu pakalpojumu sniedzējs tur lūdz nodokļu maksātāja numuru un dzimšanas datumu, jo to prasa likums. Ja tā nav pieejama, maksājuma informācija ir apstiprinājuma e-pastā: maksājuma mērķī norādiet pasūtījuma numuru."
       },
       {
         "q": "Cik ātri jūs nosūtāt?",
@@ -393,7 +393,7 @@
     "perks": [
       "Tīrība ≥99%, COA katrai partijai",
       "Nosūtām 24 h laikā pēc apmaksas",
-      "Maksājuma informācija e-pastā, tagad nekas nav jāmaksā"
+      "Droša apmaksa pēc pasūtījuma veikšanas"
     ],
     "title": "Kur to nosūtīt?",
     "subtitle": "Bez konta, bez groza. Viena īsa forma, un gatavs.",
@@ -427,6 +427,26 @@
     "doneText": "Mēs nosūtījām maksājuma informāciju uz <b>{email}</b>. Kopā jāmaksā: <b>{total}</b>.",
     "doneSpam": "Nevarat atrast? Pārbaudiet surogātpasta mapi vai rakstiet mums zemāk.",
     "doneButton": "Gatavs"
+  },
+  "pay": {
+    "unpaidTitle": "Pabeidziet maksājumu",
+    "unpaidText": "Pasūtījums {orderNumber} ir rezervēts jums. Samaksājiet drošajā lapā, un mēs to nosūtīsim 24 stundu laikā.",
+    "payButton": "Maksāt {total}",
+    "identityNote": "Maksājumu lapa pieder mūsu pakalpojumu sniedzējam Collect&Exchange. Pirmajā maksājumā tas lūdz nodokļu maksātāja numuru, dzimšanas datumu un adresi, jo to prasa likums. Mēs nekad neredzam jūsu kartes datus.",
+    "chooseMethod": "Kā vēlaties maksāt?",
+    "card": "Karte",
+    "pendingTitle": "Pārbaudām jūsu maksājumu",
+    "pendingText": "Šī lapa atjaunosies pati, tiklīdz maksājums būs apstiprināts. Vēl nepabeidzāt maksāt? Atgriezieties maksājumu lapā.",
+    "continueButton": "Atpakaļ uz maksājumu lapu",
+    "failedTitle": "Maksājums neizdevās",
+    "failedText": "Pasūtījums {orderNumber} joprojām ir rezervēts jums. Varat mēģināt vēlreiz.",
+    "tryAgain": "Mēģināt vēlreiz",
+    "paidTitle": "Maksājums saņemts. Paldies!",
+    "paidText": "Iepakojam pasūtījumu {orderNumber}. To nosūtīsim 24 stundu laikā (darba dienās), un izsekošanas numuru atsūtīsim e-pastā.",
+    "closedTitle": "Šis pasūtījums ir slēgts",
+    "closedText": "Pasūtījums {orderNumber} tika atcelts vai nauda atmaksāta. Negaidījāt to? Rakstiet mums.",
+    "unavailable": "Maksājumu lapa pašlaik nav pieejama. Mēģiniet vēlreiz pēc dažām minūtēm vai rakstiet mums, un mēs palīdzēsim samaksāt.",
+    "backToSite": "Atpakaļ uz vietni"
   },
   "promo": {
     "eyebrow": "Tikai abonentiem",

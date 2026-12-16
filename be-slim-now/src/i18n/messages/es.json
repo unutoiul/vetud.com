@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Un {percent} % extra con tu código de suscriptor",
     "buy": "Comprar ahora · {price}",
-    "nothingToPay": "No pagas nada ahora. Los datos de pago te llegan por email."
+    "paymentNote": "Pago seguro después de hacer tu pedido"
   },
   "dualChamber": {
     "eyebrow": "La pluma de doble cámara VETUD",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "¿Cómo pago?",
-        "a": "Al hacer el pedido recibes al momento un email con los datos de pago y tu número de pedido. En esta página no se cobra nada. Usa tu número de pedido como concepto del pago."
+        "a": "Si el pago online está disponible en tu país, te llevamos a una página de pago segura en cuanto haces el pedido. La primera vez, nuestro proveedor de pagos te pide tu número de identificación fiscal y tu fecha de nacimiento, porque la ley lo exige. Si no está disponible, los datos de pago están en el email de confirmación: usa tu número de pedido como concepto."
       },
       {
         "q": "¿Cuánto tardáis en enviar?",
@@ -394,7 +394,7 @@
     "perks": [
       "Pureza ≥99 %, COA con cada lote",
       "Envío en 24 h tras el pago",
-      "Datos de pago por email, no pagas nada ahora"
+      "Pago seguro después de hacer tu pedido"
     ],
     "title": "¿Adónde te lo enviamos?",
     "subtitle": "Sin cuenta, sin carrito. Un formulario corto y listo.",
@@ -428,6 +428,26 @@
     "doneText": "Hemos enviado los datos de pago a <b>{email}</b>. Total a pagar: <b>{total}</b>.",
     "doneSpam": "¿No lo encuentras? Revisa la carpeta de spam o escríbenos abajo.",
     "doneButton": "Hecho"
+  },
+  "pay": {
+    "unpaidTitle": "Termina tu pago",
+    "unpaidText": "El pedido {orderNumber} está reservado para ti. Paga en la página segura y lo enviamos en 24 horas.",
+    "payButton": "Pagar {total}",
+    "identityNote": "La página de pago es de nuestro proveedor, Collect&Exchange. En el primer pago te pide tu número de identificación fiscal, tu fecha de nacimiento y tu dirección, porque la ley lo exige. Nosotros nunca vemos los datos de tu tarjeta.",
+    "chooseMethod": "¿Cómo quieres pagar?",
+    "card": "Tarjeta",
+    "pendingTitle": "Estamos comprobando tu pago",
+    "pendingText": "Esta página se actualiza sola en cuanto se confirma el pago. ¿No has terminado de pagar? Vuelve a la página de pago.",
+    "continueButton": "Volver a la página de pago",
+    "failedTitle": "El pago no se ha completado",
+    "failedText": "El pedido {orderNumber} sigue reservado para ti. Puedes intentarlo de nuevo.",
+    "tryAgain": "Intentar de nuevo",
+    "paidTitle": "Pago recibido. ¡Gracias!",
+    "paidText": "Estamos preparando el pedido {orderNumber}. Sale en 24 horas (días laborables) y te enviaremos el número de seguimiento por email.",
+    "closedTitle": "Este pedido está cerrado",
+    "closedText": "El pedido {orderNumber} se ha cancelado o reembolsado. ¿No es lo que esperabas? Escríbenos.",
+    "unavailable": "La página de pago no está disponible en este momento. Inténtalo de nuevo en unos minutos o escríbenos y te ayudamos a pagar.",
+    "backToSite": "Volver al sitio"
   },
   "promo": {
     "eyebrow": "Exclusivo para suscriptores",

@@ -133,7 +133,7 @@
     ],
     "subscriberCode": "Dar {percent} % nuolaida su jūsų prenumeratoriaus kodu",
     "buy": "Pirkti dabar · {price}",
-    "nothingToPay": "Dabar mokėti nereikia. Mokėjimo informacija ateis el. paštu."
+    "paymentNote": "Saugus mokėjimas pateikus užsakymą"
   },
   "dualChamber": {
     "eyebrow": "Dviejų kamerų VETUD švirkštiklis",
@@ -320,7 +320,7 @@
     "items": [
       {
         "q": "Kaip sumokėti?",
-        "a": "Pateikę užsakymą iš karto gaunate el. laišką su mokėjimo informacija ir užsakymo numeriu. Šiame puslapyje nieko nenuskaičiuojama. Mokėjimo paskirtyje nurodykite užsakymo numerį."
+        "a": "Jei jūsų šalyje galima mokėti internetu, iškart po užsakymo nukreipsime jus į saugų mokėjimo puslapį. Pirmą kartą mūsų mokėjimų paslaugų teikėjas ten paprašys mokesčių mokėtojo kodo ir gimimo datos, nes to reikalauja įstatymas. Jei mokėti internetu negalima, mokėjimo informaciją rasite patvirtinimo el. laiške: mokėjimo paskirtyje nurodykite užsakymo numerį."
       },
       {
         "q": "Kaip greitai išsiunčiate?",
@@ -393,7 +393,7 @@
     "perks": [
       "Grynumas ≥99 %, COA kiekvienai partijai",
       "Išsiunčiame per 24 val. nuo apmokėjimo",
-      "Mokėjimo informacija el. paštu, dabar mokėti nereikia"
+      "Saugus mokėjimas pateikus užsakymą"
     ],
     "title": "Kur jį išsiųsti?",
     "subtitle": "Be paskyros, be krepšelio. Viena trumpa forma ir viskas.",
@@ -427,6 +427,26 @@
     "doneText": "Mokėjimo informaciją išsiuntėme adresu <b>{email}</b>. Mokėtina suma: <b>{total}</b>.",
     "doneSpam": "Nerandate? Patikrinkite šlamšto aplanką arba parašykite mums žemiau.",
     "doneButton": "Atlikta"
+  },
+  "pay": {
+    "unpaidTitle": "Užbaikite mokėjimą",
+    "unpaidText": "Užsakymas {orderNumber} rezervuotas jums. Sumokėkite saugiame puslapyje ir išsiųsime per 24 valandas.",
+    "payButton": "Mokėti {total}",
+    "identityNote": "Mokėjimo puslapis priklauso mūsų paslaugų teikėjui „Collect&Exchange“. Per pirmą mokėjimą jis paprašo mokesčių mokėtojo kodo, gimimo datos ir adreso, nes to reikalauja įstatymas. Jūsų kortelės duomenų mes niekada nematome.",
+    "chooseMethod": "Kaip norite mokėti?",
+    "card": "Kortelė",
+    "pendingTitle": "Tikriname jūsų mokėjimą",
+    "pendingText": "Šis puslapis atsinaujins pats, kai tik mokėjimas bus patvirtintas. Dar nebaigėte mokėti? Grįžkite į mokėjimo puslapį.",
+    "continueButton": "Grįžti į mokėjimo puslapį",
+    "failedTitle": "Mokėjimas nepavyko",
+    "failedText": "Užsakymas {orderNumber} vis dar rezervuotas jums. Galite bandyti dar kartą.",
+    "tryAgain": "Bandyti dar kartą",
+    "paidTitle": "Mokėjimas gautas. Ačiū!",
+    "paidText": "Pakuojame užsakymą {orderNumber}. Išsiųsime per 24 valandas (darbo dienomis), o siuntos sekimo numerį atsiųsime el. paštu.",
+    "closedTitle": "Šis užsakymas uždarytas",
+    "closedText": "Užsakymas {orderNumber} buvo atšauktas arba pinigai grąžinti. To nesitikėjote? Parašykite mums.",
+    "unavailable": "Mokėjimo puslapis šiuo metu nepasiekiamas. Bandykite dar kartą po kelių minučių arba parašykite mums ir padėsime sumokėti.",
+    "backToSite": "Grįžti į svetainę"
   },
   "promo": {
     "eyebrow": "Tik prenumeratoriams",

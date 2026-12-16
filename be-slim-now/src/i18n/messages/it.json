@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Un ulteriore {percent}% di sconto con il tuo codice iscritto",
     "buy": "Acquista ora · {price}",
-    "nothingToPay": "Nulla da pagare adesso. I dati per il pagamento arrivano via email."
+    "paymentNote": "Pagamento sicuro dopo l'ordine"
   },
   "dualChamber": {
     "eyebrow": "La penna VETUD a doppia camera",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Come pago?",
-        "a": "Dopo l'ordine ricevi subito un'email con i dati per il pagamento e il numero d'ordine. Su questa pagina non viene addebitato nulla. Usa il numero d'ordine come causale del pagamento."
+        "a": "Se il pagamento online è disponibile nel tuo paese, ti portiamo a una pagina di pagamento sicura subito dopo l'ordine. La prima volta il nostro fornitore di pagamenti chiede il codice fiscale e la data di nascita, perché lo richiede la legge. Se non è disponibile, trovi i dati per il pagamento nell'email di conferma: usa il numero d'ordine come causale."
       },
       {
         "q": "Quanto velocemente spedite?",
@@ -394,7 +394,7 @@
     "perks": [
       "Purezza ≥99%, COA per ogni lotto",
       "Spedizione entro 24 h dal pagamento",
-      "Dati per il pagamento via email, nulla da pagare adesso"
+      "Pagamento sicuro dopo l'ordine"
     ],
     "title": "Dove te lo spediamo?",
     "subtitle": "Niente account, niente carrello. Un breve modulo ed è fatta.",
@@ -428,6 +428,26 @@
     "doneText": "Abbiamo inviato i dati per il pagamento a <b>{email}</b>. Totale da pagare: <b>{total}</b>.",
     "doneSpam": "Non la trovi? Controlla la cartella spam o scrivici qui sotto.",
     "doneButton": "Fatto"
+  },
+  "pay": {
+    "unpaidTitle": "Completa il pagamento",
+    "unpaidText": "L'ordine {orderNumber} è riservato per te. Paga sulla pagina sicura e spediamo entro 24 ore.",
+    "payButton": "Paga {total}",
+    "identityNote": "La pagina di pagamento è del nostro fornitore, Collect&Exchange. Al primo pagamento chiede codice fiscale, data di nascita e indirizzo, perché lo richiede la legge. Noi non vediamo mai i dati della tua carta.",
+    "chooseMethod": "Come vuoi pagare?",
+    "card": "Carta",
+    "pendingTitle": "Stiamo verificando il pagamento",
+    "pendingText": "Questa pagina si aggiorna da sola appena il pagamento è confermato. Non hai finito di pagare? Torna alla pagina di pagamento.",
+    "continueButton": "Torna alla pagina di pagamento",
+    "failedTitle": "Il pagamento non è riuscito",
+    "failedText": "L'ordine {orderNumber} è ancora riservato per te. Puoi riprovare.",
+    "tryAgain": "Riprova",
+    "paidTitle": "Pagamento ricevuto. Grazie!",
+    "paidText": "Stiamo preparando l'ordine {orderNumber}. Parte entro 24 ore (giorni lavorativi) e ti mandiamo il numero di tracciamento via email.",
+    "closedTitle": "Questo ordine è chiuso",
+    "closedText": "L'ordine {orderNumber} è stato annullato o rimborsato. Non te lo aspettavi? Scrivici.",
+    "unavailable": "La pagina di pagamento non è disponibile in questo momento. Riprova tra qualche minuto o scrivici: ti aiutiamo a pagare.",
+    "backToSite": "Torna al sito"
   },
   "promo": {
     "eyebrow": "Esclusiva per gli iscritti",

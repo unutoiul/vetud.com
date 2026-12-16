@@ -134,7 +134,7 @@
     ],
     "subscriberCode": "Nog eens {percent}% korting met je abonneecode",
     "buy": "Nu kopen · {price}",
-    "nothingToPay": "Nu niets betalen. De betaalgegevens krijg je per e-mail."
+    "paymentNote": "Veilig betalen nadat je hebt besteld"
   },
   "dualChamber": {
     "eyebrow": "De VETUD tweekamerpen",
@@ -321,7 +321,7 @@
     "items": [
       {
         "q": "Hoe betaal ik?",
-        "a": "Na je bestelling krijg je meteen een e-mail met de betaalgegevens en je bestelnummer. Op deze pagina wordt niets afgeschreven. Gebruik je bestelnummer als betalingskenmerk."
+        "a": "Als online betalen in jouw land beschikbaar is, brengen we je direct na je bestelling naar een beveiligde betaalpagina. De eerste keer vraagt onze betaalprovider daar om je fiscaal nummer en geboortedatum, omdat de wet dat vereist. Is online betalen niet beschikbaar, dan staan de betaalgegevens in je bevestigingsmail: gebruik je bestelnummer als betalingskenmerk."
       },
       {
         "q": "Hoe snel verzenden jullie?",
@@ -394,7 +394,7 @@
     "perks": [
       "≥99% zuiverheid, COA bij elke batch",
       "Verzonden binnen 24 uur na betaling",
-      "Betaalgegevens per e-mail, nu niets betalen"
+      "Veilig betalen nadat je hebt besteld"
     ],
     "title": "Waar mogen we het naartoe sturen?",
     "subtitle": "Geen account, geen winkelwagen. Eén kort formulier en klaar.",
@@ -428,6 +428,26 @@
     "doneText": "We hebben de betaalgegevens naar <b>{email}</b> gestuurd. Te betalen: <b>{total}</b>.",
     "doneSpam": "Niet gevonden? Kijk in je spammap of stuur ons hieronder een bericht.",
     "doneButton": "Klaar"
+  },
+  "pay": {
+    "unpaidTitle": "Rond je betaling af",
+    "unpaidText": "Bestelling {orderNumber} is voor je gereserveerd. Betaal op de beveiligde betaalpagina en we verzenden binnen 24 uur.",
+    "payButton": "Betaal {total}",
+    "identityNote": "De betaalpagina is van onze provider, Collect&Exchange. Bij je eerste betaling vragen zij om je fiscaal nummer, geboortedatum en adres, omdat de wet dat vereist. Wij zien je kaartgegevens nooit.",
+    "chooseMethod": "Hoe wil je betalen?",
+    "card": "Kaart",
+    "pendingTitle": "We controleren je betaling",
+    "pendingText": "Deze pagina werkt zichzelf bij zodra de betaling is bevestigd. Nog niet klaar met betalen? Ga terug naar de betaalpagina.",
+    "continueButton": "Terug naar de betaalpagina",
+    "failedTitle": "De betaling is niet gelukt",
+    "failedText": "Bestelling {orderNumber} is nog steeds voor je gereserveerd. Je kunt het opnieuw proberen.",
+    "tryAgain": "Opnieuw proberen",
+    "paidTitle": "Betaling ontvangen. Bedankt!",
+    "paidText": "We pakken bestelling {orderNumber} in. Die gaat binnen 24 uur de deur uit (werkdagen) en we mailen je het trackingnummer.",
+    "closedTitle": "Deze bestelling is gesloten",
+    "closedText": "Bestelling {orderNumber} is geannuleerd of terugbetaald. Niet wat je verwachtte? Stuur ons een bericht.",
+    "unavailable": "De betaalpagina is nu niet beschikbaar. Probeer het over een paar minuten opnieuw of stuur ons een bericht, dan helpen we je betalen.",
+    "backToSite": "Terug naar de site"
   },
   "promo": {
     "eyebrow": "Exclusief voor abonnees",
