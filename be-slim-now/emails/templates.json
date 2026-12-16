@@ -103,7 +103,8 @@
       "PAY_URL",
       "CONTACT_LINKS",
       "CONTACT_LINKS_TEXT"
-    ]
+    ],
+    "id": "e1f9c9b1-1a69-4183-9121-71fa890ea99a"
   },
   "payment-received": {
     "name": "VETUD Pens · Payment received (buyer)",
@@ -119,7 +120,8 @@
       "SHIP_TO",
       "CONTACT_LINKS",
       "CONTACT_LINKS_TEXT"
-    ]
+    ],
+    "id": "d3ea30e1-d4e4-429c-b1b8-e193cd8fc548"
   },
   "payment-admin": {
     "name": "VETUD Pens · Payment (store owner)",
@@ -140,6 +142,7 @@
       "NOTE",
       "PAYMENT_ID"
     ],
-    "audience": "owner"
+    "audience": "owner",
+    "id": "2f2f7e9f-3a1a-4b91-b94e-86ff72cbb432"
   }
 }
