@@ -71,8 +71,8 @@ Without `RESEND_API_KEY`, emails are not sent; they are logged in the backend co
 - **Shipping**: the same price in every country: Standard $24.95 and Express $50, converted like product prices. To change it, edit the USD price of any Standard or Express option in Admin > Settings > Locations & Shipping; the hourly sync gives every other option of that type the same USD price. There is no free shipping; to turn it off on a database seeded with the old "free over 200" rule, run `npx medusa exec ./src/scripts/disable-free-shipping.ts` from `vetud-shop/backend`.
 - **Payment**: manual bank transfer. The order is placed and stock is reserved, then the customer is emailed payment instructions. You mark the order paid in Admin.
 - **Crypto (optional)**: hosted checkout through [MakePay](https://makepay.io). Off until `MAKEPAY_ENCRYPTION_KEY` is set on the backend. See [Crypto payments (MakePay)](#crypto-payments-makepay).
-- **Search**: the header search, the shop page and the lot lookup all use Meilisearch. Lot numbers are indexed, so typing `VTD01-2609A` finds the product.
-- **Pages**: home, shop, product, cart, 4-step checkout, order confirmation, lot documentation, standards and FAQ, contact form, legal pages (terms, privacy, shipping & returns, research use), 404, sitemap.xml and robots.txt.
+- **Search**: the header search and the shop page both use Meilisearch. Lot numbers are indexed, so typing `VTD01-2609A` finds the product.
+- **Pages**: home, shop, product, cart, 4-step checkout, order confirmation, standards and FAQ, contact form, legal pages (terms, privacy, shipping & returns, research use), 404, sitemap.xml and robots.txt.
 
 ### Editing products in Medusa Admin
 

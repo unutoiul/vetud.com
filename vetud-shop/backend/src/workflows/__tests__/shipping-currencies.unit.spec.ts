@@ -71,4 +71,52 @@ describe("shipping currency coverage", () => {
     expect(pricing.updatePrices).not.toHaveBeenCalled()
     expect(pricing.removePrices).not.toHaveBeenCalled()
   })
+
+  it("keeps the US zone's price apart and gives the other zones one price", async () => {
+    jest.mocked(getExchangeRates).mockResolvedValue({ usd: 1, eur: 0.9 })
+    const zone = (...countries: string[]) => ({ geo_zones: countries.map((country_code) => ({ country_code })) })
+    const graph = jest.fn(async ({ entity }: { entity: string }) => {
+      if (entity === "store") return { data: [{ supported_currencies: [{ currency_code: "eur" }] }] }
+      if (entity === "shipping_option_price_set")
+        return { data: ["us", "eu", "world"].map((id) => ({ shipping_option_id: id, price_set_id: id })) }
+      return {
+        data: [
+          { id: "us", type: { code: "standard" }, service_zone: zone("us", "ca") },
+          { id: "eu", type: { code: "standard" }, service_zone: zone("de") },
+          { id: "world", type: { code: "standard" }, service_zone: zone("jp") },
+        ],
+      }
+    })
+    const row = (set: string, amount: number, updated_at: string) => ({
+      id: set,
+      price_set_id: set,
+      currency_code: "usd",
+      amount,
+      updated_at,
+    })
+    const pricing = {
+      listPrices: jest.fn(async () => [
+        row("us", 50, "2026-12-03"),
+        row("eu", 30, "2026-12-02"),
+        row("world", 25, "2026-12-01"),
+      ]),
+      addPrices: jest.fn(),
+      updatePrices: jest.fn(),
+      removePrices: jest.fn(),
+    }
+    const container = { resolve: (key: string) => (key === "query" ? { graph } : pricing) }
+    const handler = jest
+      .mocked(createStep)
+      .mock.calls.find(([name]) => name === "sync-currency-prices")![1] as unknown as (
+      input: object,
+      context: object,
+    ) => Promise<unknown>
+    await handler({ scope: "shipping" }, { container })
+    expect(pricing.updatePrices).toHaveBeenCalledWith([{ id: "world", amount: 30 }])
+    expect(pricing.addPrices).toHaveBeenCalledWith([
+      { priceSetId: "us", prices: [{ currency_code: "eur", amount: 45 }] },
+      { priceSetId: "eu", prices: [{ currency_code: "eur", amount: 27 }] },
+      { priceSetId: "world", prices: [{ currency_code: "eur", amount: 27 }] },
+    ])
+  })
 })

@@ -105,11 +105,13 @@
       "Neuversand oder Erstattung, wenn Ihr Paket verloren geht"
     ],
     "trust": [
-      "≥99 % Reinheit, HPLC-geprüft",
+      "≥99 % Reinheit, HPLC + MS geprüft",
       "COA zu jeder Charge",
       "Versand innerhalb von 24 h",
       "Diskrete Verpackung"
     ],
+    "warehouseUs": "Versand aus unserem US-Lager",
+    "warehouses": "Versand aus unseren Lagern in der EU und den USA",
     "penTagFrom": "ab {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Qualität, die Sie prüfen können",
     "title": "Laborergebnisse statt Versprechen.",
-    "subtitle": "Jede VETUD Charge wird vor dem Versand per HPLC geprüft und dokumentiert. Fragen Sie uns jederzeit nach dem COA Ihrer Charge, und wir schicken es Ihnen.",
+    "subtitle": "Jede VETUD Charge wird vor dem Versand per HPLC und MS geprüft und dokumentiert. Fragen Sie uns jederzeit nach dem COA Ihrer Charge, und wir schicken es Ihnen.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Reinheit",
-        "text": "Bei jeder Charge per HPLC geprüft"
+        "text": "Bei jeder Charge per HPLC + MS geprüft"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Wie schnell liefern Sie?",
-        "a": "Bestellungen werden innerhalb von 24 Stunden nach Zahlungseingang versendet (an Werktagen), mit einer Sendungsnummer per E-Mail und, falls gewählt, über Ihre Messenger-App."
+        "a": "Bestellungen werden innerhalb von 24 Stunden nach Zahlungseingang versendet (an Werktagen), mit einer Sendungsnummer per E-Mail und, falls gewählt, über Ihre Messenger-App. Wir versenden aus unseren Lagern in der EU und in den USA; Bestellungen in die USA kommen aus unserem US-Lager."
       },
       {
         "q": "Was decken Ihre Garantien ab?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Kann ich das Analysezertifikat (COA) bekommen?",
-        "a": "Ja. Jede Charge wird auf Reinheit geprüft. Schreiben Sie uns mit Ihrer Bestellnummer, und wir senden Ihnen das COA der Charge, die Sie erhalten haben."
+        "a": "Ja. Jede Charge wird geprüft: per HPLC auf Reinheit und per MS (Massenspektrometrie) auf Identität. Schreiben Sie uns mit Ihrer Bestellnummer, und wir senden Ihnen das COA der Charge, die Sie erhalten haben."
       },
       {
         "q": "Kann ich meine Bestellung ändern oder stornieren?",

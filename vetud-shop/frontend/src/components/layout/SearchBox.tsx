@@ -19,7 +19,6 @@ import { useEffect, useRef, useState, type ReactNode, type Ref } from "react"
 import { sdk } from "@/lib/medusa/sdk"
 import {
   EMPTY_PRODUCT_MENU,
-  looksLikeLot,
   toMenuProduct,
   type MenuProduct,
   type ProductMenuData,
@@ -35,7 +34,7 @@ const SEARCH_FIELDS =
 const RESULTS = 6
 const SUGGESTIONS = 6
 
-/** One result: a product, or a link such as a category, a lot lookup or all results. Groups appear in order. */
+/** One result: a product, or a link such as a category or all results. Groups appear in order. */
 type Result =
   | { kind: "product"; group: string; key: string; label: string; href: string; product: MenuProduct }
   | { kind: "link"; group: string; key: string; label: string; href: string; icon: IconName; detail?: string }
@@ -72,7 +71,7 @@ const productResult = (product: MenuProduct, group: string): Result => ({
 /**
  * Product search. Before typing it suggests products and categories. While typing it shows matches
  * from the catalog at once (in the reader's language, by name, code or handle), then adds
- * Meilisearch's matches. A lot number offers the lot lookup, and the last row opens all results.
+ * Meilisearch's matches. The last row opens all results.
  */
 export default function SearchBox({
   autoFocus,
@@ -108,18 +107,6 @@ export default function SearchBox({
   ]
 
   const resultsFor = (query: string, products: MenuProduct[]): Result[] => [
-    ...(looksLikeLot(query)
-      ? [
-          {
-            kind: "link",
-            group: "Lot documentation",
-            key: "lot",
-            label: `${act("lotLookup")} ${query.trim().toUpperCase()}`,
-            href: `/documentation?lot=${encodeURIComponent(query.trim().toUpperCase())}`,
-            icon: "document",
-          } satisfies Result,
-        ]
-      : []),
     ...products.slice(0, RESULTS).map((product) => productResult(product, "Products")),
     {
       kind: "link",

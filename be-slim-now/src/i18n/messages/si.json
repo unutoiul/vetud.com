@@ -105,11 +105,13 @@
       "ponovno pošiljanje ali vračilo denarja, če se paket izgubi"
     ],
     "trust": [
-      "Čistost ≥99 %, preverjeno s HPLC",
+      "Čistost ≥99 %, preverjeno s HPLC + MS",
       "COA za vsako serijo",
       "Pošljemo v 24 urah",
       "Diskretna embalaža"
     ],
+    "warehouseUs": "Pošiljamo iz našega skladišča v ZDA",
+    "warehouses": "Pošiljamo iz naših skladišč v EU in ZDA",
     "penTagFrom": "od {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Kakovost, ki jo lahko preverite",
     "title": "Laboratorijski rezultati, ne obljube.",
-    "subtitle": "Vsaka serija VETUD je pred odpošiljanjem preverjena s HPLC in dokumentirana. Kadar koli nas prosite za COA serije, ki jo prejmete, in vam ga pošljemo.",
+    "subtitle": "Vsaka serija VETUD je pred odpošiljanjem preverjena s HPLC in MS ter dokumentirana. Kadar koli nas prosite za COA serije, ki jo prejmete, in vam ga pošljemo.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Čistost",
-        "text": "Preverjeno s HPLC v vsaki seriji"
+        "text": "Preverjeno s HPLC + MS v vsaki seriji"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Kako hitro pošiljate?",
-        "a": "Naročila pošljemo v 24 urah po plačilu (ob delavnikih), s številko za sledenje po e-pošti in, če ste jo izbrali, v aplikaciji za sporočila."
+        "a": "Naročila pošljemo v 24 urah po plačilu (ob delavnikih), s številko za sledenje po e-pošti in, če ste jo izbrali, v aplikaciji za sporočila. Pošiljamo iz naših skladišč v EU in ZDA; naročila za ZDA pošljemo iz našega skladišča v ZDA."
       },
       {
         "q": "Kaj krijejo vaša jamstva?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Ali lahko dobim certifikat analize (COA)?",
-        "a": "Da. Čistost vsake serije je preverjena. Pišite nam s številko naročila in poslali vam bomo COA serije, ki ste jo prejeli."
+        "a": "Da. Vsaka serija je preverjena: s HPLC glede čistosti in z MS (masno spektrometrijo) glede istovetnosti. Pišite nam s številko naročila in poslali vam bomo COA serije, ki ste jo prejeli."
       },
       {
         "q": "Ali lahko naročilo spremenim ali prekličem?",

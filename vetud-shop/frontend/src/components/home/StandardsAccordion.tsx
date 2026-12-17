@@ -19,9 +19,9 @@ export type StandardStep = {
 export const STANDARD_STEPS: StandardStep[] = [
   {
     title: "Traceable by lot",
-    summary: "Lot identifiers and supporting documents presented alongside each listing.",
+    summary: "Every product is identified by its lot number, with supporting documents on request.",
     detail:
-      "Match the lot number on your packaging to its published batch record. Consult the lot-specific certificate for reported purity, identity and test methods. Where a certificate is not published, request available documentation from the team.",
+      "Send us the lot number on your packaging to request the available documentation. The lot-specific certificate reports purity, identity and test methods.",
   },
   {
     title: "Transparent specifications",

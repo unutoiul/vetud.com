@@ -105,11 +105,13 @@
       "ponowna wysyłka lub zwrot, jeśli paczka zaginie"
     ],
     "trust": [
-      "Czystość ≥99%, potwierdzona HPLC",
+      "Czystość ≥99%, potwierdzona HPLC + MS",
       "COA do każdej partii",
       "Wysyłka w 24 h",
       "Dyskretne opakowanie"
     ],
+    "warehouseUs": "Wysyłka z naszego magazynu w USA",
+    "warehouses": "Wysyłka z naszych magazynów w UE i USA",
     "penTagFrom": "od {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Jakość, którą możesz sprawdzić",
     "title": "Wyniki z laboratorium, nie obietnice.",
-    "subtitle": "Każda partia VETUD jest badana metodą HPLC i dokumentowana przed wysyłką. Poproś nas w dowolnym momencie o COA partii, którą otrzymasz, a je wyślemy.",
+    "subtitle": "Każda partia VETUD jest badana metodami HPLC i MS oraz dokumentowana przed wysyłką. Poproś nas w dowolnym momencie o COA partii, którą otrzymasz, a je wyślemy.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Czystość",
-        "text": "Potwierdzona HPLC dla każdej partii"
+        "text": "Potwierdzona HPLC + MS dla każdej partii"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Jak szybko wysyłacie?",
-        "a": "Zamówienia wysyłamy w ciągu 24 godzin od płatności (w dni robocze), z numerem śledzenia przesłanym e-mailem i, jeśli wybierzesz, w komunikatorze."
+        "a": "Zamówienia wysyłamy w ciągu 24 godzin od płatności (w dni robocze), z numerem śledzenia przesłanym e-mailem i, jeśli wybierzesz, w komunikatorze. Wysyłamy z naszych magazynów w UE i USA; zamówienia do USA wysyłamy z naszego magazynu w USA."
       },
       {
         "q": "Co obejmują wasze gwarancje?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Czy mogę dostać certyfikat analizy (COA)?",
-        "a": "Tak. Każda partia jest badana pod kątem czystości. Napisz do nas z numerem zamówienia, a wyślemy COA otrzymanej partii."
+        "a": "Tak. Każda partia jest badana: metodą HPLC pod kątem czystości i metodą MS (spektrometria mas) pod kątem tożsamości. Napisz do nas z numerem zamówienia, a wyślemy COA otrzymanej partii."
       },
       {
         "q": "Czy mogę zmienić lub anulować zamówienie?",

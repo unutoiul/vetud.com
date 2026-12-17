@@ -104,11 +104,13 @@
       "újraküldés vagy visszatérítés, ha a csomag elveszik"
     ],
     "trust": [
-      "≥99% tisztaság, HPLC-vel ellenőrizve",
+      "≥99% tisztaság, HPLC-vel és MS-sel ellenőrizve",
       "COA minden tételhez",
       "Feladás 24 órán belül",
       "Diszkrét csomagolás"
     ],
+    "warehouseUs": "Szállítás egyesült államokbeli raktárunkból",
+    "warehouses": "Szállítás uniós és egyesült államokbeli raktárainkból",
     "penTagFrom": "már {price}"
   },
   "productsSection": {
@@ -263,12 +265,12 @@
   "quality": {
     "eyebrow": "Ellenőrizhető minőség",
     "title": "Laboreredmények, nem ígéretek.",
-    "subtitle": "Minden VETUD tételt feladás előtt HPLC-vel vizsgálnak és dokumentálnak. Kérje bármikor a kapott tétel COA-ját, és elküldjük.",
+    "subtitle": "Minden VETUD tételt feladás előtt HPLC-vel és MS-sel vizsgálnak és dokumentálnak. Kérje bármikor a kapott tétel COA-ját, és elküldjük.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Tisztaság",
-        "text": "Minden tételnél HPLC-vel ellenőrizve"
+        "text": "Minden tételnél HPLC-vel és MS-sel ellenőrizve"
       },
       {
         "value": "COA",
@@ -324,7 +326,7 @@
       },
       {
         "q": "Milyen gyorsan szállítanak?",
-        "a": "A rendeléseket a fizetéstől számított 24 órán belül feladjuk (munkanapokon), a nyomkövetési számot e-mailben és, ha kérte, üzenetküldő alkalmazásban is elküldjük."
+        "a": "A rendeléseket a fizetéstől számított 24 órán belül feladjuk (munkanapokon), a nyomkövetési számot e-mailben és, ha kérte, üzenetküldő alkalmazásban is elküldjük. Uniós és egyesült államokbeli raktárainkból szállítunk; az Egyesült Államokba szóló rendeléseket az ottani raktárunkból adjuk fel."
       },
       {
         "q": "Mire vonatkoznak a garanciák?",
@@ -340,7 +342,7 @@
       },
       {
         "q": "Megkaphatom az analitikai tanúsítványt (COA)?",
-        "a": "Igen. Minden tétel tisztaságát bevizsgáljuk. Írjon nekünk a rendelésszámmal, és elküldjük a kapott tétel COA-ját."
+        "a": "Igen. Minden tételt bevizsgálunk: HPLC-vel a tisztaságát, MS-sel (tömegspektrometriával) az azonosságát. Írjon nekünk a rendelésszámmal, és elküldjük a kapott tétel COA-ját."
       },
       {
         "q": "Módosíthatom vagy lemondhatom a rendelést?",

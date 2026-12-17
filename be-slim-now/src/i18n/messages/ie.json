@@ -104,11 +104,13 @@
       "reship or refund if your parcel is lost"
     ],
     "trust": [
-      "≥99% purity, HPLC verified",
+      "≥99% purity, HPLC + MS verified",
       "COA with every lot",
       "Dispatched within 24 h",
       "Discreet packaging"
     ],
+    "warehouseUs": "Ships from our US warehouse",
+    "warehouses": "Ships from our EU and US warehouses",
     "penTagFrom": "from {price}"
   },
   "productsSection": {
@@ -263,12 +265,12 @@
   "quality": {
     "eyebrow": "Quality you can check",
     "title": "Lab results, not promises.",
-    "subtitle": "Every VETUD lot is HPLC-tested and documented before it ships. Ask us for the COA of the lot you receive, any time, and we send it.",
+    "subtitle": "Every VETUD lot is HPLC + MS tested and documented before it ships. Ask us for the COA of the lot you receive, any time, and we send it.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Purity",
-        "text": "HPLC-verified on every lot"
+        "text": "HPLC + MS verified on every lot"
       },
       {
         "value": "COA",
@@ -324,7 +326,7 @@
       },
       {
         "q": "How fast do you ship?",
-        "a": "Orders are dispatched within 24 hours of payment (working days), with a tracking number sent by email and, if you chose one, on your messaging app."
+        "a": "Orders are dispatched within 24 hours of payment (working days), with a tracking number sent by email and, if you chose one, on your messaging app. We dispatch from our warehouses in the EU and the US; orders to the US ship from the US warehouse."
       },
       {
         "q": "What do your guarantees cover?",
@@ -340,7 +342,7 @@
       },
       {
         "q": "Can I get the certificate of analysis (COA)?",
-        "a": "Yes. Every lot is tested for purity. Message us with your order number and we'll send the COA for the lot you received."
+        "a": "Yes. Every lot is tested by HPLC for purity and by MS (mass spectrometry) for identity. Message us with your order number and we'll send the COA for the lot you received."
       },
       {
         "q": "Can I change or cancel my order?",

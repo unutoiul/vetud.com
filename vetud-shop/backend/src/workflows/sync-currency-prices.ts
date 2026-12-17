@@ -2,6 +2,7 @@ import type { CreatePricesDTO, MedusaContainer } from "@medusajs/framework/types
 import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { BASE_CURRENCY, getExchangeRates, roundMoney } from "../lib/currencies"
+import { isUsZoneOption, ZONE_COUNTRY_FIELD } from "../lib/shipping-zones"
 
 type PriceRow = {
   id: string
@@ -37,8 +38,9 @@ const time = (value: PriceRow["updated_at"]) => (value ? new Date(value).getTime
 
 /**
  * The one place prices are converted.
- *  1. Shipping costs the same everywhere: every shipping option of a type (Standard, Express)
- *     gets the USD price most recently set on one of them in Admin.
+ *  1. Shipping has two USD prices per type (Standard, Express): one for the zone that ships to
+ *     the United States and one for everywhere else (lib/shipping-zones.ts). Within each, every
+ *     option gets the price most recently set on one of them in Admin.
  *  2. Every USD price is converted at today's rate and rounded to the currency's smallest unit:
  *     product variants and shipping options into every store currency (prices in other
  *     currencies are removed from shipping options). Since 2026-11-05 shoppers choose their
@@ -72,13 +74,14 @@ const syncCurrencyPricesStep = createStep(
         ? Promise.resolve({ data: [] })
         : query.graph({ entity: "product_variant_price_set", fields: ["price_set_id"] }),
       query.graph({ entity: "shipping_option_price_set", fields: ["shipping_option_id", "price_set_id"] }),
-      query.graph({ entity: "shipping_option", fields: ["id", "type.code"] }),
+      query.graph({ entity: "shipping_option", fields: ["id", "type.code", ZONE_COUNTRY_FIELD] }),
     ])
     const optionById = new Map(shippingOptions.map((option) => [option.id, option]))
     const shipping = (shippingLinks as { shipping_option_id: string; price_set_id: string }[]).flatMap((link) => {
       const option = optionById.get(link.shipping_option_id)
       if (!option?.type?.code) return []
-      return [{ priceSetId: link.price_set_id, type: option.type.code, currencies }]
+      const group = `${option.type.code}:${isUsZoneOption(option) ? "us" : "elsewhere"}`
+      return [{ priceSetId: link.price_set_id, group, currencies }]
     })
     const shippingSets = new Map(shipping.map((option) => [option.priceSetId, option]))
     const priceSetIds = [
@@ -118,10 +121,10 @@ const syncCurrencyPricesStep = createStep(
       else if (Math.abs(Number(existing.amount) - amount) > 1e-9) update.push({ id: existing.id, amount })
     }
 
-    // 1. One USD price per shipping type: the one changed last.
+    // 1. One USD price per shipping type and destination group: the one changed last.
     let shippingUsd = 0
-    for (const type of new Set(shipping.map((option) => option.type))) {
-      const sets = shipping.filter((option) => option.type === type).map((option) => option.priceSetId)
+    for (const group of new Set(shipping.map((option) => option.group))) {
+      const sets = shipping.filter((option) => option.group === group).map((option) => option.priceSetId)
       const latest = sets
         .map((id) => regular.get(id)?.get(BASE_CURRENCY))
         .filter((price): price is PriceRow => !!price)

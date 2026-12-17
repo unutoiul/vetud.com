@@ -1,6 +1,7 @@
 /** Product-specific temperatures, freezing suitability and shelf life await manufacturer data. */
 export const PRODUCT_QUALITY_REVISION = "lab-purity-and-care-2026-10-13-v1"
-export const PRODUCT_TESTING_LABEL = "Lab tested for purity"
+/** The methods, named by the owner on 2026-12-18 (was "Lab tested for purity"; migration 37 relabels). */
+export const PRODUCT_TESTING_LABEL = "HPLC + MS verified"
 export const PRODUCT_STORAGE_GUIDANCE = "Follow the manufacturer's batch-specific storage temperature and conditions."
 export const PRODUCT_STABILITY_GUIDANCE = "Refer to the batch expiry date and the manufacturer's stability data."
 export const PRODUCT_HANDLING_GUIDANCE = "Keep in original packaging, away from direct sunlight and excess heat."

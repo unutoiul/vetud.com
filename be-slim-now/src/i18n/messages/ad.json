@@ -105,11 +105,13 @@
       "reenviament o reemborsament si el paquet es perd"
     ],
     "trust": [
-      "Puresa ≥99 %, verificada per HPLC",
+      "Puresa ≥99 %, verificada per HPLC + MS",
       "COA amb cada lot",
       "Enviament en 24 h",
       "Embalatge discret"
     ],
+    "warehouseUs": "Enviat des del nostre magatzem als EUA",
+    "warehouses": "Enviat des dels nostres magatzems a la UE i als EUA",
     "penTagFrom": "des de {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Qualitat que pots comprovar",
     "title": "Resultats de laboratori, no promeses.",
-    "subtitle": "Cada lot de VETUD s'analitza per HPLC i es documenta abans de l'enviament. Demana'ns quan vulguis el COA del lot que reps i te'l enviem.",
+    "subtitle": "Cada lot de VETUD s'analitza per HPLC i MS i es documenta abans de l'enviament. Demana'ns quan vulguis el COA del lot que reps i te'l enviem.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Puresa",
-        "text": "Verificada per HPLC en cada lot"
+        "text": "Verificada per HPLC + MS en cada lot"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Quant trigueu a enviar?",
-        "a": "Les comandes surten en les 24 hores posteriors al pagament (dies laborables), amb un número de seguiment per correu electrònic i, si la tries, a la teva aplicació de missatgeria."
+        "a": "Les comandes surten en les 24 hores posteriors al pagament (dies laborables), amb un número de seguiment per correu electrònic i, si la tries, a la teva aplicació de missatgeria. Enviem des dels nostres magatzems a la UE i als EUA; les comandes als EUA surten del nostre magatzem dels EUA."
       },
       {
         "q": "Què cobreixen les vostres garanties?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Puc obtenir el certificat d'anàlisi (COA)?",
-        "a": "Sí. Es comprova la puresa de cada lot. Escriu-nos amb el número de comanda i t'enviem el COA del lot que has rebut."
+        "a": "Sí. Cada lot s'analitza: per HPLC per a la puresa i per MS (espectrometria de masses) per a la identitat. Escriu-nos amb el número de comanda i t'enviem el COA del lot que has rebut."
       },
       {
         "q": "Puc canviar o cancel·lar la comanda?",

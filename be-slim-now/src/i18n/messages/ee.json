@@ -104,11 +104,13 @@
       "uus saadetis või raha tagasi, kui pakk kaob"
     ],
     "trust": [
-      "Puhtus ≥99%, HPLC-ga kontrollitud",
+      "Puhtus ≥99%, HPLC ja MS-iga kontrollitud",
       "COA iga partii kohta",
       "Saadame 24 h jooksul",
       "Diskreetne pakend"
     ],
+    "warehouseUs": "Saadame oma USA laost",
+    "warehouses": "Saadame oma ladudest ELis ja USAs",
     "penTagFrom": "alates {price}"
   },
   "productsSection": {
@@ -263,12 +265,12 @@
   "quality": {
     "eyebrow": "Kvaliteet, mida saad kontrollida",
     "title": "Labori tulemused, mitte lubadused.",
-    "subtitle": "Iga VETUDi partii testitakse HPLC-ga ja dokumenteeritakse enne saatmist. Küsi meilt igal ajal saadud partii COA-d ja me saadame selle.",
+    "subtitle": "Iga VETUDi partii testitakse HPLC ja MS-iga ning dokumenteeritakse enne saatmist. Küsi meilt igal ajal saadud partii COA-d ja me saadame selle.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Puhtus",
-        "text": "HPLC-ga kontrollitud igas partiis"
+        "text": "HPLC ja MS-iga kontrollitud igas partiis"
       },
       {
         "value": "COA",
@@ -324,7 +326,7 @@
       },
       {
         "q": "Kui kiiresti te saadate?",
-        "a": "Tellimused saadetakse 24 tunni jooksul pärast makset (tööpäevadel) ning jälgimiskood saadetakse e-postiga ja, kui valisid, ka sõnumirakendusse."
+        "a": "Tellimused saadetakse 24 tunni jooksul pärast makset (tööpäevadel) ning jälgimiskood saadetakse e-postiga ja, kui valisid, ka sõnumirakendusse. Saadame oma ladudest ELis ja USAs; USA tellimused saadetakse meie USA laost."
       },
       {
         "q": "Mida teie garantiid katavad?",
@@ -340,7 +342,7 @@
       },
       {
         "q": "Kas saan analüüsisertifikaadi (COA)?",
-        "a": "Jah. Iga partii puhtus testitakse. Kirjuta meile tellimuse numbriga ja saadame sulle saadud partii COA."
+        "a": "Jah. Iga partii testitakse: HPLC-ga puhtust ja MS-iga (massispektromeetriaga) identsust. Kirjuta meile tellimuse numbriga ja saadame sulle saadud partii COA."
       },
       {
         "q": "Kas saan tellimust muuta või tühistada?",

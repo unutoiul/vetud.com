@@ -1,11 +1,14 @@
 import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { isUsZoneOption, ZONE_COUNTRY_FIELD } from "../lib/shipping-zones"
 
 export type UpdateShippingRatesInput = {
   /** The currency whose flat rates change, e.g. "usd". Other currencies are left alone. */
   currency_code: string
   /** New flat price per shipping option type code, e.g. { standard: 24.95, express: 50 }. */
   rates: Record<string, number>
+  /** Only the US delivery zone, or only the others. Left out: every zone. */
+  zone?: "us" | "elsewhere"
 }
 
 type PriceChange = { id: string; option: string; from: number; to: number }
@@ -25,7 +28,10 @@ const updateShippingRatesStep = createStep(
     const pricing = container.resolve(Modules.PRICING)
     const currency = input.currency_code.toLowerCase()
 
-    const { data: options } = await query.graph({ entity: "shipping_option", fields: ["id", "name", "type.code"] })
+    const { data: options } = await query.graph({
+      entity: "shipping_option",
+      fields: ["id", "name", "type.code", ZONE_COUNTRY_FIELD],
+    })
     const { data: links } = await query.graph({
       entity: "shipping_option_price_set",
       fields: ["shipping_option_id", "price_set_id"],
@@ -37,7 +43,11 @@ const updateShippingRatesStep = createStep(
       ]),
     )
     const targets = options.filter(
-      (option) => option.type?.code && input.rates[option.type.code] !== undefined && priceSetOf.has(option.id),
+      (option) =>
+        option.type?.code &&
+        input.rates[option.type.code] !== undefined &&
+        priceSetOf.has(option.id) &&
+        (!input.zone || isUsZoneOption(option) === (input.zone === "us")),
     )
     if (!targets.length)
       throw new MedusaError(

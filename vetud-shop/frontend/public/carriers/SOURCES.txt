@@ -1,0 +1,7 @@
+Carrier logos shown at checkout. Each logo is a trademark of its owner.
+
+dpd.svg    https://commons.wikimedia.org/wiki/File:DPD_logo_(2015).svg
+fan.svg    https://www.fancourier.ro/wp-content/uploads/2023/03/logo.svg
+ups.svg    https://commons.wikimedia.org/wiki/File:United_Parcel_Service_logo_2014.svg
+fedex.svg  https://commons.wikimedia.org/wiki/File:FedEx_Corporation_-_2016_Logo.svg
+           (view box narrowed to the FedEx wordmark, without the "Corporation" line)

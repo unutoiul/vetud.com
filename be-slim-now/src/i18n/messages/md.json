@@ -105,11 +105,13 @@
       "retrimitere sau rambursare dacă se pierde coletul"
     ],
     "trust": [
-      "Puritate ≥99%, verificată HPLC",
+      "Puritate ≥99%, verificată HPLC + MS",
       "COA pentru fiecare lot",
       "Expediere în 24 h",
       "Ambalare discretă"
     ],
+    "warehouseUs": "Expediat din depozitul nostru din SUA",
+    "warehouses": "Expediat din depozitele noastre din UE și SUA",
     "penTagFrom": "de la {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Calitate pe care o puteți verifica",
     "title": "Rezultate de laborator, nu promisiuni.",
-    "subtitle": "Fiecare lot VETUD este testat prin HPLC și documentat înainte de expediere. Cereți-ne oricând COA-ul lotului pe care îl primiți și vi-l trimitem.",
+    "subtitle": "Fiecare lot VETUD este testat prin HPLC și MS și documentat înainte de expediere. Cereți-ne oricând COA-ul lotului pe care îl primiți și vi-l trimitem.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Puritate",
-        "text": "Verificată HPLC la fiecare lot"
+        "text": "Verificată HPLC + MS la fiecare lot"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Cât de repede expediați?",
-        "a": "Comenzile pleacă în 24 de ore de la plată (zile lucrătoare), cu un număr de urmărire trimis pe e-mail și, dacă ați ales, în aplicația de mesagerie."
+        "a": "Comenzile pleacă în 24 de ore de la plată (zile lucrătoare), cu un număr de urmărire trimis pe e-mail și, dacă ați ales, în aplicația de mesagerie. Expediem din depozitele noastre din UE și din SUA; comenzile către SUA pleacă din depozitul nostru din SUA."
       },
       {
         "q": "Ce acoperă garanțiile noastre?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Pot primi certificatul de analiză (COA)?",
-        "a": "Da. Puritatea fiecărui lot este testată. Scrieți-ne cu numărul comenzii și vă trimitem COA-ul lotului primit."
+        "a": "Da. Fiecare lot este testat: prin HPLC pentru puritate și prin MS (spectrometrie de masă) pentru identitate. Scrieți-ne cu numărul comenzii și vă trimitem COA-ul lotului primit."
       },
       {
         "q": "Pot modifica sau anula comanda?",

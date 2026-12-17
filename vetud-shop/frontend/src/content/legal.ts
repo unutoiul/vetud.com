@@ -150,12 +150,18 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     slug: "shipping",
     title: "Shipping policy",
     summary: "Where we ship, how long it takes and what it costs.",
-    updated: "27 October 2026",
+    updated: "18 December 2026",
     sections: [
       {
         heading: "Where we ship",
         paragraphs: [
           "We currently ship to the countries shown in the country selector. Some products may be unavailable in some countries, and we may decline to ship to a destination where the products cannot lawfully be supplied.",
+        ],
+      },
+      {
+        heading: "Where we ship from",
+        paragraphs: [
+          "Orders ship from our warehouses in the EU and the US. Orders to the United States ship from our US warehouse, so they don't go through customs.",
         ],
       },
       {

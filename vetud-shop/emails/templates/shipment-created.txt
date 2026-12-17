@@ -17,4 +17,4 @@ Delivery address
 {{{SHIP_TO}}}
 {{{SHIPPING_METHOD}}}
 
-Need the lab documents? Look up a lot number: {{{STOREFRONT_URL}}}/documentation
+Need the lab documents? Send us your lot number: {{{STOREFRONT_URL}}}/contact

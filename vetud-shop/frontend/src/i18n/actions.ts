@@ -32,8 +32,6 @@ const ACTION_LABELS: Record<string, keyof typeof messages.Actions> = {
   "← Previous": "previous",
   Next: "next",
   "Next →": "next",
-  "Look up lot": "lotLookup",
-  "lot lookup": "lotLookup",
   Request: "request",
   "Browse the catalog": "shopCatalog",
   "Shop the catalog": "shopCatalog",

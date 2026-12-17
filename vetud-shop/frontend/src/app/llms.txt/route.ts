@@ -36,14 +36,14 @@ const PAGES = [
     note: "how the pen kit box, dual-chamber vials and vials differ",
   },
   {
-    title: "Lot documentation",
-    path: "/documentation",
-    note: "look up a lot number for its batch date, purity result and certificate of analysis",
+    title: "Peptide calculator",
+    path: "/calculator",
+    note: "turns a vial size, a BAC water volume and an amount into U-100 syringe units or pen units; suggests no amounts",
   },
   {
     title: "Our standards",
     path: "/standards",
-    note: "how Vetud documents, describes, packs and supports what it sells",
+    note: "how Vetud documents, describes, packs and supports what it sells, and how to request a certificate of analysis (HPLC + MS verified)",
   },
   { title: "Tracking", path: "/tracking", note: "follow a parcel with the tracking number from the shipping email" },
   { title: "Contact", path: "/contact" },

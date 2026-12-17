@@ -104,11 +104,13 @@
       "pakartotinis siuntimas arba pinigų grąžinimas, jei siunta dingsta"
     ],
     "trust": [
-      "Grynumas ≥99 %, patikrintas HPLC",
+      "Grynumas ≥99 %, patikrintas HPLC + MS",
       "COA kiekvienai partijai",
       "Išsiunčiame per 24 val.",
       "Diskreti pakuotė"
     ],
+    "warehouseUs": "Siunčiame iš mūsų sandėlio JAV",
+    "warehouses": "Siunčiame iš savo sandėlių ES ir JAV",
     "penTagFrom": "nuo {price}"
   },
   "productsSection": {
@@ -263,12 +265,12 @@
   "quality": {
     "eyebrow": "Kokybė, kurią galite patikrinti",
     "title": "Laboratorijos rezultatai, ne pažadai.",
-    "subtitle": "Kiekviena VETUD partija prieš išsiunčiant patikrinama HPLC metodu ir dokumentuojama. Bet kada paprašykite gautos partijos COA, ir mes jį atsiųsime.",
+    "subtitle": "Kiekviena VETUD partija prieš išsiunčiant patikrinama HPLC ir MS metodais ir dokumentuojama. Bet kada paprašykite gautos partijos COA, ir mes jį atsiųsime.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Grynumas",
-        "text": "Patikrintas HPLC kiekvienoje partijoje"
+        "text": "Patikrintas HPLC + MS kiekvienoje partijoje"
       },
       {
         "value": "COA",
@@ -324,7 +326,7 @@
       },
       {
         "q": "Kaip greitai išsiunčiate?",
-        "a": "Užsakymai išsiunčiami per 24 valandas nuo apmokėjimo (darbo dienomis), siuntos sekimo numeris siunčiamas el. paštu ir, jei pasirinkote, pokalbių programėle."
+        "a": "Užsakymai išsiunčiami per 24 valandas nuo apmokėjimo (darbo dienomis), siuntos sekimo numeris siunčiamas el. paštu ir, jei pasirinkote, pokalbių programėle. Siunčiame iš savo sandėlių ES ir JAV; užsakymai į JAV siunčiami iš mūsų sandėlio JAV."
       },
       {
         "q": "Ką apima jūsų garantijos?",
@@ -340,7 +342,7 @@
       },
       {
         "q": "Ar galiu gauti analizės sertifikatą (COA)?",
-        "a": "Taip. Kiekvienos partijos grynumas tikrinamas. Parašykite mums nurodę užsakymo numerį, ir atsiųsime gautos partijos COA."
+        "a": "Taip. Kiekviena partija tikrinama: HPLC metodu – grynumas, MS (masių spektrometrijos) metodu – tapatumas. Parašykite mums nurodę užsakymo numerį, ir atsiųsime gautos partijos COA."
       },
       {
         "q": "Ar galiu pakeisti arba atšaukti užsakymą?",

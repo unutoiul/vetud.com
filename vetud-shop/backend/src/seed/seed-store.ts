@@ -18,7 +18,7 @@ import {
   linkSalesChannelsToStockLocationWorkflow,
   updateStoresWorkflow,
 } from "@medusajs/medusa/core-flows"
-import { AMOUNT_OPTION, CATEGORIES, FEATURED_COLLECTION, PRODUCTS, REGIONS, SHIPPING } from "./catalog"
+import { AMOUNT_OPTION, CATEGORIES, FEATURED_COLLECTION, PRODUCTS, REGIONS, SHIPPING, US_SHIPPING } from "./catalog"
 import { ensureEuropeanMarkets } from "./european-markets"
 import { uploadProductImage } from "./product-images"
 
@@ -177,6 +177,7 @@ export async function seedVetudStore(container: MedusaContainer) {
   await createShippingOptionsWorkflow(container).run({
     input: REGIONS.flatMap((region) => {
       const zone = fulfillmentSet.service_zones.find((z) => z.name === region.name)!
+      const rates = (region.countries as readonly string[]).includes("us") ? US_SHIPPING : SHIPPING
       return [
         {
           name: "Standard Shipping",
@@ -189,7 +190,7 @@ export async function seedVetudStore(container: MedusaContainer) {
             description: "3–5 business days.",
             code: "standard",
           },
-          prices: [{ currency_code: "usd", amount: SHIPPING.standard }],
+          prices: [{ currency_code: "usd", amount: rates.standard }],
           rules: storeRules,
         },
         {
@@ -203,7 +204,7 @@ export async function seedVetudStore(container: MedusaContainer) {
             description: "1–2 business days, tracked.",
             code: "express",
           },
-          prices: [{ currency_code: "usd", amount: SHIPPING.express }],
+          prices: [{ currency_code: "usd", amount: rates.express }],
           rules: storeRules,
         },
       ]

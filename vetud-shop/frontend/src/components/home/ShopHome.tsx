@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/common/links"
 import CollectionCarousel from "@/components/home/CollectionCarousel"
 import CustomerReviews from "@/components/home/CustomerReviews"
 import HomeCatalog from "@/components/home/HomeCatalog"
+import ProductFacts from "@/components/home/ProductFacts"
 import TrustBar from "@/components/home/TrustBar"
 import Section from "@/components/common/Section"
 import { getCollectionResearch } from "@/content/collection-research"
@@ -18,11 +19,11 @@ import { sortProducts } from "@/lib/product"
 import { localizedWebsiteStructuredData } from "@/lib/storefront-seo"
 import { gutter } from "@/theme/tokens"
 
-/** The home page: the collection, shipping facts, the whole catalog by category, then customer reviews. */
+/** The home page: the collection, shipping facts, the whole catalog by category, product facts, then customer reviews. */
 export default async function ShopHome() {
   const ct = await getContentTranslator()
   const act = await getTranslations("Actions")
-  const { region } = await getCurrentRegion()
+  const { region, countryCode } = await getCurrentRegion()
   const { locale } = await getPageLocalization()
   const [products, categories] = await Promise.all([listCatalogProducts(region.id), listCategories()])
   return (
@@ -66,7 +67,7 @@ export default async function ShopHome() {
         </Box>
       </Box>
 
-      <TrustBar region={region} />
+      <TrustBar region={region} countryCode={countryCode} />
 
       {products.length ? (
         <Section tone="white" tight aria-labelledby="home-products-title">
@@ -84,6 +85,8 @@ export default async function ShopHome() {
           />
         </Section>
       ) : null}
+
+      <ProductFacts region={region} countryCode={countryCode} />
 
       <CustomerReviews
         productTitles={Object.fromEntries(products.map((product) => [product.handle, product.title]))}

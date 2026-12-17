@@ -105,11 +105,13 @@
       "reenvío o reembolso si tu paquete se pierde"
     ],
     "trust": [
-      "Pureza ≥99 %, verificada por HPLC",
+      "Pureza ≥99 %, verificada por HPLC + MS",
       "COA con cada lote",
       "Envío en 24 h",
       "Embalaje discreto"
     ],
+    "warehouseUs": "Enviado desde nuestro almacén en EE. UU.",
+    "warehouses": "Enviado desde nuestros almacenes en la UE y EE. UU.",
     "penTagFrom": "desde {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Calidad que puedes comprobar",
     "title": "Resultados de laboratorio, no promesas.",
-    "subtitle": "Cada lote de VETUD se analiza por HPLC y se documenta antes del envío. Pídenos cuando quieras el COA del lote que recibes y te lo enviamos.",
+    "subtitle": "Cada lote de VETUD se analiza por HPLC y MS y se documenta antes del envío. Pídenos cuando quieras el COA del lote que recibes y te lo enviamos.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Pureza",
-        "text": "Verificada por HPLC en cada lote"
+        "text": "Verificada por HPLC + MS en cada lote"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "¿Cuánto tardáis en enviar?",
-        "a": "Los pedidos salen en las 24 horas siguientes al pago (días laborables), con un número de seguimiento por email y, si la elegiste, en tu app de mensajería."
+        "a": "Los pedidos salen en las 24 horas siguientes al pago (días laborables), con un número de seguimiento por email y, si la elegiste, en tu app de mensajería. Enviamos desde nuestros almacenes en la UE y en EE. UU.; los pedidos a EE. UU. salen de nuestro almacén estadounidense."
       },
       {
         "q": "¿Qué cubren vuestras garantías?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "¿Puedo obtener el certificado de análisis (COA)?",
-        "a": "Sí. Se analiza la pureza de cada lote. Escríbenos con tu número de pedido y te enviamos el COA del lote que has recibido."
+        "a": "Sí. Cada lote se analiza: por HPLC para la pureza y por MS (espectrometría de masas) para la identidad. Escríbenos con tu número de pedido y te enviamos el COA del lote que has recibido."
       },
       {
         "q": "¿Puedo cambiar o cancelar mi pedido?",

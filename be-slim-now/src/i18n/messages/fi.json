@@ -104,11 +104,13 @@
       "uusi lähetys tai rahat takaisin, jos paketti katoaa"
     ],
     "trust": [
-      "Puhtaus ≥99 %, HPLC-varmennettu",
+      "Puhtaus ≥99 %, HPLC + MS -varmennettu",
       "COA jokaiselle erälle",
       "Lähtee 24 tunnissa",
       "Huomaamaton pakkaus"
     ],
+    "warehouseUs": "Lähetys Yhdysvaltain-varastostamme",
+    "warehouses": "Lähetys varastoistamme EU:ssa ja Yhdysvalloissa",
     "penTagFrom": "alkaen {price}"
   },
   "productsSection": {
@@ -263,12 +265,12 @@
   "quality": {
     "eyebrow": "Laatu, jonka voit tarkistaa",
     "title": "Laboratoriotuloksia, ei lupauksia.",
-    "subtitle": "Jokainen VETUD-erä testataan HPLC:llä ja dokumentoidaan ennen lähetystä. Pyydä meiltä milloin tahansa saamasi erän COA, niin lähetämme sen.",
+    "subtitle": "Jokainen VETUD-erä testataan HPLC:llä ja MS:llä ja dokumentoidaan ennen lähetystä. Pyydä meiltä milloin tahansa saamasi erän COA, niin lähetämme sen.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Puhtaus",
-        "text": "HPLC-varmennettu jokaisesta erästä"
+        "text": "HPLC + MS -varmennettu jokaisesta erästä"
       },
       {
         "value": "COA",
@@ -324,7 +326,7 @@
       },
       {
         "q": "Kuinka nopeasti lähetätte?",
-        "a": "Tilaukset lähtevät 24 tunnin kuluessa maksusta (arkipäivisin), ja seurantanumero lähetetään sähköpostiin ja, jos valitsit niin, viestisovellukseesi."
+        "a": "Tilaukset lähtevät 24 tunnin kuluessa maksusta (arkipäivisin), ja seurantanumero lähetetään sähköpostiin ja, jos valitsit niin, viestisovellukseesi. Lähetämme varastoistamme EU:ssa ja Yhdysvalloissa; Yhdysvaltoihin menevät tilaukset lähtevät Yhdysvaltain-varastostamme."
       },
       {
         "q": "Mitä takuunne kattavat?",
@@ -340,7 +342,7 @@
       },
       {
         "q": "Saanko analyysitodistuksen (COA)?",
-        "a": "Kyllä. Jokaisen erän puhtaus testataan. Kirjoita meille tilausnumerosi kanssa, niin lähetämme saamasi erän COA:n."
+        "a": "Kyllä. Jokainen erä testataan: HPLC:llä puhtaus ja MS:llä (massaspektrometrialla) tunnistus. Kirjoita meille tilausnumerosi kanssa, niin lähetämme saamasi erän COA:n."
       },
       {
         "q": "Voinko muuttaa tai perua tilaukseni?",

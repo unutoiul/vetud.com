@@ -105,11 +105,13 @@
       "nuova spedizione o rimborso se il pacco va perso"
     ],
     "trust": [
-      "Purezza ≥99%, verificata con HPLC",
+      "Purezza ≥99%, verificata con HPLC + MS",
       "COA per ogni lotto",
       "Spedizione entro 24 h",
       "Imballaggio discreto"
     ],
+    "warehouseUs": "Spedito dal nostro magazzino negli Stati Uniti",
+    "warehouses": "Spedito dai nostri magazzini nell'UE e negli Stati Uniti",
     "penTagFrom": "da {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Qualità verificabile",
     "title": "Risultati di laboratorio, non promesse.",
-    "subtitle": "Ogni lotto VETUD viene analizzato con HPLC e documentato prima della spedizione. Chiedici in qualsiasi momento il COA del lotto che ricevi e te lo inviamo.",
+    "subtitle": "Ogni lotto VETUD viene analizzato con HPLC e MS e documentato prima della spedizione. Chiedici in qualsiasi momento il COA del lotto che ricevi e te lo inviamo.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Purezza",
-        "text": "Verificata con HPLC su ogni lotto"
+        "text": "Verificata con HPLC + MS su ogni lotto"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Quanto velocemente spedite?",
-        "a": "Gli ordini partono entro 24 ore dal pagamento (giorni lavorativi), con un numero di tracciamento inviato via email e, se l'hai scelta, sulla tua app di messaggistica."
+        "a": "Gli ordini partono entro 24 ore dal pagamento (giorni lavorativi), con un numero di tracciamento inviato via email e, se l'hai scelta, sulla tua app di messaggistica. Spediamo dai nostri magazzini nell'UE e negli Stati Uniti; gli ordini per gli Stati Uniti partono dal nostro magazzino statunitense."
       },
       {
         "q": "Cosa coprono le vostre garanzie?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Posso avere il certificato di analisi (COA)?",
-        "a": "Sì. Ogni lotto viene analizzato per la purezza. Scrivici con il numero d'ordine e ti inviamo il COA del lotto che hai ricevuto."
+        "a": "Sì. Ogni lotto viene analizzato: con HPLC per la purezza e con MS (spettrometria di massa) per l'identità. Scrivici con il numero d'ordine e ti inviamo il COA del lotto che hai ricevuto."
       },
       {
         "q": "Posso modificare o annullare l'ordine?",

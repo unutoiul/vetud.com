@@ -105,11 +105,13 @@
       "ny leverans eller pengarna tillbaka om paketet försvinner"
     ],
     "trust": [
-      "≥99 % renhet, HPLC-verifierad",
+      "≥99 % renhet, HPLC + MS-verifierad",
       "COA för varje batch",
       "Skickas inom 24 h",
       "Diskret förpackning"
     ],
+    "warehouseUs": "Skickas från vårt lager i USA",
+    "warehouses": "Skickas från våra lager i EU och USA",
     "penTagFrom": "från {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Kvalitet du kan kontrollera",
     "title": "Labbresultat, inte löften.",
-    "subtitle": "Varje VETUD-batch testas med HPLC och dokumenteras innan den skickas. Be oss när som helst om COA för batchen du får, så skickar vi det.",
+    "subtitle": "Varje VETUD-batch testas med HPLC och MS och dokumenteras innan den skickas. Be oss när som helst om COA för batchen du får, så skickar vi det.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Renhet",
-        "text": "HPLC-verifierad i varje batch"
+        "text": "HPLC + MS-verifierad i varje batch"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Hur snabbt skickar ni?",
-        "a": "Beställningar skickas inom 24 timmar efter betalning (vardagar), med ett spårningsnummer via e-post och, om du valt det, i din meddelandeapp."
+        "a": "Beställningar skickas inom 24 timmar efter betalning (vardagar), med ett spårningsnummer via e-post och, om du valt det, i din meddelandeapp. Vi skickar från våra lager i EU och USA; beställningar till USA skickas från vårt lager i USA."
       },
       {
         "q": "Vad omfattar era garantier?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Kan jag få analyscertifikatet (COA)?",
-        "a": "Ja. Varje batch testas för renhet. Skriv till oss med ditt ordernummer så skickar vi COA för batchen du fått."
+        "a": "Ja. Varje batch testas: med HPLC för renhet och med MS (masspektrometri) för identitet. Skriv till oss med ditt ordernummer så skickar vi COA för batchen du fått."
       },
       {
         "q": "Kan jag ändra eller avbryta min beställning?",

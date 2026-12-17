@@ -5,21 +5,28 @@ import Icon from "@/components/brand/Icon"
 import { getContentTranslator } from "@/i18n/server-content"
 import { SITE, WHATSAPP } from "@/lib/config"
 import { getMoney } from "@/lib/money-server"
+import { shipsFromUsWarehouse } from "@/lib/warehouses"
 import { gutter } from "@/theme/tokens"
 
 type Fact = { icon: "truck" | "document" | "package" | "lock" | "support"; title: string; detail: string }
 
 /**
- * Four plain facts under the homepage hero, each one stated in the shipping policy, the lab
- * documentation page or the site settings: dispatch time, certificates, free shipping, contact.
+ * Four plain facts under the homepage hero, each one stated in the shipping policy, the standards
+ * page or the site settings: dispatch time and warehouses, lab testing, free shipping, contact.
+ * Warehouses in the EU and the US (US orders ship from the US one), and HPLC + MS testing: the
+ * owner's facts (2026-12-18).
  */
-export default async function TrustBar({ region }: { region: HttpTypes.StoreRegion }) {
+export default async function TrustBar({ region, countryCode }: { region: HttpTypes.StoreRegion; countryCode: string }) {
   const [ct, money] = await Promise.all([getContentTranslator(), getMoney()])
   const threshold =
     typeof region.metadata?.free_shipping_threshold === "number" ? region.metadata.free_shipping_threshold : 0
   const facts: Fact[] = [
-    { icon: "truck", title: ct("Ships in 1–2 business days"), detail: ct("Tracked delivery from the EU") },
-    { icon: "document", title: ct("Certificate of analysis"), detail: ct("For every lot we sell") },
+    {
+      icon: "truck",
+      title: ct("Ships in 1–2 business days"),
+      detail: shipsFromUsWarehouse(countryCode) ? ct("From our US warehouse") : ct("From our EU and US warehouses"),
+    },
+    { icon: "document", title: ct("HPLC + MS verified"), detail: ct("Certificate of analysis for every lot") },
     threshold > 0
       ? {
           icon: "package",

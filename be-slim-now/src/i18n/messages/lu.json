@@ -105,11 +105,13 @@
       "réexpédition ou remboursement si votre colis est perdu"
     ],
     "trust": [
-      "Pureté ≥99 %, vérifiée par HPLC",
+      "Pureté ≥99 %, vérifiée par HPLC + MS",
       "COA pour chaque lot",
       "Expédié sous 24 h",
       "Emballage discret"
     ],
+    "warehouseUs": "Expédié depuis notre entrepôt aux États-Unis",
+    "warehouses": "Expédié depuis nos entrepôts dans l’UE et aux États-Unis",
     "penTagFrom": "dès {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Une qualité vérifiable",
     "title": "Des résultats de laboratoire, pas des promesses.",
-    "subtitle": "Chaque lot VETUD est testé par HPLC et documenté avant l’expédition. Demandez-nous à tout moment le COA du lot que vous recevez, nous vous l’envoyons.",
+    "subtitle": "Chaque lot VETUD est testé par HPLC et MS, puis documenté avant l’expédition. Demandez-nous à tout moment le COA du lot que vous recevez, nous vous l’envoyons.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Pureté",
-        "text": "Vérifiée par HPLC sur chaque lot"
+        "text": "Vérifiée par HPLC + MS sur chaque lot"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "En combien de temps expédiez-vous ?",
-        "a": "Les commandes partent dans les 24 heures suivant le paiement (jours ouvrés), avec un numéro de suivi envoyé par e-mail et, si vous l’avez choisie, sur votre messagerie."
+        "a": "Les commandes partent dans les 24 heures suivant le paiement (jours ouvrés), avec un numéro de suivi envoyé par e-mail et, si vous l’avez choisie, sur votre messagerie. Nous expédions depuis nos entrepôts dans l’UE et aux États-Unis ; les commandes pour les États-Unis partent de notre entrepôt américain."
       },
       {
         "q": "Que couvrent vos garanties ?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Puis-je obtenir le certificat d’analyse (COA) ?",
-        "a": "Oui. La pureté de chaque lot est testée. Écrivez-nous avec votre numéro de commande et nous vous enverrons le COA du lot que vous avez reçu."
+        "a": "Oui. Chaque lot est testé : par HPLC pour la pureté et par MS (spectrométrie de masse) pour l’identité. Écrivez-nous avec votre numéro de commande et nous vous enverrons le COA du lot que vous avez reçu."
       },
       {
         "q": "Puis-je modifier ou annuler ma commande ?",

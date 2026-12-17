@@ -105,11 +105,13 @@
       "ný sending eða endurgreiðsla ef pakkinn týnist"
     ],
     "trust": [
-      "≥99% hreinleiki, staðfestur með HPLC",
+      "≥99% hreinleiki, staðfestur með HPLC + MS",
       "COA með hverri lotu",
       "Sent innan 24 klst.",
       "Látlausar umbúðir"
     ],
+    "warehouseUs": "Sent frá vöruhúsi okkar í Bandaríkjunum",
+    "warehouses": "Sent frá vöruhúsum okkar í ESB og Bandaríkjunum",
     "penTagFrom": "frá {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Gæði sem þú getur sannreynt",
     "title": "Niðurstöður rannsóknastofu, ekki loforð.",
-    "subtitle": "Hver VETUD lota er prófuð með HPLC og skjalfest áður en hún er send. Biddu okkur hvenær sem er um COA lotunnar sem þú færð og við sendum það.",
+    "subtitle": "Hver VETUD lota er prófuð með HPLC og MS og skjalfest áður en hún er send. Biddu okkur hvenær sem er um COA lotunnar sem þú færð og við sendum það.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Hreinleiki",
-        "text": "Staðfestur með HPLC í hverri lotu"
+        "text": "Staðfestur með HPLC + MS í hverri lotu"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Hversu fljótt sendið þið?",
-        "a": "Pantanir eru sendar innan 24 klukkustunda frá greiðslu (virka daga), með rakningarnúmeri í tölvupósti og, ef þú valdir það, í skilaboðaforritinu þínu."
+        "a": "Pantanir eru sendar innan 24 klukkustunda frá greiðslu (virka daga), með rakningarnúmeri í tölvupósti og, ef þú valdir það, í skilaboðaforritinu þínu. Við sendum frá vöruhúsum okkar í ESB og Bandaríkjunum; pantanir til Bandaríkjanna eru sendar frá vöruhúsi okkar þar."
       },
       {
         "q": "Hvað nær ábyrgðin ykkar yfir?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Get ég fengið greiningarvottorðið (COA)?",
-        "a": "Já. Hreinleiki hverrar lotu er prófaður. Sendu okkur skilaboð með pöntunarnúmerinu og við sendum þér COA lotunnar sem þú fékkst."
+        "a": "Já. Hver lota er prófuð: með HPLC fyrir hreinleika og með MS (massagreiningu) fyrir auðkenni. Sendu okkur skilaboð með pöntunarnúmerinu og við sendum þér COA lotunnar sem þú fékkst."
       },
       {
         "q": "Get ég breytt eða hætt við pöntunina?",

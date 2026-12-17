@@ -33,7 +33,7 @@ const PRINCIPLES = [
   {
     icon: DescriptionOutlinedIcon,
     title: "Traceability",
-    text: "Match the lot number on your packaging to published records, or request the available analytical documentation.",
+    text: "Each product is identified by the lot number on its packaging. Send it to us to request the available analytical documentation.",
   },
   {
     icon: TuneOutlinedIcon,
@@ -43,7 +43,7 @@ const PRINCIPLES = [
   {
     icon: Inventory2OutlinedIcon,
     title: "Careful handling",
-    text: "Protective packaging, product-specific storage information and tracked shipping in the regions we serve.",
+    text: "Protective packaging, product-specific storage information and tracked shipping from our EU and US warehouses.",
   },
   {
     icon: SupportAgentOutlinedIcon,
@@ -55,10 +55,10 @@ const PRINCIPLES = [
 const LISTING_CHECKLIST = [
   "Product code and category",
   "Physical form and purity target",
+  "HPLC + MS verified: HPLC for purity, mass spectrometry for identity",
   "Storage conditions",
   "Every amount available, priced for your region",
   "Live stock status",
-  "Documented lots with batch date and purity",
   "Certificate of analysis on request",
   "Clear research-use-only labelling",
 ]
@@ -77,12 +77,17 @@ const FAQ: FaqItem[] = [
   {
     question: "When will my order ship?",
     answer:
-      "Paid orders ship within 1–2 business days. Standard delivery takes 3–5 business days and express 1–2 business days. You receive a tracking link by email when the parcel ships.",
+      "Paid orders ship within 1–2 business days from our warehouses in the EU and the US; orders to the United States ship from our US warehouse. Standard delivery takes 3–5 business days and express 1–2 business days. You receive a tracking link by email when the parcel ships.",
+  },
+  {
+    question: "How is purity tested?",
+    answer:
+      "Our products are HPLC + MS verified. High-performance liquid chromatography (HPLC) measures purity, and mass spectrometry (MS) confirms that the material is the compound on the label. Send us your lot number to request its purity result and certificate of analysis.",
   },
   {
     question: "How do I get a certificate of analysis?",
     answer:
-      "Look up your lot number on the documentation page. Where a COA file is published you can download it directly; otherwise use the request link and we send it by email.",
+      "Use the contact form and include the lot number printed on your packaging. We send the available certificate by email.",
   },
   {
     question: "How should materials be stored?",

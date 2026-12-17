@@ -324,8 +324,10 @@ function SellingPoints({ delay }: { delay: number }) {
 export default function Hero() {
   const m = useMessages()
   const { openOrder, openPromo } = useOrder()
-  const { lowestPrice, money } = useCountry()
+  const { country, lowestPrice, money } = useCountry()
   const reduce = useReducedMotion()
+  /** Owner, 2026-12-18: warehouses in the EU and the US; orders to the US ship from the US one. */
+  const trust = [...m.hero.trust, country === "US" ? m.hero.warehouseUs : m.hero.warehouses]
   const screens = Grid.useBreakpoint()
   /** On phones the two buttons stack, each the full width: bigger targets, no ragged edge. */
   const ctaWidth: CSSProperties = screens.sm ? {} : { width: "100%" }
@@ -552,7 +554,7 @@ export default function Hero() {
               </FadeUp>
 
               <Flex wrap gap="10px 22px" style={{ marginTop: 22 }}>
-                {m.hero.trust.map((item, index) => (
+                {trust.map((item, index) => (
                   <span
                     key={item}
                     style={{

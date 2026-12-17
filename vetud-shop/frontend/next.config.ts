@@ -88,6 +88,9 @@ const nextConfig: NextConfig = {
       { source: "/legal/shipping-returns", destination: "/legal/shipping", permanent: true },
       { source: "/:countryCode/discover", destination: "/:countryCode/shop", permanent: true },
       { source: "/discover", destination: "/shop", permanent: true },
+      // The lot lookup page was removed (owner, 2026-12-18); sent emails and search engines still link to it.
+      { source: "/:countryCode/documentation", destination: "/:countryCode/standards", permanent: true },
+      { source: "/documentation", destination: "/standards", permanent: true },
       // The unspecified Melanotan kit was replaced by Melanotan I and II (2026-11-04).
       {
         source: "/:countryCode/products/melanotan",

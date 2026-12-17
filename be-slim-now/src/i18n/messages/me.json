@@ -105,11 +105,13 @@
       "ponovno slanje ili povrat novca ako se paket izgubi"
     ],
     "trust": [
-      "Čistoća ≥99 %, provjereno HPLC-om",
+      "Čistoća ≥99 %, provjereno HPLC + MS",
       "COA za svaku seriju",
       "Šaljemo u roku od 24 h",
       "Diskretno pakovanje"
     ],
+    "warehouseUs": "Šaljemo iz našeg skladišta u SAD",
+    "warehouses": "Šaljemo iz naših skladišta u EU i SAD",
     "penTagFrom": "od {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Kvalitet koji možete provjeriti",
     "title": "Laboratorijski rezultati, a ne obećanja.",
-    "subtitle": "Svaka VETUD serija se prije slanja ispituje HPLC-om i dokumentuje. U bilo kojem trenutku zatražite COA serije koju primite i poslaćemo vam ga.",
+    "subtitle": "Svaka VETUD serija se prije slanja ispituje HPLC-om i MS-om i dokumentuje. U bilo kojem trenutku zatražite COA serije koju primite i poslaćemo vam ga.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Čistoća",
-        "text": "Provjereno HPLC-om u svakoj seriji"
+        "text": "Provjereno HPLC + MS u svakoj seriji"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Koliko brzo šaljete?",
-        "a": "Narudžbe šaljemo u roku od 24 sata od plaćanja (radnim danima), sa brojem za praćenje pošiljke e-mailom i, ako ste izabrali, u aplikaciji za poruke."
+        "a": "Narudžbe šaljemo u roku od 24 sata od plaćanja (radnim danima), sa brojem za praćenje pošiljke e-mailom i, ako ste izabrali, u aplikaciji za poruke. Šaljemo iz naših skladišta u EU i SAD; narudžbe za SAD šaljemo iz našeg skladišta u SAD."
       },
       {
         "q": "Šta pokrivaju vaše garancije?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Mogu li dobiti certifikat o analizi (COA)?",
-        "a": "Da. Čistoća svake serije se ispituje. Javite nam se sa brojem narudžbe i poslaćemo vam COA serije koju ste primili."
+        "a": "Da. Svaka serija se ispituje: HPLC-om na čistoću i MS-om (masenom spektrometrijom) na identitet. Javite nam se sa brojem narudžbe i poslaćemo vam COA serije koju ste primili."
       },
       {
         "q": "Mogu li promijeniti ili otkazati narudžbu?",

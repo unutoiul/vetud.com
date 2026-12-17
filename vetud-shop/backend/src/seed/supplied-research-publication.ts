@@ -1,3 +1,5 @@
+import { PRODUCT_TESTING_LABEL } from "./product-care"
+
 /**
  * Storefront copy and specifications for the three supplied pen kits, approved by the owner on
  * 2026-10-30: publish with zero stock at the proposed USD prices (other currencies are converted
@@ -44,7 +46,7 @@ export const SUPPLIED_PUBLICATIONS = KITS.map((kit) => {
     subtitle: `Freeze-dried ${kit.peptide ? "peptide" : "powder"} · dual-chamber pen · ${kit.amount}`,
     description: [
       `VETUD ${kit.name} is supplied as freeze-dried ${powder} in a dual-chamber pen. One chamber holds the powder and the other holds bacteriostatic water (BAC water), keeping them separate until preparation. ${kit.amount} total amount.${kit.note ? ` ${kit.note}` : ""}`,
-      "99% purity. Lab tested for purity. Each kit includes one pen, 12 disposable needles and an instruction booklet.",
+      `99% purity. ${PRODUCT_TESTING_LABEL}. Each kit includes one pen, 12 disposable needles and an instruction booklet.`,
       `Ingredients: ${ingredients}`,
       `Storage and stability: Follow the manufacturer's batch-specific temperature instructions and expiry date. ${HANDLING} ${STABILITY}`,
       "For research use only.",
@@ -52,7 +54,7 @@ export const SUPPLIED_PUBLICATIONS = KITS.map((kit) => {
     metadata: {
       form: "Dual-chamber pen kit",
       purity: "99%",
-      testing: "Lab tested for purity",
+      testing: PRODUCT_TESTING_LABEL,
       storage: STORAGE,
       handling: HANDLING,
       stability: STABILITY,

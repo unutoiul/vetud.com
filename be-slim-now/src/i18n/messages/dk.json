@@ -105,11 +105,13 @@
       "ny forsendelse eller pengene tilbage, hvis pakken bliver væk"
     ],
     "trust": [
-      "≥99 % renhed, HPLC-verificeret",
+      "≥99 % renhed, HPLC + MS-verificeret",
       "COA til hvert parti",
       "Sendes inden for 24 timer",
       "Diskret emballage"
     ],
+    "warehouseUs": "Sendes fra vores lager i USA",
+    "warehouses": "Sendes fra vores lagre i EU og USA",
     "penTagFrom": "fra {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Kvalitet, du kan tjekke",
     "title": "Laboratorieresultater, ikke løfter.",
-    "subtitle": "Hvert VETUD-parti testes med HPLC og dokumenteres, før det sendes. Bed os når som helst om COA for det parti, du modtager, så sender vi det.",
+    "subtitle": "Hvert VETUD-parti testes med HPLC og MS og dokumenteres, før det sendes. Bed os når som helst om COA for det parti, du modtager, så sender vi det.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Renhed",
-        "text": "HPLC-verificeret for hvert parti"
+        "text": "HPLC + MS-verificeret for hvert parti"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Hvor hurtigt sender I?",
-        "a": "Ordrer sendes inden for 24 timer efter betaling (hverdage), med et sporingsnummer på e-mail og, hvis du har valgt det, i din beskedapp."
+        "a": "Ordrer sendes inden for 24 timer efter betaling (hverdage), med et sporingsnummer på e-mail og, hvis du har valgt det, i din beskedapp. Vi sender fra vores lagre i EU og USA; ordrer til USA sendes fra vores lager i USA."
       },
       {
         "q": "Hvad dækker jeres garantier?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Kan jeg få analysecertifikatet (COA)?",
-        "a": "Ja. Hvert parti testes for renhed. Skriv til os med dit ordrenummer, så sender vi COA for det parti, du har modtaget."
+        "a": "Ja. Hvert parti testes: med HPLC for renhed og med MS (massespektrometri) for identitet. Skriv til os med dit ordrenummer, så sender vi COA for det parti, du har modtaget."
       },
       {
         "q": "Kan jeg ændre eller annullere min ordre?",

@@ -104,11 +104,13 @@
       "atkārtota nosūtīšana vai atmaksa, ja sūtījums pazūd"
     ],
     "trust": [
-      "Tīrība ≥99%, pārbaudīta ar HPLC",
+      "Tīrība ≥99%, pārbaudīta ar HPLC + MS",
       "COA katrai partijai",
       "Nosūtām 24 h laikā",
       "Diskrēts iepakojums"
     ],
+    "warehouseUs": "Nosūtām no mūsu noliktavas ASV",
+    "warehouses": "Nosūtām no savām noliktavām ES un ASV",
     "penTagFrom": "no {price}"
   },
   "productsSection": {
@@ -263,12 +265,12 @@
   "quality": {
     "eyebrow": "Kvalitāte, ko varat pārbaudīt",
     "title": "Laboratorijas rezultāti, nevis solījumi.",
-    "subtitle": "Katra VETUD partija pirms nosūtīšanas tiek pārbaudīta ar HPLC un dokumentēta. Jebkurā laikā palūdziet mums saņemtās partijas COA, un mēs to nosūtīsim.",
+    "subtitle": "Katra VETUD partija pirms nosūtīšanas tiek pārbaudīta ar HPLC un MS un dokumentēta. Jebkurā laikā palūdziet mums saņemtās partijas COA, un mēs to nosūtīsim.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Tīrība",
-        "text": "Pārbaudīta ar HPLC katrā partijā"
+        "text": "Pārbaudīta ar HPLC + MS katrā partijā"
       },
       {
         "value": "COA",
@@ -324,7 +326,7 @@
       },
       {
         "q": "Cik ātri jūs nosūtāt?",
-        "a": "Pasūtījumi tiek nosūtīti 24 stundu laikā pēc apmaksas (darba dienās), un izsekošanas numurs tiek nosūtīts e-pastā un, ja to izvēlējāties, arī ziņojumapmaiņas lietotnē."
+        "a": "Pasūtījumi tiek nosūtīti 24 stundu laikā pēc apmaksas (darba dienās), un izsekošanas numurs tiek nosūtīts e-pastā un, ja to izvēlējāties, arī ziņojumapmaiņas lietotnē. Mēs nosūtām no savām noliktavām ES un ASV; pasūtījumi uz ASV tiek nosūtīti no mūsu noliktavas ASV."
       },
       {
         "q": "Ko sedz jūsu garantijas?",
@@ -340,7 +342,7 @@
       },
       {
         "q": "Vai varu saņemt analīzes sertifikātu (COA)?",
-        "a": "Jā. Katras partijas tīrība tiek pārbaudīta. Rakstiet mums, norādot pasūtījuma numuru, un mēs nosūtīsim saņemtās partijas COA."
+        "a": "Jā. Katra partija tiek pārbaudīta: ar HPLC – tīrība, ar MS (masspektrometriju) – identitāte. Rakstiet mums, norādot pasūtījuma numuru, un mēs nosūtīsim saņemtās partijas COA."
       },
       {
         "q": "Vai varu mainīt vai atcelt pasūtījumu?",

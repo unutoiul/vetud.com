@@ -105,11 +105,13 @@
       "opnieuw verzonden of geld terug als je pakket zoekraakt"
     ],
     "trust": [
-      "≥99% zuiverheid, HPLC-getest",
+      "≥99% zuiverheid, HPLC + MS getest",
       "COA bij elke batch",
       "Verzonden binnen 24 uur",
       "Discrete verpakking"
     ],
+    "warehouseUs": "Verzonden vanuit ons magazijn in de VS",
+    "warehouses": "Verzonden vanuit onze magazijnen in de EU en de VS",
     "penTagFrom": "vanaf {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Kwaliteit die je kunt controleren",
     "title": "Labresultaten, geen beloftes.",
-    "subtitle": "Elke VETUD batch wordt vóór verzending met HPLC getest en gedocumenteerd. Vraag ons op elk moment om het COA van de batch die je ontvangt en we sturen het op.",
+    "subtitle": "Elke VETUD batch wordt vóór verzending met HPLC en MS getest en gedocumenteerd. Vraag ons op elk moment om het COA van de batch die je ontvangt en we sturen het op.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Zuiverheid",
-        "text": "Bij elke batch met HPLC gecontroleerd"
+        "text": "Bij elke batch met HPLC + MS gecontroleerd"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Hoe snel verzenden jullie?",
-        "a": "Bestellingen worden binnen 24 uur na betaling verzonden (werkdagen), met een trackingnummer per e-mail en, als je dat hebt gekozen, via je berichtenapp."
+        "a": "Bestellingen worden binnen 24 uur na betaling verzonden (werkdagen), met een trackingnummer per e-mail en, als je dat hebt gekozen, via je berichtenapp. We verzenden vanuit onze magazijnen in de EU en de VS; bestellingen naar de VS komen uit ons magazijn in de VS."
       },
       {
         "q": "Wat dekken jullie garanties?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Kan ik het analysecertificaat (COA) krijgen?",
-        "a": "Ja. Elke batch wordt op zuiverheid getest. Stuur ons een bericht met je bestelnummer en we sturen je het COA van de batch die je hebt ontvangen."
+        "a": "Ja. Elke batch wordt getest: met HPLC op zuiverheid en met MS (massaspectrometrie) op identiteit. Stuur ons een bericht met je bestelnummer en we sturen je het COA van de batch die je hebt ontvangen."
       },
       {
         "q": "Kan ik mijn bestelling wijzigen of annuleren?",

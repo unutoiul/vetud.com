@@ -105,11 +105,13 @@
       "reenvio ou reembolso se a encomenda se perder"
     ],
     "trust": [
-      "Pureza ≥99%, verificada por HPLC",
+      "Pureza ≥99%, verificada por HPLC + MS",
       "COA com cada lote",
       "Envio em 24 h",
       "Embalagem discreta"
     ],
+    "warehouseUs": "Enviado do nosso armazém nos EUA",
+    "warehouses": "Enviado dos nossos armazéns na UE e nos EUA",
     "penTagFrom": "desde {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Qualidade que pode verificar",
     "title": "Resultados de laboratório, não promessas.",
-    "subtitle": "Cada lote VETUD é testado por HPLC e documentado antes do envio. Peça-nos a qualquer momento o COA do lote que recebe e enviamos-lho.",
+    "subtitle": "Cada lote VETUD é testado por HPLC e MS e documentado antes do envio. Peça-nos a qualquer momento o COA do lote que recebe e enviamos-lho.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Pureza",
-        "text": "Verificada por HPLC em cada lote"
+        "text": "Verificada por HPLC + MS em cada lote"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Com que rapidez enviam?",
-        "a": "As encomendas seguem nas 24 horas seguintes ao pagamento (dias úteis), com um número de seguimento enviado por email e, se o escolheu, pela sua app de mensagens."
+        "a": "As encomendas seguem nas 24 horas seguintes ao pagamento (dias úteis), com um número de seguimento enviado por email e, se o escolheu, pela sua app de mensagens. Enviamos a partir dos nossos armazéns na UE e nos EUA; as encomendas para os EUA seguem do nosso armazém nos EUA."
       },
       {
         "q": "O que cobrem as vossas garantias?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Posso obter o certificado de análise (COA)?",
-        "a": "Sim. A pureza de cada lote é testada. Envie-nos uma mensagem com o número da encomenda e enviamos-lhe o COA do lote que recebeu."
+        "a": "Sim. Cada lote é testado: por HPLC quanto à pureza e por MS (espectrometria de massa) quanto à identidade. Envie-nos uma mensagem com o número da encomenda e enviamos-lhe o COA do lote que recebeu."
       },
       {
         "q": "Posso alterar ou cancelar a encomenda?",

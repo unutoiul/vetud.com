@@ -60,6 +60,3 @@ export function productsIn(menu: ProductMenuData, categoryHandle?: string) {
   const category = menu.categories.find((item) => item.handle === categoryHandle)
   return category ? menu.products.filter((product) => product.categoryIds.includes(category.id)) : []
 }
-
-/** Lot numbers look like "VTD01-2609A": letters and digits, a dash, then digits and an optional letter. */
-export const looksLikeLot = (query: string) => /^[a-z]{2,5}\d{0,3}-\d{3,5}[a-z]?$/i.test(query.trim())

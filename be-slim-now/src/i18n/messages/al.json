@@ -105,11 +105,13 @@
       "ridërgim ose rimbursim nëse pakoja humbet"
     ],
     "trust": [
-      "Pastërti ≥99%, e verifikuar me HPLC",
+      "Pastërti ≥99%, e verifikuar me HPLC + MS",
       "COA për çdo seri",
       "Dërgim brenda 24 orësh",
       "Paketim diskret"
     ],
+    "warehouseUs": "Dërgohet nga magazina jonë në SHBA",
+    "warehouses": "Dërgohet nga magazinat tona në BE dhe SHBA",
     "penTagFrom": "nga {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Cilësi që mund ta verifikoni",
     "title": "Rezultate laboratorike, jo premtime.",
-    "subtitle": "Çdo seri VETUD testohet me HPLC dhe dokumentohet para dërgimit. Na kërkoni në çdo kohë COA-në e serisë që merrni dhe do t'jua dërgojmë.",
+    "subtitle": "Çdo seri VETUD testohet me HPLC dhe MS dhe dokumentohet para dërgimit. Na kërkoni në çdo kohë COA-në e serisë që merrni dhe do t'jua dërgojmë.",
     "stats": [
       {
         "value": "≥99%",
         "label": "Pastërtia",
-        "text": "E verifikuar me HPLC në çdo seri"
+        "text": "E verifikuar me HPLC + MS në çdo seri"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Sa shpejt dërgoni?",
-        "a": "Porositë dërgohen brenda 24 orëve pas pagesës (ditë pune), me një numër gjurmimi me email dhe, nëse e keni zgjedhur, në aplikacionin tuaj të mesazheve."
+        "a": "Porositë dërgohen brenda 24 orëve pas pagesës (ditë pune), me një numër gjurmimi me email dhe, nëse e keni zgjedhur, në aplikacionin tuaj të mesazheve. Dërgojmë nga magazinat tona në BE dhe në SHBA; porositë për në SHBA nisen nga magazina jonë në SHBA."
       },
       {
         "q": "Çfarë mbulojnë garancitë tuaja?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "A mund ta marr certifikatën e analizës (COA)?",
-        "a": "Po. Pastërtia e çdo serie testohet. Na shkruani me numrin e porosisë dhe do t'ju dërgojmë COA-në e serisë që keni marrë."
+        "a": "Po. Çdo seri testohet: me HPLC për pastërtinë dhe me MS (spektrometri mase) për identitetin. Na shkruani me numrin e porosisë dhe do t'ju dërgojmë COA-në e serisë që keni marrë."
       },
       {
         "q": "A mund ta ndryshoj ose ta anuloj porosinë?",

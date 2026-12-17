@@ -105,11 +105,13 @@
       "nové odoslanie alebo vrátenie peňazí, ak sa zásielka stratí"
     ],
     "trust": [
-      "Čistota ≥99 %, overené HPLC",
+      "Čistota ≥99 %, overené HPLC + MS",
       "COA ku každej šarži",
       "Odoslanie do 24 h",
       "Diskrétne balenie"
     ],
+    "warehouseUs": "Odosielame z nášho skladu v USA",
+    "warehouses": "Odosielame z našich skladov v EÚ a USA",
     "penTagFrom": "od {price}"
   },
   "productsSection": {
@@ -264,12 +266,12 @@
   "quality": {
     "eyebrow": "Kvalita, ktorú si overíte",
     "title": "Laboratórne výsledky, nie sľuby.",
-    "subtitle": "Každá šarža VETUD je pred odoslaním testovaná metódou HPLC a zdokumentovaná. Kedykoľvek nás požiadajte o COA šarže, ktorú dostanete, a my vám ho pošleme.",
+    "subtitle": "Každá šarža VETUD je pred odoslaním testovaná metódami HPLC a MS a zdokumentovaná. Kedykoľvek nás požiadajte o COA šarže, ktorú dostanete, a my vám ho pošleme.",
     "stats": [
       {
         "value": "≥99 %",
         "label": "Čistota",
-        "text": "Overené HPLC pri každej šarži"
+        "text": "Overené HPLC + MS pri každej šarži"
       },
       {
         "value": "COA",
@@ -325,7 +327,7 @@
       },
       {
         "q": "Ako rýchlo odosielate?",
-        "a": "Objednávky odosielame do 24 hodín od platby (v pracovné dni), s číslom na sledovanie zásielky e-mailom a, ak ste si ju zvolili, aj v komunikačnej aplikácii."
+        "a": "Objednávky odosielame do 24 hodín od platby (v pracovné dni), s číslom na sledovanie zásielky e-mailom a, ak ste si ju zvolili, aj v komunikačnej aplikácii. Odosielame z našich skladov v EÚ a v USA; objednávky do USA odosielame z nášho skladu v USA."
       },
       {
         "q": "Na čo sa vzťahujú vaše záruky?",
@@ -341,7 +343,7 @@
       },
       {
         "q": "Môžem získať certifikát analýzy (COA)?",
-        "a": "Áno. Čistota každej šarže je testovaná. Napíšte nám s číslom objednávky a pošleme vám COA šarže, ktorú ste dostali."
+        "a": "Áno. Každá šarža je testovaná: metódou HPLC na čistotu a metódou MS (hmotnostná spektrometria) na identitu. Napíšte nám s číslom objednávky a pošleme vám COA šarže, ktorú ste dostali."
       },
       {
         "q": "Môžem objednávku zmeniť alebo zrušiť?",

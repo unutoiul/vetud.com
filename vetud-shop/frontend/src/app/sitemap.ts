@@ -7,7 +7,7 @@ import { listProductSitemapEntries } from "@/lib/medusa/products"
 import { listCountryCodes } from "@/lib/medusa/regions"
 import { storefrontLanguages } from "@/lib/storefront-seo"
 
-const STATIC_PATHS = ["", "/shop", "/dual-chamber-pen", "/tracking", "/standards", "/documentation", "/contact"]
+const STATIC_PATHS = ["", "/shop", "/dual-chamber-pen", "/calculator", "/tracking", "/standards", "/contact"]
 
 /** A content date as a lastmod: "2026-11-02" is kept, "2 November 2026" becomes "2026-11-02". */
 function isoDate(value: string | undefined) {

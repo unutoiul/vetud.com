@@ -14,7 +14,7 @@ export const REST_OF_WORLD = "Rest of the world"
 /** Uninhabited territories in Medusa's country list: Antarctica, Bouvet, Heard and McDonald, US Minor Outlying Islands. */
 const UNINHABITED = ["aq", "bv", "hm", "um"]
 
-/** Same prices as everywhere else; longer delivery times, which also drive the arrival date at checkout. */
+/** Same prices as Europe; longer delivery times, which also drive the arrival date at checkout. */
 const WORLD_OPTIONS = [
   { code: "standard", name: "Standard Shipping", label: "Standard", description: "7–14 business days, tracked." },
   { code: "express", name: "Express Shipping", label: "Express", description: "3–6 business days, tracked." },
@@ -122,7 +122,11 @@ const addRestOfWorldDeliveryStep = createStep(
     if (missing.length) {
       await createShippingOptionsWorkflow(container).run({
         input: missing.map((spec) => {
-          const model = options.find((option) => option.service_zone_id === home.id && option.type?.code === spec.code)
+          // The US zone has its own prices, so copy another zone's when there is one.
+          const sameType = options.filter((option) => option.type?.code === spec.code)
+          const model =
+            sameType.find((option) => option.service_zone_id !== home.id) ??
+            sameType.find((option) => option.service_zone_id === home.id)
           const usd = model?.prices?.find(
             (price) => price.currency_code === BASE_CURRENCY && !price.price_rules?.length,
           )

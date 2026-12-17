@@ -44,6 +44,7 @@ import { SITE } from "@/lib/config"
 import { sdk } from "@/lib/medusa/sdk"
 import { useMoney } from "@/lib/money"
 import { hasShippingPrice } from "@/lib/shipping"
+import { transitDays, type DayRange } from "@/lib/carriers"
 import { serializeOrderReceipt } from "@/lib/order-receipt"
 import { NMI_PROVIDER_ID, nmiCartFingerprint, readNmiSession, type NmiConfig, type NmiToken } from "@/lib/nmi"
 import {
@@ -58,6 +59,7 @@ import { useAccount } from "../account/AccountProvider"
 import { ButtonLink } from "../common/links"
 import { CART_FIELDS, useStore } from "../store/StoreProvider"
 import AddressFields, { toAddressValues, validateAddress, type AddressValues } from "./AddressFields"
+import CarrierLogos from "./CarrierLogos"
 import CheckoutOrderSummary from "./CheckoutOrderSummary"
 import { brand } from "@/theme/tokens"
 
@@ -199,9 +201,14 @@ function addBusinessDays(from: Date, days: number) {
   return date
 }
 
+/** An option's days to the cart's country: the carrier's published time, else the option's own text. */
+function optionDays(option: HttpTypes.StoreCartShippingOption, country: string | null | undefined) {
+  const type = optionType(option)
+  return transitDays(country, type?.code) ?? deliveryDays(type?.description)
+}
+
 /** The arrival window in the shopper's own date format, e.g. "Thu, 6 Nov – Mon, 10 Nov". */
-function arrivalWindow(description: string | null | undefined, locale: string) {
-  const days = deliveryDays(description)
+function arrivalWindow(days: DayRange | null, locale: string) {
   if (!days) return null
   const today = new Date()
   const format = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" })
@@ -656,7 +663,7 @@ function Checkout({
   const summaryProps = {
     cart,
     place: hasAddress ? place : "",
-    arrival: selectedOption ? arrivalWindow(optionType(selectedOption)?.description, locale) : null,
+    arrival: selectedOption ? arrivalWindow(optionDays(selectedOption, address?.country_code), locale) : null,
   }
 
   return (
@@ -1508,6 +1515,7 @@ function DeliverySection({
   const locale = useLocale()
   const money = useMoney()
   const selected = cart.shipping_methods?.[0]?.shipping_option_id ?? ""
+  const country = cart.shipping_address?.country_code
   const name = (option: HttpTypes.StoreCartShippingOption) => {
     const code = optionType(option)?.code
     return code === "standard" ? t("standardName") : code === "express" ? t("expressName") : option.name
@@ -1521,6 +1529,7 @@ function DeliverySection({
           <Typography variant="body2">{t("deliveringTo", { place })}</Typography>
         </Stack>
       ) : null}
+      {options?.length ? <CarrierLogos country={country} /> : null}
       {options === null ? (
         <Stack spacing={1.25}>
           <Skeleton variant="rounded" height={68} />
@@ -1537,7 +1546,8 @@ function DeliverySection({
             {options.map((option) => {
               const amount = Number(option.amount)
               const description = optionType(option)?.description
-              const arrival = arrivalWindow(description, locale)
+              const days = optionDays(option, country)
+              const arrival = arrivalWindow(days, locale)
               const tracked = /tracked/i.test(description ?? "")
               return (
                 <Box
@@ -1553,6 +1563,7 @@ function DeliverySection({
                         <Chip label={t("tracked")} size="small" sx={{ height: 20, fontSize: 11, fontWeight: 600 }} />
                       ) : null}
                     </Stack>
+                    {days ? <Typography variant="body2">{t("businessDays", days)}</Typography> : null}
                     <Typography variant="body2" sx={{ color: "text.secondary" }}>
                       {ct(arrival ? t("arrives", { date: arrival }) : description)}
                     </Typography>

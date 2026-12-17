@@ -15,7 +15,6 @@ import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 import ContactForm from "@/components/contact/ContactForm"
-import { AppLink } from "@/components/common/links"
 import PageHeader from "@/components/common/PageHeader"
 import Section from "@/components/common/Section"
 import { SITE } from "@/lib/config"
@@ -31,7 +30,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const ct = await getContentTranslator()
-  const act = await getTranslations("Actions")
   const t = await getTranslations("Pages")
   const details = [
     { icon: MailOutlineIcon, title: "Email", body: <a href={`mailto:${SITE.email}`}>{ct(SITE.email)}</a> },
@@ -39,12 +37,7 @@ export default async function ContactPage() {
     {
       icon: DescriptionOutlinedIcon,
       title: "Looking for a COA?",
-      body: (
-        <>
-          {ct("Try the")} <AppLink href="/documentation">{act("lotLookup")}</AppLink>{" "}
-          {ct("first. Most records are available instantly.")}
-        </>
-      ),
+      body: "Write to us with the lot number printed on your packaging and we send the available certificate by email.",
     },
   ]
 

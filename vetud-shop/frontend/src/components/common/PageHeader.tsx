@@ -12,7 +12,6 @@ const titleKeys = {
   "A precise place to begin.": "shopTitle",
   "People behind the science.": "contactTitle",
   "Precision is a practice.": "standardsTitle",
-  "Every lot, on the record.": "documentationTitle",
   "A simpler way to order.": "accountTitle",
   "Follow your parcel.": "trackingTitle",
   "Review your selection.": "cartTitle",
@@ -27,7 +26,6 @@ export default async function PageHeader({ eyebrow, title, description, children
   const heading = title === "Complete your order." ? checkout("title") : titleKey ? t(titleKey) : title
   const descriptionKeys = {
     accountTitle: "accountDescription",
-    documentationTitle: "documentationDescription",
     standardsTitle: "standardsDescription",
     trackingTitle: "trackingDescription",
     cartTitle: "cartDescription",
@@ -47,7 +45,6 @@ export default async function PageHeader({ eyebrow, title, description, children
       {
         Contact: common("contact"),
         "Our standards": common("standards"),
-        Documentation: common("documentation"),
         Tracking: common("tracking"),
         "Your cart": common("cart"),
         Account: common("account"),
