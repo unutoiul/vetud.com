@@ -136,7 +136,7 @@
     "paymentLocked": "Wybierz dostawę, aby zobaczyć opcje płatności.",
     "deliveringTo": "Dostawa do: {place}",
     "arrives": "Przewidywana dostawa: {date}",
-    "businessDays": "{min}–{max, plural, one {# dzień roboczy} few {# dni robocze} many {# dni roboczych} other {# dnia roboczego}}",
+    "businessDays": "{min}–{max, plural, one {# dzień roboczy} few {# dni robocze} many {# dni roboczych} other {# dnia roboczego}} od wysyłki",
     "couriers": "Przewoźnicy",
     "tracked": "Ze śledzeniem",
     "standardName": "Dostawa standardowa",

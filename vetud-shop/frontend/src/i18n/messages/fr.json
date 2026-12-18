@@ -136,7 +136,7 @@
     "paymentLocked": "Choisissez la livraison pour voir les moyens de paiement.",
     "deliveringTo": "Livraison à {place}",
     "arrives": "Arrivée estimée {date}",
-    "businessDays": "{min}–{max, plural, one {# jour ouvré} other {# jours ouvrés}}",
+    "businessDays": "{min}–{max, plural, one {# jour ouvré} other {# jours ouvrés}} après l’expédition",
     "couriers": "Transporteurs",
     "tracked": "Suivi",
     "standardName": "Livraison standard",

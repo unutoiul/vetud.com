@@ -1,4 +1,4 @@
-import { freeShippingThresholds, roundThreshold } from "../free-shipping"
+import { freeShippingThresholds, promisedThresholds, roundThreshold } from "../free-shipping"
 
 describe("free shipping thresholds", () => {
   it("rounds converted amounts to round local numbers", () => {
@@ -21,5 +21,17 @@ describe("free shipping thresholds", () => {
 
   it("leaves out a currency with no exchange rate", () => {
     expect(freeShippingThresholds(200, ["usd", "xyz"], {})).toEqual({ usd: 200 })
+  })
+
+  it("reads what the site promises per currency, the lowest when two regions share one", () => {
+    expect(
+      promisedThresholds([
+        { currency_code: "USD", metadata: { free_shipping_threshold: 200 } },
+        { currency_code: "eur", metadata: { free_shipping_threshold: 200 } },
+        { currency_code: "eur", metadata: { free_shipping_threshold: 185 } },
+        { currency_code: "gbp", metadata: { free_shipping_threshold: "" } },
+        { currency_code: "chf", metadata: null },
+      ]),
+    ).toEqual({ usd: 200, eur: 185 })
   })
 })

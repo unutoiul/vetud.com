@@ -136,7 +136,7 @@
     "paymentLocked": "Maksevalikute nägemiseks vali tarne.",
     "deliveringTo": "Tarne: {place}",
     "arrives": "Eeldatav saabumine {date}",
-    "businessDays": "{min}–{max, plural, one {# tööpäev} other {# tööpäeva}}",
+    "businessDays": "{min}–{max, plural, one {# tööpäev} other {# tööpäeva}} pärast lähetamist",
     "couriers": "Kullerfirmad",
     "tracked": "Jälgitav",
     "standardName": "Tavatarne",

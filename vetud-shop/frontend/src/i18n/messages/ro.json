@@ -136,7 +136,7 @@
     "paymentLocked": "Alege livrarea pentru a vedea opțiunile de plată.",
     "deliveringTo": "Livrare în {place}",
     "arrives": "Sosire estimată: {date}",
-    "businessDays": "{min}–{max, plural, one {# zi lucrătoare} few {# zile lucrătoare} other {# de zile lucrătoare}}",
+    "businessDays": "{min}–{max, plural, one {# zi lucrătoare} few {# zile lucrătoare} other {# de zile lucrătoare}} de la expediere",
     "couriers": "Curieri",
     "tracked": "Cu urmărire",
     "standardName": "Livrare standard",

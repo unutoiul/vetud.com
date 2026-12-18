@@ -136,7 +136,7 @@
     "paymentLocked": "Elige la entrega para ver las opciones de pago.",
     "deliveringTo": "Entrega en {place}",
     "arrives": "Llegada estimada: {date}",
-    "businessDays": "{min}–{max, plural, one {# día hábil} other {# días hábiles}}",
+    "businessDays": "{min}–{max, plural, one {# día hábil} other {# días hábiles}} tras el envío",
     "couriers": "Transportistas",
     "tracked": "Con seguimiento",
     "standardName": "Entrega estándar",

@@ -136,7 +136,7 @@
     "paymentLocked": "Kies een bezorgoptie om de betaalmethoden te zien.",
     "deliveringTo": "Bezorging in {place}",
     "arrives": "Verwachte levering {date}",
-    "businessDays": "{min}–{max, plural, one {# werkdag} other {# werkdagen}}",
+    "businessDays": "{min}–{max, plural, one {# werkdag} other {# werkdagen}} na verzending",
     "couriers": "Vervoerders",
     "tracked": "Met track & trace",
     "standardName": "Standaardbezorging",

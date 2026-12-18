@@ -10,11 +10,22 @@ import { useMoney } from "@/lib/money"
 import { useStore } from "../store/StoreProvider"
 
 /**
- * How far the cart is from free standard shipping. The threshold is set in Admin (Free shipping) and
+ * How far the cart is from free standard delivery. The threshold is set in Admin (Free shipping) and
  * read from the visitor's region, so it changes without a release. Shown in the cart, on product
  * pages and in the checkout summary.
+ *
+ * `standardPrice`: what Standard delivery really costs this order, once checkout knows. It has the last
+ * word, so the bar never says "free" beside a delivery price.
  */
-export default function FreeShippingProgress({ itemTotal, currencyCode }: { itemTotal: number; currencyCode: string }) {
+export default function FreeShippingProgress({
+  itemTotal,
+  currencyCode,
+  standardPrice,
+}: {
+  itemTotal: number
+  currencyCode: string
+  standardPrice?: number | null
+}) {
   const ct = useContentTranslator()
   const money = useMoney()
   const { region } = useStore()
@@ -23,8 +34,10 @@ export default function FreeShippingProgress({ itemTotal, currencyCode }: { item
   if (!threshold) {
     return null
   }
-  const remaining = Math.max(0, threshold - itemTotal)
-  const progress = Math.min(100, (itemTotal / threshold) * 100)
+  const free = standardPrice === 0
+  const remaining = free ? 0 : Math.max(0, threshold - itemTotal)
+  if (!remaining && standardPrice) return null
+  const progress = free ? 100 : Math.min(100, (itemTotal / threshold) * 100)
 
   return (
     <Box sx={{ bgcolor: "brand.mintWash", border: "1px solid", borderColor: "brand.line", borderRadius: 2.5, p: 1.75 }}>
@@ -33,10 +46,10 @@ export default function FreeShippingProgress({ itemTotal, currencyCode }: { item
         <Typography variant="body2" sx={{ fontWeight: 600 }} aria-live="polite">
           {ct(
             remaining <= 0
-              ? "Your order ships free (standard)"
+              ? "Standard delivery is free on this order"
               : itemTotal > 0
-                ? `${money(remaining, currencyCode)} away from free standard shipping`
-                : `Free standard shipping on orders over ${money(threshold, currencyCode, { whole: true })}`,
+                ? `${money(remaining, currencyCode)} away from free standard delivery`
+                : `Free standard delivery on orders over ${money(threshold, currencyCode, { whole: true })}`,
           )}
         </Typography>
       </Stack>
@@ -44,7 +57,7 @@ export default function FreeShippingProgress({ itemTotal, currencyCode }: { item
         variant="determinate"
         value={progress}
         color="secondary"
-        aria-label={ct("Progress towards free shipping")}
+        aria-label={ct("Progress towards free delivery")}
         sx={{ height: 6, borderRadius: 3, bgcolor: "brand.line" }}
       />
     </Box>

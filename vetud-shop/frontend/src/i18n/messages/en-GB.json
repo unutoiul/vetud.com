@@ -136,7 +136,7 @@
     "paymentLocked": "Choose delivery to see payment options.",
     "deliveringTo": "Delivering to {place}",
     "arrives": "Estimated arrival {date}",
-    "businessDays": "{min}–{max, plural, one {# business day} other {# business days}}",
+    "businessDays": "{min}–{max, plural, one {# business day} other {# business days}} after dispatch",
     "couriers": "Couriers",
     "tracked": "Tracked",
     "standardName": "Standard delivery",

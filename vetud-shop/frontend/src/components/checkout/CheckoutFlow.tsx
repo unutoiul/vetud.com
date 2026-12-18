@@ -43,7 +43,7 @@ import { PAYGATE_CARD, PAYGATE_CRYPTO, isPaygate, readPaygateRedirect, type Payg
 import { SITE } from "@/lib/config"
 import { sdk } from "@/lib/medusa/sdk"
 import { useMoney } from "@/lib/money"
-import { hasShippingPrice } from "@/lib/shipping"
+import { arrivalDates, hasShippingPrice, worthOffering } from "@/lib/shipping"
 import { transitDays, type DayRange } from "@/lib/carriers"
 import { serializeOrderReceipt } from "@/lib/order-receipt"
 import { NMI_PROVIDER_ID, nmiCartFingerprint, readNmiSession, type NmiConfig, type NmiToken } from "@/lib/nmi"
@@ -183,6 +183,15 @@ function countryName(code: string | null | undefined, locale: string) {
     : ""
 }
 
+/** "Standard delivery" or "Express delivery" in the shopper's language, else the option's own name. */
+function deliveryName(
+  option: HttpTypes.StoreCartShippingOption,
+  t: (key: "standardName" | "expressName") => string,
+): string {
+  const code = optionType(option)?.code
+  return code === "standard" ? t("standardName") : code === "express" ? t("expressName") : (option.name ?? "")
+}
+
 type OptionType = { code?: string | null; description?: string | null }
 const optionType = (option: HttpTypes.StoreCartShippingOption) => (option as { type?: OptionType }).type
 
@@ -192,29 +201,24 @@ function deliveryDays(description?: string | null) {
   return match ? { min: Number(match[1]), max: Number(match[2] ?? match[1]) } : null
 }
 
-function addBusinessDays(from: Date, days: number) {
-  const date = new Date(from)
-  for (let left = days; left > 0;) {
-    date.setDate(date.getDate() + 1)
-    if (date.getDay() !== 0 && date.getDay() !== 6) left -= 1
-  }
-  return date
-}
-
 /** An option's days to the cart's country: the carrier's published time, else the option's own text. */
 function optionDays(option: HttpTypes.StoreCartShippingOption, country: string | null | undefined) {
   const type = optionType(option)
   return transitDays(country, type?.code) ?? deliveryDays(type?.description)
 }
 
-/** The arrival window in the shopper's own date format, e.g. "Thu, 6 Nov – Mon, 10 Nov". */
+/** The options worth showing for the cart's country: no Express that arrives no sooner than Standard. */
+function offeredOptions(list: HttpTypes.StoreCartShippingOption[], country: string | null | undefined) {
+  return worthOffering(
+    list.map((option) => ({ id: option.id, amount: Number(option.amount), days: optionDays(option, country), option })),
+  ).map(({ option }) => option)
+}
+
+/** The arrival window in the shopper's own date format, packing days included, e.g. "Thu, 6 Nov – Mon, 10 Nov". */
 function arrivalWindow(days: DayRange | null, locale: string) {
   if (!days) return null
-  const today = new Date()
-  const format = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" })
-  return days.min === days.max
-    ? format.format(addBusinessDays(today, days.min))
-    : format.formatRange(addBusinessDays(today, days.min), addBusinessDays(today, days.max))
+  const { first, last } = arrivalDates(days)
+  return new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }).formatRange(first, last)
 }
 
 function selectableSx(selected: boolean) {
@@ -353,7 +357,10 @@ function Checkout({
   const optionsKey = [cart.id, cart.region_id, addressKey, cart.item_total].join("|")
   // The email too: card payment can be limited to test checkouts (BLUESNAP_TEST_EMAILS).
   const providersKey = [cart.id, cart.region_id, cart.currency_code, cart.email].join("|")
-  const options = loadedOptions?.key === optionsKey ? loadedOptions.list : null
+  const options = useMemo(
+    () => (loadedOptions?.key === optionsKey ? offeredOptions(loadedOptions.list, address?.country_code) : null),
+    [loadedOptions, optionsKey, address?.country_code],
+  )
   const providers = loadedProviders?.key === providersKey ? loadedProviders.list : null
   const onlyProvider = providers?.length === 1 ? providers[0].id : ""
   const chosenProvider = providers?.some((provider) => provider.id === wantedProvider) ? wantedProvider : onlyProvider
@@ -558,16 +565,21 @@ function Checkout({
     if (!preparedOnPay(providerId)) void startPayment(providerId)
   }
 
-  // Preselect the cheapest delivery once the destination is known; the shopper can still switch.
+  // Preselect the cheapest delivery once the destination is known; the shopper can still switch. A saved
+  // cart's delivery is chosen again when it's no longer offered or its price has changed since (free
+  // delivery reached, new rates), so the total always matches the price shown beside it.
   const cheapest = options?.length
     ? options.reduce((best, option) => (Number(option.amount) < Number(best.amount) ? option : best))
     : null
+  const wantedDelivery = options?.find((option) => option.id === method?.shipping_option_id) ?? cheapest
   useEffect(() => {
-    if (!hasAddress || method || !cheapest || busyRef.current) return
-    const key = `${cart.id}:${addressKey}`
+    if (!hasAddress || !wantedDelivery || busyRef.current) return
+    if (method?.shipping_option_id === wantedDelivery.id && Number(method.amount) === Number(wantedDelivery.amount))
+      return
+    const key = [cart.id, addressKey, wantedDelivery.id, wantedDelivery.amount].join(":")
     if (attempted.current.delivery === key) return
     attempted.current.delivery = key
-    void chooseDelivery(cheapest.id)
+    void chooseDelivery(wantedDelivery.id)
   })
 
   // With a single payment method, choose it. A changed total voids the payment session, so
@@ -660,8 +672,11 @@ function Checkout({
   const place = address?.country_code
     ? [address.city, countryName(address.country_code, locale)].filter(Boolean).join(", ")
     : ""
+  const standard = options?.find((option) => optionType(option)?.code === "standard")
   const summaryProps = {
     cart,
+    delivery: selectedOption ? deliveryName(selectedOption, t) : undefined,
+    standardPrice: standard ? Number(standard.amount) : undefined,
     place: hasAddress ? place : "",
     arrival: selectedOption ? arrivalWindow(optionDays(selectedOption, address?.country_code), locale) : null,
   }
@@ -707,7 +722,11 @@ function Checkout({
           <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5 }}>
             {customer
               ? t("greetingHelp")
-              : ct("Add your email and delivery details, then choose how to pay. No account needed.")}
+              : ct(
+                  cart.email && hasAddress
+                    ? "Check your delivery, then choose how to pay."
+                    : "Add your email and delivery details, then choose how to pay. No account needed.",
+                )}
           </Typography>
         </Box>
 
@@ -1516,10 +1535,6 @@ function DeliverySection({
   const money = useMoney()
   const selected = cart.shipping_methods?.[0]?.shipping_option_id ?? ""
   const country = cart.shipping_address?.country_code
-  const name = (option: HttpTypes.StoreCartShippingOption) => {
-    const code = optionType(option)?.code
-    return code === "standard" ? t("standardName") : code === "express" ? t("expressName") : option.name
-  }
 
   return (
     <Step index={step} title={t("delivery")} done={Boolean(selected)} locked={locked} lockedHint={t("deliveryLocked")}>
@@ -1548,7 +1563,6 @@ function DeliverySection({
               const description = optionType(option)?.description
               const days = optionDays(option, country)
               const arrival = arrivalWindow(days, locale)
-              const tracked = /tracked/i.test(description ?? "")
               return (
                 <Box
                   key={option.id}
@@ -1557,11 +1571,10 @@ function DeliverySection({
                 >
                   <Radio value={option.id} disabled={busy} />
                   <Box sx={{ flex: 1, minWidth: 0, py: 0.5 }}>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                      <Typography sx={{ fontWeight: 600 }}>{ct(name(option))}</Typography>
-                      {tracked ? (
-                        <Chip label={t("tracked")} size="small" sx={{ height: 20, fontSize: 11, fontWeight: 600 }} />
-                      ) : null}
+                    <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", columnGap: 1, rowGap: 0.25 }}>
+                      <Typography sx={{ fontWeight: 600 }}>{ct(deliveryName(option, t))}</Typography>
+                      {/* Every parcel is tracked, whichever service carries it (shipping policy). */}
+                      <Chip label={t("tracked")} size="small" sx={{ height: 20, fontSize: 11, fontWeight: 600 }} />
                     </Stack>
                     {days ? <Typography variant="body2">{t("businessDays", days)}</Typography> : null}
                     <Typography variant="body2" sx={{ color: "text.secondary" }}>

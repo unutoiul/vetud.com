@@ -22,11 +22,17 @@ export default function CheckoutOrderSummary({
   cart,
   place,
   arrival,
+  delivery,
+  standardPrice,
   compact = false,
 }: {
   cart: HttpTypes.StoreCart
   place: string
   arrival: string | null
+  /** The chosen delivery's name. */
+  delivery?: string
+  /** What Standard delivery costs this order, once its options are loaded. */
+  standardPrice?: number | null
   compact?: boolean
 }) {
   const ct = useContentTranslator()
@@ -120,13 +126,18 @@ export default function CheckoutOrderSummary({
       </Stack>
 
       <Box sx={{ mb: 2 }}>
-        <FreeShippingProgress itemTotal={Number(cart.item_total ?? 0)} currencyCode={cart.currency_code} />
+        <FreeShippingProgress
+          itemTotal={Number(cart.item_total ?? 0)}
+          currencyCode={cart.currency_code}
+          standardPrice={standardPrice}
+        />
       </Box>
       <OrderTotals
         totals={cart}
         shippingKnown={Boolean(cart.shipping_methods?.length)}
         variant="checkout"
         pendingShippingLabel={t("shippingAfterAddress")}
+        shippingLabel={delivery}
       />
 
       {place ? (

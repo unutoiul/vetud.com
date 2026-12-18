@@ -27,3 +27,15 @@ export function freeShippingThresholds(amountUsd: number, currencies: string[], 
   }
   return thresholds
 }
+
+/** What the site promises today in each currency; the lowest amount if two regions share a currency. */
+export function promisedThresholds(regions: { currency_code: string; metadata?: Record<string, unknown> | null }[]) {
+  const promised: Record<string, number> = {}
+  for (const region of regions) {
+    const value = region.metadata?.free_shipping_threshold
+    if (typeof value !== "number" || !(value > 0)) continue
+    const currency = region.currency_code.toLowerCase()
+    promised[currency] = Math.min(value, promised[currency] ?? Infinity)
+  }
+  return promised
+}

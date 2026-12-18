@@ -136,7 +136,7 @@
     "paymentLocked": "Zvolte doručení a zobrazí se možnosti platby.",
     "deliveringTo": "Doručení: {place}",
     "arrives": "Předpokládané doručení {date}",
-    "businessDays": "{min}–{max, plural, one {# pracovní den} few {# pracovní dny} many {# pracovního dne} other {# pracovních dnů}}",
+    "businessDays": "{min}–{max, plural, one {# pracovní den} few {# pracovní dny} many {# pracovního dne} other {# pracovních dnů}} od odeslání",
     "couriers": "Dopravci",
     "tracked": "Se sledováním",
     "standardName": "Standardní doručení",

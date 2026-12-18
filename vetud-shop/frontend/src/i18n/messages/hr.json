@@ -136,7 +136,7 @@
     "paymentLocked": "Odaberite dostavu da biste vidjeli opcije plaćanja.",
     "deliveringTo": "Dostava na {place}",
     "arrives": "Procijenjeni dolazak: {date}",
-    "businessDays": "{min}–{max, plural, one {# radni dan} few {# radna dana} other {# radnih dana}}",
+    "businessDays": "{min}–{max, plural, one {# radni dan} few {# radna dana} other {# radnih dana}} nakon slanja",
     "couriers": "Dostavne službe",
     "tracked": "S praćenjem",
     "standardName": "Standardna dostava",

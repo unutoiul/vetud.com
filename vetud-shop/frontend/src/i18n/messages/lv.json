@@ -136,7 +136,7 @@
     "paymentLocked": "Izvēlieties piegādi, lai redzētu maksājuma iespējas.",
     "deliveringTo": "Piegāde: {place}",
     "arrives": "Paredzamā piegāde {date}",
-    "businessDays": "{min}–{max, plural, zero {# darba dienu} one {# darba diena} other {# darba dienas}}",
+    "businessDays": "{min}–{max, plural, zero {# darba dienu} one {# darba diena} other {# darba dienas}} pēc nosūtīšanas",
     "couriers": "Kurjeri",
     "tracked": "Izsekojams",
     "standardName": "Standarta piegāde",

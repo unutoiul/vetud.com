@@ -136,7 +136,7 @@
     "paymentLocked": "Επιλέξτε παράδοση για να δείτε τις επιλογές πληρωμής.",
     "deliveringTo": "Παράδοση σε {place}",
     "arrives": "Εκτιμώμενη άφιξη {date}",
-    "businessDays": "{min}–{max, plural, one {# εργάσιμη ημέρα} other {# εργάσιμες ημέρες}}",
+    "businessDays": "{min}–{max, plural, one {# εργάσιμη ημέρα} other {# εργάσιμες ημέρες}} μετά την αποστολή",
     "couriers": "Εταιρείες ταχυμεταφορών",
     "tracked": "Με παρακολούθηση",
     "standardName": "Κανονική παράδοση",

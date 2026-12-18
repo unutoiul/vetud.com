@@ -136,7 +136,7 @@
     "paymentLocked": "Wählen Sie den Versand, um die Zahlungsarten zu sehen.",
     "deliveringTo": "Lieferung nach {place}",
     "arrives": "Voraussichtliche Zustellung {date}",
-    "businessDays": "{min}–{max, plural, one {# Werktag} other {# Werktage}}",
+    "businessDays": "{min}–{max, plural, one {# Werktag} other {# Werktage}} nach Versand",
     "couriers": "Versand mit",
     "tracked": "Mit Sendungsverfolgung",
     "standardName": "Standardversand",

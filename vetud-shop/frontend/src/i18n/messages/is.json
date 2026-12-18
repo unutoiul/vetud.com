@@ -136,7 +136,7 @@
     "paymentLocked": "Veldu afhendingu til að sjá greiðsluleiðir.",
     "deliveringTo": "Afhending til {place}",
     "arrives": "Áætluð afhending {date}",
-    "businessDays": "{min}–{max, plural, one {# virkur dagur} other {# virkir dagar}}",
+    "businessDays": "{min}–{max, plural, one {# virkur dagur} other {# virkir dagar}} eftir sendingu",
     "couriers": "Flutningsaðilar",
     "tracked": "Með rakningu",
     "standardName": "Hefðbundin afhending",

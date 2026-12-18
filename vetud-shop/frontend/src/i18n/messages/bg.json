@@ -136,7 +136,7 @@
     "paymentLocked": "Изберете доставка, за да видите вариантите за плащане.",
     "deliveringTo": "Доставка до {place}",
     "arrives": "Очаквано пристигане: {date}",
-    "businessDays": "{min}–{max, plural, one {# работен ден} other {# работни дни}}",
+    "businessDays": "{min}–{max, plural, one {# работен ден} other {# работни дни}} след изпращане",
     "couriers": "Куриери",
     "tracked": "С проследяване",
     "standardName": "Стандартна доставка",

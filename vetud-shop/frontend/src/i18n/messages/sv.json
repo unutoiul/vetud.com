@@ -136,7 +136,7 @@
     "paymentLocked": "Välj leverans för att se betalningsalternativen.",
     "deliveringTo": "Leverans till {place}",
     "arrives": "Beräknad leverans {date}",
-    "businessDays": "{min}–{max, plural, one {# arbetsdag} other {# arbetsdagar}}",
+    "businessDays": "{min}–{max, plural, one {# arbetsdag} other {# arbetsdagar}} efter avsändning",
     "couriers": "Transportörer",
     "tracked": "Spårbar",
     "standardName": "Standardleverans",

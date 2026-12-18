@@ -25,6 +25,8 @@ type OrderTotalsProps = {
   shippingKnown: boolean
   variant?: "default" | "checkout" | "receipt"
   pendingShippingLabel?: string
+  /** The chosen delivery by name, e.g. "Express delivery", so its price explains itself. */
+  shippingLabel?: string
 }
 
 function Row({
@@ -91,7 +93,13 @@ function Row({
   )
 }
 
-export default function OrderTotals({ totals, shippingKnown, variant, pendingShippingLabel }: OrderTotalsProps) {
+export default function OrderTotals({
+  totals,
+  shippingKnown,
+  variant,
+  pendingShippingLabel,
+  shippingLabel,
+}: OrderTotalsProps) {
   const ct = useContentTranslator()
   const money = useMoney()
   const t = useTranslations("Checkout")
@@ -112,7 +120,7 @@ export default function OrderTotals({ totals, shippingKnown, variant, pendingShi
           value={money(Number(totals.item_subtotal ?? totals.item_total ?? 0), currency)}
         />
         <Row
-          label={t("shippingCost")}
+          label={(shippingKnown && shippingLabel) || t("shippingCost")}
           value={
             shippingKnown
               ? shipping === 0

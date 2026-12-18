@@ -136,7 +136,7 @@
     "paymentLocked": "Vælg levering for at se betalingsmulighederne.",
     "deliveringTo": "Levering til {place}",
     "arrives": "Forventet levering {date}",
-    "businessDays": "{min}–{max, plural, one {# hverdag} other {# hverdage}}",
+    "businessDays": "{min}–{max, plural, one {# hverdag} other {# hverdage}} efter afsendelse",
     "couriers": "Fragtfirmaer",
     "tracked": "Med sporing",
     "standardName": "Standardlevering",

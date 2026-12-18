@@ -136,7 +136,7 @@
     "paymentLocked": "Pasirinkite pristatymą, kad matytumėte mokėjimo galimybes.",
     "deliveringTo": "Pristatymas: {place}",
     "arrives": "Numatomas pristatymas {date}",
-    "businessDays": "{min}–{max, plural, one {# darbo diena} few {# darbo dienos} many {# darbo dienos} other {# darbo dienų}}",
+    "businessDays": "{min}–{max, plural, one {# darbo diena} few {# darbo dienos} many {# darbo dienos} other {# darbo dienų}} po išsiuntimo",
     "couriers": "Kurjeriai",
     "tracked": "Su sekimu",
     "standardName": "Standartinis pristatymas",

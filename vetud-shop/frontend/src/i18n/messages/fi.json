@@ -136,7 +136,7 @@
     "paymentLocked": "Valitse toimitus nähdäksesi maksuvaihtoehdot.",
     "deliveringTo": "Toimitus: {place}",
     "arrives": "Arvioitu saapuminen {date}",
-    "businessDays": "{min}–{max, plural, one {# arkipäivä} other {# arkipäivää}}",
+    "businessDays": "{min}–{max, plural, one {# arkipäivä} other {# arkipäivää}} lähetyksestä",
     "couriers": "Kuljetusyhtiöt",
     "tracked": "Seurattava",
     "standardName": "Vakiotoimitus",

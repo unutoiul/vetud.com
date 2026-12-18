@@ -136,7 +136,7 @@
     "paymentLocked": "Válaszd ki a szállítást a fizetési lehetőségekhez.",
     "deliveringTo": "Szállítás ide: {place}",
     "arrives": "Várható érkezés: {date}",
-    "businessDays": "{min}–{max, plural, one {# munkanap} other {# munkanap}}",
+    "businessDays": "{min}–{max, plural, one {# munkanap} other {# munkanap}} a feladás után",
     "couriers": "Futárszolgálatok",
     "tracked": "Követhető",
     "standardName": "Normál szállítás",
