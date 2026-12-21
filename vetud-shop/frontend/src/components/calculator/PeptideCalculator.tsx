@@ -330,15 +330,19 @@ export default function PeptideCalculator() {
         />
         <Question
           step={4}
-          label={ct("Amount to measure")}
+          label={ct("How much peptide each time")}
           value={amount}
           onPick={setAmount}
           options={amounts}
-          help={ct("Use the amount from your own protocol. We don't suggest one.")}
+          help={ct(
+            pen
+              ? "The amount you want in one press of the pen, from your own protocol. We don't suggest one."
+              : "The amount you want in one draw of the syringe, from your own protocol. We don't suggest one.",
+          )}
         >
           {amount === OTHER ? (
             <OtherField
-              label={ct("Amount to measure")}
+              label={ct("How much peptide each time")}
               value={otherAmount}
               onType={setOtherAmount}
               unit={<UnitSwitch value={unit} onPick={setUnit} />}
@@ -487,10 +491,7 @@ export default function PeptideCalculator() {
             >
               <Fact label={ct("1 unit")} value={formatAmount(mcgPerUnit(mix))} />
               <Fact label={ct("1 ml")} value={formatAmount(mcgPerMl(mix))} />
-              <Fact
-                label={ct("Enough for")}
-                value={result.times === 1 ? ct("1 time") : say("{v0} times", result.times)}
-              />
+              <Fact label={ct(pen ? "Presses per cartridge" : "Draws per vial")} value={String(result.times)} />
             </Box>
             <Typography sx={{ mt: 1.5, fontSize: 13, lineHeight: 1.6, color: "text.secondary" }}>
               {say(
@@ -500,7 +501,24 @@ export default function PeptideCalculator() {
                 formatAmount(mcgPerMl(mix)),
                 formatAmount(amountMcg!),
                 formatUnits(result.units),
-              )}
+              )}{" "}
+              {pen
+                ? result.times === 1
+                  ? say("The cartridge holds {v0} mg: enough for 1 press of {v1}.", mix.mg, formatAmount(amountMcg!))
+                  : say(
+                      "The cartridge holds {v0} mg: enough for {v1} presses of {v2}.",
+                      mix.mg,
+                      result.times,
+                      formatAmount(amountMcg!),
+                    )
+                : result.times === 1
+                  ? say("The vial holds {v0} mg: enough for 1 draw of {v1}.", mix.mg, formatAmount(amountMcg!))
+                  : say(
+                      "The vial holds {v0} mg: enough for {v1} draws of {v2}.",
+                      mix.mg,
+                      result.times,
+                      formatAmount(amountMcg!),
+                    )}
             </Typography>
           </>
         ) : null}

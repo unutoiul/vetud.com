@@ -481,7 +481,7 @@ export function ProductMenuSection({
           width: "100%",
           minHeight: 48,
           px: 2,
-          mb: 3.5,
+          mb: 2,
           border: "1px solid",
           borderColor: "divider",
           borderRadius: 999,
@@ -496,6 +496,9 @@ export function ProductMenuSection({
       >
         <Icon name="search" sx={{ fontSize: 20 }} />
         {ct("Search products, codes or lot numbers")}
+      </Box>
+      <Box sx={{ mb: 3.5 }}>
+        <CalculatorLink onNavigate={onNavigate} />
       </Box>
       <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 2, mb: 2 }}>
         <Typography
@@ -540,9 +543,6 @@ export function ProductMenuSection({
       >
         {ct.template("See all {v0} products", { v0: products.length })}
       </ButtonLink>
-      <Box sx={{ mt: 2 }}>
-        <CalculatorLink onNavigate={onNavigate} />
-      </Box>
     </Box>
   )
 }
