@@ -1,7 +1,6 @@
 {
   "email-list-signup-admin": {
-    "id": "5c3d9995-6af7-4062-a759-9aa95925e834",
-    "name": "VETUD Edu · Email-list subscriber (owner)",
+    "name": "VETUD Edu Â· Email-list subscriber (owner)",
     "alias": "vetud-edu-email-list-alert",
     "subject": "New subscriber on vetud.com: {{{SUBSCRIBER_EMAIL}}}",
     "preheader": "{{{SUBSCRIBER_EMAIL}}} confirmed their sign-up on vetud.com.",
@@ -13,11 +12,11 @@
       "CONFIRMED",
       "COUNT"
     ],
-    "audience": "owner"
+    "audience": "owner",
+    "id": "be5cfe22-5df8-4290-b3e6-dca074029ef8"
   },
   "contact-message": {
-    "id": "3ee86151-46d4-4dae-af51-d1fcad8c1539",
-    "name": "VETUD Edu · Contact form message (owner)",
+    "name": "VETUD Edu Â· Contact form message (owner)",
     "alias": "vetud-edu-contact-message",
     "subject": "Contact form: {{{SUBJECT}}} ({{{NAME}}})",
     "preheader": "{{{NAME}}} sent a message through the contact form.",
@@ -27,32 +26,32 @@
       "SENDER_EMAIL",
       "MESSAGE"
     ],
-    "audience": "owner"
+    "audience": "owner",
+    "id": "fa7c1c08-0cce-4d61-886b-1b1d3dfa0b82"
   },
   "password-reset": {
-    "id": "608766ea-43f2-4686-8ef4-4392d9aecdb9",
-    "name": "VETUD Edu · Password reset",
+    "name": "VETUD Edu Â· Password reset",
     "alias": "vetud-edu-password-reset",
     "subject": "Reset your VETUD password",
     "preheader": "Choose a new password. The link works for 15 minutes.",
     "variables": [
       "RESET_URL"
-    ]
+    ],
+    "id": "27ba434d-4f74-42a4-a630-cacedc167a27"
   },
   "customer-welcome": {
-    "id": "e5355481-26fd-4555-8274-d4bec4fa0bf9",
-    "name": "VETUD Edu · Welcome (new account)",
+    "name": "VETUD Edu Â· Welcome (new account)",
     "alias": "vetud-edu-welcome",
     "subject": "Welcome to VETUD",
     "preheader": "Your account is ready. Start with the guides or the community.",
     "variables": [
       "NAME_SUFFIX",
       "SITE_URL"
-    ]
+    ],
+    "id": "77256b0b-ffd9-4196-9f23-fc945f334376"
   },
   "user-invite": {
-    "id": "614b245d-ffb9-4cad-9fb4-6b1a25ed726b",
-    "name": "VETUD Edu · Admin invitation",
+    "name": "VETUD Edu Â· Admin invitation",
     "alias": "vetud-edu-admin-invitation",
     "subject": "You're invited to the VETUD admin",
     "preheader": "Accept your invitation to the vetud.com admin.",
@@ -60,11 +59,11 @@
       "INVITE_URL",
       "EXPIRY_NOTE"
     ],
-    "audience": "owner"
+    "audience": "owner",
+    "id": "4fc745da-a714-4d20-a880-810b161d5912"
   },
   "sign-in-code": {
-    "id": "5c0f2bfd-5ade-406c-9b0f-029cfd491115",
-    "name": "VETUD Edu · Sign-in code",
+    "name": "VETUD Edu Â· Sign-in code",
     "alias": "vetud-edu-sign-in-code",
     "subject": "Your VETUD sign-in code",
     "preheader": "Use {{{CODE}}} to finish signing in. It expires in {{{MINUTES}}} minutes.",
@@ -72,74 +71,89 @@
       "CODE",
       "MINUTES",
       "GREETING"
-    ]
+    ],
+    "id": "7430bc3f-8059-4543-8a91-552cf7b69286"
   },
   "email-list-confirm": {
-    "id": "0c0cae3b-6391-48b0-a099-964cd04eb3f8",
-    "name": "VETUD Edu · Email-list confirmation (English)",
+    "name": "VETUD Edu Â· Email-list confirmation (English)",
     "alias": "vetud-edu-email-list-confirm",
     "subject": "Please confirm your email",
     "preheader": "One click to get new VETUD guides by email.",
     "variables": [
       "CONFIRM_URL"
-    ]
+    ],
+    "id": "010a7d2a-a333-4805-886e-284f67c554c7"
   },
   "email-list-confirm-fr": {
-    "id": "5337b094-9a4e-4256-85fa-545775f0fcee",
-    "name": "VETUD Edu · Email-list confirmation (French)",
+    "name": "VETUD Edu Â· Email-list confirmation (French)",
     "alias": "vetud-edu-email-list-confirm-fr",
     "lang": "fr",
     "subject": "Confirmez votre adresse e-mail",
     "preheader": "Un clic pour recevoir les nouveaux guides VETUD par e-mail.",
     "variables": [
       "CONFIRM_URL"
-    ]
+    ],
+    "id": "d2466d59-62d4-4c1b-97f3-dd78e30bfed8"
   },
   "email-change-code": {
-    "id": "368d1490-dce7-49fe-a494-ad8556afa70a",
-    "name": "VETUD Edu · Email change code",
+    "name": "VETUD Edu Â· Email change code",
     "alias": "vetud-edu-email-change-code",
     "subject": "Confirm your new VETUD email",
     "preheader": "Use {{{CODE}}} to confirm your new email. It expires in {{{MINUTES}}} minutes.",
     "variables": [
       "CODE",
       "MINUTES"
-    ]
+    ],
+    "id": "c136b3d9-b37c-41e3-a488-c17819ce7d49"
   },
   "book-purchase": {
-    "name": "VETUD Edu · Complete Guide purchase",
+    "name": "VETUD Edu Â· Complete Guide purchase",
     "alias": "vetud-edu-book-purchase",
     "subject": "Your PDF book is ready: Peptides, The Complete Guide",
-    "bookLink": { "href": "{{{DOWNLOAD_URL}}}", "label": "Download the PDF of Peptides: The Complete Guide" },
+    "bookLink": {
+      "href": "{{{DOWNLOAD_URL}}}",
+      "label": "Download the PDF of Peptides: The Complete Guide"
+    },
     "preheader": "Thank you for your order. Download your PDF and keep it on any device.",
-    "variables": ["DOWNLOAD_URL"],
-    "id": "5f20a685-51b5-488c-b559-2b5a6a78c59a"
+    "variables": [
+      "DOWNLOAD_URL"
+    ],
+    "id": "b4e97b7a-4b7b-4f39-9b55-b47506d1db96"
   },
   "book-offer": {
-    "name": "VETUD Edu · Complete Guide offer",
+    "name": "VETUD Edu Â· Complete Guide offer",
     "alias": "vetud-edu-book-offer",
     "subject": "Your link to the PDF book: Peptides, The Complete Guide",
-    "bookLink": { "href": "{{{BUY_URL}}}", "label": "View Peptides: The Complete Guide for US$4.99" },
+    "bookLink": {
+      "href": "{{{BUY_URL}}}",
+      "label": "View Peptides: The Complete Guide for US$4.99"
+    },
     "preheader": "Get the PDF for US$4.99. The link works for 30 days.",
     "variables": [
       "BUY_URL"
     ],
-    "id": "b741e045-a43b-448f-94c7-c6361b6339b4"
+    "id": "fe46784b-b694-41b3-a516-fd27ddc40d15"
   },
   "book-checkout-started": {
-    "name": "VETUD Edu · Book checkout started",
+    "name": "VETUD Edu Â· Book checkout started",
     "alias": "vetud-edu-book-checkout-started",
     "subject": "Your PDF book order: Peptides, The Complete Guide",
-    "bookLink": { "href": "{{{BUY_URL}}}", "label": "Return to your book order" },
+    "bookLink": {
+      "href": "{{{BUY_URL}}}",
+      "label": "Return to your book order"
+    },
     "preheader": "Already paid? Your link is on its way. Not yet? Finish any time in the next 30 days.",
     "variables": [
       "BUY_URL"
     ],
-    "id": "13a3ae5b-5b36-4bce-8bb3-9dece548d478"
+    "id": "dcb5a962-0e53-42ab-8200-b82cd7ccc3fb"
   },
   "book-owner-alert": {
-    "name": "VETUD Edu · Book alert (owner)",
-    "bookLink": { "href": "https://www.vetud.com/en/book", "label": "View the book on VETUD" },
+    "name": "VETUD Edu Â· Book alert (owner)",
+    "bookLink": {
+      "href": "https://www.vetud.com/en/book",
+      "label": "View the book on VETUD"
+    },
     "alias": "vetud-edu-book-owner-alert",
     "subject": "Book: {{{HEADLINE}}} ({{{BUYER_EMAIL}}})",
     "preheader": "{{{SUMMARY}}}",
@@ -153,7 +167,7 @@
       "WHEN",
       "STRIPE_SESSION"
     ],
-    "id": "1a86d303-5096-41c0-9c8c-a394b08c1f6a",
-    "audience": "owner"
+    "audience": "owner",
+    "id": "16f2cecc-0a87-4bbc-9d13-75758789a8de"
   }
 }

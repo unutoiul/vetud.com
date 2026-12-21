@@ -7,7 +7,7 @@ import { Resend } from "resend"
  * "source" property on each contact says where they signed up. The database stays the source of
  * truth: anyone who unsubscribes in the shop is taken out of the segment.
  */
-export const RESEND_SHOP_SEGMENT_ID = "3d111b05-4d1a-42fc-957d-ae3a4bb06b3f"
+export const RESEND_SHOP_SEGMENT_ID = "468cd6cc-2da6-47f0-ace9-3c69c8f4bc84"
 
 /** The "source" property in Resend for each place people sign up. */
 export const CONTACT_SOURCES = {

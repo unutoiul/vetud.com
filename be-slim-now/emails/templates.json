@@ -1,7 +1,6 @@
 {
   "order-confirmation": {
-    "id": "08d4fe11-7544-4d5b-bc37-d25018eab6ce",
-    "name": "VETUD Pens · Order confirmation (buyer)",
+    "name": "VETUD Pens Â· Order confirmation (buyer)",
     "alias": "vetud-pens-order-confirmation",
     "subject": "Order {{{ORDER_NUMBER}}} received: how to pay",
     "preheader": "Your {{{ITEM}}} is reserved. Payment details are inside.",
@@ -19,14 +18,14 @@
       "PAYMENT_DETAILS",
       "CONTACT_LINKS",
       "CONTACT_LINKS_TEXT"
-    ]
+    ],
+    "id": "9c00e747-0bb2-4987-9609-8b6e0f5917af"
   },
   "order-admin": {
-    "id": "96882a52-dc77-4ea3-9ab2-fb0d3435d79e",
-    "name": "VETUD Pens · New order (store owner)",
+    "name": "VETUD Pens Â· New order (store owner)",
     "alias": "vetud-pens-order-admin",
-    "subject": "New order {{{ORDER_NUMBER}}} · {{{ORDER_TOTAL}}} · {{{NAME}}}",
-    "preheader": "{{{NAME}}} ordered {{{QUANTITY}}} × {{{ITEM}}}.",
+    "subject": "New order {{{ORDER_NUMBER}}} Â· {{{ORDER_TOTAL}}} Â· {{{NAME}}}",
+    "preheader": "{{{NAME}}} ordered {{{QUANTITY}}} Ã— {{{ITEM}}}.",
     "variables": [
       "SITE_URL",
       "NAME",
@@ -43,11 +42,11 @@
       "NOTE",
       "PLACED_AT"
     ],
-    "audience": "owner"
+    "audience": "owner",
+    "id": "9ed01ab8-51e5-4d79-a750-89dcf199a0b4"
   },
   "promo-code": {
-    "id": "741e9210-bf59-45e9-96dd-d463c6c34fca",
-    "name": "VETUD Pens · Subscriber discount code",
+    "name": "VETUD Pens Â· Subscriber discount code",
     "alias": "vetud-pens-promo-code",
     "subject": "Your extra {{{PERCENT}}} code: {{{CODE}}}",
     "preheader": "Use {{{CODE}}} in the order form for an extra {{{PERCENT}}} off.",
@@ -56,11 +55,11 @@
       "CODE",
       "PERCENT",
       "OFFER_LINE"
-    ]
+    ],
+    "id": "5923228c-33d2-43b5-9bfc-abf7e6ba63a8"
   },
   "subscribe-admin": {
-    "id": "23cd25a2-62e3-47fc-a2bf-736cfa071be1",
-    "name": "VETUD Pens · New subscriber (store owner)",
+    "name": "VETUD Pens Â· New subscriber (store owner)",
     "alias": "vetud-pens-subscribe-admin",
     "subject": "New subscriber: {{{SUBSCRIBER_EMAIL}}}",
     "preheader": "{{{SUBSCRIBER_EMAIL}}} signed up for the discount code.",
@@ -69,11 +68,11 @@
       "SUBSCRIBER_EMAIL",
       "SUBSCRIBED_AT"
     ],
-    "audience": "owner"
+    "audience": "owner",
+    "id": "8f10f420-5e41-4afe-aa22-6b354c07cbf4"
   },
   "new-client": {
-    "id": "2d5d18af-96c2-46a5-8b57-0d7fb22536b8",
-    "name": "VETUD Peptide Series · New client welcome",
+    "name": "VETUD Peptide Series Â· New client welcome",
     "alias": "vetud-peptide-new-client",
     "subject": "Welcome to VETUD, {{{NAME}}}",
     "preheader": "The two pens, how to order, and where to ask questions.",
@@ -83,10 +82,11 @@
       "WELCOME_LINE",
       "PRODUCTS_LINE",
       "CONTACT_LINKS"
-    ]
+    ],
+    "id": "14271304-f247-4ab4-bb71-e7ac7d7aa627"
   },
   "order-pay-online": {
-    "name": "VETUD Pens · Order, pay online (buyer)",
+    "name": "VETUD Pens Â· Order, pay online (buyer)",
     "alias": "vetud-pens-order-pay-online",
     "subject": "Order {{{ORDER_NUMBER}}} received: finish your payment",
     "preheader": "Your {{{ITEM}}} is reserved. Pay on the secure payment page.",
@@ -104,10 +104,10 @@
       "CONTACT_LINKS",
       "CONTACT_LINKS_TEXT"
     ],
-    "id": "e1f9c9b1-1a69-4183-9121-71fa890ea99a"
+    "id": "3453ca5d-68be-4a70-8475-8098581b99a7"
   },
   "payment-received": {
-    "name": "VETUD Pens · Payment received (buyer)",
+    "name": "VETUD Pens Â· Payment received (buyer)",
     "alias": "vetud-pens-payment-received",
     "subject": "Payment received for order {{{ORDER_NUMBER}}}",
     "preheader": "We are packing your order. It ships within 24 hours.",
@@ -121,12 +121,12 @@
       "CONTACT_LINKS",
       "CONTACT_LINKS_TEXT"
     ],
-    "id": "d3ea30e1-d4e4-429c-b1b8-e193cd8fc548"
+    "id": "b594721b-687d-491f-a1c8-26e0b4de3e70"
   },
   "payment-admin": {
-    "name": "VETUD Pens · Payment (store owner)",
+    "name": "VETUD Pens Â· Payment (store owner)",
     "alias": "vetud-pens-payment-admin",
-    "subject": "{{{HEADLINE}}}: {{{ORDER_NUMBER}}} · {{{ORDER_TOTAL}}} · {{{NAME}}}",
+    "subject": "{{{HEADLINE}}}: {{{ORDER_NUMBER}}} Â· {{{ORDER_TOTAL}}} Â· {{{NAME}}}",
     "preheader": "{{{NEXT_STEP}}}",
     "variables": [
       "SITE_URL",
@@ -143,6 +143,6 @@
       "PAYMENT_ID"
     ],
     "audience": "owner",
-    "id": "2f2f7e9f-3a1a-4b91-b94e-86ff72cbb432"
+    "id": "d232f3d3-fb49-409f-a175-3ff4601aa713"
   }
 }

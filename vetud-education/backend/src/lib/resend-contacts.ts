@@ -8,7 +8,7 @@ import { Resend } from "resend"
  * subscribers are in the segment below, and anyone who unsubscribes on vetud.com is taken out of it.
  * The shop's subscribers are in a different segment and never mixed with this one.
  */
-export const RESEND_LIST_SEGMENT_ID = "4adda1b4-8e20-4d1e-8cbd-8119dd0952de"
+export const RESEND_LIST_SEGMENT_ID = "e40e1bd5-d35e-4f88-924d-8ff303bbc4f1"
 
 /** Shown on each contact in Resend (property "source"), so the owner can see where they came from. */
 export const RESEND_LIST_SOURCE = "vetud.com email list"

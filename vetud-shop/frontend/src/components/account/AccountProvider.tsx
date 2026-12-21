@@ -165,7 +165,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
       await run(async (assertCurrent) => {
         const result = await sdk.auth.login("customer", "email-code", {
           email: email.trim(),
-          code: code.replace(/D/g, ""),
+          code: code.replace(/\D/g, ""),
         })
         assertCurrent()
         if (!isToken(result)) throw new Error("This sign-in needs another step. Please contact us.")

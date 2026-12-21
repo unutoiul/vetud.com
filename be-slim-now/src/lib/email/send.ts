@@ -54,7 +54,7 @@ export async function sendTemplate({ template, to, variables, replyTo }: Email) 
  * The Resend segment shared with the VETUD shop's newsletter ("VETUD Shop + BeSlimNow subscribers"; the
  * plan allows three segments). RESEND_SEGMENT_ID overrides it.
  */
-const SEGMENT_ID = "3d111b05-4d1a-42fc-957d-ae3a4bb06b3f"
+const SEGMENT_ID = "468cd6cc-2da6-47f0-ace9-3c69c8f4bc84"
 /** The "source" property on the contact, so the owner can see in Resend where they signed up. */
 const SOURCE = "BeSlimNow pen page"
 
