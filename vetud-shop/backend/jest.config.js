@@ -15,6 +15,10 @@ module.exports = {
   testEnvironment: "node",
   moduleFileExtensions: ["js", "ts", "json"],
   modulePathIgnorePatterns: ["dist/", "<rootDir>/.medusa/"],
+  // The Amboss SDK uses nostr-tools only to send payments (decrypting the node macaroon); the shop
+  // only receives. Its crypto packages are ES modules that Node 22 loads with require() but Jest
+  // can't, so unit tests get a stand-in that refuses to be used.
+  moduleNameMapper: { "^nostr-tools$": "<rootDir>/integration-tests/nostr-tools-unavailable.js" },
   setupFiles: ["./integration-tests/setup.js"],
 }
 

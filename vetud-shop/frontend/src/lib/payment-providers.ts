@@ -1,3 +1,4 @@
+import { AMBOSS_PROVIDER_ID, ambossAvailable, type AmbossConfig } from "./amboss"
 import { BLUESNAP_PROVIDER_ID, blueSnapAvailable, type BlueSnapConfig } from "./bluesnap"
 import { NMI_PROVIDER_ID, nmiAvailable, type NmiConfig } from "./nmi"
 import { isPaygate, paygateAvailable, type PaygateConfig } from "./paygate"
@@ -10,6 +11,7 @@ const CHECKOUT_PROVIDERS = new Set([
   "pp_bluesnap_card",
   "pp_paygate_card",
   "pp_paygate_crypto",
+  "pp_amboss_amboss",
 ])
 
 export function isCheckoutPaymentProvider(id: string) {
@@ -23,10 +25,17 @@ export function isCheckoutPaymentProvider(id: string) {
  */
 export function isOfferedPaymentProvider(
   id: string,
-  setup: { nmi: NmiConfig | null; paygate: PaygateConfig | null; bluesnap?: BlueSnapConfig | null; currency: string },
+  setup: {
+    nmi: NmiConfig | null
+    paygate: PaygateConfig | null
+    bluesnap?: BlueSnapConfig | null
+    amboss?: AmbossConfig | null
+    currency: string
+  },
 ) {
   if (!isCheckoutPaymentProvider(id)) return false
   if (isPaygate(id)) return paygateAvailable(setup.paygate, id)
+  if (id === AMBOSS_PROVIDER_ID) return ambossAvailable(setup.amboss ?? null)
   if (id === BLUESNAP_PROVIDER_ID) return blueSnapAvailable(setup.bluesnap ?? null, setup.currency)
   return id !== NMI_PROVIDER_ID || nmiAvailable(setup.nmi, setup.currency)
 }

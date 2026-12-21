@@ -40,6 +40,7 @@ import dynamic from "next/dynamic"
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { MAKEPAY_PROVIDER_ID, MAKEPAY_STORAGE, readMakePayRedirect } from "@/lib/makepay"
 import { PAYGATE_CARD, PAYGATE_CRYPTO, isPaygate, readPaygateRedirect, type PaygateConfig } from "@/lib/paygate"
+import { AMBOSS_PAY_LINK, AMBOSS_PROVIDER_ID, readAmbossRedirect, type AmbossConfig } from "@/lib/amboss"
 import { SITE } from "@/lib/config"
 import { sdk } from "@/lib/medusa/sdk"
 import { useMoney } from "@/lib/money"
@@ -111,6 +112,12 @@ const PAYMENT_LABELS: Record<
     description:
       "Place your order now and pay by bank transfer. Payment instructions and your reference are emailed right after you order. Stock is reserved while we wait for your payment.",
   },
+  [AMBOSS_PROVIDER_ID]: {
+    icon: "coin",
+    title: "USDT · Amboss",
+    description:
+      "Place your order, then pay in USDT on Amboss's secure checkout. Your order is confirmed as soon as your payment arrives.",
+  },
   [MAKEPAY_PROVIDER_ID]: {
     icon: "coin",
     title: "Pay with cryptocurrency",
@@ -127,16 +134,21 @@ const BLUESNAP_CARD_ONLY_LABEL = {
 
 /** Providers whose session is bound to one amount, so choosing them always starts a fresh session. */
 function needsFreshSession(providerId: string) {
-  return isPaygate(providerId) || providerId === MAKEPAY_PROVIDER_ID || TOKEN_PROVIDERS.includes(providerId)
+  return (
+    isPaygate(providerId) ||
+    providerId === MAKEPAY_PROVIDER_ID ||
+    providerId === AMBOSS_PROVIDER_ID ||
+    TOKEN_PROVIDERS.includes(providerId)
+  )
 }
 
 /**
- * Hosted payment pages (PayGate, MakePay) are prepared when the shopper presses pay, not when the
+ * Hosted payment pages (PayGate, MakePay, Amboss) are prepared when the shopper presses pay, not when the
  * method is chosen: no waiting after a click, and no payment page opened at the provider for
  * every checkout visit.
  */
 function preparedOnPay(providerId: string) {
-  return isPaygate(providerId) || providerId === MAKEPAY_PROVIDER_ID
+  return isPaygate(providerId) || providerId === MAKEPAY_PROVIDER_ID || providerId === AMBOSS_PROVIDER_ID
 }
 
 /** The payment method this browser used last, offered first next time (a convenience only). */
@@ -402,13 +414,25 @@ function Checkout({
           cache: "no-store",
         })
         .catch(() => null),
+      sdk.client
+        .fetch<AmbossConfig>(`/store/carts/${encodeURIComponent(cart.id)}/amboss-config`, {
+          method: "GET",
+          cache: "no-store",
+        })
+        .catch(() => null),
     ])
-      .then(([{ payment_providers }, config, paygate, bluesnap]) => {
+      .then(([{ payment_providers }, config, paygate, bluesnap, amboss]) => {
         if (cancelled) return
         setLoadedProviders({
           key: providersKey,
           list: payment_providers.filter((provider) =>
-            isOfferedPaymentProvider(provider.id, { nmi: config, paygate, bluesnap, currency: cart.currency_code }),
+            isOfferedPaymentProvider(provider.id, {
+              nmi: config,
+              paygate,
+              bluesnap,
+              amboss,
+              currency: cart.currency_code,
+            }),
           ),
           wallets: Boolean(bluesnap?.wallets_enabled),
         })
@@ -631,6 +655,8 @@ function Checkout({
       )
       const redirect = isMakePay ? readMakePayRedirect(checkoutCart) : null
       const paygateRedirect = isPaygate(chosenProvider) ? readPaygateRedirect(checkoutCart) : null
+      const ambossRedirect =
+        chosenProvider === AMBOSS_PROVIDER_ID ? readAmbossRedirect(checkoutCart, countryCode) : null
       const result = await sdk.store.cart.complete(checkoutCart.id)
       assertCurrent()
       if (result.type !== "order") {
@@ -644,10 +670,19 @@ function Checkout({
       } catch {
         // The confirmation page fetches the order when storage is unavailable.
       }
-      if (paygateRedirect) {
+      if (paygateRedirect || ambossRedirect) {
+        if (ambossRedirect) {
+          try {
+            // The confirmation page offers it again if the shopper comes back without paying.
+            window.sessionStorage.setItem(AMBOSS_PAY_LINK(result.order.id), ambossRedirect.url)
+          } catch {
+            // Members still find it in their order history.
+          }
+        }
         onCompleted(result.order.id)
         clearCart()
-        window.location.assign(paygateRedirect.url)
+        // The order is placed; it's marked paid only when Amboss or PayGate confirms the payment.
+        window.location.assign((ambossRedirect ?? paygateRedirect)!.url)
         return
       }
       if (redirect) {
@@ -1670,9 +1705,11 @@ function PayPanel({
             ? "By authorizing payment and placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Cards are captured when ready to dispatch. Bank debits must settle before dispatch."
             : isPaygate(provider)
               ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Continue to PayGate to pay. You can resume an unpaid payment from your order history. We ship after payment is verified."
-              : provider === MAKEPAY_PROVIDER_ID
-                ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to MakePay to complete your payment; we ship as soon as it is confirmed."
-                : "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will receive payment instructions by email; we ship as soon as payment is received.",
+              : provider === AMBOSS_PROVIDER_ID
+                ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to Amboss to pay in USDT. If you don't finish, you can return to the payment from your order confirmation. We ship once your payment is confirmed."
+                : provider === MAKEPAY_PROVIDER_ID
+                  ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to MakePay to complete your payment; we ship as soon as it is confirmed."
+                  : "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will receive payment instructions by email; we ship as soon as payment is received.",
         )}
       </Typography>
     </Box>

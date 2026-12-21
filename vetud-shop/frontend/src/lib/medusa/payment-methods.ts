@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache"
+import type { AmbossConfig } from "../amboss"
 import type { BlueSnapConfig } from "../bluesnap"
 import type { NmiConfig } from "../nmi"
 import type { PaygateConfig } from "../paygate"
@@ -14,13 +15,14 @@ export async function listOfferedPaymentProviders(regionId: string, currency: st
   cacheLife("minutes")
   cacheTag("payment-providers")
 
-  const [{ payment_providers }, nmi, paygate, bluesnap] = await Promise.all([
+  const [{ payment_providers }, nmi, paygate, bluesnap, amboss] = await Promise.all([
     sdk.store.payment.listPaymentProviders({ region_id: regionId }),
     sdk.client.fetch<NmiConfig>("/store/nmi/config", { method: "GET" }).catch(() => null),
     sdk.client.fetch<PaygateConfig>("/store/paygate/config", { method: "GET" }).catch(() => null),
     sdk.client.fetch<BlueSnapConfig>("/store/bluesnap/config", { method: "GET" }).catch(() => null),
+    sdk.client.fetch<AmbossConfig>("/store/amboss/config", { method: "GET" }).catch(() => null),
   ])
   return payment_providers
     .map((provider) => provider.id)
-    .filter((id) => isOfferedPaymentProvider(id, { nmi, paygate, bluesnap, currency }))
+    .filter((id) => isOfferedPaymentProvider(id, { nmi, paygate, bluesnap, amboss, currency }))
 }

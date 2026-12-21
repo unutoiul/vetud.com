@@ -31,9 +31,11 @@ import {
 } from "@/lib/orders"
 import { useMoney } from "@/lib/money"
 import { paygateOrderLink } from "@/lib/paygate"
+import { ambossOrderLink } from "@/lib/amboss"
 import { formatAddressLines } from "@/lib/address"
 import Icon from "../brand/Icon"
 import { ButtonLink } from "../common/links"
+import { useCountryCode } from "../store/StoreProvider"
 import { brand } from "@/theme/tokens"
 
 const PAGE_SIZE = 10
@@ -195,6 +197,8 @@ function dateLabel(date: string | Date, locale: string) {
 function OrderCard({ order }: { order: CustomerOrder }) {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
+  const countryCode = useCountryCode()
+  const ambossLink = ambossOrderLink(order.payment_summary?.checkout_url, countryCode)
   const number = orderNumber(order)
   const shipments = activeShipments(order)
   const address = order.shipping_address
@@ -254,6 +258,11 @@ function OrderCard({ order }: { order: CustomerOrder }) {
             sx={{ alignSelf: "flex-start" }}
           >
             {ct("Continue payment with PayGate")}
+          </Button>
+        ) : null}
+        {ambossLink ? (
+          <Button component="a" href={ambossLink} variant="contained" sx={{ alignSelf: "flex-start" }}>
+            {ct("Pay with USDT")}
           </Button>
         ) : null}
         {shipments.length ? (

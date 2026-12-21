@@ -14,6 +14,8 @@ import { BLUESNAP_PROVIDER_ID } from "../lib/bluesnap-config"
 import { NMI_PROVIDER_ID } from "../lib/nmi-settlement"
 import { getPaygateConfig, isPaygate } from "../lib/paygate-config"
 import { readPaygate } from "../lib/paygate-state"
+import { AMBOSS_PROVIDER, getAmbossConfig } from "../lib/amboss-config"
+import { readAmboss } from "../lib/amboss-state"
 
 type CustomerOrderRecord = OrderDTO & {
   payment_collections?: { payments?: CustomerPaymentReference[]; payment_sessions?: CustomerPaymentReference[] }[]
@@ -25,7 +27,9 @@ export async function projectCustomerOrders(orders: CustomerOrderRecord[], conta
     order.payment_collections
       ?.flatMap((collection) => [
         ...(collection.payments ?? []),
-        ...(collection.payment_sessions ?? []).filter((session) => isPaygate(session.provider_id)),
+        ...(collection.payment_sessions ?? []).filter(
+          (session) => isPaygate(session.provider_id) || session.provider_id === AMBOSS_PROVIDER,
+        ),
       ])
       .map(({ id, provider_id }) => ({ id, provider_id })) ?? []
   const ids = [
@@ -48,6 +52,37 @@ export async function projectCustomerOrders(orders: CustomerOrderRecord[], conta
         order.payment_collections
           ?.flatMap((collection) => collection.payment_sessions ?? [])
           .filter((session) => isPaygate(session.provider_id)) ?? []
+      const amboss =
+        order.payment_collections
+          ?.flatMap((collection) => collection.payment_sessions ?? [])
+          .filter((session) => session.provider_id === AMBOSS_PROVIDER) ?? []
+      for (const reference of amboss) {
+        try {
+          const config = getAmbossConfig()
+          const session = await container.resolve(Modules.PAYMENT).retrievePaymentSession(reference.id)
+          const state = readAmboss(session.data, config.webhookSecret)
+          if (state.review) summary.review = "requires_review"
+          if (state.canceled) summary.review = "canceled"
+          // An unpaid order keeps a "Pay" link; each visit reuses or renews the short-lived invoice.
+          if (
+            config.enabled &&
+            state.session_id === session.id &&
+            !state.settled &&
+            !state.canceled &&
+            !state.review &&
+            order.status !== "canceled"
+          ) {
+            const url = new URL(
+              `/amboss/checkout/${encodeURIComponent(session.id)}`,
+              process.env.MEDUSA_BACKEND_URL || "http://localhost:9000",
+            )
+            url.searchParams.set("token", state.redirect_token)
+            summary.checkout_url = url.href
+          }
+        } catch {
+          summary.review = "requires_review"
+        }
+      }
       for (const reference of sessions) {
         try {
           const session = await container.resolve(Modules.PAYMENT).retrievePaymentSession(reference.id)

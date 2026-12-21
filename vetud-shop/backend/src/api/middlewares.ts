@@ -21,6 +21,7 @@ import * as cartQueryConfig from "@medusajs/medusa/api/store/carts/query-config"
 import { StoreGetCartsCart } from "@medusajs/medusa/api/store/carts/validators"
 import { StoreSetCartDeliveryAddressSchema } from "./store/carts/[id]/delivery-address/validators"
 import { paygateGuardRoutes, preparePaygateSession } from "./paygate-guards"
+import { ambossGuardRoutes } from "./amboss-guards"
 import { cartBillingRoutes } from "./cart-billing"
 import { checkoutEmailGuardRoutes } from "./checkout-email-guard"
 import { StoreSetCheckoutEmailSchema } from "./store/carts/[id]/contact/validators"
@@ -36,6 +37,7 @@ export default defineMiddlewares({
     ...cartOwnerGuardRoutes,
     ...checkoutEmailGuardRoutes,
     ...paygateGuardRoutes,
+    ...ambossGuardRoutes,
     ...cartBillingRoutes,
     {
       method: ["POST"],
@@ -57,6 +59,12 @@ export default defineMiddlewares({
       // Whether this checkout may pay by card (BLUESNAP_TEST_EMAILS can limit it to test checkouts).
       method: ["GET"],
       matcher: "/store/carts/:id/bluesnap-config",
+      middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }), requireCartOwner],
+    },
+    {
+      // Whether this checkout may pay with USDT (a sandbox setup serves AMBOSS_TEST_EMAILS only).
+      method: ["GET"],
+      matcher: "/store/carts/:id/amboss-config",
       middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }), requireCartOwner],
     },
     {

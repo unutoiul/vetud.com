@@ -5,6 +5,7 @@ import { MAKEPAY_PROVIDER_ID } from "./makepay"
 import { PAYGATE_CARD, PAYGATE_CRYPTO, paygateAvailable, type PaygateConfig } from "./paygate"
 import { NMI_PROVIDER_ID, nmiAvailable, type NmiConfig } from "./nmi"
 import { BLUESNAP_PROVIDER_ID, blueSnapAvailable, type BlueSnapConfig } from "./bluesnap"
+import { AMBOSS_PROVIDER_ID, ambossAvailable, type AmbossConfig } from "./amboss"
 
 export type PaymentMethod = "visa" | "mastercard" | "bank" | "crypto"
 const cache = new Map<string, { expiresAt: number; promise: Promise<PaymentMethod[]> }>()
@@ -19,8 +20,9 @@ export function loadPaymentMethods(regionId: string, currency: string): Promise<
     sdk.client.fetch<NmiConfig>("/store/nmi/config", { method: "GET", cache: "no-store" }).catch(() => null),
     sdk.client.fetch<PaygateConfig>("/store/paygate/config", { method: "GET", cache: "no-store" }).catch(() => null),
     sdk.client.fetch<BlueSnapConfig>("/store/bluesnap/config", { method: "GET", cache: "no-store" }).catch(() => null),
+    sdk.client.fetch<AmbossConfig>("/store/amboss/config", { method: "GET", cache: "no-store" }).catch(() => null),
   ])
-    .then(([{ payment_providers }, nmi, paygate, bluesnap]) => {
+    .then(([{ payment_providers }, nmi, paygate, bluesnap, amboss]) => {
       const providers = new Set(payment_providers.map((provider) => provider.id))
       const methods: PaymentMethod[] = []
       if (
@@ -32,7 +34,8 @@ export function loadPaymentMethods(regionId: string, currency: string): Promise<
       if (providers.has("pp_system_default")) methods.push("bank")
       if (
         providers.has(MAKEPAY_PROVIDER_ID) ||
-        (providers.has(PAYGATE_CRYPTO) && paygateAvailable(paygate, PAYGATE_CRYPTO))
+        (providers.has(PAYGATE_CRYPTO) && paygateAvailable(paygate, PAYGATE_CRYPTO)) ||
+        (providers.has(AMBOSS_PROVIDER_ID) && ambossAvailable(amboss))
       )
         methods.push("crypto")
       return methods

@@ -1,4 +1,5 @@
 import { loadEnv, defineConfig } from "@medusajs/framework/utils"
+import { getAmbossConfig } from "./src/lib/amboss-config"
 import { getBlueSnapSettings } from "./src/lib/bluesnap-config"
 import { getNmiConfig } from "./src/lib/nmi-config"
 import { getPaygateConfig } from "./src/lib/paygate-config"
@@ -205,6 +206,13 @@ if (nmi.enabled) {
 const bluesnap = getBlueSnapSettings()
 if (bluesnap) {
   paymentProviders.push({ resolve: "./src/modules/bluesnap", id: "card", options: bluesnap } as ModuleConfig)
+}
+// Amboss Payments: USDT on Amboss's hosted checkout, receive only (refunds by hand from the Amboss
+// dashboard). Off unless AMBOSS_ENABLED=true; a sandbox key serves AMBOSS_TEST_EMAILS checkouts only.
+// Region provider pp_amboss_amboss; Amboss webhook URL <backend>/hooks/payment/amboss_amboss.
+const amboss = getAmbossConfig()
+if (amboss.enabled) {
+  paymentProviders.push({ resolve: "./src/modules/amboss", id: "amboss", options: amboss })
 }
 if (MAKEPAY_ENABLED) {
   paymentProviders.push({

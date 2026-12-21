@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 import { CheckCircleIcon, ArrowUpRightIcon as NorthEastIcon } from "@/components/brand/Icon"
 import Alert from "@mui/material/Alert"
 import Box from "@mui/material/Box"
+import Button from "@mui/material/Button"
 import Grid from "@mui/material/Grid"
 import Paper from "@mui/material/Paper"
 import Skeleton from "@mui/material/Skeleton"
@@ -13,6 +14,7 @@ import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
+import { AMBOSS_PAY_LINK, ambossOrderLink } from "@/lib/amboss"
 import { PAYMENT_BANK_DETAILS } from "@/lib/config"
 import { sdk } from "@/lib/medusa/sdk"
 import { useMoney } from "@/lib/money"
@@ -21,6 +23,7 @@ import { orderNumber, type CustomerOrder } from "@/lib/orders"
 import { parseOrderReceipt, receiptCartId } from "@/lib/order-receipt"
 import { ButtonLink } from "../common/links"
 import { useAccount } from "../account/AccountProvider"
+import { useCountryCode } from "../store/StoreProvider"
 import GuestAccountOffer from "./GuestAccountOffer"
 import OrderReceiptSummary from "./OrderReceiptSummary"
 import { brand } from "@/theme/tokens"
@@ -30,6 +33,15 @@ function readStoredOrder(id: string, customerId?: string): CustomerOrder | null 
   try {
     const stored = window.sessionStorage.getItem(`vetud_order_${id}`)
     return parseOrderReceipt(stored, id, customerId)
+  } catch {
+    return null
+  }
+}
+
+/** The USDT "Pay" link saved at checkout in this tab, for a shopper who came back without paying. */
+function readPayLink(id: string) {
+  try {
+    return window.sessionStorage.getItem(AMBOSS_PAY_LINK(id))
   } catch {
     return null
   }
@@ -48,6 +60,7 @@ export default function OrderConfirmation() {
   const act = useTranslations("Actions")
   const { customer } = useAccount()
   const params = useSearchParams()
+  const countryCode = useCountryCode()
   const money = useMoney()
   const id = params.get("id") ?? ""
   const [result, setResult] = useState<{
@@ -56,6 +69,7 @@ export default function OrderConfirmation() {
     order: CustomerOrder | null
     authoritative: boolean
     guestCartId?: string | null
+    payLink?: string | null
   }>({ id: "", order: null, authoritative: false })
   // Reloads the order after a guest puts it into an account.
   const [refreshes, setRefreshes] = useState(0)
@@ -69,7 +83,9 @@ export default function OrderConfirmation() {
     sdk.client
       .fetch<{ order: CustomerOrder }>(`/store/account/orders/${encodeURIComponent(id)}`, { cache: "no-store" })
       .then(({ order: fetched }) => {
-        if (!cancelled) setResult({ id, customerId, order: fetched, authoritative: true })
+        if (cancelled) return
+        const payLink = ambossOrderLink(fetched.payment_summary?.checkout_url, countryCode)
+        setResult({ id, customerId, order: fetched, authoritative: true, payLink })
       })
       .catch(() => {
         if (cancelled) return
@@ -82,12 +98,13 @@ export default function OrderConfirmation() {
           order: memberCopy ?? guestCopy,
           authoritative: false,
           guestCartId: guestCopy ? readGuestCartId(id) : null,
+          payLink: ambossOrderLink(readPayLink(id), countryCode),
         })
       })
     return () => {
       cancelled = true
     }
-  }, [id, customerId, refreshes])
+  }, [id, customerId, refreshes, countryCode])
 
   // A changed URL/account must never temporarily display the previous order.
   const current = result.id === id && result.customerId === customer?.id
@@ -107,6 +124,7 @@ export default function OrderConfirmation() {
   const number = orderNumber(order)
   const { paid, manual, message } = confirmationPayment(order, authoritative)
   const bankLines = PAYMENT_BANK_DETAILS ? PAYMENT_BANK_DETAILS.split("|").map((line) => line.trim()) : []
+  const payLink = !paid && current ? result.payLink : null
 
   return (
     <Grid container spacing={{ xs: 4, md: 6 }}>
@@ -124,6 +142,20 @@ export default function OrderConfirmation() {
             { slot0: (chunks) => <strong key="slot0">{chunks}</strong> },
           )}
         </Typography>
+
+        {payLink ? (
+          <Alert
+            severity="info"
+            sx={{ mb: 4 }}
+            action={
+              <Button component="a" href={payLink} color="inherit" size="small">
+                {ct("Pay with USDT")}
+              </Button>
+            }
+          >
+            {ct("Haven't finished paying? Open your USDT payment again. We ship once it's confirmed.")}
+          </Alert>
+        ) : null}
 
         {manual ? (
           <Paper
