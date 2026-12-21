@@ -11,43 +11,76 @@ const SIZES = {
   large: { star: 22, text: 16 },
 } as const
 
-/** "★★★★★ 5 stars from over 20,000 orders shipped to customers", from customer-reviews.json. */
+/** A soft middle dot between the parts of the line, with real spaces so screen readers keep the words apart. */
+function Dot() {
+  return (
+    <>
+      {" "}
+      <Box component="span" sx={{ color: "text.secondary" }}>
+        ·
+      </Box>{" "}
+    </>
+  )
+}
+
+/**
+ * "★★★★★ Rated 5 stars by our customers · Trusted with over 20,000 shipped orders · HPLC + MS verified"
+ * (owner asked for trust wording, 2026-12-21). Rating and order count come from customer-reviews.json;
+ * "HPLC + MS verified" is the shop's standing testing claim (TrustBar, /standards).
+ */
 export default async function StoreProof({ size = "small" }: { size?: keyof typeof SIZES }) {
   const ct = await getContentTranslator()
   const { rating, ordersShipped } = STORE_PROOF
   if (!rating || !ordersShipped) return null
   const orders = new Intl.NumberFormat(ct.locale).format(ordersShipped)
   const { star, text } = SIZES[size]
-  const full = ct.template("from over {v0} orders shipped to customers", { v0: orders }, { translateValues: false })
+  const bar = size === "bar"
+  const rated = ct.template("Rated {v0} stars", { v0: rating }, { translateValues: false })
+  const customers = ct("by our customers")
+  const trusted = ct.template("Trusted with over {v0} shipped orders", { v0: orders }, { translateValues: false })
+  const tested = ct("HPLC + MS verified")
   return (
     <Box
       sx={{
         display: "flex",
         alignItems: "center",
-        justifyContent: size === "bar" ? "center" : undefined,
+        justifyContent: bar ? "center" : undefined,
         flexWrap: "wrap",
-        columnGap: size === "bar" ? 1 : 1.25,
+        columnGap: bar ? 1 : 1.25,
         rowGap: 0.5,
-        textAlign: size === "bar" ? "center" : undefined,
+        textAlign: bar ? "center" : undefined,
       }}
     >
       <StarRating rating={rating} size={star} />
       <Typography sx={{ fontSize: text, lineHeight: 1.5, color: "text.primary" }}>
         <Box component="strong" sx={{ fontWeight: 700 }}>
-          {ct.template("{v0} stars", { v0: rating }, { translateValues: false })}
+          {rated}
         </Box>{" "}
-        {size === "bar" ? (
+        {bar ? (
           <>
-            {/* Phones get the shorter line so the bar stays one row. */}
+            {/* The bar stays one row: phones get the short line, tablets drop the testing part. */}
             <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
-              {full}
+              {customers}
+              <Dot />
+              {trusted}
             </Box>
             <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
-              {ct.template("from over {v0} orders shipped", { v0: orders }, { translateValues: false })}
+              <Dot />
+              {ct.template("{v0}+ orders shipped", { v0: orders }, { translateValues: false })}
+            </Box>
+            <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>
+              <Dot />
+              {tested}
             </Box>
           </>
         ) : (
-          full
+          <>
+            {customers}
+            <Dot />
+            {trusted}
+            <Dot />
+            {tested}
+          </>
         )}
       </Typography>
     </Box>

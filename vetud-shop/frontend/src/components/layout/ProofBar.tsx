@@ -4,7 +4,7 @@ import { STORE_PROOF } from "@/content/customer-reviews"
 import { gutter } from "@/theme/tokens"
 
 /**
- * The store's proof line ("★★★★★ 5 stars from over 20,000 orders shipped"), centred in a slim bar on top
+ * The store's proof line ("★★★★★ Rated 5 stars by our customers · Trusted with over 20,000 shipped orders"), centred in a slim bar on top
  * of the header on every page (owner, 2026-12-16). It scrolls away with the page; the header stays pinned.
  */
 export default function ProofBar() {
