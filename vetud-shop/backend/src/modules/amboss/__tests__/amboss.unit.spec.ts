@@ -256,6 +256,7 @@ describe("Amboss USDT payments", () => {
     expect(() => getAmbossConfig({ ...env, AMBOSS_WEBHOOK_SECRET: "" })).toThrow(/whsec_/)
     expect(() => getAmbossConfig({ ...env, AMBOSS_SANDBOX_BEHAVIOR: "" })).toThrow(/complete, fail or expire/)
     expect(() => getAmbossConfig({ ...env, AMBOSS_INVOICE_SECONDS: "5" })).toThrow(/60 to 86400/)
+    expect(() => getAmbossConfig({ ...env, STOREFRONT_URL: "http://localhost:8000" })).toThrow(/https STOREFRONT_URL/)
     expect(getAmbossConfig({ ...env, AMBOSS_API_KEY: "amb_live_unit", AMBOSS_SANDBOX_BEHAVIOR: "" }).sandbox).toBe(
       false,
     )
@@ -286,6 +287,20 @@ describe("Amboss USDT payments", () => {
         provider.initiatePayment({ amount: 10, currency_code: "usd", context: { idempotency_key: SESSION } }),
       ).rejects.toThrow(/environment|stablecoin/)
     }
+  })
+
+  it("takes Amboss's Lightning USDT wallet, which it labels USDTL", async () => {
+    const lightning = ambossApi({ GetWallet: () => wallet({ symbol: "USDTL" }) })
+    const provider = new AmbossProvider({}, { ...getAmbossConfig(), fetch: lightning.fetch })
+    const session = await provider.initiatePayment({
+      amount: 125,
+      currency_code: "usd",
+      context: { idempotency_key: SESSION },
+    })
+    expect(readAmboss(session.data, getAmbossConfig().webhookSecret)).toMatchObject({
+      asset_symbol: "USDTL",
+      amount_minor: "125000000",
+    })
   })
 
   it("opens a sandbox invoice that is told to complete, and reuses it while it is open", async () => {

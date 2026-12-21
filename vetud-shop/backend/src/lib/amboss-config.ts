@@ -61,6 +61,10 @@ export function getAmbossConfig(env: NodeJS.ProcessEnv = process.env) {
       (!Number.isInteger(invoiceSeconds) || invoiceSeconds < 60 || invoiceSeconds > 86_400)
     )
       ambossError("AMBOSS_INVOICE_SECONDS must be a whole number of seconds from 60 to 86400.")
+    // Amboss sends the shopper back to the order page; its sandbox refused an http://localhost link
+    // with BAD_REQUEST (2026-12-22), so catch that at start-up rather than at the first checkout.
+    if (!storefrontUrl.startsWith("https://"))
+      ambossError("Amboss needs an https STOREFRONT_URL to send shoppers back to their order.")
   }
   return {
     enabled,

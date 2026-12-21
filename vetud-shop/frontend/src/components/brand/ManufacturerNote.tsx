@@ -11,47 +11,44 @@ export const MANUFACTURER_NOTE_IN_HERO = "@media (max-width: 1319.95px)"
 
 /**
  * Who VETUD is (owner, 2026-12-21): "we represent a peptides manufacturer from China with 20 years in
- * the industry". Next to the logo in the header on wide screens, as two short lines after a hairline;
- * as one line at the top of the homepage hero on narrower ones, where the header has no room for it.
+ * the industry". The 20 years are the manufacturer's, not VETUD's, so the two parts always read as one
+ * sentence (owner, 2026-12-22): "Representing a peptide manufacturer in China / with 20 years in the
+ * industry". Next to the logo in the header on wide screens, as two short lines after a hairline; as one
+ * sentence at the top of the homepage hero on narrower ones, where the header has no room for it.
  */
 export default function ManufacturerNote({ variant = "header" }: { variant?: "header" | "pill" }) {
   const ct = useContentTranslator()
-  const lines = [ct("Representing a peptide manufacturer from China"), ct("20 years in the industry")]
+  const lines = [ct("Representing a peptide manufacturer in China"), ct("with 20 years in the industry")]
 
   if (variant === "pill")
     return (
       <Box
         sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1,
           width: "fit-content",
           maxWidth: "100%",
           mx: "auto",
-          px: 1.5,
+          px: 1.75,
           py: 0.75,
-          borderRadius: 999,
+          borderRadius: 3,
           border: "1px solid",
           borderColor: "brand.lineStrong",
           bgcolor: alpha(brand.white, 0.85),
         }}
       >
         <Typography
-          component="span"
           sx={{
-            flexShrink: 0,
             fontSize: 12,
-            fontWeight: 800,
-            color: "brand.white",
-            bgcolor: "brand.navy",
-            px: 0.75,
-            borderRadius: 1,
+            fontWeight: 600,
+            lineHeight: 1.4,
+            color: "brand.navy",
+            textAlign: "center",
+            textWrap: "balance",
           }}
         >
-          {ct("20 yrs")}
-        </Typography>
-        <Typography component="span" sx={{ fontSize: 12, fontWeight: 600, lineHeight: 1.35, color: "brand.navy" }}>
-          {lines[0]}
+          {lines[0]}{" "}
+          <Box component="strong" sx={{ fontWeight: 800 }}>
+            {lines[1]}
+          </Box>
         </Typography>
       </Box>
     )
