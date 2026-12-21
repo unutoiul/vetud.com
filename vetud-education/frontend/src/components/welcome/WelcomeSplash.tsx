@@ -23,7 +23,6 @@ import { BOOK, requestBook, startBookCheckout } from "../book/book"
 import BookCover from "../book/BookCover"
 import { useLanguage } from "../common/language"
 import Button from "@mui/material/Button"
-import HoldButton from "./HoldButton"
 import NewsletterPreview from "./NewsletterPreview"
 import SplashBackdrop from "./SplashBackdrop"
 
@@ -401,10 +400,9 @@ export default function WelcomeSplash({
               <Icon name="close" sx={{ fontSize: 20 }} />
             </IconButton>
           ) : (
-            <HoldButton
-              onConfirm={onDismiss}
-              hint="short"
-              fill={alpha(brand.cyan, 0.24)}
+            <Button
+              type="button"
+              onClick={onDismiss}
               startIcon={<Icon name="close" />}
               sx={{
                 flexShrink: 0,
@@ -417,7 +415,7 @@ export default function WelcomeSplash({
               }}
             >
               {ct("Skip for now")}
-            </HoldButton>
+            </Button>
           )}
         </Box>
         {joined && book ? (

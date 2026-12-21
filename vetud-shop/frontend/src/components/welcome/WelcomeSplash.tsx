@@ -18,7 +18,6 @@ import { AppLink } from "../common/links"
 import { subscribeToNewsletter } from "../newsletter/subscription"
 import { useStore } from "../store/StoreProvider"
 import Button from "@mui/material/Button"
-import HoldButton from "./HoldButton"
 import NewsletterPreview from "./NewsletterPreview"
 import SplashBackdrop from "./SplashBackdrop"
 
@@ -222,10 +221,9 @@ export default function WelcomeSplash({
           }}
         >
           <Logo tone="light" />
-          <HoldButton
-            onConfirm={onDismiss}
-            hint="short"
-            fill={alpha(brand.cyan, 0.24)}
+          <Button
+            type="button"
+            onClick={onDismiss}
             startIcon={<Icon name="close" />}
             sx={{
               flexShrink: 0,
@@ -238,7 +236,7 @@ export default function WelcomeSplash({
             }}
           >
             {ct("Skip for now")}
-          </HoldButton>
+          </Button>
         </Box>
         <Box
           sx={{

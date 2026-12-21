@@ -15,11 +15,10 @@ import { BOOK } from "../book/book"
 import BookCover from "../book/BookCover"
 import Icon from "../brand/Icon"
 import Logo from "../brand/Logo"
-import HoldButton, { HOLD_MS } from "./HoldButton"
 
 /**
- * The age check on a first visit, in one step (owner, 2026-12-16): hold "Yes, I am 21 or older" for
- * HOLD_MS and the site opens. The navy side advertises the PDF book.
+ * The age check on a first visit, in one step (owner, 2026-12-16): press "Yes, I am 21 or older" and
+ * the site opens. The navy side advertises the PDF book. No press-and-hold any more (owner, 2026-12-21).
  */
 export default function EntrySplash({ open, onEnter }: { open: boolean; onEnter: () => void }) {
   const ct = useContentTranslator()
@@ -209,18 +208,15 @@ export default function EntrySplash({ open, onEnter }: { open: boolean; onEnter:
               >
                 {ct("Please confirm your age to enter this educational website.")}
               </Typography>
-              <HoldButton
+              <Button
+                type="button"
                 fullWidth
                 variant="contained"
-                onConfirm={onEnter}
-                fill={alpha(brand.onNavy, 0.2)}
+                onClick={onEnter}
                 sx={{ minHeight: 54, borderRadius: "12px" }}
               >
                 {ct("Yes, I am 21 or older")}
-              </HoldButton>
-              <Typography sx={{ mt: 1.25, color: "text.secondary", fontSize: 12, lineHeight: 1.7, textAlign: "center" }}>
-                {ct.template("Press and hold for {v0} seconds to enter.", { v0: HOLD_MS / 1000 })}
-              </Typography>
+              </Button>
               <Button
                 type="button"
                 fullWidth

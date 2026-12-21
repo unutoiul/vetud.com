@@ -17,7 +17,6 @@ import Icon from "../brand/Icon"
 import Logo from "../brand/Logo"
 import { AppLink } from "../common/links"
 import { useStore } from "../store/StoreProvider"
-import HoldButton from "../welcome/HoldButton"
 import SplashBackdrop from "../welcome/SplashBackdrop"
 import { arrival, emailInputSx, emailLabelSx, joinButtonSx, privacyLinkSx, screenSx } from "../welcome/WelcomeSplash"
 import { BOOK, requestBook } from "./book"
@@ -121,10 +120,9 @@ export default function BookPopup({
           }}
         >
           <Logo tone="light" />
-          <HoldButton
-            onConfirm={onDismiss}
-            hint="short"
-            fill={alpha(brand.cyan, 0.24)}
+          <Button
+            type="button"
+            onClick={onDismiss}
             startIcon={<Icon name="close" />}
             sx={{
               flexShrink: 0,
@@ -137,7 +135,7 @@ export default function BookPopup({
             }}
           >
             {ct("Skip for now")}
-          </HoldButton>
+          </Button>
         </Box>
 
         <Box
