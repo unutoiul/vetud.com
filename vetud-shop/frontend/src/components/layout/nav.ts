@@ -24,10 +24,13 @@ export const EDUCATION_LINKS = [
 
 /**
  * The desktop header after the "Products" menu: the product menu leads, then the book (owner,
- * 2026-12-02), then
- * one link out to the education site. News, videos and the community are in the footer.
+ * 2026-12-02), then the peptide calculator, which took the place of the link out to the education
+ * site (owner, 2026-12-21). Education, news, videos and the community are in the footer.
  */
-export const HEADER_LINKS: NavLink[] = [{ label: "Book", href: "/book" }]
+export const HEADER_LINKS: NavLink[] = [
+  { label: "Book", href: "/book" },
+  { label: "Peptide calculator", href: "/calculator" },
+]
 
 /**
  * The strip under the desktop "Products" panel (the phone menu no longer lists them: owner, 2026-12-16).

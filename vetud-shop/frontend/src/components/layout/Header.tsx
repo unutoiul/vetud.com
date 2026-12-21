@@ -20,7 +20,7 @@ import { LocalizedNextLink } from "../common/links"
 import { useStore } from "../store/StoreProvider"
 import CartAnnouncer from "../cart/CartAnnouncer"
 import CountrySelect from "./CountrySelect"
-import { EDUCATION_LINKS, HEADER_LINKS, NAV_LABEL_KEYS } from "./nav"
+import { HEADER_LINKS, NAV_LABEL_KEYS } from "./nav"
 import { ProductMegaMenu, ProductMenuSection } from "./ProductMenu"
 import SearchBox from "./SearchBox"
 import type { ProductMenuData } from "@/lib/product-menu"
@@ -28,7 +28,6 @@ import { brand, motion } from "@/theme/tokens"
 import { useAccount } from "../account/AccountProvider"
 
 const PRODUCT_MENU_ID = "product-menu"
-const LEARN_LINK = EDUCATION_LINKS[0]
 /** Pages that belong to the "Products" menu item. */
 const PRODUCT_PATHS = ["/shop", "/products", "/dual-chamber-pen"]
 
@@ -122,10 +121,6 @@ function MainNav({ active, products, triggerRef }: MainNavProps) {
           {t(NAV_LABEL_KEYS[link.href])}
         </Box>
       ))}
-      <Box component="a" href={LEARN_LINK.href} sx={navLinkSx(false)}>
-        {t(LEARN_LINK.key)}
-        <Icon name="arrowUpRight" sx={{ fontSize: 14 }} />
-      </Box>
     </Stack>
   )
 }
