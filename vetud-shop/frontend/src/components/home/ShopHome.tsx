@@ -9,6 +9,7 @@ import CustomerReviews from "@/components/home/CustomerReviews"
 import FactoryVideo from "@/components/home/FactoryVideo"
 import HeroDelivery, { HeroDeliveryStrip } from "@/components/home/HeroDelivery"
 import HomeCatalog from "@/components/home/HomeCatalog"
+import ManufacturerSection from "@/components/home/ManufacturerSection"
 import ProductFacts from "@/components/home/ProductFacts"
 import TrustBar from "@/components/home/TrustBar"
 import Section from "@/components/common/Section"
@@ -139,6 +140,8 @@ export default async function ShopHome() {
           />
         </Section>
       ) : null}
+
+      <ManufacturerSection />
 
       <ProductFacts region={region} countryCode={countryCode} />
 
