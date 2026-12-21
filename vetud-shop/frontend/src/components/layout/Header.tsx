@@ -15,6 +15,7 @@ import { usePathname } from "next/navigation"
 import { Suspense, useEffect, useRef, useState, type RefObject } from "react"
 import Icon from "../brand/Icon"
 import Logo from "../brand/Logo"
+import ManufacturerNote, { MANUFACTURER_NOTE_IN_HEADER } from "../brand/ManufacturerNote"
 import { LocalizedNextLink } from "../common/links"
 import { useStore } from "../store/StoreProvider"
 import CartAnnouncer from "../cart/CartAnnouncer"
@@ -262,9 +263,18 @@ export default function Header({ catalog }: { catalog: ProductMenuData }) {
             component={LocalizedNextLink}
             href="/"
             aria-label={act("homeLink")}
-            sx={{ textDecoration: "none", display: "inline-flex", mr: { xs: "auto", lg: 5 } }}
+            sx={{ textDecoration: "none", display: "inline-flex", mr: { xs: "auto", md: 2, xl: 2.5 } }}
           >
             <Logo />
+          </Box>
+          {/* Next to the logo where the header has room for it; narrower screens show it in the homepage hero. */}
+          <Box
+            sx={{
+              display: "none",
+              [MANUFACTURER_NOTE_IN_HEADER]: { display: "flex", alignSelf: "center", minWidth: 0, mr: 2 },
+            }}
+          >
+            <ManufacturerNote />
           </Box>
           <Suspense fallback={<MainNav products={products} triggerRef={trigger} />}>
             <ActiveMainNav products={products} triggerRef={trigger} />

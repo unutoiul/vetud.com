@@ -6,7 +6,7 @@ import Box from "@mui/material/Box"
 import IconButton from "@mui/material/IconButton"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import type { CollectionResearch } from "@/content/collection-research"
 import { cheapestPrice, readProductMeta } from "@/lib/product"
@@ -31,9 +31,12 @@ const NOT_IN_CAROUSEL = new Set(["u-100-syringes", "bacteriostatic-water"])
 export default function CollectionCarousel({
   products,
   researchById,
+  delivery,
 }: {
   products: HttpTypes.StoreProduct[]
   researchById: Record<string, CollectionResearch>
+  /** Shown under the product text, and kept out of its live region so it isn't read on every slide. */
+  delivery?: ReactNode
 }) {
   const ct = useContentTranslator()
   const t = useTranslations("Common")
@@ -101,47 +104,50 @@ export default function CollectionCarousel({
         mt: { xs: 2, md: 0 },
         display: "grid",
         gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, .85fr) minmax(0, 1.5fr)" },
-        alignItems: "center",
+        // The cards line up with the top of the text, which runs longer since the delivery card joined it.
+        alignItems: delivery ? "start" : "center",
         columnGap: { md: 4, lg: 6 },
       }}
     >
       <Box
-        component="section"
-        aria-label={ct("Research for the selected material")}
-        aria-live={playing ? "off" : "polite"}
-        aria-atomic="true"
-        data-carousel-research
-        data-product-handle={product.handle}
         sx={{
           order: { xs: 2, md: 0 },
           position: "relative",
           zIndex: 4,
           minWidth: 0,
-          minHeight: { xs: 340, md: 380 },
           mt: { xs: 3, md: 0 },
           py: { xs: 2.5, md: 3 },
           borderTop: { xs: "1px solid", md: "none" },
           borderColor: "divider",
         }}
       >
-        <Typography sx={{ color: "brand.blue", fontSize: 13, fontWeight: 600, mb: 1.25 }}>
-          {ct(research?.focus ?? "Research overview")}
-        </Typography>
-        <Typography
-          component="h1"
-          translate="no"
-          sx={{
-            fontSize: { xs: 30, md: 36, lg: 42 },
-            lineHeight: 1.15,
-            letterSpacing: "-.04em",
-            fontWeight: 500,
-            overflowWrap: "anywhere",
-          }}
+        <Box
+          component="section"
+          aria-label={ct("Research for the selected material")}
+          aria-live={playing ? "off" : "polite"}
+          aria-atomic="true"
+          data-carousel-research
+          data-product-handle={product.handle}
+          sx={{ minHeight: { xs: 235, md: 260 } }}
         >
-          {ct(product.title)}
-        </Typography>
-        {research ? (
-          <>
+          <Typography sx={{ color: "brand.blue", fontSize: 13, fontWeight: 600, mb: 1.25 }}>
+            {ct(research?.focus ?? "Research overview")}
+          </Typography>
+          <Typography
+            component="h1"
+            translate="no"
+            sx={{
+              fontSize: { xs: 30, md: 36, lg: 42 },
+              lineHeight: 1.15,
+              letterSpacing: "-.04em",
+              fontWeight: 500,
+              overflowWrap: "anywhere",
+            }}
+          >
+            {ct(product.title)}
+          </Typography>
+          {/* The headline only: the study paragraph under it was dropped to make room (owner, 2026-12-21). */}
+          {research ? (
             <Typography
               sx={{
                 mt: 2,
@@ -153,32 +159,30 @@ export default function CollectionCarousel({
             >
               {ct(research.headline)}
             </Typography>
-            <Typography sx={{ mt: 2, fontSize: 14, lineHeight: 1.75, color: "text.secondary", maxWidth: 520 }}>
-              {ct(research.study)}
-            </Typography>
-          </>
-        ) : null}
-        {/* One clear call to action for the product on show, with its starting price (owner, 2026-12-16:
-            replaced the "Human trial" label and the "Study source" link). */}
-        <Stack direction="row" sx={{ mt: 3, alignItems: "center", flexWrap: "wrap", columnGap: 2.5, rowGap: 1.5 }}>
-          <ButtonLink
-            href={`/products/${product.handle}`}
-            variant="contained"
-            endIcon={<Icon name="arrowRight" />}
-            aria-label={`${ct("Shop now")}: ${ct(product.title)}`}
-            sx={{ minHeight: 48, px: 3.5, fontSize: 15, fontWeight: 650 }}
-          >
-            {ct("Shop now")}
-          </ButtonLink>
-          {heroPrice ? (
-            <Typography sx={{ fontSize: 14, color: "text.secondary", fontVariantNumeric: "tabular-nums" }}>
-              {t("from")}{" "}
-              <Box component="span" sx={{ fontSize: 17, fontWeight: 700, color: "brand.navy" }}>
-                {ct(money(heroPrice.amount, heroPrice.currencyCode))}
-              </Box>
-            </Typography>
           ) : null}
-        </Stack>
+          {/* One clear call to action for the product on show, with its starting price (owner, 2026-12-16:
+            replaced the "Human trial" label and the "Study source" link). */}
+          <Stack direction="row" sx={{ mt: 3, alignItems: "center", flexWrap: "wrap", columnGap: 2.5, rowGap: 1.5 }}>
+            <ButtonLink
+              href={`/products/${product.handle}`}
+              variant="contained"
+              endIcon={<Icon name="arrowRight" />}
+              aria-label={`${ct("Shop now")}: ${ct(product.title)}`}
+              sx={{ minHeight: 48, px: 3.5, fontSize: 15, fontWeight: 650 }}
+            >
+              {ct("Shop now")}
+            </ButtonLink>
+            {heroPrice ? (
+              <Typography sx={{ fontSize: 14, color: "text.secondary", fontVariantNumeric: "tabular-nums" }}>
+                {t("from")}{" "}
+                <Box component="span" sx={{ fontSize: 17, fontWeight: 700, color: "brand.navy" }}>
+                  {ct(money(heroPrice.amount, heroPrice.currencyCode))}
+                </Box>
+              </Typography>
+            ) : null}
+          </Stack>
+        </Box>
+        {delivery}
       </Box>
       <Box sx={{ minWidth: 0, overflow: "clip" }}>
         <Box

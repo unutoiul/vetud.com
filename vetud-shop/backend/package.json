@@ -21,6 +21,7 @@
     "start:railway": "cd .medusa/server && npm install && if [ \"$MEDUSA_WORKER_MODE\" = \"worker\" ]; then npm run start; else npm run predeploy && npm run start; fi"
   },
   "dependencies": {
+    "@ambosstech/payments": "^1.4.0",
     "@makecrypto/medusa-plugin-makepay": "1.0.1",
     "@medusajs/admin-sdk": "2.21.2",
     "@medusajs/admin-shared": "2.21.2",
