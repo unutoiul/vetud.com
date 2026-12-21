@@ -3,6 +3,7 @@ import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography"
 import { EVIDENCE_STEPS, type Evidence } from "@/content/research/categories"
 import { brand } from "@/theme/tokens"
+import { visuallyHidden } from "@/components/common/visually-hidden"
 
 /**
  * "How strong is the evidence?": the five steps from cells to an approved medicine, with the
@@ -82,10 +83,7 @@ export default function EvidenceLadder({ evidence, name }: { evidence: Evidence;
                   color: done ? "text.primary" : "text.secondary",
                 }}
               >
-                <Box
-                  component="span"
-                  sx={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}
-                >
+                <Box component="span" sx={visuallyHidden}>
                   {ct.template("Step {v0} of {v1}: ", { v0: index + 1, v1: EVIDENCE_STEPS.length })}
                 </Box>
                 {ct(step.label)}

@@ -102,6 +102,61 @@ const productLinkSx = {
   "&:hover, &:focus-visible": { bgcolor: "brand.mintWash" },
 }
 
+/** The peptide calculator, offered with the products on desktop and phones (owner, 2026-12-21). */
+function CalculatorLink({ onNavigate }: { onNavigate: () => void }) {
+  const ct = useContentTranslator()
+  const t = useTranslations("Common")
+  return (
+    <Box
+      component={LocalizedNextLink}
+      href="/calculator"
+      onClick={onNavigate}
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: 1.5,
+        p: 1.25,
+        border: "1px solid",
+        borderColor: "divider",
+        borderRadius: "12px",
+        bgcolor: "brand.mintWash",
+        color: "text.primary",
+        textDecoration: "none",
+        transition: "border-color .15s",
+        "&:hover, &:focus-visible": { borderColor: "brand.blue" },
+      }}
+    >
+      <Box
+        aria-hidden
+        sx={{
+          display: "grid",
+          placeItems: "center",
+          width: 42,
+          height: 42,
+          flexShrink: 0,
+          borderRadius: "10px",
+          bgcolor: brand.white,
+          color: "brand.blue",
+        }}
+      >
+        <Icon name="calculator" sx={{ fontSize: 24 }} />
+      </Box>
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Typography component="span" sx={{ display: "block", fontWeight: 650, fontSize: 14, lineHeight: 1.35 }}>
+          {t("calculator")}
+        </Typography>
+        <Typography
+          component="span"
+          sx={{ display: "block", mt: 0.25, fontSize: 12, lineHeight: 1.4, color: "text.secondary" }}
+        >
+          {ct("Syringe units for a vial or pen")}
+        </Typography>
+      </Box>
+      <Icon name="arrowRight" sx={{ fontSize: 18, color: "brand.blue" }} />
+    </Box>
+  )
+}
+
 /** "All products" first, then each category, with translated names and product counts. */
 function useCategoryOptions(catalog: ProductMenuData) {
   const act = useTranslations("Actions")
@@ -338,6 +393,9 @@ export function ProductMegaMenu({
               {ct.template("See all {v0} products", { v0: products.length })}
             </ButtonLink>
           ) : null}
+          <Box sx={{ mt: 3, ml: 1, maxWidth: 380 }}>
+            <CalculatorLink onNavigate={onNavigate} />
+          </Box>
         </Box>
       </Box>
       <Box sx={{ borderTop: "1px solid", borderColor: "divider", bgcolor: "brand.mintWash" }}>
@@ -482,6 +540,9 @@ export function ProductMenuSection({
       >
         {ct.template("See all {v0} products", { v0: products.length })}
       </ButtonLink>
+      <Box sx={{ mt: 2 }}>
+        <CalculatorLink onNavigate={onNavigate} />
+      </Box>
     </Box>
   )
 }

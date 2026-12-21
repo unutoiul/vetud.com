@@ -3,6 +3,7 @@ import { useContentTranslator } from "@/i18n/use-content-translator"
 
 import Box from "@mui/material/Box"
 import { useState } from "react"
+import { visuallyHidden } from "../common/visually-hidden"
 import { useStore } from "../store/StoreProvider"
 
 /**
@@ -20,20 +21,7 @@ export default function CartAnnouncer() {
     setSeen(itemCount)
   }
   return (
-    <Box
-      component="span"
-      role="status"
-      sx={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        width: 1,
-        height: 1,
-        overflow: "hidden",
-        clipPath: "inset(50%)",
-        whiteSpace: "nowrap",
-      }}
-    >
+    <Box component="span" role="status" sx={{ ...visuallyHidden, top: 0, left: 0 }}>
       {ct(message)}
     </Box>
   )

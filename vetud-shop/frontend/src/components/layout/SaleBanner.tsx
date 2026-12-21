@@ -9,6 +9,7 @@ import type { LiveSale } from "@/lib/medusa/sale"
 import { brand, fonts, gutter } from "@/theme/tokens"
 import Icon from "../brand/Icon"
 import { LocalizedNextLink } from "../common/links"
+import { visuallyHidden } from "../common/visually-hidden"
 
 const TICK_MS = 1_000
 
@@ -25,15 +26,6 @@ const sheen = keyframes`
   0%, 72% { transform: translateX(-140%) skewX(-18deg); }
   100% { transform: translateX(260%) skewX(-18deg); }
 `
-
-const visuallyHidden = {
-  position: "absolute",
-  width: 1,
-  height: 1,
-  overflow: "hidden",
-  clip: "rect(0 0 0 0)",
-  whiteSpace: "nowrap",
-} as const
 
 /** A faint alpine ridge at each end of the bar, like the brand artwork. */
 function Ridge({ side }: { side: "left" | "right" }) {

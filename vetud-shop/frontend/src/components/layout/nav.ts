@@ -29,9 +29,11 @@ export const EDUCATION_LINKS = [
  */
 export const HEADER_LINKS: NavLink[] = [{ label: "Book", href: "/book" }]
 
-/** The strip under the desktop "Products" panel (the phone menu no longer lists them: owner, 2026-12-16). */
+/**
+ * The strip under the desktop "Products" panel (the phone menu no longer lists them: owner, 2026-12-16).
+ * The peptide calculator has its own card in the panel and the phone menu instead (owner, 2026-12-21).
+ */
 export const SECONDARY_LINKS: NavLink[] = [
-  { label: "Peptide calculator", href: "/calculator" },
   { label: "Our standards", href: "/standards" },
   { label: "Tracking", href: "/tracking" },
   { label: "Contact", href: "/contact" },
