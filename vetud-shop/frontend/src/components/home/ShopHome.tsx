@@ -10,7 +10,6 @@ import FactoryVideo from "@/components/home/FactoryVideo"
 import HeroDelivery, { HeroDeliveryStrip } from "@/components/home/HeroDelivery"
 import HomeCatalog from "@/components/home/HomeCatalog"
 import ManufacturerSection from "@/components/home/ManufacturerSection"
-import ProductFacts from "@/components/home/ProductFacts"
 import TrustBar from "@/components/home/TrustBar"
 import Section from "@/components/common/Section"
 import { getCollectionResearch } from "@/content/collection-research"
@@ -142,8 +141,6 @@ export default async function ShopHome() {
       ) : null}
 
       <ManufacturerSection />
-
-      <ProductFacts region={region} countryCode={countryCode} />
 
       <CustomerReviews productTitles={Object.fromEntries(products.map((product) => [product.handle, product.title]))} />
     </>
