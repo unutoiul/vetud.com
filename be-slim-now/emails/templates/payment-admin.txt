@@ -8,6 +8,6 @@ Customer: {{{NAME}}}, {{{CUSTOMER_EMAIL}}}, {{{PHONE}}}
 Ship to:
 {{{SHIP_TO}}}
 Note: {{{NOTE}}}
-Payment: Collect&Exchange {{{PAYMENT_ID}}}
+Payment: {{{PAYMENT_PROVIDER}}} {{{PAYMENT_ID}}}
 
 Reply to this email to answer the buyer.

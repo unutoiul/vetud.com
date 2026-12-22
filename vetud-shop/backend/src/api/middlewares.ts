@@ -30,6 +30,7 @@ import { requireBeslimnowSecret } from "./beslimnow/guard"
 import { BeslimnowOrderSchema } from "./beslimnow/orders/validators"
 import { BeslimnowOrderUpdateSchema } from "./beslimnow/orders/[order_number]/validators"
 import { BeslimnowSubscriberSchema } from "./beslimnow/subscribers/validators"
+import { BeslimnowInvoiceSchema } from "./beslimnow/amboss/invoices/validators"
 
 export default defineMiddlewares({
   routes: [
@@ -168,6 +169,17 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/beslimnow/subscribers",
       middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowSubscriberSchema)],
+    },
+    {
+      // Amboss for its order page: whether a buyer may use it, and their invoices (keys stay here).
+      method: ["GET"],
+      matcher: "/beslimnow/amboss/*",
+      middlewares: [requireBeslimnowSecret],
+    },
+    {
+      method: ["POST"],
+      matcher: "/beslimnow/amboss/invoices",
+      middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowInvoiceSchema)],
     },
     {
       // A captured BlueSnap payment is refunded before the order is canceled (see the guard).

@@ -34,7 +34,7 @@ npm run lint && npm run typecheck && npm run build
 | Hero: word timing and the three selling points under the headline | timing in `src/components/Hero.tsx` (`HEADLINE_START`, `WORD_GAP`); the points are `hero.offerPoint`, `hero.weightPoint` and `hero.appetitePoint` in the message files (the weight figure is retatrutide in `TRIAL_DATA`, `src/config/site.ts`); the pieces are in `src/components/animated.tsx` |
 | The order form / the pop-up | `src/components/OrderModal.tsx` / `src/components/PromoModal.tsx` |
 | Payment details in the buyer's email | env vars `PAYMENT_INSTRUCTIONS`, `PAYMENT_BANK_DETAILS`, `PAYMENT_CRYPTO_DETAILS` |
-| Online payment: when it's offered, what each result does | `src/lib/payment.ts`; the provider's API is in `src/lib/collectnexchange.ts`; the buyer's order page is `src/components/OrderPayment.tsx` (texts: `pay` in the message files) |
+| Online payment: when it's offered, what each result does | `src/lib/payment.ts`; the providers' APIs are in `src/lib/collectnexchange.ts` (cards) and `src/lib/amboss.ts` (crypto, through the shop's server); the buyer's order page is `src/components/OrderPayment.tsx` (texts: `pay` in the message files) |
 | Email wording and layout | `emails/templates/*.html` + `.txt`, then `npm run emails:publish` |
 
 The server never trusts a price sent by the browser: `POST /api/order` works out the total from `src/config/site.ts` and the code from `PROMO_CODE`.
@@ -90,6 +90,17 @@ To set it up:
 1. In the Collect&Exchange Platform, open Acquiring → Terminals → the terminal. Copy its UUID, then create an API key (the secret is shown once). Leave the IP allowlist off: Vercel has no fixed address.
 2. Deploy the shop's backend first (it holds the payment columns), publish the three payment emails, then add the variables in Vercel and redeploy.
 3. Try it with a test terminal and `COLLECTNEXCHANGE_TEST_EMAILS` (a comma-separated list): only those buyers are offered online payment. A test terminal is never offered to anyone else. Then switch to the live terminal's two values and remove the list.
+
+## Online payment with crypto (Amboss)
+
+The order page also offers **USDT · Amboss**, the VETUD shop's own crypto checkout, to the buyers the shop allows (everyone with a live key and no tester list; only `AMBOSS_TEST_EMAILS` with a sandbox key). Nothing about Amboss is set in Vercel: the key, wallet, webhook secret, sandbox setting and tester list are the shop's (`AMBOSS_*` on its Railway medusa-server and medusa-worker), so turning Amboss on in the shop turns it on here too.
+
+1. The order page asks the shop's server (`GET /beslimnow/amboss/config`) whether this buyer may pay with Amboss, and shows the button next to the card ones (`src/lib/amboss.ts`).
+2. Choosing it asks the shop's server for an invoice (`POST /beslimnow/amboss/invoices`); the shop prices it from the saved order total in the wallet's dollar coin and sends the buyer to Amboss's checkout. An open invoice is reused; USDT invoices only last a few minutes, so a new try opens a new one.
+3. Amboss's webhook reaches the shop (`/hooks/payment/amboss_amboss`), which checks its signature and passes a paid invoice on to `POST /api/amboss/notify` here, with `BESLIMNOW_API_SECRET`. This site then reads the invoice back from the shop before recording anything. The order page also reads it when the buyer comes back.
+4. The same emails as for cards go out once; `payment-admin` names the provider. Refunds are made by hand from the Amboss dashboard.
+
+The shop sends webhooks to `BESLIMNOW_SITE_URL` (default `https://www.beslimnow.com`), and accepts only return links on that site. Code: `vetud-shop/backend/src/workflows/beslimnow-amboss.ts`.
 
 ## Emails (Resend templates)
 

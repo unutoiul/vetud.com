@@ -131,13 +131,18 @@ export function paidVariables(order: SavedOrder) {
 
 /** The owner's go-ahead to ship, or the warning not to: a test payment, or an order paid twice. */
 export function paidAdminVariables(order: SavedOrder, payment: Payment, twice: boolean) {
+  const provider = payment.provider === "amboss" ? "Amboss" : "Collect&Exchange"
+  const refund =
+    payment.provider === "amboss"
+      ? "refund this second payment from the Amboss dashboard"
+      : "ask Collect&Exchange to refund this second payment"
   const [headline, next] = payment.test
-    ? ["TEST payment", "This came from a test terminal: no money moved. Don't ship anything."]
+    ? [
+        "TEST payment",
+        `This came from ${payment.provider === "amboss" ? "an Amboss sandbox" : "a Collect&Exchange test terminal"}: no money moved. Don't ship anything.`,
+      ]
     : twice
-      ? [
-          "PAID TWICE",
-          "This order was already paid. Don't ship it again: ask Collect&Exchange to refund this second payment.",
-        ]
+      ? ["PAID TWICE", `This order was already paid. Don't ship it again: ${refund}.`]
       : order.status === "awaiting_payment"
         ? ["Paid", "The payment has arrived. You can pack and ship this order."]
         : ["Paid, check first", `This order was already marked "${order.status}" when the payment arrived.`]
@@ -148,6 +153,7 @@ export function paidAdminVariables(order: SavedOrder, payment: Payment, twice: b
     CUSTOMER_EMAIL: order.email,
     PHONE: order.phone,
     NOTE: order.note || "None",
+    PAYMENT_PROVIDER: provider,
     PAYMENT_ID: payment.id,
   })
 }

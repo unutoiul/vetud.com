@@ -140,6 +140,7 @@
       "CUSTOMER_EMAIL",
       "PHONE",
       "NOTE",
+      "PAYMENT_PROVIDER",
       "PAYMENT_ID"
     ],
     "audience": "owner",

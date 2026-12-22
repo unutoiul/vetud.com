@@ -1,4 +1,5 @@
 import "server-only"
+import { createHash, timingSafeEqual } from "node:crypto"
 import type { PaymentStatus } from "@/lib/collectnexchange"
 
 /**
@@ -19,6 +20,23 @@ function connection() {
 
 /** Whether orders are really saved. Online payment needs it: the payment page reads the order back. */
 export const databaseReady = () => connection() !== null
+
+/**
+ * A server-to-server call to the shop's /beslimnow/* routes (null without the connection). Online
+ * payment with Amboss goes through it too: the keys live on the shop's server (lib/amboss.ts).
+ */
+export function shopRequest(path: string, body?: Json) {
+  const shop = connection()
+  return shop ? send(shop, path, body) : null
+}
+
+/** Whether a request carries BESLIMNOW_API_SECRET: the shop's server calling back. */
+export function isFromShop(header: string | null) {
+  const secret = process.env.BESLIMNOW_API_SECRET?.trim()
+  if (!secret || !header) return false
+  const digest = (value: string) => createHash("sha256").update(value).digest()
+  return timingSafeEqual(digest(header.trim()), digest(secret))
+}
 
 function send(shop: { url: string; secret: string }, path: string, body?: Json) {
   return fetch(`${shop.url}/beslimnow/${path}`, {
@@ -83,6 +101,8 @@ export function saveOrderRow(row: OrderRow) {
 /** An order as saved, with what is known about its online payment. */
 export type SavedOrder = OrderRow & {
   status: "awaiting_payment" | "paid" | "shipped" | "cancelled"
+  /** Who took the latest try: "collectnexchange" (cards) or "amboss"; null before the first. */
+  payment_provider: string | null
   /** How many times a payment was opened; 0 = never. */
   payment_attempts: number
   payment_id: string | null

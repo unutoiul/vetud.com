@@ -7,6 +7,11 @@ export const AMBOSS_WEBHOOK_PROVIDER = "amboss_amboss"
 /** In sandbox, metadata.amb_sandbox_behavior decides how a test invoice ends (Amboss default: expire). */
 export const AMBOSS_SANDBOX_BEHAVIORS = ["complete", "fail", "expire"] as const
 export type AmbossSandboxBehavior = (typeof AMBOSS_SANDBOX_BEHAVIORS)[number]
+/**
+ * Orders are priced in US dollars, so only a dollar stablecoin wallet can take them. Amboss's USDT
+ * wallet holds Tether on Lightning (a Taproot Asset), which it labels "USDTL".
+ */
+export const DOLLAR_STABLECOINS = new Set(["USDT", "USDTL", "USDC"])
 
 export function ambossError(message: string): never {
   throw new MedusaError(MedusaError.Types.NOT_ALLOWED, message)

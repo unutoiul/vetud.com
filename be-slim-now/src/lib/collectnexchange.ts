@@ -36,6 +36,8 @@ export type PaymentStatus = (typeof STATUS)[keyof typeof STATUS]
 
 /** A payment as we use it: one try at paying one of our orders. */
 export type Payment = {
+  /** Who takes it: Collect&Exchange (cards and local methods) or Amboss (lib/amboss.ts). */
+  provider: "collectnexchange" | "amboss"
   id: string
   terminal: string
   /** Our own reference for this try (external_order_id). */
@@ -67,6 +69,7 @@ export function toPayment(order: ApiOrder | null | undefined): Payment | null {
   const status = STATUS[order?.status_id as keyof typeof STATUS]
   if (!order?.uuid || !order.external_order_id || !status) return null
   return {
+    provider: "collectnexchange",
     id: order.uuid,
     terminal: order.terminal_uuid ?? "",
     reference: order.external_order_id,

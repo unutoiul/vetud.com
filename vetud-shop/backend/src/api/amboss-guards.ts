@@ -5,19 +5,28 @@ import { ambossClient } from "../lib/amboss-client"
 import { AMBOSS_WEBHOOK_PROVIDER, getAmbossConfig } from "../lib/amboss-config"
 import { AMBOSS_WEBHOOK_TOLERANCE_SECONDS, verifyAmbossWebhook } from "../lib/amboss-webhook"
 import { guardAmbossFulfillmentWorkflow } from "../workflows/amboss"
+import { forwardBeslimnowEventWorkflow, isBeslimnowEvent } from "../workflows/beslimnow-amboss"
 
 /**
  * Verifies an Amboss webhook over the raw request body before Medusa's route queues it and answers
  * 200. A bad signature gets 401 (Amboss doesn't retry 4xx); only the reason code is logged.
+ *
+ * A webhook for a BeSlimNow invoice is answered here instead: it is passed on to that site, and a
+ * failure answers 5xx so Amboss sends it again. The shop's queue never sees it.
  */
-export async function ambossWebhookGuard(req: MedusaRequest, _res: MedusaResponse, next: MedusaNextFunction) {
+export async function ambossWebhookGuard(req: MedusaRequest, res: MedusaResponse, next: MedusaNextFunction) {
   try {
     if (!getAmbossConfig().enabled) throw new MedusaError(MedusaError.Types.NOT_FOUND, "Amboss payments are off.")
-    verifyAmbossWebhook(
+    const event = verifyAmbossWebhook(
       { provider: AMBOSS_WEBHOOK_PROVIDER, payload: { rawData: req.rawBody, headers: req.headers } },
       ambossClient(),
       AMBOSS_WEBHOOK_TOLERANCE_SECONDS,
     )
+    if (event && isBeslimnowEvent(event)) {
+      await forwardBeslimnowEventWorkflow(req.scope).run({ input: { event } })
+      res.status(200).json({ received: true })
+      return
+    }
     next()
   } catch (error) {
     if (error instanceof WebhookVerificationError) {

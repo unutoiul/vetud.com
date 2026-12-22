@@ -18,7 +18,11 @@ const FONT = "Manrope,'Helvetica Neue',Arial,Helvetica,sans-serif"
  * UNSUBSCRIBE_URL with a signed link to /unsubscribe (src/lib/email/unsubscribe.ts). Until it does
  * (or for an email sent another way), the link opens an email to us. Owner emails have no link.
  */
-export const VARIABLE_FALLBACKS = { UNSUBSCRIBE_URL: "mailto:contact@vetud.com?subject=Unsubscribe" }
+export const VARIABLE_FALLBACKS = {
+  UNSUBSCRIBE_URL: "mailto:contact@vetud.com?subject=Unsubscribe",
+  // payment-admin: the site names Amboss or Collect&Exchange; before it did, every payment was the latter.
+  PAYMENT_PROVIDER: "Collect&Exchange",
+}
 /** Gmail clips messages above 102 KB. */
 const MAX_BYTES = 100 * 1024
 

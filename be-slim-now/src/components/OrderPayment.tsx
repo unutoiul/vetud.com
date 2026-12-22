@@ -34,6 +34,8 @@ const METHOD_NAMES: Record<string, string> = {
   p24: "Przelewy24",
   multibanco: "Multibanco",
   mb_way: "MB WAY",
+  // The shop's crypto checkout, named as in the shop's own checkout.
+  amboss: "USDT · Amboss",
 }
 
 const LOOK: Record<OrderPaymentState, { Icon: ComponentType<{ style?: CSSProperties }>; color: string }> = {
@@ -152,6 +154,8 @@ export default function OrderPayment({
   const payable = state === "unpaid" || state === "pending" || state === "failed"
   const label = state === "unpaid" ? format(t.payButton, values) : state === "failed" ? t.tryAgain : t.continueButton
   const pickMethod = choices.length > 1 && state !== "pending"
+  // The identity check is Collect&Exchange's (cards and local methods), not Amboss's.
+  const cardChoice = !choices.length || choices.some((method) => method !== "amboss")
 
   return (
     <main
@@ -257,7 +261,7 @@ export default function OrderPayment({
                   {label}
                 </Button>
               )}
-              {state === "unpaid" && (
+              {state === "unpaid" && cardChoice && (
                 <span style={{ fontSize: 13, lineHeight: 1.55, color: colors.muted }}>{t.identityNote}</span>
               )}
             </Flex>

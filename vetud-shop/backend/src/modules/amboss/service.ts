@@ -24,7 +24,7 @@ import type {
 } from "@medusajs/framework/types"
 import { AbstractPaymentProvider, BigNumber } from "@medusajs/framework/utils"
 import { ambossClient, ambossRequest, createAmbossClient } from "../../lib/amboss-client"
-import { ambossError, type AmbossConfig } from "../../lib/amboss-config"
+import { ambossError, DOLLAR_STABLECOINS, type AmbossConfig } from "../../lib/amboss-config"
 import {
   ambossRedirectToken,
   decimal,
@@ -38,12 +38,6 @@ import { getExchangeRates } from "../../lib/currencies"
 
 /** Tests pass `fetch` to stub the network; the server uses the shared client. */
 type Options = AmbossConfig & { fetch?: typeof fetch }
-
-/**
- * Orders are priced in US dollars, so only a dollar stablecoin wallet can take them. Amboss's USDT
- * wallet holds Tether on Lightning (a Taproot Asset), which it labels "USDTL".
- */
-const DOLLAR_STABLECOINS = new Set(["USDT", "USDTL", "USDC"])
 
 /**
  * Amboss Payments (receive only). Choosing it reads the wallet and fixes the USDT amount; the

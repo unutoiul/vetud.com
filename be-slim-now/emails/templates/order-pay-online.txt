@@ -5,7 +5,7 @@ Hi {{{NAME}}}, your pens are reserved. Pay on our secure payment page and we shi
 PAY {{{ORDER_TOTAL}}}
 {{{PAY_URL}}}
 
-First time paying? Our payment provider, Collect&Exchange, asks for your tax ID, date of birth and address. The law requires this check.
+Paying by card for the first time? Our card provider, Collect&Exchange, asks for your tax ID, date of birth and address. The law requires this check.
 
 YOUR ORDER {{{ORDER_NUMBER}}}
 {{{ITEM}}}

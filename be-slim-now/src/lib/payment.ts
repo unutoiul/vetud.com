@@ -1,6 +1,7 @@
 import "server-only"
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { CONTACTS, SITE } from "@/config/site"
+import { AMBOSS, ambossAvailable, openInvoice, readInvoice, stillOpen, toPayment as ambossPayment } from "@/lib/amboss"
 import {
   collectConfig,
   createPayment,
@@ -17,27 +18,28 @@ import { sendTemplate } from "@/lib/email/send"
 import { paidAdminVariables, paidVariables } from "@/lib/email/templates"
 
 /**
- * Paying for an order online, through Collect&Exchange's payment page.
+ * Paying for an order online: by card through Collect&Exchange's payment page, or with crypto through
+ * Amboss, the shop's checkout (lib/amboss.ts). The buyer picks one on the order page.
  *
  * 1. POST /api/order saves the order and sends the buyer to /order/<number>?key=… (also in their email).
  * 2. That page opens a payment (startPayment) and forwards them to the provider's page.
- * 3. The provider reports the result to /api/collectnexchange/webhook; the order page also asks for
- *    it when the buyer comes back. Whichever is first records it (recordPayment) and sends the emails.
+ * 3. The provider reports the result (Collect&Exchange to /api/collectnexchange/webhook, Amboss through
+ *    the shop's server to /api/amboss/notify); the order page also asks for it when the buyer comes
+ *    back. Whichever is first records it (recordPayment) and sends the emails.
  *
  * A payment can't be reused once it failed or expired, so every new try gets its own reference: the
- * order number, then "<number>-2", "<number>-3"…
+ * order number, then "<number>-2", "<number>-3"… Both providers share the count.
  *
  * Online payment is off without the provider's two values and the shop connection, and not offered
  * where the provider can't take the buyer's currency. Those orders are paid the old way: with the
  * details in the confirmation email.
  */
 
-const PROVIDER = "collectnexchange"
 const MAX_ATTEMPTS = 25
 
 const REFERENCE = /^(VP-\d{6}-[A-Z0-9]{4})(?:-(\d{1,3}))?$/
 
-const referenceOf = (orderNumber: string, attempt: number) =>
+export const referenceOf = (orderNumber: string, attempt: number) =>
   attempt === 1 ? orderNumber : `${orderNumber}-${attempt}`
 
 /** "VP-261216-AB2C-3" → that order's third try; null when the reference isn't one of ours. */
@@ -124,8 +126,8 @@ async function methodsFor(config: CollectConfig, currency: string, country: stri
 
 type Buyer = { email: string; currency: string; country: string }
 
-/** Like methodsFor, with every reason online payment may be off. Never throws: an order must not fail on this. */
-export async function paymentMethods({ email, currency, country }: Buyer): Promise<string[] | null> {
+/** Collect&Exchange's methods for this buyer, with every reason they may be off. Never throws. */
+async function cardMethods({ email, currency, country }: Buyer): Promise<string[] | null> {
   const config = ready()
   if (!config || (testers().length && !isTester(email))) return null
   try {
@@ -134,6 +136,18 @@ export async function paymentMethods({ email, currency, country }: Buyer): Promi
     console.error("[payment] asking for the payment methods failed", error)
     return null
   }
+}
+
+/**
+ * Everything this buyer can pay with: Collect&Exchange's methods, then "amboss" when the shop's
+ * Amboss takes them. Null when the order can't be paid online. Never throws: an order must not fail
+ * on this.
+ */
+export async function paymentMethods(buyer: Buyer): Promise<string[] | null> {
+  const [cards, amboss] = await Promise.all([cardMethods(buyer), databaseReady() && ambossAvailable(buyer.email)])
+  if (!amboss) return cards
+  // Next to Amboss, "the provider's page decides" needs a button of its own: the card one.
+  return [...(cards ? (cards.length ? cards : ["card"]) : []), AMBOSS]
 }
 
 // ── Opening a payment ────────────────────────────────────────────────────────────────────────────
@@ -163,6 +177,7 @@ function settledState(order: SavedOrder): OrderPaymentState | null {
 export async function paymentState(order: SavedOrder): Promise<OrderPaymentState> {
   const settled = settledState(order)
   if (settled) return settled
+  if (order.payment_provider === AMBOSS) return ambossState(order)
   const attempt = order.payment_attempts
   const config = ready()
   if (!attempt || !config) return "unpaid"
@@ -177,18 +192,18 @@ export async function paymentState(order: SavedOrder): Promise<OrderPaymentState
   }
 }
 
+type Started = { checkoutUrl: string } | { state: OrderPaymentState }
+
 /**
  * Opens the order's payment page: the one that is still open, or a new try. Returns the address, or
  * the state when there is nothing left to pay. Throws when the provider can't open one.
  */
-export async function startPayment(
-  order: SavedOrder,
-  scheme: string | undefined,
-): Promise<{ checkoutUrl: string } | { state: OrderPaymentState }> {
+export async function startPayment(order: SavedOrder, scheme: string | undefined): Promise<Started> {
   const settled = settledState(order)
   if (settled) return { state: settled }
+  if (scheme === AMBOSS) return startAmboss(order)
   const config = ready()
-  const methods = await paymentMethods(order)
+  const methods = await cardMethods(order)
   if (!config || !methods) throw new Error("Online payment is off for this order")
   // Without a choice, take the first method: left open, the provider could pick a local one for everybody.
   const method = scheme && methods.includes(scheme) ? scheme : methods[0]
@@ -225,12 +240,53 @@ export async function startPayment(
   throw new Error(`No payment could be opened after ${MAX_ATTEMPTS} tries`)
 }
 
+// ── Amboss ───────────────────────────────────────────────────────────────────────────────────────
+
+/** The latest Amboss invoice's state, recorded when it changed. */
+async function ambossState(order: SavedOrder): Promise<OrderPaymentState> {
+  if (!order.payment_id) return "unpaid"
+  try {
+    const invoice = await readInvoice(order.payment_id)
+    if (!invoice) return "unpaid"
+    const payment = ambossPayment(invoice, referenceOf(order.order_number, invoice.attempt))
+    if (payment.status !== order.payment_status) await recordPayment(order, invoice.attempt, payment)
+    return stateOf(payment.status)
+  } catch (error) {
+    console.error(`[payment ${order.order_number}] reading its Amboss status failed`, error)
+    return order.payment_status ? stateOf(order.payment_status) : "unpaid"
+  }
+}
+
+/** Sends the buyer back to the open Amboss invoice, or opens one for a new try. */
+async function startAmboss(order: SavedOrder): Promise<Started> {
+  if (!(await ambossAvailable(order.email))) throw new Error("Amboss is off for this order")
+  if (order.payment_provider === AMBOSS && order.payment_id) {
+    const current = await readInvoice(order.payment_id)
+    if (current) {
+      const payment = ambossPayment(current, referenceOf(order.order_number, current.attempt))
+      if (payment.status !== order.payment_status) await recordPayment(order, current.attempt, payment)
+      if (payment.status === "paid") return { state: "paid" }
+      if (stillOpen(current)) return { checkoutUrl: current.checkout_url! }
+    }
+  }
+  const attempt = order.payment_attempts + 1
+  if (attempt > MAX_ATTEMPTS) throw new Error(`No payment could be opened after ${MAX_ATTEMPTS} tries`)
+  const invoice = await openInvoice(order.order_number, attempt, orderPageUrl(order.order_number))
+  const payment = ambossPayment(invoice, referenceOf(order.order_number, attempt))
+  await recordPayment(order, attempt, payment)
+  if (payment.status === "paid") return { state: "paid" }
+  if (!stillOpen(invoice)) throw new Error(`Amboss opened invoice ${invoice.id} as ${invoice.status}`)
+  return { checkoutUrl: invoice.checkout_url! }
+}
+
 // ── A result came in ─────────────────────────────────────────────────────────────────────────────
 
 /** Whether the payment is for exactly this order: our terminal, the full total, the right currency. */
 export function matchesOrder(order: SavedOrder, payment: Payment) {
+  const terminal = payment.provider === "amboss" ? AMBOSS : collectConfig()?.terminal
   return (
-    payment.terminal === collectConfig()?.terminal &&
+    payment.terminal === terminal &&
+    parseReference(payment.reference)?.orderNumber === order.order_number &&
     payment.amount === order.total &&
     payment.currency === order.currency
   )
@@ -245,7 +301,7 @@ export async function recordPayment(order: SavedOrder, attempt: number, payment:
   if (!matchesOrder(order, payment))
     throw new Error(`Payment ${payment.id} doesn't match order ${order.order_number}: ${JSON.stringify(payment)}`)
   const saved = await updateOrderRow(order.order_number, {
-    payment: { provider: PROVIDER, id: payment.id, attempt, status: payment.status },
+    payment: { provider: payment.provider, id: payment.id, attempt, status: payment.status },
   })
   if (payment.status !== "paid") return
   const twice = !saved.first_paid && saved.order.payment_id !== payment.id
