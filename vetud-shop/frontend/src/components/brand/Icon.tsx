@@ -56,6 +56,7 @@ const paths = {
   calculator:
     "M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2 4h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01",
   pin: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  tag: "M3 3h8.5l9.5 9.5-8.5 8.5L3 11.5V3Zm4.5 4.5h.01",
 } as const
 
 export type IconName = keyof typeof paths

@@ -56,6 +56,8 @@ const modules: ModuleConfig[] = [
   // Orders and pop-up signups from the BeSlimNow pen page (be-slim-now/), in the tables
   // beslimnow_orders and beslimnow_subscribers. That site posts them to /beslimnow/* (owner, 2026-11-25).
   { resolve: "./src/modules/beslimnow" },
+  // Receipts buyers upload after paying by Wise or bank transfer, on the shop and BeSlimNow (2026-12-23).
+  { resolve: "./src/modules/payment-receipt" },
   // Product images and other uploads. Files are written to `<server dir>/static` and served at
   // /static; on Railway that folder is a persistent volume (see README).
   {
@@ -207,8 +209,9 @@ const bluesnap = getBlueSnapSettings()
 if (bluesnap) {
   paymentProviders.push({ resolve: "./src/modules/bluesnap", id: "card", options: bluesnap } as ModuleConfig)
 }
-// Amboss Payments: USDT on Amboss's hosted checkout, receive only (refunds by hand from the Amboss
-// dashboard). Off unless AMBOSS_ENABLED=true; a sandbox key serves AMBOSS_TEST_EMAILS checkouts only.
+// Amboss Payments: Bitcoin over Lightning (Cash App and other wallets) on Amboss's hosted checkout,
+// receive only (refunds by hand from the Amboss dashboard). Off unless AMBOSS_ENABLED=true; a sandbox
+// key, or a live one with AMBOSS_TEST_EMAILS set, serves those checkouts only.
 // Region provider pp_amboss_amboss; Amboss webhook URL <backend>/hooks/payment/amboss_amboss.
 const amboss = getAmbossConfig()
 if (amboss.enabled) {

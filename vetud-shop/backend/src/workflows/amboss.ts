@@ -94,18 +94,20 @@ export async function reconcileAmboss(
         await save(handled(state))
         return { state: "review" }
       }
-      // Credit what settled into the wallet (settle_amount), in the invoice's own asset.
+      // Credit what settled into the wallet (settle_amount), in the invoice's own asset, against what
+      // that invoice asked: BTC invoices are each priced as they open.
       const settled = data.settle_amount
+      const asked = state.invoices.find((invoice) => invoice.id === data.id)?.amount_minor ?? state.amount_minor
       const matches =
         data.status === "completed" &&
         data.amount?.asset_id === state.asset_id &&
-        data.amount?.amount === state.amount_minor &&
+        data.amount?.amount === asked &&
         settled?.asset_id === state.asset_id &&
         typeof settled.amount === "string" &&
         /^\d{1,40}$/.test(settled.amount)
       const review: AmbossState["review"] = !matches
         ? "mismatch"
-        : decimal(settled.amount).lt(decimal(state.amount_minor))
+        : decimal(settled.amount).lt(decimal(asked))
           ? "underpaid"
           : ""
       const next: AmbossState = {
@@ -134,7 +136,7 @@ export async function reconcileAmboss(
           filters: { payment_collection_id: session.payment_collection_id },
         })
         if (!orders[0]?.order || orders[0].order.status === "canceled")
-          ambossError("The paid USDT checkout needs order review. No payment was captured in Medusa.")
+          ambossError("The paid Amboss checkout needs order review. No payment was captured in Medusa.")
         if (signal?.aborted) ambossError("Payment reconciliation lost its lock. The webhook will be retried.")
         await processPaymentWorkflow(container).run({
           input: { action: "captured", data: { session_id: session.id, amount: session.amount } },
@@ -183,7 +185,7 @@ export async function guardAmbossFulfillment(input: { order_id: string }, contai
         state.canceled ||
         state.review
       )
-        ambossError("The USDT payment is awaiting verified settlement. Fulfillment and shipping are on hold.")
+        ambossError("The Amboss payment is awaiting verified settlement. Fulfillment and shipping are on hold.")
     }
   }
   return { allowed: true }

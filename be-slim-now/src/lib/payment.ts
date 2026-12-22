@@ -19,7 +19,8 @@ import { paidAdminVariables, paidVariables } from "@/lib/email/templates"
 
 /**
  * Paying for an order online: by card through Collect&Exchange's payment page, or with crypto through
- * Amboss, the shop's checkout (lib/amboss.ts). The buyer picks one on the order page.
+ * Amboss, the shop's checkout (lib/amboss.ts), or with the owner's Wise link (WISE in config/site.ts),
+ * after which the buyer uploads the receipt (lib/receipts.ts). The buyer picks one on the order page.
  *
  * 1. POST /api/order saves the order and sends the buyer to /order/<number>?key=… (also in their email).
  * 2. That page opens a payment (startPayment) and forwards them to the provider's page.
@@ -138,16 +139,25 @@ async function cardMethods({ email, currency, country }: Buyer): Promise<string[
   }
 }
 
+/** Paying with the owner's Wise link, then uploading the receipt on the order page (no provider page). */
+export const WISE_METHOD = "wise"
+
+/** Whether Wise is the only way this order can be paid: its email then shows the Wise QR code. */
+export const onlyWise = (methods: string[] | null) => methods?.length === 1 && methods[0] === WISE_METHOD
+
 /**
  * Everything this buyer can pay with: Collect&Exchange's methods, then "amboss" when the shop's
- * Amboss takes them. Null when the order can't be paid online. Never throws: an order must not fail
+ * Amboss takes them, then "wise". Null when the order can't be paid online. Never throws: an order must not fail
  * on this.
  */
 export async function paymentMethods(buyer: Buyer): Promise<string[] | null> {
-  const [cards, amboss] = await Promise.all([cardMethods(buyer), databaseReady() && ambossAvailable(buyer.email)])
-  if (!amboss) return cards
-  // Next to Amboss, "the provider's page decides" needs a button of its own: the card one.
-  return [...(cards ? (cards.length ? cards : ["card"]) : []), AMBOSS]
+  const [cards, amboss] = await Promise.all([cardMethods(buyer), databaseReady() && ambossAvailable(buyer.email, buyer.country)])
+  // Wise works for every order the order page can read back (owner, 2026-12-23): it's last, after
+  // the methods that confirm themselves.
+  const wise = databaseReady() ? [WISE_METHOD] : []
+  if (!amboss && !wise.length) return cards
+  // Next to another method, "the provider's page decides" needs a button of its own: the card one.
+  return [...(cards ? (cards.length ? cards : ["card"]) : []), ...(amboss ? [AMBOSS] : []), ...wise]
 }
 
 // ── Opening a payment ────────────────────────────────────────────────────────────────────────────
@@ -202,6 +212,8 @@ export async function startPayment(order: SavedOrder, scheme: string | undefined
   const settled = settledState(order)
   if (settled) return { state: settled }
   if (scheme === AMBOSS) return startAmboss(order)
+  // Wise has no payment page to open: the order page shows the QR code and takes the receipt.
+  if (scheme === WISE_METHOD) return { state: "unpaid" }
   const config = ready()
   const methods = await cardMethods(order)
   if (!config || !methods) throw new Error("Online payment is off for this order")
@@ -259,7 +271,7 @@ async function ambossState(order: SavedOrder): Promise<OrderPaymentState> {
 
 /** Sends the buyer back to the open Amboss invoice, or opens one for a new try. */
 async function startAmboss(order: SavedOrder): Promise<Started> {
-  if (!(await ambossAvailable(order.email))) throw new Error("Amboss is off for this order")
+  if (!(await ambossAvailable(order.email, order.country))) throw new Error("Amboss is off for this order")
   if (order.payment_provider === AMBOSS && order.payment_id) {
     const current = await readInvoice(order.payment_id)
     if (current) {

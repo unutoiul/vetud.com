@@ -9,7 +9,7 @@ export const ambossAvailable = (config: AmbossConfig | null) => config?.enabled 
 /** sessionStorage key: the order's "Pay" link, kept so the confirmation page can offer it again. */
 export const AMBOSS_PAY_LINK = (orderId: string) => `vetud_amboss_pay_${orderId}`
 
-/** The backend's "Pay" link for an Amboss order: it opens (or renews) the hosted USDT invoice. */
+/** The backend's "Pay" link for an Amboss order: it opens (or renews) the hosted Bitcoin invoice. */
 export function ambossOrderLink(value: unknown, countryCode?: string): string | null {
   if (typeof value !== "string") return null
   try {
@@ -49,7 +49,7 @@ export function readAmbossRedirect(cart: HttpTypes.StoreCart, countryCode: strin
         review?: string
       }
     | undefined
-  const failed = "Your payment changed. Choose USDT again before placing the order."
+  const failed = "Your payment changed. Choose Cash App · Bitcoin again before placing the order."
   if (
     !session ||
     !state ||

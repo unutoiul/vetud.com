@@ -8,14 +8,17 @@ import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { useTranslations } from "next-intl"
 import Icon from "@/components/brand/Icon"
+import { lineSaving } from "@/lib/cart-savings"
 import { SITE } from "@/lib/config"
 import { useMoney } from "@/lib/money"
 import { readProductMeta } from "@/lib/product"
 import { getProductThumbnail } from "@/lib/product-images"
+import CartSavings from "../cart/CartSavings"
 import FreeShippingProgress from "../cart/FreeShippingProgress"
 import OrderTotals from "../cart/OrderTotals"
 import { ButtonLink } from "../common/links"
 import AcceptedPaymentMethods from "../common/AcceptedPaymentMethods"
+import { visuallyHidden } from "../common/visually-hidden"
 import ProductThumb from "../product/ProductThumb"
 
 export default function CheckoutOrderSummary({
@@ -65,6 +68,7 @@ export default function CheckoutOrderSummary({
       >
         {(cart.items ?? []).map((item) => {
           const quantity = Number(item.quantity)
+          const saving = lineSaving(item)
           const meta = readProductMeta({
             title: item.product_title ?? item.title,
             metadata: item.product?.metadata ?? null,
@@ -109,17 +113,26 @@ export default function CheckoutOrderSummary({
                   {ct(item.variant_title)}
                 </Typography>
               </Box>
-              <Typography
-                sx={{
-                  pt: 0.25,
-                  fontSize: 15,
-                  fontWeight: 600,
-                  fontVariantNumeric: "tabular-nums",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {ct(money(Number(item.unit_price) * quantity, cart.currency_code))}
-              </Typography>
+              <Box sx={{ pt: 0.25, textAlign: "right", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+                <Typography sx={{ fontSize: 15, fontWeight: 600, fontVariantNumeric: "inherit" }}>
+                  {ct(money(Number(item.unit_price) * quantity, cart.currency_code))}
+                </Typography>
+                {saving ? (
+                  <Typography
+                    sx={{
+                      fontSize: 12.5,
+                      color: "text.secondary",
+                      textDecoration: "line-through",
+                      fontVariantNumeric: "inherit",
+                    }}
+                  >
+                    <Box component="span" sx={visuallyHidden}>
+                      {ct("Regular price")}{" "}
+                    </Box>
+                    {ct(money(saving.regularTotal, cart.currency_code))}
+                  </Typography>
+                ) : null}
+              </Box>
             </Stack>
           )
         })}
@@ -139,6 +152,9 @@ export default function CheckoutOrderSummary({
         pendingShippingLabel={t("shippingAfterAddress")}
         shippingLabel={delivery}
       />
+      <Box sx={{ mt: 1.5, "&:empty": { display: "none" } }}>
+        <CartSavings items={cart.items} currencyCode={cart.currency_code} />
+      </Box>
 
       {place ? (
         <Stack

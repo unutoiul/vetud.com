@@ -70,7 +70,31 @@ export const WHATSAPP = {
 export const whatsappHref = () =>
   `https://wa.me/${WHATSAPP.number.replace(/\D/g, "")}?${new URLSearchParams({ text: WHATSAPP.greeting })}`
 
-export const PAYMENT_BANK_DETAILS = process.env.NEXT_PUBLIC_PAYMENT_BANK_DETAILS || ""
+/**
+ * Telegram (owner, 2026-12-23): the username without "@", shown on the contact page and in the
+ * footer. Leave it empty to hide both.
+ */
+export const TELEGRAM = { username: "vetud_peptides" }
+
+/** The chat link: opens the Telegram app (or web) on the account. */
+export const telegramHref = () => `https://t.me/${TELEGRAM.username.replace(/^@/, "")}`
+
+/** Bank details under the Wise QR code, never the template's placeholder (IBAN XX00…). */
+const bankDetails = process.env.NEXT_PUBLIC_PAYMENT_BANK_DETAILS?.trim() || ""
+export const PAYMENT_BANK_DETAILS = /X{4}|XX00|\.\.\./.test(bankDetails) ? "" : bankDetails
+
+/**
+ * Paying by Wise (owner, 2026-12-23): the bank-transfer option shows the owner's Wise QR code and
+ * link, and the buyer uploads the receipt after ordering. Only the QR code and the link are shown,
+ * never the owner's name. The QR pictures in public/payments/ encode `payUrl`: a new link needs new
+ * pictures (and WISE_PAY_URL on the backend, for the emails).
+ */
+export const WISE = {
+  payUrl: "https://wise.com/pay/me/lucasf1753",
+  label: "wise.com/pay/me/lucasf1753",
+  qr: "/payments/wise-qr.svg",
+  logo: "/payments/wise-logo.svg",
+}
 
 export const SITE = {
   name: "Vetud Peptides",

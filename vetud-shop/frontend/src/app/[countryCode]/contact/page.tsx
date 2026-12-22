@@ -5,6 +5,7 @@ import {
   ClockIcon as AccessTimeOutlinedIcon,
   DocumentIcon as DescriptionOutlinedIcon,
   MailIcon as MailOutlineIcon,
+  SendIcon,
 } from "@/components/brand/Icon"
 import Grid from "@mui/material/Grid"
 import Paper from "@mui/material/Paper"
@@ -17,7 +18,7 @@ import { Suspense } from "react"
 import ContactForm from "@/components/contact/ContactForm"
 import PageHeader from "@/components/common/PageHeader"
 import Section from "@/components/common/Section"
-import { SITE } from "@/lib/config"
+import { SITE, TELEGRAM, telegramHref } from "@/lib/config"
 import { brand } from "@/theme/tokens"
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,6 +34,19 @@ export default async function ContactPage() {
   const t = await getTranslations("Pages")
   const details = [
     { icon: MailOutlineIcon, title: "Email", body: <a href={`mailto:${SITE.email}`}>{ct(SITE.email)}</a> },
+    ...(TELEGRAM.username.trim()
+      ? [
+          {
+            icon: SendIcon,
+            title: "Telegram",
+            body: (
+              <a href={telegramHref()} target="_blank" rel="noopener">
+                @{TELEGRAM.username.replace(/^@/, "")}
+              </a>
+            ),
+          },
+        ]
+      : []),
     { icon: AccessTimeOutlinedIcon, title: t("response"), body: t("responseText") },
     {
       icon: DescriptionOutlinedIcon,

@@ -1,0 +1,22 @@
+Pay with Wise
+
+Hi {{{NAME}}}, your pens are reserved. Pay with Wise, then upload your receipt and we ship within 24 hours of the payment arriving, with tracking.
+
+PAY {{{ORDER_TOTAL}}} WITH WISE
+{{{WISE_URL}}}
+Payment reference: {{{ORDER_NUMBER}}}
+
+UPLOAD YOUR RECEIPT
+{{{PAY_URL}}}
+
+YOUR ORDER {{{ORDER_NUMBER}}}
+{{{ITEM}}}
+{{{QUANTITY}}} × {{{UNIT_PRICE}}}
+{{{SAVINGS}}}
+Total: {{{ORDER_TOTAL}}}
+
+SHIPS TO
+{{{SHIP_TO}}}
+
+Questions? Reply to this email, or message us:
+{{{CONTACT_LINKS_TEXT}}}

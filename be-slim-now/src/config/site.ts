@@ -53,8 +53,21 @@ export const TRIAL_DATA = [
  *   It is also the round button in the corner (owner, 2026-12-08), and chats open with WHATSAPP_GREETING typed in.
  * - line: the LINE ID (https://line.me/ti/p/~<id>)
  */
+/**
+ * Paying by Wise (owner, 2026-12-23): every order can be paid with the owner's Wise link or QR code
+ * on its order page, then the buyer uploads the receipt there. Only the QR code and the link are
+ * shown, never the owner's name. public/payments/wise-qr.* encode `payUrl`: a new link needs new
+ * pictures.
+ */
+export const WISE = {
+  payUrl: "https://wise.com/pay/me/lucasf1753",
+  label: "wise.com/pay/me/lucasf1753",
+  qr: "/payments/wise-qr.svg",
+  logo: "/payments/wise-logo.svg",
+}
+
 export const CONTACTS = {
-  telegram: "+31 97 010266311",
+  telegram: "vetud_peptides",
   whatsapp: "+44 7846 588560",
   line: "",
   email: SITE.email,

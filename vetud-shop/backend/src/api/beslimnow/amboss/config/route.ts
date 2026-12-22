@@ -5,5 +5,6 @@ import { beslimnowAmbossAvailable } from "../../../../workflows/beslimnow-amboss
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
   res.setHeader("Cache-Control", "no-store")
   const email = typeof req.query.email === "string" ? req.query.email : ""
-  res.json(await beslimnowAmbossAvailable(email))
+  const country = typeof req.query.country === "string" ? req.query.country : ""
+  res.json(await beslimnowAmbossAvailable(email, country))
 }

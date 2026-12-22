@@ -56,6 +56,12 @@ export const colors = {
   nightGlass: "rgba(4, 26, 46, 0.55)",
   nightVeil: "rgba(4, 26, 46, 0.88)",
   sealShadow: "rgba(4, 26, 46, 0.32)",
+  /** Wise's own colours, for the Wise payment panel (2026-12-23): forest green ink on bright green. */
+  wiseForest: "#163300",
+  wiseBright: "#9fe870",
+  wiseBrightDark: "#8cd85c",
+  wiseWash: "#f6fbf1",
+  wiseLine: "#cfe6bd",
   telegram: "#229ed9",
   whatsapp: "#25d366",
   line_app: "#06c755",

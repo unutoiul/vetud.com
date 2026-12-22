@@ -3,16 +3,17 @@ import type { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { BigNumber, ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { BESLIMNOW_SECRET_HEADER } from "../api/beslimnow/guard"
-import { ambossClient, ambossRequest } from "../lib/amboss-client"
-import { ambossAllowedFor, ambossError, DOLLAR_STABLECOINS, getAmbossConfig } from "../lib/amboss-config"
-import { toMinorUnits, usdValue } from "../lib/amboss-state"
+import { ambossRequest, beslimnowAmbossClient, type AmbossPayments } from "../lib/amboss-client"
+import { ambossAllowedFor, ambossError, getAmbossConfig, PRICED_INVOICE_SECONDS } from "../lib/amboss-config"
+import { priceInAsset, pricedAtInvoice, usdValue } from "../lib/amboss-state"
 import { getExchangeRates } from "../lib/currencies"
 import { BESLIMNOW_MODULE } from "../modules/beslimnow"
 import type BeslimnowModuleService from "../modules/beslimnow/service"
 
 /**
- * Amboss for the BeSlimNow pen page (be-slim-now/, on Vercel): the same account, wallet, sandbox
- * rules and testers as the shop's checkout. The keys stay on this server; the site asks for an
+ * Amboss for the BeSlimNow pen page (be-slim-now/, on Vercel): its own key and wallet
+ * (AMBOSS_BESLIMNOW_API_KEY / _WALLET_ID, else the shop's), and the shop's sandbox rules, testers and
+ * webhook. The keys stay on this server; the site asks for an
  * invoice here, reads it back here, and decides itself what an order's payment means (like its card
  * payments). The shop's own Amboss orders aren't touched: their invoices carry a payment session.
  *
@@ -84,21 +85,25 @@ function toInvoice(
   }
 }
 
-/** Whether this order's buyer may pay with Amboss: off, or testers only while the key is a sandbox one. */
-export async function beslimnowAmbossAvailable(email: string) {
-  return { enabled: ambossAllowedFor(getAmbossConfig(), email) }
+/**
+ * Whether this order's buyer may pay with Amboss: off, US orders only (Cash App is a US app), and
+ * testers only while the key is a sandbox one.
+ */
+export async function beslimnowAmbossAvailable(email: string, country: string) {
+  return { enabled: ambossAllowedFor(getAmbossConfig(), email, country) }
 }
 
 type OpenInput = { order_number: string; attempt: number; return_url: string }
 
 /**
  * Opens the Amboss invoice for one try at paying an order (the same try gives back the same
- * invoice), priced in the wallet's dollar stablecoin from the order's saved total.
+ * invoice), priced from the order's saved total: one to one in a dollar stablecoin, or in BTC at
+ * Amboss's price as it opens (that invoice then lives 15 minutes).
  */
 export async function openBeslimnowInvoice(
   input: OpenInput,
   container: MedusaContainer,
-  client: Payments = ambossClient(),
+  client: AmbossPayments = beslimnowAmbossClient(),
 ): Promise<BeslimnowInvoice> {
   const config = getAmbossConfig()
   if (!config.enabled) ambossError("Amboss payments are off.")
@@ -115,14 +120,19 @@ export async function openBeslimnowInvoice(
 
   const order = await findOrder(container, input.order_number)
   if (order.status !== "awaiting_payment" || order.paid_at) ambossError("This order has nothing left to pay.")
-  if (!ambossAllowedFor(config, order.email)) ambossError("Amboss payment isn't available for this order.")
+  if (!ambossAllowedFor(config, order.email, order.country))
+    ambossError("Amboss payment isn't available for this order (Cash App · Bitcoin is for US orders only).")
 
-  const wallet = await ambossRequest("wallet lookup", () => client.wallets.get(config.walletId), logger)
-  if (wallet.id !== config.walletId) ambossError("Amboss returned a different wallet.")
+  const walletId = config.beslimnowWalletId
+  const wallet = await ambossRequest("wallet lookup", () => client.wallets.get(walletId), logger)
+  if (wallet.id !== walletId) ambossError("Amboss returned a different wallet.")
   if ((wallet.environment.type === "SANDBOX") !== config.sandbox)
     ambossError("The Amboss key and wallet are not from the same environment (sandbox or live).")
-  if (!DOLLAR_STABLECOINS.has(wallet.asset.symbol.toUpperCase()))
-    ambossError("This Amboss wallet doesn't hold a US-dollar stablecoin, so it can't price orders.")
+  const priced = pricedAtInvoice(wallet.asset.symbol)
+  const price = priced ? await ambossRequest("price lookup", () => client.walletPrice(walletId), logger) : null
+  if (price && (price.id !== wallet.asset.id || price.precision !== wallet.asset.precision))
+    ambossError("Amboss returned a price for a different asset.")
+  const seconds = config.invoiceSeconds ?? (priced ? PRICED_INVOICE_SECONDS : undefined)
 
   const total = new BigNumber(order.total).bigNumber!.toFixed()
   const currency = order.currency.toUpperCase()
@@ -131,11 +141,11 @@ export async function openBeslimnowInvoice(
     "invoice",
     () =>
       client.transactions.createReceive({
-        wallet_id: config.walletId,
-        amount: toMinorUnits(usd, wallet.asset.precision),
+        wallet_id: walletId,
+        amount: priceInAsset(usd, { ...wallet.asset, usd: price?.usd }),
         description: `BeSlimNow order ${order.order_number}`,
         idempotency_key: beslimnowInvoiceKey(order.order_number, input.attempt),
-        ...(config.invoiceSeconds ? { expires_in_seconds: config.invoiceSeconds } : {}),
+        ...(seconds ? { expires_in_seconds: seconds } : {}),
         metadata: {
           beslimnow_order: order.order_number,
           beslimnow_attempt: String(input.attempt),
@@ -146,7 +156,7 @@ export async function openBeslimnowInvoice(
     logger,
   )
   if (
-    transaction.wallet_id !== config.walletId ||
+    transaction.wallet_id !== walletId ||
     transaction.direction !== "RECEIVE" ||
     transaction.asset.id !== wallet.asset.id ||
     transaction.idempotency_key !== beslimnowInvoiceKey(order.order_number, input.attempt)
@@ -159,14 +169,14 @@ export async function openBeslimnowInvoice(
 export async function readBeslimnowInvoice(
   id: string,
   container: MedusaContainer,
-  client: Payments = ambossClient(),
+  client: Payments = beslimnowAmbossClient(),
 ): Promise<BeslimnowInvoice> {
   const config = getAmbossConfig()
   if (!config.enabled) ambossError("Amboss payments are off.")
   const logger = container.resolve<Logger>(ContainerRegistrationKeys.LOGGER)
   const transaction = await ambossRequest("invoice lookup", () => client.transactions.findOne(id), logger)
   const key = INVOICE_KEY.exec(transaction.idempotency_key)
-  if (transaction.wallet_id !== config.walletId || transaction.direction !== "RECEIVE" || !key)
+  if (transaction.wallet_id !== config.beslimnowWalletId || transaction.direction !== "RECEIVE" || !key)
     throw new MedusaError(MedusaError.Types.NOT_FOUND, "No such BeSlimNow invoice.")
   const order = await findOrder(container, key[1])
   return toInvoice(transaction, order, Number(key[2]), config.sandbox, config.checkoutOrigin)
@@ -183,7 +193,8 @@ export const isBeslimnowEvent = (event: PaymentEvent) => typeof event.data.metad
 export async function forwardBeslimnowEvent(event: PaymentEvent, container: MedusaContainer) {
   const logger = container.resolve<Logger>(ContainerRegistrationKeys.LOGGER)
   const config = getAmbossConfig()
-  if (event.event_type !== "payment.completed" || event.wallet_id !== config.walletId) return { forwarded: false }
+  if (event.event_type !== "payment.completed" || event.wallet_id !== config.beslimnowWalletId)
+    return { forwarded: false }
   const secret = process.env.BESLIMNOW_API_SECRET?.trim()
   if (!secret) throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE, "BESLIMNOW_API_SECRET is not set.")
   const res = await fetch(`${beslimnowSiteUrl()}/api/amboss/notify`, {

@@ -26,6 +26,12 @@ export const brand = {
   /** WhatsApp's own green, for the chat button, and its pressed shade. */
   whatsapp: "#25d366",
   whatsappDark: "#1da851",
+  /** Wise's own colours, for the Wise payment panel (2026-12-23): forest green ink on bright green. */
+  wiseForest: "#163300",
+  wiseBright: "#9fe870",
+  wiseBrightDark: "#8cd85c",
+  wiseWash: "#f6fbf1",
+  wiseLine: "#cfe6bd",
   blue25: "#f7faff",
   blue50: "#eef4fb",
   blue50_2: "#edf3f6",

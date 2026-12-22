@@ -8,16 +8,13 @@ import Alert from "@mui/material/Alert"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import Grid from "@mui/material/Grid"
-import Paper from "@mui/material/Paper"
 import Skeleton from "@mui/material/Skeleton"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { AMBOSS_PAY_LINK, ambossOrderLink } from "@/lib/amboss"
-import { PAYMENT_BANK_DETAILS } from "@/lib/config"
 import { sdk } from "@/lib/medusa/sdk"
-import { useMoney } from "@/lib/money"
 import { confirmationPayment } from "@/lib/nmi"
 import { orderNumber, type CustomerOrder } from "@/lib/orders"
 import { parseOrderReceipt, receiptCartId } from "@/lib/order-receipt"
@@ -26,7 +23,7 @@ import { useAccount } from "../account/AccountProvider"
 import { useCountryCode } from "../store/StoreProvider"
 import GuestAccountOffer from "./GuestAccountOffer"
 import OrderReceiptSummary from "./OrderReceiptSummary"
-import { brand } from "@/theme/tokens"
+import { WisePaymentPanel } from "./WisePayment"
 
 /** The copy saved at checkout in this tab: the signed-in member's, or a guest's when customerId is omitted. */
 function readStoredOrder(id: string, customerId?: string): CustomerOrder | null {
@@ -38,7 +35,7 @@ function readStoredOrder(id: string, customerId?: string): CustomerOrder | null 
   }
 }
 
-/** The USDT "Pay" link saved at checkout in this tab, for a shopper who came back without paying. */
+/** The Amboss "Pay" link saved at checkout in this tab, for a shopper who came back without paying. */
 function readPayLink(id: string) {
   try {
     return window.sessionStorage.getItem(AMBOSS_PAY_LINK(id))
@@ -61,7 +58,6 @@ export default function OrderConfirmation() {
   const { customer } = useAccount()
   const params = useSearchParams()
   const countryCode = useCountryCode()
-  const money = useMoney()
   const id = params.get("id") ?? ""
   const [result, setResult] = useState<{
     id: string
@@ -123,7 +119,6 @@ export default function OrderConfirmation() {
 
   const number = orderNumber(order)
   const { paid, manual, message } = confirmationPayment(order, authoritative)
-  const bankLines = PAYMENT_BANK_DETAILS ? PAYMENT_BANK_DETAILS.split("|").map((line) => line.trim()) : []
   const payLink = !paid && current ? result.payLink : null
 
   return (
@@ -149,53 +144,19 @@ export default function OrderConfirmation() {
             sx={{ mb: 4 }}
             action={
               <Button component="a" href={payLink} color="inherit" size="small">
-                {ct("Pay with USDT")}
+                {ct("Pay with Cash App or Bitcoin")}
               </Button>
             }
           >
-            {ct("Haven't finished paying? Open your USDT payment again. We ship once it's confirmed.")}
+            {ct("Haven't finished paying? Open your Cash App or Bitcoin payment again. We ship once it's confirmed.")}
           </Alert>
         ) : null}
 
         {manual ? (
-          <Paper
-            variant="outlined"
-            sx={{ p: { xs: 3, md: 4 }, bgcolor: brand.slate50, borderRadius: 3, borderColor: "divider", mb: 4 }}
-          >
-            <Typography variant="eyebrow" sx={{ color: "secondary.main" }}>
-              {ct("How to pay")}
-            </Typography>
-            <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid size={{ xs: 12, sm: 6 }}>
-                <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                  {ct("Amount due")}
-                </Typography>
-                <Typography sx={{ fontSize: 24, fontWeight: 700 }}>
-                  {ct(money(Number(order.total ?? 0), order.currency_code))}
-                </Typography>
-              </Grid>
-              <Grid size={{ xs: 12, sm: 6 }}>
-                <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                  {ct("Payment reference")}
-                </Typography>
-                <Typography sx={{ fontSize: 24, fontWeight: 700, fontFamily: "var(--font-dm-mono), monospace" }}>
-                  {ct(number)}
-                </Typography>
-              </Grid>
-            </Grid>
-            {bankLines.length ? (
-              <Box sx={{ mt: 2, pt: 2, borderTop: "1px solid", borderColor: "brand.mint" }}>
-                {bankLines.map((line) => (
-                  <Typography key={line} variant="body2" sx={{ fontFamily: "var(--font-dm-mono), monospace" }}>
-                    {ct(line)}
-                  </Typography>
-                ))}
-              </Box>
-            ) : null}
-            <Typography variant="body2" sx={{ color: "text.secondary", mt: 2 }}>
-              {ct("Please include the payment reference so we can match your transfer.")}
-            </Typography>
-          </Paper>
+          <WisePaymentPanel
+            order={{ id: order.id, number, total: Number(order.total ?? 0), currency_code: order.currency_code }}
+            proof={{ email: order.email ?? undefined }}
+          />
         ) : null}
 
         {addedToAccount ? (
@@ -220,7 +181,13 @@ export default function OrderConfirmation() {
         <Stack spacing={2}>
           {[
             ...(manual
-              ? [["01", "Send payment", "Transfer the amount due using your order number as reference."]]
+              ? [
+                  [
+                    "01",
+                    "Pay with Wise",
+                    "Pay the amount due with your order number as reference, then upload your receipt above.",
+                  ],
+                ]
               : []),
             [
               "02",

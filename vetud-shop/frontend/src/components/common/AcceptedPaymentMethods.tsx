@@ -29,19 +29,19 @@ export default function AcceptedPaymentMethods({
   tone = "default",
 }: Props) {
   const ct = useContentTranslator()
-  const { region } = useStore()
+  const { region, countryCode } = useStore()
   const t = useTranslations("Payments")
   const checkout = useTranslations("Checkout")
   const id = regionId || region.id
   const code = currency || region.currencyCode
-  const key = `${id}:${code}`
+  const key = `${id}:${code}:${countryCode}`
   const [loaded, setLoaded] = useState<{ key: string; methods: PaymentMethod[] } | null>(null)
   const methods = loaded?.key === key ? loaded.methods : []
 
   useEffect(() => {
     if (!enabled || !id) return
     let cancelled = false
-    loadPaymentMethods(id, code)
+    loadPaymentMethods(id, code, countryCode)
       .then((methods) => {
         if (!cancelled) setLoaded({ key, methods })
       })
@@ -51,10 +51,16 @@ export default function AcceptedPaymentMethods({
     return () => {
       cancelled = true
     }
-  }, [enabled, id, code, key])
+  }, [enabled, id, code, countryCode, key])
 
   if (!methods.length) return null
-  const labels = { visa: "Visa", mastercard: "Mastercard", bank: checkout("payBank"), crypto: checkout("payCrypto") }
+  const labels = {
+    visa: "Visa",
+    mastercard: "Mastercard",
+    wise: "Wise",
+    cashapp: "Cash App",
+    crypto: checkout("payCrypto"),
+  }
   return (
     <Box sx={{ textAlign: align }}>
       {caption ? (
@@ -78,7 +84,7 @@ export default function AcceptedPaymentMethods({
       >
         {methods.map((method) => (
           <Box component="li" key={method} sx={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
-            {method === "bank" || method === "crypto" ? (
+            {method === "crypto" ? (
               <Box
                 role="img"
                 aria-label={ct(labels[method])}
@@ -98,7 +104,7 @@ export default function AcceptedPaymentMethods({
                   whiteSpace: "nowrap",
                 }}
               >
-                <Icon name={method === "bank" ? "bank" : "wallet"} sx={{ fontSize: 14 }} />
+                <Icon name="wallet" sx={{ fontSize: 14 }} />
                 <span aria-hidden="true">{t(method)}</span>
               </Box>
             ) : (

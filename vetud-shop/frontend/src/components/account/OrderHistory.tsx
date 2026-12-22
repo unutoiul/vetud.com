@@ -262,7 +262,7 @@ function OrderCard({ order }: { order: CustomerOrder }) {
         ) : null}
         {ambossLink ? (
           <Button component="a" href={ambossLink} variant="contained" sx={{ alignSelf: "flex-start" }}>
-            {ct("Pay with USDT")}
+            {ct("Pay with Cash App or Bitcoin")}
           </Button>
         ) : null}
         {shipments.length ? (

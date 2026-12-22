@@ -1,0 +1,8 @@
+Payment receipt · {{{SITE_NAME}}}
+Order {{{ORDER_NUMBER}}} · {{{AMOUNT_DUE}}}
+
+{{{CUSTOMER_EMAIL}}} uploaded a payment receipt on {{{UPLOADED_AT}}} (UTC). It's attached: {{{FILE_NAME}}}.
+
+A receipt can be edited or fake. Before you ship, check in Wise that {{{AMOUNT_DUE}}} arrived with {{{ORDER_NUMBER}}} as the reference, then mark the order paid.
+
+Open in Medusa Admin: {{{ADMIN_URL}}}

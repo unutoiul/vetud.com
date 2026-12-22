@@ -100,9 +100,9 @@ const DELIVERY: Record<string, LocalDelivery> = {
       },
       pp_system_default: {
         kind: "bank",
-        name: "Bank transfer",
-        short: "bank transfer",
-        text: "Payment instructions and your reference are emailed right after you order. We reserve your items while we wait for your payment.",
+        name: "Wise or bank transfer",
+        short: "Wise",
+        text: "After you order, pay with Wise by QR code or link, using your order number as the reference, then upload your receipt. We reserve your items while we wait for your payment.",
       },
       pp_makepay_makepay: {
         kind: "crypto",
@@ -118,9 +118,9 @@ const DELIVERY: Record<string, LocalDelivery> = {
       },
       pp_amboss_amboss: {
         kind: "crypto",
-        name: "USDT",
-        short: "USDT",
-        text: "Place your order, then pay in USDT on Amboss's secure checkout.",
+        name: "Cash App or Bitcoin",
+        short: "Cash App or Bitcoin",
+        text: "Place your order, then pay with Bitcoin over Lightning on Amboss's secure checkout, for example from Cash App.",
       },
     },
     currencies: { gbp: "pounds sterling", eur: "euros", usd: "US dollars" },
@@ -216,9 +216,9 @@ const DELIVERY: Record<string, LocalDelivery> = {
       },
       pp_system_default: {
         kind: "bank",
-        name: "Virement bancaire",
-        short: "virement bancaire",
-        text: "Les instructions de paiement et votre référence vous sont envoyées par e-mail juste après la commande. Nous réservons vos articles en attendant votre paiement.",
+        name: "Wise ou virement bancaire",
+        short: "Wise",
+        text: "Après la commande, payez avec Wise par QR code ou lien, avec votre numéro de commande comme référence, puis envoyez votre reçu. Nous réservons vos articles en attendant votre paiement.",
       },
       pp_makepay_makepay: {
         kind: "crypto",
@@ -234,9 +234,9 @@ const DELIVERY: Record<string, LocalDelivery> = {
       },
       pp_amboss_amboss: {
         kind: "crypto",
-        name: "USDT",
-        short: "USDT",
-        text: "Passez votre commande, puis payez en USDT sur la page de paiement sécurisée d'Amboss.",
+        name: "Cash App ou Bitcoin",
+        short: "Cash App ou Bitcoin",
+        text: "Passez votre commande, puis payez en bitcoin via Lightning sur la page de paiement sécurisée d'Amboss, par exemple depuis Cash App.",
       },
     },
     currencies: { eur: "euros", gbp: "livres sterling", usd: "dollars américains" },
@@ -331,9 +331,9 @@ const DELIVERY: Record<string, LocalDelivery> = {
       },
       pp_system_default: {
         kind: "bank",
-        name: "Banküberweisung",
-        short: "Banküberweisung",
-        text: "Zahlungsanweisungen und Ihre Referenz erhalten Sie direkt nach der Bestellung per E-Mail. Wir reservieren Ihre Artikel, bis Ihre Zahlung eingeht.",
+        name: "Wise oder Banküberweisung",
+        short: "Wise",
+        text: "Nach der Bestellung zahlen Sie mit Wise per QR-Code oder Link, mit Ihrer Bestellnummer als Referenz, und laden danach Ihren Beleg hoch. Wir reservieren Ihre Artikel, bis Ihre Zahlung eingeht.",
       },
       pp_makepay_makepay: {
         kind: "crypto",
@@ -349,9 +349,9 @@ const DELIVERY: Record<string, LocalDelivery> = {
       },
       pp_amboss_amboss: {
         kind: "crypto",
-        name: "USDT",
-        short: "USDT",
-        text: "Geben Sie Ihre Bestellung auf und bezahlen Sie anschließend mit USDT auf der sicheren Zahlungsseite von Amboss.",
+        name: "Cash App oder Bitcoin",
+        short: "Cash App oder Bitcoin",
+        text: "Geben Sie Ihre Bestellung auf und bezahlen Sie anschließend mit Bitcoin über Lightning auf der sicheren Zahlungsseite von Amboss, zum Beispiel mit Cash App.",
       },
     },
     currencies: { eur: "Euro", gbp: "Pfund Sterling", usd: "US-Dollar" },
@@ -450,9 +450,9 @@ const DELIVERY: Record<string, LocalDelivery> = {
       },
       pp_system_default: {
         kind: "bank",
-        name: "Transferencia bancaria",
-        short: "transferencia bancaria",
-        text: "Te enviamos por correo las instrucciones de pago y tu referencia justo después del pedido. Reservamos tus artículos mientras esperamos el pago.",
+        name: "Wise o transferencia bancaria",
+        short: "Wise",
+        text: "Después del pedido, paga con Wise por código QR o enlace, con tu número de pedido como referencia, y sube tu justificante. Reservamos tus artículos mientras esperamos el pago.",
       },
       pp_makepay_makepay: {
         kind: "crypto",
@@ -468,9 +468,9 @@ const DELIVERY: Record<string, LocalDelivery> = {
       },
       pp_amboss_amboss: {
         kind: "crypto",
-        name: "USDT",
-        short: "USDT",
-        text: "Haz tu pedido y después paga con USDT en la página de pago segura de Amboss.",
+        name: "Cash App o Bitcoin",
+        short: "Cash App o Bitcoin",
+        text: "Haz tu pedido y después paga con bitcoin a través de Lightning en la página de pago segura de Amboss, por ejemplo desde Cash App.",
       },
     },
     currencies: { eur: "euros", gbp: "libras esterlinas", usd: "dólares estadounidenses" },

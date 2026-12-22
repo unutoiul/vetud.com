@@ -9,6 +9,7 @@ import { loadMessages } from "@/i18n"
 import { findOrderRow } from "@/lib/db"
 import { isValidOrderKey, paymentMethods, paymentState } from "@/lib/payment"
 import { pricingCountry } from "@/lib/pricing"
+import { listReceipts } from "@/lib/receipts"
 
 export const metadata: Metadata = {
   title: "Your order · BeSlimNow",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 /**
  * One order's own page, opened with the key from the buyer's email: pay, see whether the payment
- * arrived, try again. Buyers finish on the payment provider's page and come back here themselves.
+ * arrived, try again. Paying with Wise happens here: QR code, link and the receipt upload. Buyers finish on the payment provider's page and come back here themselves.
  * It shows the order and the total, never the address or phone number.
  */
 export default async function OrderPage({ params, searchParams }: PageProps<"/order/[orderNumber]">) {
@@ -27,10 +28,11 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
   if (!order) notFound()
 
   const country = pricingCountry(order.country)
-  const [messages, state, methods] = await Promise.all([
+  const [messages, state, methods, receipts] = await Promise.all([
     loadMessages(country),
     paymentState(order),
     paymentMethods(order),
+    listReceipts(orderNumber),
   ])
   return (
     <CountryProvider country={country}>
@@ -44,6 +46,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
             initialState={state}
             opened={order.payment_attempts > 0}
             methods={methods}
+            receipts={receipts}
           />
         </MessagesProvider>
       </LangScope>

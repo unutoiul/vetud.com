@@ -1,0 +1,28 @@
+Thank you{{{NAME_SUFFIX}}}. We've got your order {{{ORDER_NUMBER}}}.
+
+{{{PAYMENT_SUMMARY}}}
+
+PAY WITH WISE
+Amount due: {{{AMOUNT_DUE}}}
+Payment reference: {{{REFERENCE}}}
+Pay here: {{{WISE_URL}}}
+
+1. Pay the amount due with Wise.
+2. Put {{{REFERENCE}}} in the payment reference.
+3. Upload a screenshot or PDF of your receipt, so we can ship sooner:
+{{{RECEIPT_URL}}}
+
+{{{BANK_DETAILS}}}
+
+Your order
+{{{ITEMS}}}
+
+{{{TOTALS_LABELS}}}
+{{{TOTALS_VALUES}}}
+Total: {{{ORDER_TOTAL}}}
+
+Delivery address
+{{{SHIP_TO}}}
+{{{SHIPPING_METHOD}}}
+
+Questions? Reply to this email or contact us: {{{STOREFRONT_URL}}}/contact

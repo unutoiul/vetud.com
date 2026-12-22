@@ -33,10 +33,13 @@ async function call<T>(path: string, body?: Record<string, unknown>): Promise<T 
   return (await res.json()) as T
 }
 
-/** Whether this buyer may pay with Amboss (off, or testers only with a sandbox key). Never throws. */
-export async function ambossAvailable(email: string) {
+/**
+ * Whether this buyer may pay with Amboss (off, US orders only since Cash App is a US app, or testers
+ * only with a sandbox key). The shop decides. Never throws.
+ */
+export async function ambossAvailable(email: string, country: string) {
   try {
-    const data = await call<{ enabled?: boolean }>(`amboss/config?${new URLSearchParams({ email })}`)
+    const data = await call<{ enabled?: boolean }>(`amboss/config?${new URLSearchParams({ email, country })}`)
     return data?.enabled === true
   } catch (error) {
     console.error("[amboss] asking whether it is on failed", error)
@@ -61,7 +64,7 @@ export async function readInvoice(id: string) {
   return data?.invoice ?? null
 }
 
-/** Whether an open invoice can still be paid: Amboss's USDT invoices last only a few minutes. */
+/** Whether an open invoice can still be paid: Amboss's invoices last only a few minutes. */
 export const stillOpen = (invoice: Invoice) =>
   invoice.status === "created" &&
   !!invoice.checkout_url &&

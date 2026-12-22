@@ -1,5 +1,5 @@
 import "server-only"
-import { OFFER, PRODUCTS, SITE, contactLinks, strengthLabel, type ProductId, type Strength } from "@/config/site"
+import { OFFER, PRODUCTS, SITE, WISE, contactLinks, strengthLabel, type ProductId, type Strength } from "@/config/site"
 import { MARKETS } from "@/config/markets"
 import type { Payment } from "@/lib/collectnexchange"
 import { countryName } from "@/lib/countries"
@@ -14,6 +14,7 @@ import { formatPrice, formatPriceWithCode, pricingCountry } from "@/lib/pricing"
 export type EmailTemplate =
   | "order-confirmation"
   | "order-pay-online"
+  | "order-pay-wise"
   | "order-admin"
   | "payment-received"
   | "payment-admin"
@@ -103,6 +104,38 @@ export function payOnlineVariables(order: OrderInput, orderNumber: string, withC
   const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
   delete variables.CONTACT_PREF
   return { ...escapeAll({ ...variables, PAY_URL: payUrl }), ...contactVariables() }
+}
+
+/**
+ * The confirmation for an order paid with Wise (owner, 2026-12-23): the QR code, the Wise link and a
+ * button to the order page, where the buyer uploads the receipt.
+ */
+export function payWiseVariables(order: OrderInput, orderNumber: string, withCode: boolean, orderUrl: string) {
+  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
+  delete variables.CONTACT_PREF
+  return {
+    ...escapeAll({ ...variables, WISE_URL: WISE.payUrl, WISE_LINK: WISE.label, PAY_URL: orderUrl }),
+    ...contactVariables(),
+  }
+}
+
+/** The same steps for the older confirmation template, until order-pay-wise is published. */
+export function wiseConfirmationVariables(order: OrderInput, orderNumber: string, withCode: boolean, orderUrl: string) {
+  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
+  delete variables.CONTACT_PREF
+  return {
+    ...escapeAll({
+      ...variables,
+      PAYMENT_INSTRUCTIONS:
+        "Pay with Wise, put your order number in the payment reference, then upload your receipt. We ship as soon as the payment arrives.",
+      PAYMENT_DETAILS: [
+        `Pay with Wise: ${WISE.payUrl}`,
+        `Payment reference: ${orderNumber}`,
+        `Upload your receipt: ${orderUrl}`,
+      ].join("\n"),
+    }),
+    ...contactVariables(),
+  }
 }
 
 /** A saved order for the payment emails, with the amount that was really charged. */

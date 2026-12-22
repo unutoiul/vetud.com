@@ -1,7 +1,7 @@
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ambossCheckoutWorkflow } from "../../../../workflows/amboss-checkout"
 
-/** The "Pay" link for a placed order: opens its hosted USDT invoice on Amboss. */
+/** The "Pay" link for a placed order: opens its hosted Bitcoin invoice on Amboss. */
 export async function GET(req: MedusaRequest, res: MedusaResponse) {
   res.setHeader("Cache-Control", "no-store")
   res.setHeader("Referrer-Policy", "no-referrer")

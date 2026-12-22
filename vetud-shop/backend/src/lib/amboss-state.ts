@@ -1,10 +1,20 @@
 import type { PaymentDTO } from "@medusajs/framework/types"
 import { BigNumber } from "@medusajs/framework/utils"
 import { createHmac, timingSafeEqual } from "node:crypto"
-import { AMBOSS_PROVIDER, ambossError } from "./amboss-config"
+import { AMBOSS_PROVIDER, ambossError, DOLLAR_STABLECOINS } from "./amboss-config"
 
-/** One hosted invoice. A USDT invoice lives a few minutes, so a session may need a fresh one. */
-export type AmbossInvoice = { id: string; key: string; checkout_url: string; expires_at: string | null }
+/**
+ * One hosted invoice. An invoice lives minutes, so a session may need a fresh one. amount_minor is
+ * what that invoice asks, as Amboss created it: a BTC invoice is priced when it opens, so each one
+ * may differ. Invoices saved before 2026-12-23 have none and use the session's amount_minor.
+ */
+export type AmbossInvoice = {
+  id: string
+  key: string
+  checkout_url: string
+  expires_at: string | null
+  amount_minor?: string
+}
 
 /** Server-written session state, sealed with a key derived from the webhook secret. */
 export type AmbossState = {
@@ -19,7 +29,10 @@ export type AmbossState = {
   asset_symbol: string
   /** Read from the wallet when the session started, never assumed. */
   precision: number
-  /** What the shopper pays, in the asset's smallest unit. */
+  /**
+   * What the shopper pays, in the asset's smallest unit: exact for a dollar stablecoin; for BTC the
+   * price when checkout started, and each invoice is priced again when it opens.
+   */
   amount_minor: string
   sandbox: boolean
   redirect_token: string
@@ -57,7 +70,7 @@ export function usdValue(amount: string, currency: string, rates: Record<string,
   if (currency.toLowerCase() === "usd") return total
   const rate = rates[currency.toLowerCase()]
   if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0)
-    ambossError(`USDT checkout can't price ${currency.toUpperCase()} orders right now. Try again later.`)
+    ambossError(`Bitcoin checkout can't price ${currency.toUpperCase()} orders right now. Try again later.`)
   return total.div(decimal(String(rate)))
 }
 
@@ -66,9 +79,25 @@ export function toMinorUnits(usd: Decimal, precision: number): string {
   if (!Number.isInteger(precision) || precision < 0 || precision > 18)
     ambossError("The Amboss wallet reported an invalid precision.")
   const value = usd.shiftedBy(precision).integerValue(2) // 2 = BigNumber.ROUND_CEIL
-  if (!value.isFinite() || !value.gt(0)) ambossError("The order total is too small to pay with USDT.")
+  if (!value.isFinite() || !value.gt(0)) ambossError("The order total is too small to pay with Amboss.")
   return value.toFixed(0)
 }
+
+/**
+ * The order's dollar value in the wallet's asset, in its smallest unit, rounded up: one to one for
+ * a dollar stablecoin, otherwise at Amboss's USD price for one whole unit (BTC: $49,115.68 makes
+ * $59.25 into 120634 sats). Precision and price always come from Amboss, never from here.
+ */
+export function priceInAsset(usd: Decimal, asset: { symbol: string; precision: number; usd?: string | null }) {
+  if (DOLLAR_STABLECOINS.has(asset.symbol.toUpperCase())) return toMinorUnits(usd, asset.precision)
+  const price = asset.usd
+  if (typeof price !== "string" || !/^\d{1,20}(?:\.\d{1,40})?$/.test(price) || !decimal(price).gt(0))
+    ambossError("Amboss has no price for this wallet's currency right now. Try again in a moment.")
+  return toMinorUnits(usd.div(decimal(price)), asset.precision)
+}
+
+/** Whether an invoice in this asset is priced when it opens (BTC) rather than fixed in dollars. */
+export const pricedAtInvoice = (symbol: string) => !DOLLAR_STABLECOINS.has(symbol.toUpperCase())
 
 function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`
@@ -107,9 +136,9 @@ export function sealAmboss(state: AmbossState, secret: string): AmbossState {
 export function readAmboss(data: Record<string, unknown> | null | undefined, secret: string): AmbossState {
   const state = data?.amboss as AmbossState | undefined
   if (!state || typeof state.mac !== "string" || !/^[a-f0-9]{64}$/.test(state.mac))
-    ambossError("The USDT payment is invalid. Choose payment again.")
+    ambossError("The Amboss payment is invalid. Choose payment again.")
   if (!same(state.mac, sealAmboss(state, secret).mac!))
-    ambossError("The USDT payment was modified. Choose payment again.")
+    ambossError("The Amboss payment was modified. Choose payment again.")
   return state
 }
 

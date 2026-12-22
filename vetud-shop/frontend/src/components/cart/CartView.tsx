@@ -16,6 +16,7 @@ import AcceptedPaymentMethods from "../common/AcceptedPaymentMethods"
 import { useStore } from "../store/StoreProvider"
 import CartLineItem from "./CartLineItem"
 import FreeShippingProgress from "./FreeShippingProgress"
+import CartSavings from "./CartSavings"
 import OrderTotals from "./OrderTotals"
 import PromoCodeField from "./PromoCodeField"
 import { brand } from "@/theme/tokens"
@@ -95,6 +96,9 @@ export default function CartView() {
             <PromoCodeField />
           </Box>
           <OrderTotals totals={{ ...cart, currency_code: currency }} shippingKnown={false} />
+          <Box sx={{ mt: 2, "&:empty": { display: "none" } }}>
+            <CartSavings items={items} currencyCode={currency} />
+          </Box>
           <ButtonLink
             href="/checkout"
             variant="contained"

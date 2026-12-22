@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography"
 import { cacheLife } from "next/cache"
 import { getTranslations } from "next-intl/server"
 import { getLocalDelivery } from "@/content/local-delivery"
-import { SITE } from "@/lib/config"
+import { SITE, TELEGRAM, telegramHref } from "@/lib/config"
 import { brand, gutter } from "@/theme/tokens"
 import Icon from "../brand/Icon"
 import Logo from "../brand/Logo"
@@ -156,6 +156,14 @@ export default async function Footer({ country }: { country: string }) {
             © <CopyrightYear /> {ct(SITE.name)}
             <br />
             <a href={`mailto:${SITE.email}`}>{ct(SITE.email)}</a>
+            {TELEGRAM.username.trim() ? (
+              <>
+                <br />
+                <a href={telegramHref()} target="_blank" rel="noopener">
+                  Telegram @{TELEGRAM.username.replace(/^@/, "")}
+                </a>
+              </>
+            ) : null}
           </Typography>
         </Stack>
       </Box>

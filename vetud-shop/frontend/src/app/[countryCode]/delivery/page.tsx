@@ -59,7 +59,7 @@ async function loadPage(segment: string) {
           maximumFractionDigits: 0,
         }).format(threshold)
       : null
-  const providers = await listOfferedPaymentProviders(region.id, currencyCode).catch(() => [])
+  const providers = await listOfferedPaymentProviders(region.id, currencyCode, country).catch(() => [])
   // One entry per kind of payment: a second card processor is still "card" to the shopper.
   const methods = providers
     .flatMap((id) => (page.methods[id] ? [{ id, ...page.methods[id] }] : []))

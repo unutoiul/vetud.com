@@ -1,4 +1,3 @@
-import type { Payments } from "@ambosstech/payments"
 import type {
   Logger,
   AuthorizePaymentInput,
@@ -23,14 +22,15 @@ import type {
   WebhookActionResult,
 } from "@medusajs/framework/types"
 import { AbstractPaymentProvider, BigNumber } from "@medusajs/framework/utils"
-import { ambossClient, ambossRequest, createAmbossClient } from "../../lib/amboss-client"
-import { ambossError, DOLLAR_STABLECOINS, type AmbossConfig } from "../../lib/amboss-config"
+import { ambossClient, ambossRequest, createAmbossClient, type AmbossPayments } from "../../lib/amboss-client"
+import { ambossError, type AmbossConfig } from "../../lib/amboss-config"
 import {
   ambossRedirectToken,
   decimal,
+  priceInAsset,
+  pricedAtInvoice,
   readAmboss,
   sealAmboss,
-  toMinorUnits,
   usdValue,
   type AmbossState,
 } from "../../lib/amboss-state"
@@ -40,13 +40,14 @@ import { getExchangeRates } from "../../lib/currencies"
 type Options = AmbossConfig & { fetch?: typeof fetch }
 
 /**
- * Amboss Payments (receive only). Choosing it reads the wallet and fixes the USDT amount; the
- * hosted invoice is created when the shopper opens it (/amboss/checkout), and the order is marked
- * paid only by a verified payment.completed webhook (src/workflows/amboss.ts), never by the redirect.
+ * Amboss Payments (receive only). Choosing it reads the wallet and prices the order in its asset
+ * (a dollar stablecoin one to one; BTC at Amboss's price, and again for each invoice); the hosted
+ * invoice is created when the shopper opens it (/amboss/checkout), and the order is marked paid only
+ * by a verified payment.completed webhook (src/workflows/amboss.ts), never by the redirect.
  */
 export default class AmbossProvider extends AbstractPaymentProvider<Options> {
   static identifier = "amboss"
-  private readonly client: Payments
+  private readonly client: AmbossPayments
   private readonly settings: Options
   private readonly logger?: Logger
 
@@ -59,9 +60,9 @@ export default class AmbossProvider extends AbstractPaymentProvider<Options> {
 
   async initiatePayment(input: InitiatePaymentInput): Promise<InitiatePaymentOutput> {
     const sessionId = input.context?.idempotency_key
-    if (!sessionId) ambossError("Start the USDT payment from checkout.")
+    if (!sessionId) ambossError("Start the Amboss payment from checkout.")
     const amount = new BigNumber(input.amount).bigNumber!.toFixed()
-    if (!decimal(amount).gt(0)) ambossError("USDT payment requires a positive order total.")
+    if (!decimal(amount).gt(0)) ambossError("An Amboss payment requires a positive order total.")
     const currency = input.currency_code.toUpperCase()
     const wallet = await ambossRequest(
       "wallet lookup",
@@ -71,8 +72,12 @@ export default class AmbossProvider extends AbstractPaymentProvider<Options> {
     if (wallet.id !== this.settings.walletId) ambossError("Amboss returned a different wallet.")
     if ((wallet.environment.type === "SANDBOX") !== this.settings.sandbox)
       ambossError("The Amboss key and wallet are not from the same environment (sandbox or live).")
-    if (!DOLLAR_STABLECOINS.has(wallet.asset.symbol.toUpperCase()))
-      ambossError("This Amboss wallet doesn't hold a US-dollar stablecoin, so it can't price orders.")
+    // BTC has no fixed dollar value: read Amboss's price for it (a stablecoin needs none).
+    const price = pricedAtInvoice(wallet.asset.symbol)
+      ? await ambossRequest("price lookup", () => this.client.walletPrice(wallet.id), this.logger)
+      : null
+    if (price && (price.id !== wallet.asset.id || price.precision !== wallet.asset.precision))
+      ambossError("Amboss returned a price for a different asset.")
     const usd = usdValue(amount, currency, currency === "USD" ? {} : await getExchangeRates())
     const state: AmbossState = {
       session_id: sessionId,
@@ -83,7 +88,7 @@ export default class AmbossProvider extends AbstractPaymentProvider<Options> {
       asset_id: wallet.asset.id,
       asset_symbol: wallet.asset.symbol,
       precision: wallet.asset.precision,
-      amount_minor: toMinorUnits(usd, wallet.asset.precision),
+      amount_minor: priceInAsset(usd, { ...wallet.asset, usd: price?.usd }),
       sandbox: this.settings.sandbox,
       redirect_token: ambossRedirectToken(sessionId, this.settings.webhookSecret),
       invoices: [],
@@ -103,13 +108,13 @@ export default class AmbossProvider extends AbstractPaymentProvider<Options> {
       !decimal(state.amount).eq(new BigNumber(input.amount).bigNumber!) ||
       state.currency !== input.currency_code.toUpperCase()
     )
-      ambossError("Your order total changed. Choose USDT again to price the new total.")
+      ambossError("Your order total changed. Choose Bitcoin again to price the new total.")
     return { data: input.data, status: state.settled ? "captured" : "pending_authorization" }
   }
 
   async authorizePayment(input: AuthorizePaymentInput): Promise<AuthorizePaymentOutput> {
     const state = readAmboss(input.data, this.settings.webhookSecret)
-    if (state.canceled) ambossError("This USDT payment was canceled.")
+    if (state.canceled) ambossError("This Amboss payment was canceled.")
     return { data: input.data, status: state.settled ? "captured" : "pending_authorization" }
   }
 
@@ -121,12 +126,12 @@ export default class AmbossProvider extends AbstractPaymentProvider<Options> {
   }
 
   async refundPayment(_input: RefundPaymentInput): Promise<RefundPaymentOutput> {
-    ambossError("USDT payments are refunded by hand from the Amboss dashboard. Medusa sent nothing.")
+    ambossError("Amboss payments are refunded by hand from the Amboss dashboard. Medusa sent nothing.")
   }
 
   async cancelPayment(input: CancelPaymentInput): Promise<CancelPaymentOutput> {
     const state = readAmboss(input.data, this.settings.webhookSecret)
-    if (state.settled) ambossError("This USDT payment has settled; refund it from the Amboss dashboard instead.")
+    if (state.settled) ambossError("This Amboss payment has settled; refund it from the Amboss dashboard instead.")
     return { data: { amboss: sealAmboss({ ...state, canceled: true }, this.settings.webhookSecret) } }
   }
 

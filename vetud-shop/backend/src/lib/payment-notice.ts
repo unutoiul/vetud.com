@@ -70,8 +70,8 @@ export function paymentNotice(collections?: (Collection | null)[] | null) {
   return {
     manual_payment: true,
     payment_summary:
-      "We have received your order and reserved the stock. It ships after your bank transfer is confirmed.",
+      "We have received your order and reserved the stock. Pay with Wise using the QR code or link below, then upload your receipt. Your order ships as soon as the payment is confirmed.",
     admin_payment_action:
-      "The customer has been emailed payment instructions. Mark the payment as captured in Medusa Admin once the transfer arrives, then create the fulfillment.",
+      "The customer pays by Wise and uploads the receipt, which arrives by email and on the order in Admin. Check Wise for the amount and the order number as reference, mark the payment as captured in Medusa Admin, then create the fulfillment.",
   }
 }

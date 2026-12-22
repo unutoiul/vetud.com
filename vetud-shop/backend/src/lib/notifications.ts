@@ -31,6 +31,12 @@ export const ORDER_EMAIL_FIELDS = [
   "shipping_methods.name",
 ]
 
+/** Bank details as set, or undefined while they're still the template's placeholder (IBAN XX00…). */
+function realBankDetails(value: string | undefined) {
+  const details = value?.trim()
+  return details && !/X{4}|XX00|\.\.\./.test(details) ? details : undefined
+}
+
 /** Store settings for emails, read at send time so they can change without a rebuild. */
 export function emailSettings() {
   return {
@@ -38,7 +44,7 @@ export function emailSettings() {
     adminUrl: (process.env.MEDUSA_BACKEND_URL || "http://localhost:9000").replace(/\/$/, ""),
     ownerEmail: process.env.STORE_OWNER_EMAIL,
     paymentInstructions: process.env.PAYMENT_INSTRUCTIONS,
-    bankDetails: process.env.PAYMENT_BANK_DETAILS,
+    bankDetails: realBankDetails(process.env.PAYMENT_BANK_DETAILS),
   }
 }
 

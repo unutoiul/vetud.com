@@ -154,7 +154,7 @@ export function confirmationPayment(
     paid,
     manual,
     message: manual
-      ? "Your items are reserved. Follow the bank-transfer instructions below; we ship after payment is confirmed."
+      ? "Your items are reserved. Pay with Wise below, then upload your receipt here. We ship as soon as the payment is confirmed."
       : "Check your order history or selected payment provider for the current payment status. Do not make an additional bank transfer.",
   }
 }

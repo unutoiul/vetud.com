@@ -3,9 +3,17 @@ import { NextResponse, type NextRequest } from "next/server"
 import { CONTACTS } from "@/config/site"
 import { saveOrderRow, updateOrderRow, type OrderRow } from "@/lib/db"
 import { sendTemplate } from "@/lib/email/send"
-import { adminVariables, confirmationVariables, payOnlineVariables } from "@/lib/email/templates"
+import { RESEND_TEMPLATE_IDS } from "@/lib/email/template-ids"
+import {
+  adminVariables,
+  confirmationVariables,
+  payOnlineVariables,
+  payWiseVariables,
+  wiseConfirmationVariables,
+  type EmailTemplate,
+} from "@/lib/email/templates"
 import { orderTotal, parseOrder } from "@/lib/order"
-import { orderPageUrl, paymentMethods } from "@/lib/payment"
+import { onlyWise, orderPageUrl, paymentMethods } from "@/lib/payment"
 import { currencyOf, pricingCountry } from "@/lib/pricing"
 import { isPromoCode } from "@/lib/promo"
 import { limited } from "@/lib/rate-limit"
@@ -89,7 +97,8 @@ export async function POST(request: NextRequest) {
   // The payment page reads the order back, so it has to be saved before the buyer is sent there. If
   // that fails, the order goes on as one paid by the details in the email.
   let payUrl: string | undefined
-  if (await paymentMethods({ email: order.email, currency, country: order.country })) {
+  const methods = await paymentMethods({ email: order.email, currency, country: order.country })
+  if (methods) {
     try {
       await saveOrderRow(row)
       payUrl = orderPageUrl(number)
@@ -98,16 +107,20 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  // Wise only (no card or crypto for this buyer): the email shows the Wise QR code and the receipt
+  // link, in the older confirmation template until order-pay-wise is published.
+  const buyerEmail = (): { template: EmailTemplate; variables: Record<string, string> } =>
+    !payUrl
+      ? { template: "order-confirmation", variables: confirmationVariables(order, number, withCode) }
+      : !onlyWise(methods)
+        ? { template: "order-pay-online", variables: payOnlineVariables(order, number, withCode, payUrl) }
+        : RESEND_TEMPLATE_IDS["order-pay-wise"]
+          ? { template: "order-pay-wise", variables: payWiseVariables(order, number, withCode, payUrl) }
+          : { template: "order-confirmation", variables: wiseConfirmationVariables(order, number, withCode, payUrl) }
+
   const owner = process.env.STORE_OWNER_EMAIL || CONTACTS.email
   const [buyer, admin] = await Promise.allSettled([
-    sendTemplate({
-      template: payUrl ? "order-pay-online" : "order-confirmation",
-      to: order.email,
-      variables: payUrl
-        ? payOnlineVariables(order, number, withCode, payUrl)
-        : confirmationVariables(order, number, withCode),
-      replyTo: CONTACTS.email,
-    }),
+    sendTemplate({ ...buyerEmail(), to: order.email, replyTo: CONTACTS.email }),
     sendTemplate({
       template: "order-admin",
       to: owner,

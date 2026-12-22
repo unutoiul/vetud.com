@@ -21,7 +21,7 @@ import * as cartQueryConfig from "@medusajs/medusa/api/store/carts/query-config"
 import { StoreGetCartsCart } from "@medusajs/medusa/api/store/carts/validators"
 import { StoreSetCartDeliveryAddressSchema } from "./store/carts/[id]/delivery-address/validators"
 import { paygateGuardRoutes, preparePaygateSession } from "./paygate-guards"
-import { ambossGuardRoutes } from "./amboss-guards"
+import { ambossGuardRoutes, prepareAmbossSession } from "./amboss-guards"
 import { cartBillingRoutes } from "./cart-billing"
 import { checkoutEmailGuardRoutes } from "./checkout-email-guard"
 import { StoreSetCheckoutEmailSchema } from "./store/carts/[id]/contact/validators"
@@ -31,6 +31,8 @@ import { BeslimnowOrderSchema } from "./beslimnow/orders/validators"
 import { BeslimnowOrderUpdateSchema } from "./beslimnow/orders/[order_number]/validators"
 import { BeslimnowSubscriberSchema } from "./beslimnow/subscribers/validators"
 import { BeslimnowInvoiceSchema } from "./beslimnow/amboss/invoices/validators"
+import { BeslimnowReceiptSchema } from "./beslimnow/orders/[order_number]/receipts/validators"
+import { StoreReceiptOrderSchema, StoreUploadReceiptSchema } from "./store/payment-receipts/validators"
 
 export default defineMiddlewares({
   routes: [
@@ -48,6 +50,7 @@ export default defineMiddlewares({
         prepareNmiSession,
         prepareBlueSnapSession,
         preparePaygateSession,
+        prepareAmbossSession,
       ],
     },
     {
@@ -149,6 +152,25 @@ export default defineMiddlewares({
       middlewares: [validateAndTransformBody(StoreNewsletterUnsubscribeSchema)],
     },
     {
+      // Paying by Wise or bank transfer: the receipt page reads the order (amount, reference)...
+      method: ["POST"],
+      matcher: "/store/payment-receipts/order",
+      middlewares: [
+        authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
+        validateAndTransformBody(StoreReceiptOrderSchema),
+      ],
+    },
+    {
+      // ...and the buyer uploads the receipt (a photo or a PDF, up to 8 MB, sent as base64).
+      method: ["POST"],
+      matcher: "/store/payment-receipts",
+      bodyParser: { sizeLimit: "12mb" },
+      middlewares: [
+        authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
+        validateAndTransformBody(StoreUploadReceiptSchema),
+      ],
+    },
+    {
       // The BeSlimNow pen page (be-slim-now/, on Vercel) saves its orders and pop-up signups here.
       method: ["POST"],
       matcher: "/beslimnow/orders",
@@ -169,6 +191,18 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/beslimnow/subscribers",
       middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowSubscriberSchema)],
+    },
+    {
+      // Its order page: the Wise receipts a buyer sent, and a new one (base64, up to 8 MB).
+      method: ["GET"],
+      matcher: "/beslimnow/orders/:order_number/receipts",
+      middlewares: [requireBeslimnowSecret],
+    },
+    {
+      method: ["POST"],
+      matcher: "/beslimnow/orders/:order_number/receipts",
+      bodyParser: { sizeLimit: "12mb" },
+      middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowReceiptSchema)],
     },
     {
       // Amboss for its order page: whether a buyer may use it, and their invoices (keys stay here).

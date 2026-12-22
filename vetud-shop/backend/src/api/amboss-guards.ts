@@ -2,7 +2,13 @@ import { WebhookVerificationError } from "@ambosstech/payments"
 import type { MedusaNextFunction, MedusaRequest, MedusaResponse, MiddlewareRoute } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { ambossClient } from "../lib/amboss-client"
-import { AMBOSS_WEBHOOK_PROVIDER, getAmbossConfig } from "../lib/amboss-config"
+import {
+  AMBOSS_PROVIDER,
+  AMBOSS_WEBHOOK_PROVIDER,
+  ambossAllowedFor,
+  ambossCountryAllowed,
+  getAmbossConfig,
+} from "../lib/amboss-config"
 import { AMBOSS_WEBHOOK_TOLERANCE_SECONDS, verifyAmbossWebhook } from "../lib/amboss-webhook"
 import { guardAmbossFulfillmentWorkflow } from "../workflows/amboss"
 import { forwardBeslimnowEventWorkflow, isBeslimnowEvent } from "../workflows/beslimnow-amboss"
@@ -33,6 +39,37 @@ export async function ambossWebhookGuard(req: MedusaRequest, res: MedusaResponse
       req.scope.resolve(ContainerRegistrationKeys.LOGGER).warn(`Amboss webhook rejected code=${error.code}`)
       return next(new MedusaError(MedusaError.Types.UNAUTHORIZED, "Invalid Amboss webhook signature."))
     }
+    next(error)
+  }
+}
+
+/**
+ * Choosing Cash App · Bitcoin at checkout: refused unless the cart may pay with Amboss (US
+ * deliveries, and testers while in sandbox), so no order is placed that its pay link would refuse.
+ */
+export async function prepareAmbossSession(
+  req: MedusaRequest<{ provider_id?: string }>,
+  _res: MedusaResponse,
+  next: MedusaNextFunction,
+) {
+  if (req.body?.provider_id !== AMBOSS_PROVIDER) return next()
+  try {
+    const { data } = await req.scope.resolve(ContainerRegistrationKeys.QUERY).graph({
+      entity: "cart_payment_collection",
+      fields: ["cart.email", "cart.shipping_address.country_code"],
+      filters: { payment_collection_id: req.params.id },
+    })
+    const cart = data[0]?.cart
+    const country = cart?.shipping_address?.country_code
+    if (!ambossCountryAllowed(country))
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "Cash App · Bitcoin is only available for US deliveries. Choose another way to pay.",
+      )
+    if (!ambossAllowedFor(getAmbossConfig(), cart?.email, country))
+      throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Cash App · Bitcoin isn't available for this checkout.")
+    next()
+  } catch (error) {
     next(error)
   }
 }

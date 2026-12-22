@@ -48,12 +48,7 @@ import { arrivalDates, hasShippingPrice, worthOffering } from "@/lib/shipping"
 import { transitDays, type DayRange } from "@/lib/carriers"
 import { serializeOrderReceipt } from "@/lib/order-receipt"
 import { NMI_PROVIDER_ID, nmiCartFingerprint, readNmiSession, type NmiConfig, type NmiToken } from "@/lib/nmi"
-import {
-  BLUESNAP_PROVIDER_ID,
-  readBlueSnapSession,
-  type BlueSnapConfig,
-  type BlueSnapToken,
-} from "@/lib/bluesnap"
+import { BLUESNAP_PROVIDER_ID, readBlueSnapSession, type BlueSnapConfig, type BlueSnapToken } from "@/lib/bluesnap"
 import { isOfferedPaymentProvider } from "@/lib/payment-providers"
 import { AuthPanel } from "../account/AccountPage"
 import { useAccount } from "../account/AccountProvider"
@@ -62,6 +57,8 @@ import { CART_FIELDS, useStore } from "../store/StoreProvider"
 import AddressFields, { toAddressValues, validateAddress, type AddressValues } from "./AddressFields"
 import CarrierLogos from "./CarrierLogos"
 import CheckoutOrderSummary from "./CheckoutOrderSummary"
+import { CashAppLogo } from "./CashAppLogo"
+import { WiseCheckoutNote, WiseLogo } from "./WisePayment"
 import { brand } from "@/theme/tokens"
 
 const NmiPaymentForm = dynamic(() => import("./NmiPaymentForm"), {
@@ -107,16 +104,15 @@ const PAYMENT_LABELS: Record<
   },
   pp_system_default: {
     icon: "bank",
-    title: "Bank transfer / invoice",
-    titleKey: "payBank",
+    title: "Wise or bank transfer",
     description:
-      "Place your order now and pay by bank transfer. Payment instructions and your reference are emailed right after you order. Stock is reserved while we wait for your payment.",
+      "Pay with Wise by QR code or link after you place your order, then upload your receipt. Stock is reserved while we wait for your payment.",
   },
   [AMBOSS_PROVIDER_ID]: {
     icon: "coin",
-    title: "USDT · Amboss",
+    title: "Cash App · Bitcoin",
     description:
-      "Place your order, then pay in USDT on Amboss's secure checkout. Your order is confirmed as soon as your payment arrives.",
+      "Place your order, then pay with Bitcoin over Lightning on Amboss's secure checkout: scan the code with Cash App, Strike or any Lightning wallet. Your order is confirmed as soon as your payment arrives.",
   },
   [MAKEPAY_PROVIDER_ID]: {
     icon: "coin",
@@ -367,8 +363,9 @@ function Checkout({
   const hasDelivery = hasAddress && Boolean(method)
   const addressKey = [address?.country_code, address?.postal_code, address?.address_1].join("|")
   const optionsKey = [cart.id, cart.region_id, addressKey, cart.item_total].join("|")
-  // The email too: card payment can be limited to test checkouts (BLUESNAP_TEST_EMAILS).
-  const providersKey = [cart.id, cart.region_id, cart.currency_code, cart.email].join("|")
+  // The email too: card payment can be limited to test checkouts (BLUESNAP_TEST_EMAILS). The delivery
+  // country too: Cash App · Bitcoin (Amboss) is for US deliveries only.
+  const providersKey = [cart.id, cart.region_id, cart.currency_code, cart.email, address?.country_code].join("|")
   const options = useMemo(
     () => (loadedOptions?.key === optionsKey ? offeredOptions(loadedOptions.list, address?.country_code) : null),
     [loadedOptions, optionsKey, address?.country_code],
@@ -836,12 +833,22 @@ function Checkout({
                               <Typography sx={{ fontWeight: 600 }}>
                                 {ct(label.titleKey ? t(label.titleKey) : translateAction(act, label.title))}
                               </Typography>
+                              {provider.id === "pp_system_default" ? (
+                                <Box sx={{ ml: "auto !important", pl: 1 }}>
+                                  <WiseLogo height={16} />
+                                </Box>
+                              ) : provider.id === AMBOSS_PROVIDER_ID ? (
+                                <Box sx={{ ml: "auto !important", pl: 1 }}>
+                                  <CashAppLogo size={22} />
+                                </Box>
+                              ) : null}
                             </Stack>
                             {selected && label.description ? (
                               <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5 }}>
                                 {translateAction(act, label.description)}
                               </Typography>
                             ) : null}
+                            {selected && provider.id === "pp_system_default" ? <WiseCheckoutNote /> : null}
                           </Box>
                         </Box>
                       )
@@ -1702,14 +1709,14 @@ function PayPanel({
           provider === BLUESNAP_PROVIDER_ID
             ? "By paying and placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. We ship after your payment is confirmed."
             : provider === NMI_PROVIDER_ID
-            ? "By authorizing payment and placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Cards are captured when ready to dispatch. Bank debits must settle before dispatch."
-            : isPaygate(provider)
-              ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Continue to PayGate to pay. You can resume an unpaid payment from your order history. We ship after payment is verified."
-              : provider === AMBOSS_PROVIDER_ID
-                ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to Amboss to pay in USDT. If you don't finish, you can return to the payment from your order confirmation. We ship once your payment is confirmed."
-                : provider === MAKEPAY_PROVIDER_ID
-                  ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to MakePay to complete your payment; we ship as soon as it is confirmed."
-                  : "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will receive payment instructions by email; we ship as soon as payment is received.",
+              ? "By authorizing payment and placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Cards are captured when ready to dispatch. Bank debits must settle before dispatch."
+              : isPaygate(provider)
+                ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Continue to PayGate to pay. You can resume an unpaid payment from your order history. We ship after payment is verified."
+                : provider === AMBOSS_PROVIDER_ID
+                  ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to Amboss to pay with Bitcoin over Lightning, for example from Cash App. If you don't finish, you can return to the payment from your order confirmation. We ship once your payment is confirmed."
+                  : provider === MAKEPAY_PROVIDER_ID
+                    ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to MakePay to complete your payment; we ship as soon as it is confirmed."
+                    : "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Next you'll see your Wise payment details; we ship as soon as payment is received.",
         )}
       </Typography>
     </Box>

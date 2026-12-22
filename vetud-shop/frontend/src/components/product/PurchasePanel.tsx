@@ -40,6 +40,7 @@ import { useProductSelection } from "./ProductSelection"
 import QuantityStepper from "./QuantityStepper"
 import StockBadge from "./StockBadge"
 import AcceptedPaymentMethods from "../common/AcceptedPaymentMethods"
+import { visuallyHidden } from "../common/visually-hidden"
 import { brand } from "@/theme/tokens"
 
 /** A supply offered next to the vial format: bacteriostatic water, U-100 syringes. */
@@ -144,7 +145,7 @@ export default function PurchasePanel({
               {ct(money(price.amount, price.currencyCode))}
             </Typography>
             {price.original > price.amount ? (
-              <Typography sx={{ color: "text.secondary", textDecoration: "line-through" }}>
+              <Typography sx={{ fontSize: 20, color: "text.secondary", textDecoration: "line-through" }}>
                 {ct.rich(
                   "<slot0>Regular price </slot0>{v0}",
                   { v0: ct(money(price.original, price.currencyCode)) },
@@ -190,6 +191,26 @@ export default function PurchasePanel({
         ) : (
           <Typography sx={{ fontSize: 20, fontWeight: 600 }}>{ct("Not available in your region")}</Typography>
         )}
+        {price && off ? (
+          <Typography
+            sx={{
+              mt: 0.75,
+              display: "flex",
+              alignItems: "center",
+              gap: 0.75,
+              fontSize: 15,
+              fontWeight: 700,
+              color: "brand.green675",
+            }}
+          >
+            <Icon name="tag" sx={{ fontSize: 18 }} />
+            {ct.template(
+              "You save {v0} with the sale",
+              { v0: money(price.original - price.amount, price.currencyCode) },
+              { translateValues: false },
+            )}
+          </Typography>
+        ) : null}
         {saving ? (
           <Typography sx={{ mt: 0.5, fontSize: 14, fontWeight: 600, color: "brand.green675" }}>
             {act("setSaving", {
@@ -344,6 +365,17 @@ export default function PurchasePanel({
                               sx={{ display: "block", fontSize: 11, fontWeight: 500, color: "text.secondary" }}
                             >
                               {act("from")}
+                              {from.original > from.amount ? (
+                                <>
+                                  {" "}
+                                  <Box component="span" sx={{ fontSize: 12, textDecoration: "line-through" }}>
+                                    <Box component="span" sx={visuallyHidden}>
+                                      {ct("Regular price")}{" "}
+                                    </Box>
+                                    {ct(money(from.original, from.currencyCode))}
+                                  </Box>
+                                </>
+                              ) : null}
                             </Box>
                             {ct(money(from.amount, from.currencyCode))}
                           </Typography>
@@ -406,8 +438,24 @@ export default function PurchasePanel({
                         >
                           {ct(translateAction(act, value))}
                           {matchPrice ? (
-                            <Box component="span" sx={{ fontSize: 12, fontWeight: 500, color: "text.secondary" }}>
+                            <Box component="span" sx={{ fontSize: 12.5, fontWeight: 650, color: "brand.ink" }}>
                               {ct(money(matchPrice.amount, matchPrice.currencyCode))}
+                            </Box>
+                          ) : null}
+                          {matchPrice && matchPrice.original > matchPrice.amount ? (
+                            <Box
+                              component="span"
+                              sx={{
+                                fontSize: 11.5,
+                                fontWeight: 500,
+                                color: "text.secondary",
+                                textDecoration: "line-through",
+                              }}
+                            >
+                              <Box component="span" sx={visuallyHidden}>
+                                {ct("Regular price")}{" "}
+                              </Box>
+                              {ct(money(matchPrice.original, matchPrice.currencyCode))}
                             </Box>
                           ) : null}
                         </ToggleButton>

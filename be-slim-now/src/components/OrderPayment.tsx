@@ -19,6 +19,7 @@ import { colors, fonts, shadows } from "@/theme/tokens"
 import { useCountry } from "./CountryProvider"
 import { CONTACT_COLORS, ContactIcon } from "./icons/ContactIcon"
 import { useMessages } from "./MessagesProvider"
+import WisePayment, { type Receipt } from "./WisePayment"
 
 /** Payment methods are brand names, the same in every language; "card" comes from the messages. */
 const METHOD_NAMES: Record<string, string> = {
@@ -34,9 +35,12 @@ const METHOD_NAMES: Record<string, string> = {
   p24: "Przelewy24",
   multibanco: "Multibanco",
   mb_way: "MB WAY",
-  // The shop's crypto checkout, named as in the shop's own checkout.
-  amboss: "USDT · Amboss",
+  // The shop's Amboss checkout (Bitcoin over Lightning), named as in the shop's own checkout.
+  amboss: "Cash App · Bitcoin",
 }
+
+/** Paying with the owner's Wise link: shown on this page, no provider page to open (lib/payment.ts). */
+const WISE = "wise"
 
 const LOOK: Record<OrderPaymentState, { Icon: ComponentType<{ style?: CSSProperties }>; color: string }> = {
   unpaid: { Icon: LockFilled, color: colors.teal },
@@ -60,6 +64,7 @@ export default function OrderPayment({
   initialState,
   opened,
   methods,
+  receipts,
 }: {
   orderNumber: string
   orderKey: string
@@ -70,6 +75,8 @@ export default function OrderPayment({
   opened: boolean
   /** What the buyer can pay with; empty when the provider's page decides, null when online payment is off. */
   methods: string[] | null
+  /** The Wise receipts the buyer already sent. */
+  receipts: Receipt[]
 }) {
   const m = useMessages()
   const t = m.pay
@@ -88,6 +95,10 @@ export default function OrderPayment({
     () => false,
   )
   const choices = (methods ?? []).filter((method) => method !== "apple_pay" || applePay)
+  // Wise is shown on this page: chosen from the list, or straight away when it's the only way to pay.
+  const wiseOnly = choices.length === 1 && choices[0] === WISE
+  const [wiseChosen, setWiseChosen] = useState(receipts.length > 0)
+  const showWise = choices.includes(WISE) && (wiseOnly || wiseChosen)
 
   const pay = useCallback(
     async (method: string) => {
@@ -120,7 +131,7 @@ export default function OrderPayment({
   useEffect(() => {
     if (window.location.hash !== "#pay") return
     window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search)
-    if (initialState !== "unpaid" || onlyMethod === null) return
+    if (initialState !== "unpaid" || onlyMethod === null || onlyMethod === WISE) return
     // eslint-disable-next-line react-hooks/set-state-in-effect -- starts the redirect the order form asked for
     void pay(onlyMethod)
   }, [initialState, onlyMethod, pay])
@@ -154,8 +165,10 @@ export default function OrderPayment({
   const payable = state === "unpaid" || state === "pending" || state === "failed"
   const label = state === "unpaid" ? format(t.payButton, values) : state === "failed" ? t.tryAgain : t.continueButton
   const pickMethod = choices.length > 1 && state !== "pending"
-  // The identity check is Collect&Exchange's (cards and local methods), not Amboss's.
-  const cardChoice = !choices.length || choices.some((method) => method !== "amboss")
+  // The identity check is Collect&Exchange's (cards and local methods), not Amboss's or Wise's.
+  const cardChoice = !choices.length || choices.some((method) => method !== "amboss" && method !== WISE)
+  // Waiting for a Wise payment (the buyer's receipt is checked by hand) reads differently.
+  const wiseWaiting = showWise && state === "unpaid"
 
   return (
     <main
@@ -201,10 +214,10 @@ export default function OrderPayment({
                 margin: "16px 0 8px",
               }}
             >
-              {t[`${state}Title`]}
+              {wiseWaiting ? t.wiseHeading : t[`${state}Title`]}
             </Typography.Title>
             <Typography.Paragraph style={{ fontSize: 16, lineHeight: 1.6, color: colors.muted, margin: 0 }}>
-              {format(t[`${state}Text`], values)}
+              {format(wiseWaiting ? t.wiseText : t[`${state}Text`], values)}
             </Typography.Paragraph>
           </div>
 
@@ -229,7 +242,22 @@ export default function OrderPayment({
             </span>
           </Flex>
 
-          {payable && methods && (
+          {payable && showWise && (
+            <Flex vertical gap={12}>
+              <WisePayment
+                orderNumber={orderNumber}
+                price={price}
+                receiptApi={`/api/payments/${orderNumber}/receipt?${new URLSearchParams({ key: orderKey })}`}
+                initialReceipts={receipts}
+              />
+              {!wiseOnly && (
+                <Button type="link" onClick={() => setWiseChosen(false)}>
+                  {t.wiseOther}
+                </Button>
+              )}
+            </Flex>
+          )}
+          {payable && methods && !showWise && (
             <Flex vertical gap={12}>
               {pickMethod ? (
                 <>
@@ -242,9 +270,30 @@ export default function OrderPayment({
                       type={index === 0 ? "primary" : "default"}
                       loading={opening === method}
                       disabled={opening !== null && opening !== method}
-                      onClick={() => void pay(method)}
+                      onClick={() => (method === WISE ? setWiseChosen(true) : void pay(method))}
+                      icon={
+                        method === WISE ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- a 1.5 KB SVG
+                          <img
+                            src="/payments/wise-logo.svg"
+                            alt=""
+                            width={53}
+                            height={12}
+                            style={{ display: "block" }}
+                          />
+                        ) : method === "amboss" ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- a 1 KB SVG
+                          <img
+                            src="/payments/cashapp-logo.svg"
+                            alt=""
+                            width={18}
+                            height={18}
+                            style={{ display: "block" }}
+                          />
+                        ) : undefined
+                      }
                     >
-                      {method === "card" ? t.card : (METHOD_NAMES[method] ?? method)}
+                      {method === "card" ? t.card : method === WISE ? t.wiseMethod : (METHOD_NAMES[method] ?? method)}
                     </Button>
                   ))}
                 </>

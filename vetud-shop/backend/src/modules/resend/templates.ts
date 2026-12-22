@@ -1,6 +1,8 @@
 import { formatCurrency } from "../../lib/currencies"
+import { receiptPageUrl, wiseLinkLabel, wisePayUrl } from "../../lib/payment-receipts"
 import { unsubscribeToken } from "../../lib/newsletter"
 import { emailSettings } from "../../lib/notifications"
+import { RESEND_TEMPLATE_IDS } from "./template-ids"
 import {
   guestCheckoutAlert,
   newsletterSignupAlert,
@@ -16,6 +18,10 @@ import {
  */
 export const EmailTemplates = {
   ORDER_PLACED: "order-placed",
+  /** The order email for Wise / bank transfer: QR code, Pay with Wise, Upload your receipt (2026-12-23). */
+  ORDER_PLACED_WISE: "order-placed-wise",
+  /** To the owner: a buyer uploaded a payment receipt (shop or BeSlimNow), attached. */
+  PAYMENT_RECEIPT_ADMIN: "payment-receipt-admin",
   ORDER_PLACED_ADMIN: "order-placed-admin",
   SHIPMENT_CREATED: "shipment-created",
   CONTACT_MESSAGE: "contact-message",
@@ -74,6 +80,18 @@ type EmailOrder = {
     | null
   shipping_address?: EmailAddress | null
   shipping_methods?: { name?: string | null }[] | null
+}
+
+/** Built by notifyReceiptOwnerStep (workflows/steps/payment-receipt.ts). */
+type ReceiptAlertData = {
+  site: "shop" | "beslimnow"
+  order_number: string
+  customer_email: string
+  total: number
+  currency_code: string
+  file_name: string
+  uploaded_at: string
+  admin_url: string
 }
 
 type Offer = { code: string; headline: string; description: string | null; discount: string; ends_at: string | null }
@@ -183,27 +201,84 @@ const builders: Record<string, Builder> = {
   [EmailTemplates.NEWSLETTER_SIGNUP_ADMIN]: (data) =>
     newsletterSignupAlert(data as unknown as NewsletterSignupAlertData),
   [EmailTemplates.GUEST_CHECKOUT_ADMIN]: (data) => guestCheckoutAlert(data as unknown as GuestCheckoutAlertData),
-  [EmailTemplates.ORDER_PLACED]: (data) => ({
-    variables: {
+  [EmailTemplates.ORDER_PLACED]: (data) => {
+    const shared = {
       ...orderVariables(data.order),
       NAME_SUFFIX: data.order.shipping_address?.first_name ? `, ${data.order.shipping_address.first_name}` : "",
       PAYMENT_SUMMARY:
         data.payment_summary ??
         "We have received your order and reserved the stock. It ships as soon as your payment is confirmed.",
-      PAYMENT_DETAILS:
-        data.manual_payment === false
-          ? "No further payment step is needed by email."
-          : [
-              `Amount due: ${money(data.order.total, data.order.currency_code)}`,
-              `Payment reference: ${orderNumber(data.order)}`,
-              data.payment_instructions,
-              data.bank_details?.split(" | ").join("\n"),
-            ]
-              .filter(Boolean)
-              .join("\n"),
       STOREFRONT_URL: data.storefront_url,
-    },
-  }),
+    }
+    if (data.manual_payment === false)
+      return { variables: { ...shared, PAYMENT_DETAILS: "No further payment step is needed by email." } }
+
+    // Wise / bank transfer: pay with the QR code or link, then upload the receipt (owner, 2026-12-23).
+    const amount = money(data.order.total, data.order.currency_code)
+    const reference = orderNumber(data.order)
+    const receiptUrl = receiptPageUrl(data.storefront_url, data.order.id)
+    const bank = data.bank_details?.split(" | ").join("\n") ?? ""
+    if (RESEND_TEMPLATE_IDS[EmailTemplates.ORDER_PLACED_WISE])
+      return {
+        template: EmailTemplates.ORDER_PLACED_WISE,
+        variables: {
+          ...shared,
+          AMOUNT_DUE: amount,
+          REFERENCE: reference,
+          WISE_URL: wisePayUrl(),
+          WISE_LINK: wiseLinkLabel(),
+          RECEIPT_URL: receiptUrl,
+          BANK_DETAILS: bank ? `Or pay by bank transfer:\n${bank}` : "",
+        },
+      }
+    // Until order-placed-wise is published, the same steps as text in the older email.
+    return {
+      variables: {
+        ...shared,
+        PAYMENT_DETAILS: [
+          `Amount due: ${amount}`,
+          `Payment reference: ${reference}`,
+          `1. Pay with Wise: ${wisePayUrl()}`,
+          "2. Put your order number in the payment reference.",
+          `3. Upload your receipt: ${receiptUrl}`,
+          bank ? `Or pay by bank transfer:\n${bank}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      },
+    }
+  },
+  [EmailTemplates.PAYMENT_RECEIPT_ADMIN]: (data) => {
+    const receipt = data as unknown as ReceiptAlertData
+    const site = receipt.site === "beslimnow" ? "BeSlimNow" : "VETUD shop"
+    const amount = money(receipt.total, receipt.currency_code)
+    const variables = {
+      SITE_NAME: site,
+      ORDER_NUMBER: receipt.order_number,
+      CUSTOMER_EMAIL: receipt.customer_email,
+      AMOUNT_DUE: amount,
+      FILE_NAME: receipt.file_name,
+      UPLOADED_AT: dateTime(receipt.uploaded_at),
+      ADMIN_URL: receipt.admin_url,
+    }
+    if (RESEND_TEMPLATE_IDS[EmailTemplates.PAYMENT_RECEIPT_ADMIN]) return { variables }
+    // Until payment-receipt-admin is published, the owner's contact-message email carries it.
+    return {
+      template: EmailTemplates.CONTACT_MESSAGE,
+      subject: `Payment receipt · ${site} order ${receipt.order_number} · ${amount}`,
+      variables: {
+        SUBJECT: `Payment receipt for order ${receipt.order_number}`,
+        NAME: receipt.customer_email,
+        SENDER_EMAIL: receipt.customer_email,
+        ORDER_REF: ` · Order ${receipt.order_number}`,
+        MESSAGE: [
+          `${site} order ${receipt.order_number} (${amount}): the buyer uploaded a payment receipt. It's attached.`,
+          `Check Wise for ${amount} with ${receipt.order_number} as reference before you ship.`,
+          `Open the order: ${receipt.admin_url}`,
+        ].join("\n"),
+      },
+    }
+  },
   [EmailTemplates.ORDER_PLACED_ADMIN]: (data) => ({
     variables: {
       ...orderVariables(data.order),
@@ -316,6 +391,7 @@ const builders: Record<string, Builder> = {
 /** Emails to the owner and the admin team ("audience": "owner" in templates.json): no unsubscribe link. */
 const OWNER_TEMPLATES = new Set<string>([
   EmailTemplates.ORDER_PLACED_ADMIN,
+  EmailTemplates.PAYMENT_RECEIPT_ADMIN,
   EmailTemplates.CONTACT_MESSAGE,
   EmailTemplates.USER_INVITE,
   EmailTemplates.NEWSLETTER_SIGNUP_ADMIN,

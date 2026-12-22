@@ -15,6 +15,7 @@ import { ButtonLink } from "../common/links"
 import { useStore } from "../store/StoreProvider"
 import CartAnnouncer from "./CartAnnouncer"
 import CartLineItem from "./CartLineItem"
+import CartSavings from "./CartSavings"
 import FreeShippingProgress from "./FreeShippingProgress"
 import AcceptedPaymentMethods from "../common/AcceptedPaymentMethods"
 import { brand } from "@/theme/tokens"
@@ -119,9 +120,12 @@ export default function CartDrawer() {
                 <Typography sx={{ fontWeight: 600 }}>−{ct(money(discount, currency))}</Typography>
               </Stack>
             ) : null}
-            <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
+            <Typography variant="body2" sx={{ color: "text.secondary", mb: 1.5 }}>
               {ct("Shipping and taxes are calculated at checkout.")}
             </Typography>
+            <Box sx={{ mb: 2, "&:empty": { display: "none" } }}>
+              <CartSavings items={items} currencyCode={currency} />
+            </Box>
             <Stack direction="row" spacing={1.5}>
               <ButtonLink href="/cart" variant="outlined" color="primary" onClick={closeDrawer} sx={{ flex: 1 }}>
                 {act("viewCart")}

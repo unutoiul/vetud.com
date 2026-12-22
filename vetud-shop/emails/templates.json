@@ -97,6 +97,22 @@
     ],
     "audience": "owner"
   },
+  "payment-receipt-admin": {
+    "id": null,
+    "name": "VETUD · Payment receipt (store owner)",
+    "subject": "Payment receipt · {{{SITE_NAME}}} order {{{ORDER_NUMBER}}} · {{{AMOUNT_DUE}}}",
+    "preheader": "{{{CUSTOMER_EMAIL}}} uploaded a receipt. Check Wise before you ship.",
+    "variables": [
+      "SITE_NAME",
+      "ORDER_NUMBER",
+      "CUSTOMER_EMAIL",
+      "AMOUNT_DUE",
+      "FILE_NAME",
+      "UPLOADED_AT",
+      "ADMIN_URL"
+    ],
+    "audience": "owner"
+  },
   "order-placed": {
     "id": "a66f386f-5581-42bc-8f36-b732cbb68081",
     "name": "VETUD · Order received",
@@ -114,6 +130,30 @@
       "PAYMENT_SUMMARY",
       "PAYMENT_DETAILS",
       "STOREFRONT_URL"
+    ]
+  },
+  "order-placed-wise": {
+    "id": null,
+    "name": "VETUD · Order received (pay with Wise)",
+    "subject": "Order {{{ORDER_NUMBER}}} received: pay with Wise",
+    "preheader": "Pay {{{AMOUNT_DUE}}} with Wise, then upload your receipt.",
+    "variables": [
+      "ORDER_NUMBER",
+      "ITEMS",
+      "TOTALS_LABELS",
+      "TOTALS_VALUES",
+      "ORDER_TOTAL",
+      "SHIP_TO",
+      "SHIPPING_METHOD",
+      "NAME_SUFFIX",
+      "PAYMENT_SUMMARY",
+      "STOREFRONT_URL",
+      "AMOUNT_DUE",
+      "REFERENCE",
+      "WISE_URL",
+      "WISE_LINK",
+      "RECEIPT_URL",
+      "BANK_DETAILS"
     ]
   },
   "password-reset": {

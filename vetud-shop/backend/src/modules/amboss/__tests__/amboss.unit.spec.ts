@@ -5,11 +5,13 @@ import { processPaymentWorkflow } from "@medusajs/medusa/core-flows"
 import AmbossProvider from "../service"
 import { ambossWebhookGuard } from "../../../api/amboss-guards"
 import { createAmbossClient } from "../../../lib/amboss-client"
-import { AMBOSS_PROVIDER, AMBOSS_WEBHOOK_PROVIDER, getAmbossConfig } from "../../../lib/amboss-config"
-import { readAmboss, sealAmboss, toMinorUnits, usdValue } from "../../../lib/amboss-state"
+import { AMBOSS_PROVIDER, AMBOSS_WEBHOOK_PROVIDER, ambossAllowedFor, getAmbossConfig } from "../../../lib/amboss-config"
+import { priceInAsset, readAmboss, sealAmboss, toMinorUnits, usdValue } from "../../../lib/amboss-state"
 import type { AmbossWebhookInput } from "../../../lib/amboss-webhook"
 import { guardAmbossFulfillment, reconcileAmboss } from "../../../workflows/amboss"
 import { ambossCheckout } from "../../../workflows/amboss-checkout"
+import { openBeslimnowInvoice } from "../../../workflows/beslimnow-amboss"
+import { BESLIMNOW_MODULE } from "../../../modules/beslimnow"
 
 jest.mock("@medusajs/medusa/core-flows", () => ({ processPaymentWorkflow: jest.fn() }))
 
@@ -47,11 +49,11 @@ function ambossApi(operations: Record<string, Operation>) {
   return { calls, fetch: fetchStub as unknown as typeof fetch }
 }
 
-const wallet = (asset: { precision?: number; symbol?: string } = {}, type = "SANDBOX") => ({
+const wallet = (asset: { precision?: number; symbol?: string } = {}, type = "SANDBOX", id = WALLET) => ({
   payment: {
     wallet: {
       find_one: {
-        id: WALLET,
+        id,
         name: "Shop",
         asset_id: ASSET,
         environment_id: "env_unit",
@@ -66,10 +68,19 @@ const wallet = (asset: { precision?: number; symbol?: string } = {}, type = "SAN
   },
 })
 
-function transaction(id: string, input: { amount?: string; idempotency_key?: string }, status = "PENDING") {
+type Asset = { symbol: string; precision: number }
+const USDT: Asset = { symbol: "USDT", precision: 6 }
+const BTC: Asset = { symbol: "BTC", precision: 8 }
+
+function transaction(
+  id: string,
+  input: { amount?: string; idempotency_key?: string; wallet_id?: string },
+  status = "PENDING",
+  asset: Asset = USDT,
+) {
   return {
     id,
-    wallet_id: WALLET,
+    wallet_id: input.wallet_id ?? WALLET,
     idempotency_key: input.idempotency_key ?? "",
     direction: "RECEIVE",
     status,
@@ -78,7 +89,7 @@ function transaction(id: string, input: { amount?: string; idempotency_key?: str
     created_at: stamp,
     updated_at: stamp,
     amount: { id: "amt", display_amount: "12.5", full_amount: input.amount ?? "12500000" },
-    asset: { id: ASSET, symbol: "USDT", type: "TAPROOT_ASSET", precision: 6 },
+    asset: { id: ASSET, type: "TAPROOT_ASSET", ...asset },
     checkout: { id: `chk_${id}`, url: `https://ambosspay.com/checkout/chk_${id}` },
   }
 }
@@ -99,6 +110,26 @@ function api(precision = 6) {
     },
     GetTransaction: (variables) => ({
       payment: { transaction: { find_one: transaction(String(variables.id), {}) } },
+    }),
+  })
+}
+
+/** A BTC wallet whose Amboss price moves: each price read answers the next of `prices`. */
+function btcApi(prices: string[], walletId = WALLET) {
+  let invoices = 0
+  const price = () => (prices.length > 1 ? prices.shift()! : prices[0])
+  return ambossApi({
+    GetWallet: () => wallet(BTC, "SANDBOX", walletId),
+    GetWalletPrice: () => ({
+      payment: { wallet: { find_one: { id: walletId, asset: { id: ASSET, ...BTC, prices: { usd: price() } } } } },
+    }),
+    CreateReceiveTransaction: (variables) => {
+      invoices += 1
+      const input = variables.input as Record<string, string>
+      return { payment: { transaction: { create_receive: transaction(`tx_${invoices}`, input, "PENDING", BTC) } } }
+    },
+    GetTransaction: (variables) => ({
+      payment: { transaction: { find_one: transaction(String(variables.id), {}, "PENDING", BTC) } },
     }),
   })
 }
@@ -208,7 +239,7 @@ async function shop(network = api()) {
     email: "Tester@Example.com",
     total: 12.5,
     currency_code: "usd",
-    shipping_address: { country_code: "DE" },
+    shipping_address: { country_code: "US" },
   }
   const query = {
     graph: jest.fn(async ({ entity }: { entity: string }) =>
@@ -239,7 +270,7 @@ async function shop(network = api()) {
   return { provider, session, payments, order, logger, container, run, client, network, state, token }
 }
 
-describe("Amboss USDT payments", () => {
+describe("Amboss payments", () => {
   let originalEnv: NodeJS.ProcessEnv
   beforeEach(() => {
     originalEnv = process.env
@@ -262,6 +293,15 @@ describe("Amboss USDT payments", () => {
     )
   })
 
+  it("offers Cash App · Bitcoin to US deliveries only", () => {
+    const config = getAmbossConfig()
+    expect(ambossAllowedFor(config, "tester@example.com", "US")).toBe(true)
+    expect(ambossAllowedFor(config, "tester@example.com", "us")).toBe(true)
+    for (const country of ["DE", "gb", "ca", "", null, undefined])
+      expect(ambossAllowedFor(config, "tester@example.com", country)).toBe(false)
+    expect(ambossAllowedFor(config, "someone@example.com", "US")).toBe(false)
+  })
+
   it("prices in the asset's smallest unit as a string, rounding up, from the precision it is given", () => {
     expect(toMinorUnits(usdValue("12.5", "USD", {}), 6)).toBe("12500000")
     expect(toMinorUnits(usdValue("12.5", "USD", {}), 2)).toBe("1250")
@@ -278,15 +318,94 @@ describe("Amboss USDT payments", () => {
     expect(six.network.calls.map((call) => call.operation)).toEqual(["GetWallet"])
   })
 
-  it("refuses a wallet from the other environment or one that isn't a dollar stablecoin", async () => {
+  it("refuses a wallet from the other environment, or one Amboss can't price", async () => {
     const live = ambossApi({ GetWallet: () => wallet({}, "LIVE") })
-    const btc = ambossApi({ GetWallet: () => wallet({ symbol: "BTC", precision: 8 }) })
-    for (const network of [live, btc]) {
+    const unpriced = btcApi([""])
+    for (const network of [live, unpriced]) {
       const provider = new AmbossProvider({}, { ...getAmbossConfig(), fetch: network.fetch })
       await expect(
         provider.initiatePayment({ amount: 10, currency_code: "usd", context: { idempotency_key: SESSION } }),
-      ).rejects.toThrow(/environment|stablecoin/)
+      ).rejects.toThrow(/environment|no price/)
     }
+  })
+
+  it("prices BTC at Amboss's own price, rounded up to the next sat", () => {
+    expect(priceInAsset(usdValue("59.25", "USD", {}), { ...BTC, usd: "49115.67762526096" })).toBe("120634")
+    expect(priceInAsset(usdValue("12.5", "USD", {}), { ...USDT, usd: "0.9991" })).toBe("12500000")
+    expect(() => priceInAsset(usdValue("1", "USD", {}), { ...BTC, usd: "0" })).toThrow(/no price/)
+    expect(() => priceInAsset(usdValue("1", "USD", {}), { ...BTC, usd: null })).toThrow(/no price/)
+  })
+
+  it("prices each BTC invoice as it opens, gives it 15 minutes, and settles against that invoice", async () => {
+    // $50,000 when checkout starts, $40,000 by the time the shopper opens the invoice.
+    const test = await shop(btcApi(["50000", "40000"]))
+    expect(test.state()).toMatchObject({ asset_symbol: "BTC", precision: 8, amount_minor: "25000" })
+    await ambossCheckout({ session_id: SESSION, token: test.token }, test.container, test.client)
+    const created = test.network.calls.find((call) => call.operation === "CreateReceiveTransaction")!
+    expect(created.variables.input).toMatchObject({ amount: "31250", expires_in_seconds: 900 })
+    expect(test.state().invoices[0]).toMatchObject({ id: "tx_1", amount_minor: "31250" })
+
+    // Paying the checkout-time amount on that invoice is not a match; its own amount is.
+    await expect(
+      reconcileAmboss(delivery(completed({ amount: "25000", id: "evt_old" })), test.container, test.client),
+    ).resolves.toEqual({ state: "review" })
+    expect(test.state()).toMatchObject({ settled: false, review: "mismatch" })
+  })
+
+  it("credits a BTC invoice paid in full", async () => {
+    const test = await shop(btcApi(["40000"]))
+    await ambossCheckout({ session_id: SESSION, token: test.token }, test.container, test.client)
+    await expect(
+      reconcileAmboss(delivery(completed({ amount: "31250" })), test.container, test.client),
+    ).resolves.toEqual({ state: "paid" })
+    expect(test.run).toHaveBeenCalledTimes(1)
+    expect(test.state()).toMatchObject({ settled: true, settle_amount: "31250" })
+  })
+
+  it("gives BeSlimNow its own key and wallet, or the shop's when it has none", () => {
+    expect(getAmbossConfig(env)).toMatchObject({ beslimnowApiKey: env.AMBOSS_API_KEY, beslimnowWalletId: WALLET })
+    expect(
+      getAmbossConfig({ ...env, AMBOSS_BESLIMNOW_API_KEY: "amb_test_bsn", AMBOSS_BESLIMNOW_WALLET_ID: "wal_bsn" }),
+    ).toMatchObject({ beslimnowApiKey: "amb_test_bsn", beslimnowWalletId: "wal_bsn" })
+    // A live BeSlimNow key next to a sandbox shop key would mix real and test money.
+    expect(() => getAmbossConfig({ ...env, AMBOSS_BESLIMNOW_API_KEY: "amb_live_bsn" })).toThrow(/same environment/)
+  })
+
+  it("opens BeSlimNow invoices on BeSlimNow's own wallet, priced in BTC", async () => {
+    process.env = { ...process.env, AMBOSS_BESLIMNOW_API_KEY: "amb_test_bsn", AMBOSS_BESLIMNOW_WALLET_ID: "wal_bsn" }
+    const network = btcApi(["40000"], "wal_bsn")
+    const order = {
+      order_number: "VP-123456-ABCD",
+      status: "awaiting_payment",
+      paid_at: null,
+      email: "tester@example.com",
+      total: 12.5,
+      currency: "usd",
+      country: "US",
+    }
+    const container = {
+      resolve: (name: string) =>
+        name === BESLIMNOW_MODULE
+          ? { listBeslimnowOrders: async () => [order] }
+          : { info: jest.fn(), warn: jest.fn(), error: jest.fn() },
+    } as unknown as MedusaContainer
+    const client = createAmbossClient(
+      { apiKey: "amb_test_bsn", webhookSecret: env.AMBOSS_WEBHOOK_SECRET },
+      network.fetch,
+    )
+    const invoice = await openBeslimnowInvoice(
+      { order_number: order.order_number, attempt: 1, return_url: "https://www.beslimnow.com/order/VP-123456-ABCD" },
+      container,
+      client,
+    )
+    expect(invoice).toMatchObject({ id: "tx_1", status: "created", amount: 12.5, currency: "usd" })
+    const created = network.calls.find((call) => call.operation === "CreateReceiveTransaction")!
+    expect(created.variables.input).toMatchObject({
+      wallet_id: "wal_bsn",
+      amount: "31250",
+      expires_in_seconds: 900,
+      idempotency_key: "beslimnow:VP-123456-ABCD:1",
+    })
   })
 
   it("takes Amboss's Lightning USDT wallet, which it labels USDTL", async () => {
@@ -334,13 +453,14 @@ describe("Amboss USDT payments", () => {
     expect(test.network.calls.filter((call) => call.operation === "CreateReceiveTransaction")).toHaveLength(1)
   })
 
-  it.each(["token", "tester", "total", "canceled"])("refuses the invoice link for a bad %s", async (kind) => {
+  it.each(["token", "tester", "total", "canceled", "country"])("refuses the invoice link for a bad %s", async (kind) => {
     const test = await shop()
     let token = test.token
     if (kind === "token") token = "0".repeat(64)
     if (kind === "tester") test.order.email = "someone@example.com"
     if (kind === "total") test.order.total = 13
     if (kind === "canceled") test.order.status = "canceled"
+    if (kind === "country") test.order.shipping_address = { country_code: "DE" }
     await expect(ambossCheckout({ session_id: SESSION, token }, test.container, test.client)).rejects.toThrow()
     expect(test.network.calls.some((call) => call.operation === "CreateReceiveTransaction")).toBe(false)
   })
