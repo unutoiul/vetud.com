@@ -1,6 +1,7 @@
 {
   "contact-message": {
-    "name": "VETUD Â· Contact form message (store owner)",
+    "id": "227fbe25-ec98-4bed-817b-f1fca390c2ce",
+    "name": "VETUD · Contact form message (store owner)",
     "subject": "Contact form: {{{SUBJECT}}} ({{{NAME}}})",
     "preheader": "{{{NAME}}} sent a message through the contact form.",
     "variables": [
@@ -10,20 +11,20 @@
       "ORDER_REF",
       "MESSAGE"
     ],
-    "audience": "owner",
-    "id": "227fbe25-ec98-4bed-817b-f1fca390c2ce"
+    "audience": "owner"
   },
   "customer-welcome": {
-    "name": "VETUD Â· Welcome (new account)",
+    "id": "14bfde48-4c53-4320-9cd7-432196167742",
+    "name": "VETUD · Welcome (new account)",
     "subject": "Welcome to VETUD",
     "preheader": "Your VETUD account is ready.",
     "variables": [
       "NAME_SUFFIX"
-    ],
-    "id": "14bfde48-4c53-4320-9cd7-432196167742"
+    ]
   },
   "newsletter-offer": {
-    "name": "VETUD Â· Newsletter offer code",
+    "id": "54185bad-6d06-491d-9d8c-b311e574244d",
+    "name": "VETUD · Newsletter offer code",
     "subject": "Your {{{DISCOUNT}}} VETUD code",
     "preheader": "Your code {{{CODE}}} is inside.",
     "variables": [
@@ -33,20 +34,20 @@
       "VALIDITY",
       "DESCRIPTION",
       "SHOP_URL"
-    ],
-    "id": "54185bad-6d06-491d-9d8c-b311e574244d"
+    ]
   },
   "newsletter-welcome": {
-    "name": "VETUD Â· Newsletter sign-up",
+    "id": "08fd4145-a7bb-4e6e-827e-715b844974ab",
+    "name": "VETUD · Newsletter sign-up",
     "subject": "You're subscribed to VETUD offers and news",
     "preheader": "Thanks for signing up for VETUD offers and news.",
     "variables": [
       "SHOP_URL"
-    ],
-    "id": "08fd4145-a7bb-4e6e-827e-715b844974ab"
+    ]
   },
   "order-canceled": {
-    "name": "VETUD Â· Order canceled",
+    "id": "8a22fbf7-9577-480b-87e0-af5648387042",
+    "name": "VETUD · Order canceled",
     "subject": "Order {{{ORDER_NUMBER}}} has been canceled",
     "preheader": "Order {{{ORDER_NUMBER}}} has been canceled and won't ship.",
     "variables": [
@@ -59,11 +60,11 @@
       "SHIPPING_METHOD",
       "PAYMENT_NOTE",
       "STOREFRONT_URL"
-    ],
-    "id": "8a22fbf7-9577-480b-87e0-af5648387042"
+    ]
   },
   "order-delivered": {
-    "name": "VETUD Â· Order delivered",
+    "id": "8fa45db3-0073-4e17-b591-3e32fed30cff",
+    "name": "VETUD · Order delivered",
     "subject": "Order {{{ORDER_NUMBER}}} has been delivered",
     "preheader": "Your VETUD order {{{ORDER_NUMBER}}} has arrived.",
     "variables": [
@@ -75,11 +76,11 @@
       "SHIP_TO",
       "SHIPPING_METHOD",
       "STOREFRONT_URL"
-    ],
-    "id": "8fa45db3-0073-4e17-b591-3e32fed30cff"
+    ]
   },
   "order-placed-admin": {
-    "name": "VETUD Â· New order (store owner)",
+    "id": "c67a539c-3fb1-4302-860d-564e5c92591b",
+    "name": "VETUD · New order (store owner)",
     "subject": "New order {{{ORDER_NUMBER}}}: {{{ORDER_TOTAL}}}",
     "preheader": "New order {{{ORDER_NUMBER}}} from {{{CUSTOMER_EMAIL}}}",
     "variables": [
@@ -94,11 +95,11 @@
       "ADMIN_ACTION",
       "ADMIN_ORDER_URL"
     ],
-    "audience": "owner",
-    "id": "c67a539c-3fb1-4302-860d-564e5c92591b"
+    "audience": "owner"
   },
   "order-placed": {
-    "name": "VETUD Â· Order received",
+    "id": "a66f386f-5581-42bc-8f36-b732cbb68081",
+    "name": "VETUD · Order received",
     "subject": "Order {{{ORDER_NUMBER}}} received",
     "preheader": "We have your order {{{ORDER_NUMBER}}}. Here is how to pay.",
     "variables": [
@@ -113,20 +114,20 @@
       "PAYMENT_SUMMARY",
       "PAYMENT_DETAILS",
       "STOREFRONT_URL"
-    ],
-    "id": "a66f386f-5581-42bc-8f36-b732cbb68081"
+    ]
   },
   "password-reset": {
-    "name": "VETUD Â· Password reset",
+    "id": "5c6e4d92-4dda-48c3-84a7-696d8df9bf13",
+    "name": "VETUD · Password reset",
     "subject": "Reset your VETUD password",
     "preheader": "Use this link to choose a new password. It expires in 15 minutes.",
     "variables": [
       "RESET_URL"
-    ],
-    "id": "5c6e4d92-4dda-48c3-84a7-696d8df9bf13"
+    ]
   },
   "payment-received": {
-    "name": "VETUD Â· Payment received",
+    "id": "cf3355a8-c944-4114-bbf1-ad8d1ec3c39f",
+    "name": "VETUD · Payment received",
     "subject": "Payment received for order {{{ORDER_NUMBER}}}",
     "preheader": "Payment received for order {{{ORDER_NUMBER}}}. We are packing it now.",
     "variables": [
@@ -140,11 +141,11 @@
       "PAYMENT_LINE",
       "AMOUNT",
       "STOREFRONT_URL"
-    ],
-    "id": "cf3355a8-c944-4114-bbf1-ad8d1ec3c39f"
+    ]
   },
   "refund-issued": {
-    "name": "VETUD Â· Refund issued",
+    "id": "5bee1584-40ce-4290-8572-25655d8b496a",
+    "name": "VETUD · Refund issued",
     "subject": "Refund of {{{REFUND_AMOUNT}}} for order {{{ORDER_NUMBER}}}",
     "preheader": "We've refunded {{{REFUND_AMOUNT}}} for order {{{ORDER_NUMBER}}}.",
     "variables": [
@@ -152,11 +153,11 @@
       "REFUND_AMOUNT",
       "ORDER_TOTAL",
       "STOREFRONT_URL"
-    ],
-    "id": "5bee1584-40ce-4290-8572-25655d8b496a"
+    ]
   },
   "return-received": {
-    "name": "VETUD Â· Return received",
+    "id": "df1b736e-fb51-4e50-95eb-6876bb21c79b",
+    "name": "VETUD · Return received",
     "subject": "We've received your return for order {{{ORDER_NUMBER}}}",
     "preheader": "We have received your return for order {{{ORDER_NUMBER}}}.",
     "variables": [
@@ -164,11 +165,11 @@
       "RETURN_ITEMS",
       "REFUND_LINE",
       "STOREFRONT_URL"
-    ],
-    "id": "df1b736e-fb51-4e50-95eb-6876bb21c79b"
+    ]
   },
   "shipment-created": {
-    "name": "VETUD Â· Order shipped",
+    "id": "44f0fc16-6ec1-444a-b3cb-1c241ecf817e",
+    "name": "VETUD · Order shipped",
     "subject": "Order {{{ORDER_NUMBER}}} has shipped",
     "preheader": "Your VETUD order {{{ORDER_NUMBER}}} is on its way. Tracking inside.",
     "variables": [
@@ -182,22 +183,22 @@
       "TRACKING",
       "TRACK_URL",
       "STOREFRONT_URL"
-    ],
-    "id": "44f0fc16-6ec1-444a-b3cb-1c241ecf817e"
+    ]
   },
   "user-invite": {
-    "name": "VETUD Â· Admin invitation",
+    "id": "9485eeb0-7a43-42c0-897a-d617c7ea9a3b",
+    "name": "VETUD · Admin invitation",
     "subject": "You're invited to the VETUD admin",
     "preheader": "Accept your invitation to manage the VETUD store.",
     "variables": [
       "INVITE_URL",
       "EXPIRY_NOTE"
     ],
-    "audience": "owner",
-    "id": "9485eeb0-7a43-42c0-897a-d617c7ea9a3b"
+    "audience": "owner"
   },
   "guest-checkout-admin": {
-    "name": "VETUD Â· Guest checkout started (store owner)",
+    "id": "4b5ac46c-3452-4352-895c-162ecbf491e3",
+    "name": "VETUD · Guest checkout started (store owner)",
     "alias": "vetud-guest-checkout-alert",
     "subject": "Guest checkout started: {{{CUSTOMER_EMAIL}}} ({{{CART_VALUE}}})",
     "preheader": "{{{CUSTOMER_EMAIL}}} started checkout without an account, with {{{CART_VALUE}}} in the cart.",
@@ -210,11 +211,11 @@
       "STARTED",
       "UNFINISHED_URL"
     ],
-    "audience": "owner",
-    "id": "4b5ac46c-3452-4352-895c-162ecbf491e3"
+    "audience": "owner"
   },
   "newsletter-signup-admin": {
-    "name": "VETUD Â· Newsletter sign-up (store owner)",
+    "id": "59407405-131d-45e5-ab33-3d3d9f846486",
+    "name": "VETUD · Newsletter sign-up (store owner)",
     "alias": "vetud-newsletter-signup-alert",
     "subject": "New newsletter sign-up: {{{CUSTOMER_EMAIL}}}",
     "preheader": "{{{CUSTOMER_EMAIL}}} signed up for VETUD offers and news.",
@@ -226,11 +227,11 @@
       "SIGNED_UP",
       "CUSTOMER_URL"
     ],
-    "audience": "owner",
-    "id": "59407405-131d-45e5-ab33-3d3d9f846486"
+    "audience": "owner"
   },
   "sign-in-code": {
-    "name": "VETUD Â· Sign-in code",
+    "id": "aa87267b-f705-44eb-b961-bdd1e559c574",
+    "name": "VETUD · Sign-in code",
     "alias": "vetud-sign-in-code",
     "subject": "Your VETUD sign-in code",
     "preheader": "Use {{{CODE}}} to finish signing in. It expires in {{{MINUTES}}} minutes.",
@@ -238,7 +239,6 @@
       "CODE",
       "MINUTES",
       "GREETING"
-    ],
-    "id": "aa87267b-f705-44eb-b961-bdd1e559c574"
+    ]
   }
 }
