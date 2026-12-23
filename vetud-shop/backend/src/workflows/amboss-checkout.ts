@@ -102,7 +102,7 @@ export async function ambossCheckout(
       // Paid already: back to the order, never a second invoice.
       if (state.settled) return { url: confirmed.href }
       if (!ambossCountryAllowed(shipping))
-        ambossError("Cash App · Bitcoin is only available for US deliveries. Contact us to pay another way.")
+        ambossError("Cash App is only available for US deliveries. Contact us to pay another way.")
       if (!ambossAllowedFor(config, order.email, shipping)) ambossError("Amboss payment isn't available for this order.")
 
       const last = state.invoices.at(-1)

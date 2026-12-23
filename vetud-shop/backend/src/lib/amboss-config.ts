@@ -107,7 +107,7 @@ export function getAmbossConfig(env: NodeJS.ProcessEnv = process.env) {
 export type AmbossConfig = ReturnType<typeof getAmbossConfig>
 
 /**
- * Cash App · Bitcoin is for US deliveries only (owner, 2026-12-23): Cash App is a US app. Lowercase
+ * Cash App (Amboss) is for US deliveries only (owner, 2026-12-23): Cash App is a US app. Lowercase
  * ISO country codes; the shop sends the delivery country, BeSlimNow its order's country.
  */
 export const AMBOSS_COUNTRIES: ReadonlySet<string> = new Set(["us"])

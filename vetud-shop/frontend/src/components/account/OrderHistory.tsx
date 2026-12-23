@@ -30,7 +30,6 @@ import {
   type CustomerOrdersResponse,
 } from "@/lib/orders"
 import { useMoney } from "@/lib/money"
-import { paygateOrderLink } from "@/lib/paygate"
 import { ambossOrderLink } from "@/lib/amboss"
 import { formatAddressLines } from "@/lib/address"
 import Icon from "../brand/Icon"
@@ -246,23 +245,11 @@ function OrderCard({ order }: { order: CustomerOrder }) {
 
       <Stack spacing={2} sx={{ px: { xs: 2.5, md: 3.5 }, py: 2.5 }}>
         {paymentNotice ? (
-          <Alert severity={order.payment_summary?.review === "pending_settlement" ? "info" : "warning"}>
-            {ct(paymentNotice)}
-          </Alert>
-        ) : null}
-        {paygateOrderLink(order.payment_summary?.checkout_url) ? (
-          <Button
-            component="a"
-            href={paygateOrderLink(order.payment_summary?.checkout_url)!}
-            variant="contained"
-            sx={{ alignSelf: "flex-start" }}
-          >
-            {ct("Continue payment with PayGate")}
-          </Button>
+          <Alert severity="warning">{ct(paymentNotice)}</Alert>
         ) : null}
         {ambossLink ? (
           <Button component="a" href={ambossLink} variant="contained" sx={{ alignSelf: "flex-start" }}>
-            {ct("Pay with Cash App or Bitcoin")}
+            {ct("Pay with Cash App")}
           </Button>
         ) : null}
         {shipments.length ? (

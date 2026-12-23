@@ -15,8 +15,7 @@ import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { AMBOSS_PAY_LINK, ambossOrderLink } from "@/lib/amboss"
 import { sdk } from "@/lib/medusa/sdk"
-import { confirmationPayment } from "@/lib/nmi"
-import { orderNumber, type CustomerOrder } from "@/lib/orders"
+import { confirmationPayment, orderNumber, type CustomerOrder } from "@/lib/orders"
 import { parseOrderReceipt, receiptCartId } from "@/lib/order-receipt"
 import { ButtonLink } from "../common/links"
 import { useAccount } from "../account/AccountProvider"
@@ -144,11 +143,11 @@ export default function OrderConfirmation() {
             sx={{ mb: 4 }}
             action={
               <Button component="a" href={payLink} color="inherit" size="small">
-                {ct("Pay with Cash App or Bitcoin")}
+                {ct("Pay with Cash App")}
               </Button>
             }
           >
-            {ct("Haven't finished paying? Open your Cash App or Bitcoin payment again. We ship once it's confirmed.")}
+            {ct("Haven't finished paying? Open your Cash App payment again. We ship once it's confirmed.")}
           </Alert>
         ) : null}
 

@@ -10,10 +10,6 @@ import {
 import { getOrdersListWorkflow } from "@medusajs/medusa/core-flows"
 import { customerOrderQuery, publicCustomerOrder, type CustomerOrdersInput } from "../lib/customer-orders"
 import { customerPaymentSummary, type CustomerPaymentReference } from "../lib/customer-payment-summary"
-import { BLUESNAP_PROVIDER_ID } from "../lib/bluesnap-config"
-import { NMI_PROVIDER_ID } from "../lib/nmi-settlement"
-import { getPaygateConfig, isPaygate } from "../lib/paygate-config"
-import { readPaygate } from "../lib/paygate-state"
 import { AMBOSS_PROVIDER, getAmbossConfig } from "../lib/amboss-config"
 import { readAmboss } from "../lib/amboss-state"
 
@@ -27,31 +23,12 @@ export async function projectCustomerOrders(orders: CustomerOrderRecord[], conta
     order.payment_collections
       ?.flatMap((collection) => [
         ...(collection.payments ?? []),
-        ...(collection.payment_sessions ?? []).filter(
-          (session) => isPaygate(session.provider_id) || session.provider_id === AMBOSS_PROVIDER,
-        ),
+        ...(collection.payment_sessions ?? []).filter((session) => session.provider_id === AMBOSS_PROVIDER),
       ])
       .map(({ id, provider_id }) => ({ id, provider_id })) ?? []
-  const ids = [
-    ...new Set(
-      orders
-        .flatMap(references)
-        .filter((payment) => payment.provider_id === NMI_PROVIDER_ID || payment.provider_id === BLUESNAP_PROVIDER_ID)
-        .map(({ id }) => id),
-    ),
-  ]
-  const payments = ids.length
-    ? await container
-        .resolve(Modules.PAYMENT)
-        .listPayments({ id: ids }, { relations: ["payment_session"], take: ids.length })
-    : []
   return Promise.all(
     orders.map(async (order) => {
-      const summary = customerPaymentSummary(references(order), payments)
-      const sessions =
-        order.payment_collections
-          ?.flatMap((collection) => collection.payment_sessions ?? [])
-          .filter((session) => isPaygate(session.provider_id)) ?? []
+      const summary = customerPaymentSummary(references(order))
       const amboss =
         order.payment_collections
           ?.flatMap((collection) => collection.payment_sessions ?? [])
@@ -74,31 +51,6 @@ export async function projectCustomerOrders(orders: CustomerOrderRecord[], conta
           ) {
             const url = new URL(
               `/amboss/checkout/${encodeURIComponent(session.id)}`,
-              process.env.MEDUSA_BACKEND_URL || "http://localhost:9000",
-            )
-            url.searchParams.set("token", state.redirect_token)
-            summary.checkout_url = url.href
-          }
-        } catch {
-          summary.review = "requires_review"
-        }
-      }
-      for (const reference of sessions) {
-        try {
-          const session = await container.resolve(Modules.PAYMENT).retrievePaymentSession(reference.id)
-          const state = readPaygate(session.data, getPaygateConfig().secret)
-          if (state.review) summary.review = "requires_review"
-          if (state.canceled) summary.review = "canceled"
-          if (
-            getPaygateConfig().enabled &&
-            state.session_id === session.id &&
-            !state.settled &&
-            !state.canceled &&
-            !state.review &&
-            order.status !== "canceled"
-          ) {
-            const url = new URL(
-              `/paygate/checkout/${encodeURIComponent(session.id)}`,
               process.env.MEDUSA_BACKEND_URL || "http://localhost:9000",
             )
             url.searchParams.set("token", state.redirect_token)

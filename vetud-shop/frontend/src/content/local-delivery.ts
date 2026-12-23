@@ -11,7 +11,7 @@
  * Keep it factual: no delivery promises beyond these, no health claims, and the research-use note.
  */
 
-export type PaymentKind = "card" | "bank" | "crypto"
+export type PaymentKind = "bank" | "crypto"
 
 /** Live values the page passes in. `free` and `methods` are already formatted for the language. */
 export type DeliveryValues = { free: string | null; methods: string; currency: string; email: string }
@@ -80,24 +80,6 @@ const DELIVERY: Record<string, LocalDelivery> = {
     },
     howToPay: "How to pay",
     methods: {
-      pp_paygate_card: {
-        kind: "card",
-        name: "Credit or debit card",
-        short: "card",
-        text: "Place your order, then pay on PayGate's secure payment page.",
-      },
-      pp_nmi_primary: {
-        kind: "card",
-        name: "Credit or debit card",
-        short: "card",
-        text: "Enter your card details securely at checkout.",
-      },
-      pp_bluesnap_card: {
-        kind: "card",
-        name: "Credit or debit card",
-        short: "card",
-        text: "Enter your card details securely at checkout.",
-      },
       pp_system_default: {
         kind: "bank",
         name: "Wise or bank transfer",
@@ -110,17 +92,11 @@ const DELIVERY: Record<string, LocalDelivery> = {
         short: "cryptocurrency",
         text: "Pay on MakePay's secure page. Your order is confirmed as soon as the network confirms the payment.",
       },
-      pp_paygate_crypto: {
-        kind: "crypto",
-        name: "Cryptocurrency",
-        short: "cryptocurrency",
-        text: "Choose a supported cryptocurrency on PayGate's payment page.",
-      },
       pp_amboss_amboss: {
         kind: "crypto",
-        name: "Cash App or Bitcoin",
-        short: "Cash App or Bitcoin",
-        text: "Place your order, then pay with Bitcoin over Lightning on Amboss's secure checkout, for example from Cash App.",
+        name: "Cash App",
+        short: "Cash App",
+        text: "Place your order, then pay with Cash App on the secure payment page.",
       },
     },
     currencies: { gbp: "pounds sterling", eur: "euros", usd: "US dollars" },
@@ -196,24 +172,6 @@ const DELIVERY: Record<string, LocalDelivery> = {
     },
     howToPay: "Comment payer",
     methods: {
-      pp_paygate_card: {
-        kind: "card",
-        name: "Carte bancaire",
-        short: "carte bancaire",
-        text: "Passez votre commande, puis réglez sur la page de paiement sécurisée de PayGate.",
-      },
-      pp_nmi_primary: {
-        kind: "card",
-        name: "Carte bancaire",
-        short: "carte bancaire",
-        text: "Saisissez vos coordonnées bancaires en toute sécurité lors de la commande.",
-      },
-      pp_bluesnap_card: {
-        kind: "card",
-        name: "Carte bancaire",
-        short: "carte bancaire",
-        text: "Saisissez vos coordonnées bancaires en toute sécurité lors de la commande.",
-      },
       pp_system_default: {
         kind: "bank",
         name: "Wise ou virement bancaire",
@@ -226,17 +184,11 @@ const DELIVERY: Record<string, LocalDelivery> = {
         short: "cryptomonnaie",
         text: "Réglez sur la page sécurisée de MakePay. Votre commande est confirmée dès que le réseau confirme le paiement.",
       },
-      pp_paygate_crypto: {
-        kind: "crypto",
-        name: "Cryptomonnaie",
-        short: "cryptomonnaie",
-        text: "Choisissez une cryptomonnaie prise en charge sur la page de paiement de PayGate.",
-      },
       pp_amboss_amboss: {
         kind: "crypto",
-        name: "Cash App ou Bitcoin",
-        short: "Cash App ou Bitcoin",
-        text: "Passez votre commande, puis payez en bitcoin via Lightning sur la page de paiement sécurisée d'Amboss, par exemple depuis Cash App.",
+        name: "Cash App",
+        short: "Cash App",
+        text: "Passez votre commande, puis payez avec Cash App sur la page de paiement sécurisée.",
       },
     },
     currencies: { eur: "euros", gbp: "livres sterling", usd: "dollars américains" },
@@ -311,24 +263,6 @@ const DELIVERY: Record<string, LocalDelivery> = {
     },
     howToPay: "So bezahlen Sie",
     methods: {
-      pp_paygate_card: {
-        kind: "card",
-        name: "Kredit- oder Debitkarte",
-        short: "Karte",
-        text: "Geben Sie Ihre Bestellung auf und bezahlen Sie anschließend auf der sicheren Zahlungsseite von PayGate.",
-      },
-      pp_nmi_primary: {
-        kind: "card",
-        name: "Kredit- oder Debitkarte",
-        short: "Karte",
-        text: "Geben Sie Ihre Kartendaten sicher an der Kasse ein.",
-      },
-      pp_bluesnap_card: {
-        kind: "card",
-        name: "Kredit- oder Debitkarte",
-        short: "Karte",
-        text: "Geben Sie Ihre Kartendaten sicher an der Kasse ein.",
-      },
       pp_system_default: {
         kind: "bank",
         name: "Wise oder Banküberweisung",
@@ -341,17 +275,11 @@ const DELIVERY: Record<string, LocalDelivery> = {
         short: "Kryptowährung",
         text: "Bezahlen Sie auf der sicheren Seite von MakePay. Ihre Bestellung ist bestätigt, sobald das Netzwerk die Zahlung bestätigt.",
       },
-      pp_paygate_crypto: {
-        kind: "crypto",
-        name: "Kryptowährung",
-        short: "Kryptowährung",
-        text: "Wählen Sie auf der Zahlungsseite von PayGate eine unterstützte Kryptowährung.",
-      },
       pp_amboss_amboss: {
         kind: "crypto",
-        name: "Cash App oder Bitcoin",
-        short: "Cash App oder Bitcoin",
-        text: "Geben Sie Ihre Bestellung auf und bezahlen Sie anschließend mit Bitcoin über Lightning auf der sicheren Zahlungsseite von Amboss, zum Beispiel mit Cash App.",
+        name: "Cash App",
+        short: "Cash App",
+        text: "Geben Sie Ihre Bestellung auf und bezahlen Sie anschließend mit Cash App auf der sicheren Zahlungsseite.",
       },
     },
     currencies: { eur: "Euro", gbp: "Pfund Sterling", usd: "US-Dollar" },
@@ -430,24 +358,6 @@ const DELIVERY: Record<string, LocalDelivery> = {
     },
     howToPay: "Cómo pagar",
     methods: {
-      pp_paygate_card: {
-        kind: "card",
-        name: "Tarjeta de crédito o débito",
-        short: "tarjeta",
-        text: "Haz tu pedido y después paga en la página de pago segura de PayGate.",
-      },
-      pp_nmi_primary: {
-        kind: "card",
-        name: "Tarjeta de crédito o débito",
-        short: "tarjeta",
-        text: "Introduce los datos de tu tarjeta de forma segura al finalizar la compra.",
-      },
-      pp_bluesnap_card: {
-        kind: "card",
-        name: "Tarjeta de crédito o débito",
-        short: "tarjeta",
-        text: "Introduce los datos de tu tarjeta de forma segura al finalizar la compra.",
-      },
       pp_system_default: {
         kind: "bank",
         name: "Wise o transferencia bancaria",
@@ -460,17 +370,11 @@ const DELIVERY: Record<string, LocalDelivery> = {
         short: "criptomoneda",
         text: "Paga en la página segura de MakePay. Tu pedido se confirma en cuanto la red confirma el pago.",
       },
-      pp_paygate_crypto: {
-        kind: "crypto",
-        name: "Criptomoneda",
-        short: "criptomoneda",
-        text: "Elige una criptomoneda compatible en la página de pago de PayGate.",
-      },
       pp_amboss_amboss: {
         kind: "crypto",
-        name: "Cash App o Bitcoin",
-        short: "Cash App o Bitcoin",
-        text: "Haz tu pedido y después paga con bitcoin a través de Lightning en la página de pago segura de Amboss, por ejemplo desde Cash App.",
+        name: "Cash App",
+        short: "Cash App",
+        text: "Haz tu pedido y después paga con Cash App en la página de pago segura.",
       },
     },
     currencies: { eur: "euros", gbp: "libras esterlinas", usd: "dólares estadounidenses" },

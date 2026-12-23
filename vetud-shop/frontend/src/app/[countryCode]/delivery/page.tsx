@@ -32,7 +32,7 @@ import { brand } from "@/theme/tokens"
  */
 
 const PATH = "/delivery"
-const PAYMENT_ICONS: Record<PaymentKind, IconName> = { card: "card", bank: "bank", crypto: "coin" }
+const PAYMENT_ICONS: Record<PaymentKind, IconName> = { bank: "bank", crypto: "coin" }
 
 /** The delivery pages only exist in their own countries, so they point at each other and nowhere else. */
 function deliveryLanguages() {
@@ -59,8 +59,8 @@ async function loadPage(segment: string) {
           maximumFractionDigits: 0,
         }).format(threshold)
       : null
-  const providers = await listOfferedPaymentProviders(region.id, currencyCode, country).catch(() => [])
-  // One entry per kind of payment: a second card processor is still "card" to the shopper.
+  const providers = await listOfferedPaymentProviders(region.id, country).catch(() => [])
+  // One entry per kind of payment: a second crypto processor is still "crypto" to the shopper.
   const methods = providers
     .flatMap((id) => (page.methods[id] ? [{ id, ...page.methods[id] }] : []))
     .filter((method, index, all) => all.findIndex((other) => other.kind === method.kind) === index)

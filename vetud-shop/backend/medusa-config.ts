@@ -1,8 +1,5 @@
 import { loadEnv, defineConfig } from "@medusajs/framework/utils"
 import { getAmbossConfig } from "./src/lib/amboss-config"
-import { getBlueSnapSettings } from "./src/lib/bluesnap-config"
-import { getNmiConfig } from "./src/lib/nmi-config"
-import { getPaygateConfig } from "./src/lib/paygate-config"
 
 loadEnv(process.env.NODE_ENV || "development", process.cwd())
 
@@ -175,40 +172,10 @@ if (REDIS_URL) {
 
 // Payment providers besides the built-in manual/bank-transfer one. The Payment Module takes a single
 // providers list, so every optional provider is added here. Enable each one on a region in Admin
-// (Settings > Regions) as `pp_<resolve id>_<id>`, e.g. pp_nmi_primary.
+// (Settings > Regions) as `pp_<resolve id>_<id>`, e.g. pp_amboss_amboss. The shop takes Wise (the
+// built-in one), Cash App (Amboss) and MakePay crypto only: PayGate, NMI and BlueSnap were removed
+// for good on the owner's request (2026-12-23).
 const paymentProviders: ModuleConfig[] = []
-const paygate = getPaygateConfig()
-// Checkout and settlement use the same configured wallets and callback secret.
-if (paygate.enabled) {
-  if (paygate.cardWallet)
-    paymentProviders.push({ resolve: "./src/modules/paygate", id: "card", options: { ...paygate, mode: "card" } })
-  if (Object.keys(paygate.wallets).length)
-    paymentProviders.push({ resolve: "./src/modules/paygate", id: "crypto", options: { ...paygate, mode: "crypto" } })
-}
-const nmi = getNmiConfig()
-if (nmi.enabled) {
-  paymentProviders.push({
-    resolve: "./src/modules/nmi",
-    id: "primary",
-    options: {
-      securityKey: process.env.NMI_SECURITY_KEY,
-      tokenizationKey: process.env.NMI_TOKENIZATION_KEY,
-      webhookSecret: process.env.NMI_WEBHOOK_SECRET,
-      captureMethod: "auth",
-      secCode: "WEB",
-      sandbox: nmi.sandbox,
-      accountCurrency: nmi.currency_code,
-      merchantCountry: nmi.merchant_country,
-      achEnabled: nmi.ach_enabled,
-      walletsEnabled: nmi.wallets_enabled,
-    },
-  } as ModuleConfig)
-}
-// BlueSnap (Payroc): cards, Apple Pay and Google Pay. Off unless BLUESNAP_ENABLED=true.
-const bluesnap = getBlueSnapSettings()
-if (bluesnap) {
-  paymentProviders.push({ resolve: "./src/modules/bluesnap", id: "card", options: bluesnap } as ModuleConfig)
-}
 // Amboss Payments: Bitcoin over Lightning (Cash App and other wallets) on Amboss's hosted checkout,
 // receive only (refunds by hand from the Amboss dashboard). Off unless AMBOSS_ENABLED=true; a sandbox
 // key, or a live one with AMBOSS_TEST_EMAILS set, serves those checkouts only.

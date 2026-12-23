@@ -9,9 +9,10 @@ export type OrderShipment = {
   canceled_at?: string | Date | null
   labels?: ShipmentLabel[] | null
 }
+/** "manual" is Wise; "online" is Cash App (Amboss) or MakePay crypto. */
 export type CustomerPaymentSummary = {
-  method: "nmi_card" | "nmi_ach" | "card" | "manual" | "online" | "unknown"
-  review?: "pending_settlement" | "returned" | "requires_review" | "canceled"
+  method: "manual" | "online" | "unknown"
+  review?: "requires_review" | "canceled"
   checkout_url?: string
 }
 export type CustomerOrder = Omit<HttpTypes.StoreOrder, "fulfillments"> & {
@@ -42,8 +43,6 @@ export function paymentLabel(status: string) {
 
 export function orderPaymentLabel(order: Pick<CustomerOrder, "payment_status" | "payment_summary">) {
   const review = order.payment_summary?.review
-  if (review === "pending_settlement") return "Bank payment processing"
-  if (review === "returned") return "Bank payment returned"
   if (review === "requires_review") return "Payment needs review"
   if (review === "canceled") return "Payment canceled"
   return paymentLabel(order.payment_status)
@@ -51,16 +50,63 @@ export function orderPaymentLabel(order: Pick<CustomerOrder, "payment_status" | 
 
 export function orderPaymentNotice(order: Pick<CustomerOrder, "payment_summary">) {
   switch (order.payment_summary?.review) {
-    case "pending_settlement":
-      return "Your bank debit is processing. Unshipped items stay on hold until settlement is confirmed. No separate transfer is needed."
-    case "returned":
-      return "Your bank payment was returned and needs review. Any unshipped items are on hold. Contact us before paying again; tracking for an already dispatched parcel remains available below."
     case "requires_review":
       return "We need to verify this payment. Please contact us before submitting another payment."
     case "canceled":
       return "This payment was canceled. Contact us if you still want to proceed with the order."
     default:
       return null
+  }
+}
+
+/** The confirmation page's payment line. Never infer payment success from a return URL's ?paid=1 flag. */
+export function confirmationPayment(
+  order: Pick<CustomerOrder, "payment_status" | "payment_summary">,
+  authoritative = true,
+) {
+  if (!authoritative || !order.payment_summary)
+    return {
+      paid: false,
+      manual: false,
+      message:
+        "Your order was received. Check your order history or confirmation email for its current payment status; do not submit another payment while it is being checked.",
+    }
+  const summary = order.payment_summary
+  if (summary.review === "requires_review")
+    return {
+      paid: false,
+      manual: false,
+      message:
+        "Your payment needs review. Any unshipped items are on hold. Please contact support before submitting another payment.",
+    }
+  if (summary.review === "canceled")
+    return {
+      paid: false,
+      manual: false,
+      message: "This payment was canceled. Contact support before attempting another payment.",
+    }
+  if (["refunded", "partially_refunded", "canceled"].includes(order.payment_status))
+    return {
+      paid: false,
+      manual: false,
+      message:
+        "Your payment has been refunded, partially refunded or canceled. View your order history for its current status, or contact support if you need help.",
+    }
+  const paid = order.payment_status === "captured"
+  const manual = ["not_paid", "awaiting", "authorized"].includes(order.payment_status) && summary.method === "manual"
+  if (paid)
+    return {
+      paid,
+      manual: false,
+      message:
+        "Your payment is confirmed. We will prepare your order and email you the tracking details when it ships.",
+    }
+  return {
+    paid,
+    manual,
+    message: manual
+      ? "Your items are reserved. Pay with Wise below, then upload your receipt here. We ship as soon as the payment is confirmed."
+      : "Check your order history or selected payment provider for the current payment status. Do not make an additional bank transfer.",
   }
 }
 

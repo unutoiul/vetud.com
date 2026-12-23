@@ -121,7 +121,7 @@ export async function openBeslimnowInvoice(
   const order = await findOrder(container, input.order_number)
   if (order.status !== "awaiting_payment" || order.paid_at) ambossError("This order has nothing left to pay.")
   if (!ambossAllowedFor(config, order.email, order.country))
-    ambossError("Amboss payment isn't available for this order (Cash App · Bitcoin is for US orders only).")
+    ambossError("Amboss payment isn't available for this order (Cash App is for US orders only).")
 
   const walletId = config.beslimnowWalletId
   const wallet = await ambossRequest("wallet lookup", () => client.wallets.get(walletId), logger)

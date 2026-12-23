@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import {
   activeShipments,
+  confirmationPayment,
   deliveryLabel,
   normalizeTrackingNumber,
   orderNumber,
@@ -68,24 +69,43 @@ test("untrusted carrier links cannot execute scripts or include credentials", ()
   })
 })
 
-test("pending, returned and unverified payments override the old captured label without hiding tracking", () => {
+test("unverified and canceled payments override the old captured label without hiding tracking", () => {
   for (const [review, label] of [
-    ["pending_settlement", "Bank payment processing"],
-    ["returned", "Bank payment returned"],
     ["requires_review", "Payment needs review"],
     ["canceled", "Payment canceled"],
   ]) {
     const order = {
       payment_status: "captured",
-      payment_summary: { method: "nmi_ach", review },
+      payment_summary: { method: "online", review },
       fulfillments: [{ id: "shipment_one", shipped_at: "2026-01-01", labels: [{ tracking_number: "AB12345" }] }],
     }
     assert.equal(orderPaymentLabel(order), label)
     assert.ok(orderPaymentNotice(order))
     assert.equal(activeShipments(order).length, 1)
   }
-  assert.equal(orderPaymentLabel({ payment_status: "refunded", payment_summary: { method: "nmi_ach" } }), "Refunded")
+  assert.equal(orderPaymentLabel({ payment_status: "refunded", payment_summary: { method: "online" } }), "Refunded")
   assert.equal(orderPaymentNotice({ payment_summary: { method: "online" } }), null)
+})
+
+const confirmation = (method, status = "not_paid") => ({ payment_status: status, payment_summary: { method } })
+
+test("only Wise orders get Wise instructions, and only an authoritative capture shows as paid", () => {
+  assert.equal(confirmationPayment(confirmation("manual")).manual, true)
+  assert.equal(confirmationPayment(confirmation("manual"), false).manual, false)
+  assert.equal(confirmationPayment(confirmation("manual", "refunded")).manual, false)
+  assert.equal(confirmationPayment(confirmation("online")).manual, false)
+  assert.equal(confirmationPayment({ ...confirmation("online"), paid: "1" }).paid, false)
+  assert.equal(confirmationPayment(confirmation("online", "captured")).paid, true)
+  assert.equal(confirmationPayment(confirmation("online", "captured"), false).paid, false)
+  assert.equal(confirmationPayment({ payment_status: "captured" }).paid, false)
+})
+
+test("a payment under review or canceled never claims success", () => {
+  for (const review of ["requires_review", "canceled"]) {
+    const value = { payment_status: "captured", payment_summary: { method: "online", review } }
+    assert.equal(confirmationPayment(value).paid, false)
+    assert.equal(confirmationPayment(value).manual, false)
+  }
 })
 
 test("offline receipts omit gateway data and cannot cross customer or order boundaries", () => {

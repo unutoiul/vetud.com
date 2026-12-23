@@ -49,7 +49,7 @@ export function readAmbossRedirect(cart: HttpTypes.StoreCart, countryCode: strin
         review?: string
       }
     | undefined
-  const failed = "Your payment changed. Choose Cash App · Bitcoin again before placing the order."
+  const failed = "Your payment changed. Choose Cash App again before placing the order."
   if (
     !session ||
     !state ||

@@ -108,7 +108,7 @@ export default class AmbossProvider extends AbstractPaymentProvider<Options> {
       !decimal(state.amount).eq(new BigNumber(input.amount).bigNumber!) ||
       state.currency !== input.currency_code.toUpperCase()
     )
-      ambossError("Your order total changed. Choose Bitcoin again to price the new total.")
+      ambossError("Your order total changed. Choose Cash App again to price the new total.")
     return { data: input.data, status: state.settled ? "captured" : "pending_authorization" }
   }
 

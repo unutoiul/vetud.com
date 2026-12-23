@@ -4,17 +4,13 @@ import createNextIntlPlugin from "next-intl/plugin"
 // Cache Components uses a static shell, so it cannot use a per-request script nonce.
 // Limit checkout resources while allowing Next's inline bootstrap and MUI styles.
 const backendOrigin = new URL(process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000").origin
-// BlueSnap's secure card fields and wallet buttons (sandpay/pay.bluesnap.com), Google Pay, the
-// Cardinal Commerce 3-D Secure scripts and the Kount fraud check (kaptcha.com) BlueSnap uses.
-// Apple Pay runs in Safari itself.
-const blueSnapSources =
-  "https://*.bluesnap.com https://pay.google.com https://*.cardinalcommerce.com https://*.payroc.com https://*.kaptcha.com"
+// The checkout has no card form since PayGate, NMI and BlueSnap were removed (owner, 2026-12-23):
+// Wise, Cash App (Amboss) and MakePay are paid on their own pages, so no payment scripts or frames.
 const checkoutCsp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://maps.googleapis.com https://maps.gstatic.com https://*.nmi.com ${blueSnapSources}`,
-  `connect-src 'self' ${backendOrigin} https://*.googleapis.com https://*.gstatic.com https://*.nmi.com ${blueSnapSources}${process.env.NODE_ENV === "development" ? " ws://localhost:* ws://127.0.0.1:*" : ""}`,
-  // A card's 3-D Secure check opens the shopper's own bank's page, which can be on any https host.
-  `frame-src 'self' https://*.nmi.com ${blueSnapSources} https:`,
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://maps.googleapis.com https://maps.gstatic.com`,
+  `connect-src 'self' ${backendOrigin} https://*.googleapis.com https://*.gstatic.com${process.env.NODE_ENV === "development" ? " ws://localhost:* ws://127.0.0.1:*" : ""}`,
+  "frame-src 'self'",
   `img-src 'self' data: blob: https: ${backendOrigin}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",

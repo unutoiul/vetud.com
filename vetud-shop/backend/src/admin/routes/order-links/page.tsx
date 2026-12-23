@@ -97,11 +97,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  * here. Methods turned on in a region but not listed here can't be pre-selected.
  */
 const PAYMENT_METHODS: Record<string, string> = {
-  pp_system_default: "Bank transfer / invoice",
-  pp_nmi_primary: "Card or bank account",
-  pp_paygate_card: "Card (PayGate)",
+  pp_system_default: "Wise / bank transfer",
   pp_makepay_makepay: "Cryptocurrency (MakePay)",
-  pp_paygate_crypto: "Cryptocurrency (PayGate)",
 }
 // The select can't hold an empty value, so "the customer chooses" has its own.
 const CUSTOMER_CHOOSES = "customer"

@@ -70,7 +70,7 @@ export function usdValue(amount: string, currency: string, rates: Record<string,
   if (currency.toLowerCase() === "usd") return total
   const rate = rates[currency.toLowerCase()]
   if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0)
-    ambossError(`Bitcoin checkout can't price ${currency.toUpperCase()} orders right now. Try again later.`)
+    ambossError(`Cash App payment isn't available for ${currency.toUpperCase()} orders right now. Try again later.`)
   return total.div(decimal(String(rate)))
 }
 

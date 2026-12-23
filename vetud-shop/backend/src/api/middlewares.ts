@@ -12,15 +12,10 @@ import { StoreGuestOrderAccountSchema } from "./store/guest-orders/[id]/account/
 import { AdminCreateStorewideSale, AdminUpdateStorewideSale } from "./admin/storewide-sales/validators"
 import { AdminSetFreeShipping } from "./admin/free-shipping/validators"
 import { AdminCreateOrderLink } from "./admin/order-links/validators"
-import { prepareNmiSession } from "./nmi-session"
-import { prepareBlueSnapSession } from "./bluesnap-session"
-import { refundBlueSnapBeforeCancel } from "./bluesnap-cancel-guard"
-import { nmiGuardRoutes } from "./nmi-guards"
 import { cartOwnerGuardRoutes, requireCartOwner } from "./cart-owner-guards"
 import * as cartQueryConfig from "@medusajs/medusa/api/store/carts/query-config"
 import { StoreGetCartsCart } from "@medusajs/medusa/api/store/carts/validators"
 import { StoreSetCartDeliveryAddressSchema } from "./store/carts/[id]/delivery-address/validators"
-import { paygateGuardRoutes, preparePaygateSession } from "./paygate-guards"
 import { ambossGuardRoutes, prepareAmbossSession } from "./amboss-guards"
 import { cartBillingRoutes } from "./cart-billing"
 import { checkoutEmailGuardRoutes } from "./checkout-email-guard"
@@ -36,10 +31,8 @@ import { StoreReceiptOrderSchema, StoreUploadReceiptSchema } from "./store/payme
 
 export default defineMiddlewares({
   routes: [
-    ...nmiGuardRoutes,
     ...cartOwnerGuardRoutes,
     ...checkoutEmailGuardRoutes,
-    ...paygateGuardRoutes,
     ...ambossGuardRoutes,
     ...cartBillingRoutes,
     {
@@ -47,26 +40,11 @@ export default defineMiddlewares({
       matcher: "/store/payment-collections/:id/payment-sessions",
       middlewares: [
         authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
-        prepareNmiSession,
-        prepareBlueSnapSession,
-        preparePaygateSession,
         prepareAmbossSession,
       ],
     },
     {
-      // A one-time BlueSnap token for the card form; only the cart's owner may ask for one.
-      method: ["POST"],
-      matcher: "/store/carts/:id/bluesnap-token",
-      middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }), requireCartOwner],
-    },
-    {
-      // Whether this checkout may pay by card (BLUESNAP_TEST_EMAILS can limit it to test checkouts).
-      method: ["GET"],
-      matcher: "/store/carts/:id/bluesnap-config",
-      middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }), requireCartOwner],
-    },
-    {
-      // Whether this checkout may pay with USDT (a sandbox setup serves AMBOSS_TEST_EMAILS only).
+      // Whether this checkout may pay with Cash App (US deliveries; testers only in sandbox).
       method: ["GET"],
       matcher: "/store/carts/:id/amboss-config",
       middlewares: [authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }), requireCartOwner],
@@ -220,12 +198,6 @@ export default defineMiddlewares({
       method: ["POST"],
       matcher: "/beslimnow/amboss/invoices",
       middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowInvoiceSchema)],
-    },
-    {
-      // A captured BlueSnap payment is refunded before the order is canceled (see the guard).
-      method: ["POST"],
-      matcher: "/admin/orders/:id/cancel",
-      middlewares: [refundBlueSnapBeforeCancel],
     },
     {
       // Admin > Order links: a ready-made cart for a customer who ordered on WhatsApp.

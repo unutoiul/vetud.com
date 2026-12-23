@@ -35,8 +35,8 @@ const METHOD_NAMES: Record<string, string> = {
   p24: "Przelewy24",
   multibanco: "Multibanco",
   mb_way: "MB WAY",
-  // The shop's Amboss checkout (Bitcoin over Lightning), named as in the shop's own checkout.
-  amboss: "Cash App · Bitcoin",
+  // The shop's Amboss checkout, shown to buyers as Cash App only (owner, 2026-12-23), as in the shop.
+  amboss: "Cash App",
 }
 
 /** Paying with the owner's Wise link: shown on this page, no provider page to open (lib/payment.ts). */

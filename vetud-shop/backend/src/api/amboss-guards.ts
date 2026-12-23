@@ -44,7 +44,7 @@ export async function ambossWebhookGuard(req: MedusaRequest, res: MedusaResponse
 }
 
 /**
- * Choosing Cash App · Bitcoin at checkout: refused unless the cart may pay with Amboss (US
+ * Choosing Cash App at checkout: refused unless the cart may pay with Amboss (US
  * deliveries, and testers while in sandbox), so no order is placed that its pay link would refuse.
  */
 export async function prepareAmbossSession(
@@ -64,10 +64,10 @@ export async function prepareAmbossSession(
     if (!ambossCountryAllowed(country))
       throw new MedusaError(
         MedusaError.Types.NOT_ALLOWED,
-        "Cash App · Bitcoin is only available for US deliveries. Choose another way to pay.",
+        "Cash App is only available for US deliveries. Choose another way to pay.",
       )
     if (!ambossAllowedFor(getAmbossConfig(), cart?.email, country))
-      throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Cash App · Bitcoin isn't available for this checkout.")
+      throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "Cash App isn't available for this checkout.")
     next()
   } catch (error) {
     next(error)

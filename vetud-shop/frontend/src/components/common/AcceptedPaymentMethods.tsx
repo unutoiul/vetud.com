@@ -41,7 +41,7 @@ export default function AcceptedPaymentMethods({
   useEffect(() => {
     if (!enabled || !id) return
     let cancelled = false
-    loadPaymentMethods(id, code, countryCode)
+    loadPaymentMethods(id, countryCode)
       .then((methods) => {
         if (!cancelled) setLoaded({ key, methods })
       })
@@ -55,8 +55,6 @@ export default function AcceptedPaymentMethods({
 
   if (!methods.length) return null
   const labels = {
-    visa: "Visa",
-    mastercard: "Mastercard",
     wise: "Wise",
     cashapp: "Cash App",
     crypto: checkout("payCrypto"),

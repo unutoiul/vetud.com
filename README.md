@@ -240,47 +240,6 @@ Both frontends use `next-intl` with two kinds of text:
 
 ## Deploy
 
-### PayGate.to cards and cryptocurrency
-
-The shop now uses `https://www.pep.company`. See the [PayGate domain-move runbook](vetud-shop/backend/docs/paygate-domain-move.md) for the current CORS, return URL, callback and restore settings.
-
-The optional PayGate integration uses the pinned official `paygate-to` Node SDK. It is **disabled by default**. The dedicated API hostname is `api-vetudcom-6a438e9ca8f87c5e13025476.paygate.to`; no gateway account or API key is required. `PAYGATE_CALLBACK_SECRET` is our own signing secret, not an API credential.
-
-Configure these on both Medusa services before enabling:
-
-| Variable | Purpose |
-|---|---|
-| `PAYGATE_ENABLED` | Set `true` only after wallet configuration and testing. |
-| `PAYGATE_CARD_WALLET` | Your self-custodial EVM public payout address. An exchange deposit address is unsuitable. |
-| `PAYGATE_CRYPTO_WALLETS` | JSON mapping supported networks to public addresses, e.g. `{"evm":"<your EVM address>","btc":"<your Bitcoin address>"}`. Networks not configured are omitted from hosted checkout. |
-| `PAYGATE_CALLBACK_SECRET` | At least 64 random hex characters, generated once and kept server-side. Keep it identical on server and worker. |
-| `PAYGATE_API_DOMAIN` | The dedicated API hostname above. An HTTPS origin is also accepted. |
-| `PAYGATE_CHECKOUT_DOMAIN` | Defaults to `checkout.paygate.to`. For your own domain, complete PayGate's Cloudflare setup first, then set the hostname here. |
-| `MEDUSA_BACKEND_URL` | The exact public HTTPS backend origin; signed callbacks use `/paygate/callback`. Localhost cannot receive provider callbacks. |
-| `PAYGATE_CARD_MIN_NET_RATIO` | Defaults to `1`: require the full quoted invoice USD value. An explicitly chosen policy from `0.90` to `1.00` can allow documented provider deductions. The policy is frozen per invoice. |
-
-The requested branded domains are `api.vetud.com` (PayGate API) and `checkout.vetud.com` (hosted payment pages). They must both be attached to the generated Cloudflare Worker under **Domains → Add Domain**; filling in the PayGate wizard does not publish DNS. Keep the Worker's `targetUrl` pointing to the dedicated PayGate endpoint above. Once HTTPS and a read-only provider-status request work through `api.vetud.com`, set `PAYGATE_API_DOMAIN=api.vetud.com` and `PAYGATE_CHECKOUT_DOMAIN=checkout.vetud.com` on both Medusa services. Until then, use the working dedicated endpoint directly and `checkout.paygate.to`. This API subdomain is a PayGate proxy; keep `MEDUSA_BACKEND_URL` pointing to the Medusa server. The wizard's optional error page must be a working absolute HTTPS URL; use `https://vetud.com/` until a custom error page exists, rather than an unimplemented `/error` path.
-
-Generate the local signing secret with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Do not supply private keys or wallet recovery phrases to the application. Supported hosted network names are `evm`, `btc`, `bitcoincash`, `ltc`, `doge`, `solana`, `trc20`, `xmr`, `zec`, and `ton`. An `evm` address enables the EVM chains/tokens supported by hosted checkout; configure a wallet you control on those networks.
-
-Deploy backend and storefront, then enable `pp_paygate_card` and/or `pp_paygate_crypto` on the intended Medusa regions under **Settings → Regions**. The storefront displays each option only when backend configuration and the region both enable it. No database migration is needed for this integration.
-
-Alternatively, run `npx medusa exec ./src/scripts/enable-paygate.ts` in the backend after enabling the provider. On Railway run it from the source root `/app`, using that directory's CLI and dependencies; running inside `.medusa/server` can load a second copy of Medusa's workflow definitions. This script adds configured PayGate methods to existing regions through Medusa's region workflow, preserves existing payment methods, and is safe to rerun. The restore migration runs the same workflow during deployment.
-
-Each attempt has its own invoice reference, receiving wallet and signed callback token. Checkout reserves an order with deferred authorization, then redirects through a server-validated link to the hosted payment page. Customers can resume an unpaid checkout from their account's order history. The API never embeds checkout in an iframe and never trusts a browser `paid` flag. PayGate's published SDK has no merchant return-URL option; customers can return to their orders and refresh after payment. Callback reconciliation runs independently of their browser.
-
-Confirmed callbacks must pass the provider's RSA signature over the **raw query string**, our reference token, the saved invoice identity, coin minimum, deposit-address check where available, and merchant-payout verification. Exact decimal amounts are accumulated under a distributed lock; repeated transactions are credited once, including differently cased hexadecimal transaction IDs. Medusa captures the full invoice only after sufficient verified value arrives. Pending or short payments stay unpaid, and fulfillment/shipment are blocked until verified capture. Customer order responses expose only a safe status and, when nothing has been paid yet, a server-validated resume link.
-
-Card callbacks report crypto **net of provider fees**. The official sample's 60% acceptance threshold is deliberately not used. With the default full-value policy, a normal net payout can require manual review; choose an explicit fee allowance only after checking actual provider deductions. Crypto is valued in USD using the provider's coin price when the confirmed callback is processed; rate movements or unsupported valuations can also require review. Callback failures remain retryable, and partially received payments are not shown a fresh full-invoice payment button.
-
-Card-provider availability and minimums are checked when creating an invoice; hosted crypto checkout presents coin/network minimums and network fees. A confirmed crypto callback below that coin's minimum is rejected. PayGate advertises 1% plus provider/network fees; the actual hosted quote governs. Do not send below the displayed coin minimum.
-
-Before accepting real orders, make a small payment above the applicable minimum yourself, verify the payout in your wallet, and check the order becomes paid with shipping enabled. Test declined/canceled checkout and delayed callbacks too. Refunds are **not automated**: the provider rejects Medusa refund requests rather than claiming money was returned. Arrange and reconcile refunds separately. Unpaid reservations require the store's normal review/cancellation process.
-
-References: [official Node SDK](https://withoutkyc.to/docs/sdk/node/index.html), [card API](https://withoutkyc.to/docs/payment-gateway-api/index.html), [crypto API](https://withoutkyc.to/docs/crypto-payment-api/index.html), [custom domains](https://withoutkyc.to/white-label-api-custom-domain-guide/index.html), and [prohibited businesses](https://withoutkyc.to/instant-payment-gateway/index.html#prohibited). Provider eligibility must be checked for the actual products; implementing the API does not establish approval.
-
-Payment security tests: from `vetud-shop/backend`, set `TEST_TYPE=unit` and run `npx jest --runInBand`. Run `npm run test:paygate:integration` for the native Medusa capture/idempotency test; it uses a temporary localhost database and mocked gateway wallet calls. The runner refuses remote database credentials. From `vetud-shop/frontend`, run `node --test tests/paygate.test.mjs`.
-
 ### Crypto payments (MakePay)
 
 Uses the `@makecrypto/medusa-plugin-makepay` plugin (pinned) and needs a MakePay merchant account. Nothing changes for shoppers until all of these are done:
@@ -294,63 +253,13 @@ To enable MakePay for the existing storefront destinations while preserving othe
 
 Checkout then offers "Pay with cryptocurrency": the order is created, the shopper pays on MakePay's hosted page, and returns to `/order/makepay-return`, which waits for the backend's confirmed-paid status before showing the confirmation. The plugin does not support automated refunds; refund crypto payments manually in MakePay.
 
-### Card and ACH checkout (NMI)
-
-The backend pins the community [`medusa-payment-nmi` provider](https://medusajs.com/integrations/medusa-payment-nmi) at **0.4.2**. A local wrapper adds currency validation, authenticated payment state, server-derived billing, and capture safeguards. This does **not** create or approve a merchant account. MakePay and manual payments remain separate options.
-
-The storefront uses the plugin's Classic API-compatible **Collect.js hosted fields** for cards and optional US ACH. It does not install the unverified React SDK. [NMI now recommends its newer Payment Component/REST API for new integrations](https://docs.nmi.com/docs/collectjs); confirm continued Classic API support with your processor. **Apple Pay/Google Pay are not exposed by this storefront yet**: leave `NMI_WALLETS_ENABLED=false` until a compatible wallet UI, domain registration and sandbox/device testing are completed. Changing that flag alone does not implement wallets.
-
-#### Before enabling it
-
-1. Obtain written underwriting approval for the actual catalog, delivery formats, buyer types and countries. Ask the processor to provision **NMI**, with card authorization/capture and any separately approved ACH/wallet services. An RUO disclaimer alone is not approval.
-2. Obtain sandbox credentials from the processor/NMI. On both backend services configure the variables in [the environment template](vetud-shop/backend/.env.template): `NMI_SECURITY_KEY`, `NMI_TOKENIZATION_KEY`, `NMI_WEBHOOK_SECRET`, `NMI_ACCOUNT_CURRENCY`, `NMI_MERCHANT_COUNTRY`; set `NMI_ENABLED=true` and keep `NMI_ENVIRONMENT=sandbox`. Never put private keys in storefront variables or chat. `NODE_ENV=production` does not enable live transactions.
-3. Enable `pp_nmi_primary` in Medusa Admin → Settings → Regions **only for regions whose currency matches the NMI account**. The server rejects mismatches; it never silently charges EUR totals as USD. This integration does not convert a charge or select between multiple currency-specific MIDs.
-4. Register `https://<backend>/hooks/payment/nmi_primary` in NMI. Use the portal-generated signing secret. Enable `transaction.check.status.settle`, `transaction.check.status.return`, and `transaction.check.status.latereturn` for ACH. Localhost requires a public HTTPS tunnel; do not expose Admin unnecessarily. Generic sale/capture/batch events do not release an ACH hold.
-5. Leave `NMI_ACH_ENABLED=false` until ACH is provisioned and tested; it requires a USD account. Keep `NMI_WALLETS_ENABLED=false`: that reserved backend flag does not add a wallet UI. Wallet implementation also needs account/domain configuration and device tests. Neither flag grants processor approval.
-6. Test authorized card → full capture → shipment; decline/cancel; full/partial refunds; ACH submission → signed settlement; bad signatures; duplicate, return and late-return events; and wrong-currency rejection. Confirm real gateway and Medusa records agree before choosing `NMI_ENVIRONMENT=live` with live keys. Local mock tests do not certify the merchant account.
-
-#### Operations and limits
-
-- Cards authorize at checkout. Packing may start while authorized; **capture the full amount in Medusa before marking shipped**. Capture is not automatically triggered by a shipment event. Authorization validity is set by the acquirer: do not leave holds indefinitely.
-- Partial **captures** are rejected because this plugin does not pass their amount to NMI. Partial **refunds** are a separate operation supported by the upstream provider; verify settlement/refund behavior in sandbox first.
-- ACH is submitted, not paid, when the order is created. Never manually capture it. Verified, transaction-correlated settlement records capture; pending/returned debits remain held even if someone previously marked them captured.
-- The checkout requires one-time debit consent and records its version/time/account classification in signed payment state, without account numbers. Personal online debits use WEB; business-account debits use CCD. Before enabling ACH, have your acquirer confirm both SEC codes, authorization wording/copies/retention and first-use account validation. A checkbox and tokenization alone do **not** certify ACH compliance; see [Nacha's account-validation guidance](https://www.nacha.org/content/account-validation-resource-center).
-- Returns and late returns set a sticky review hold. They do not automatically refund, cancel or re-debit an order. Review the gateway, shipment and inventory before resolving them; shipped returns require manual dispute/recovery handling.
-- Account order history and confirmation use customer-scoped endpoints and a server-derived payment summary. Pending, returned or unverified ACH payments never inherit an old "Paid" label. Existing shipment tracking remains available after a return. Gateway state/metadata is not sent by these endpoints; offline receipts contain display fields only, belong to one signed-in account, and are never treated as proof of payment.
-- Native Admin fulfillment/shipment endpoints run the payment guard before their core workflows. Custom automations must also invoke `guardNmiPaymentWorkflow` before fulfillment/shipment; do not bypass it by directly calling lower-level modules.
-- The generic core NMI webhook mapper is disabled in the wrapper. The reconciliation workflow owns ACH settlement. Portal-initiated card captures, refunds or voids are **not** automatically synchronized: perform these in Medusa, or reconcile manually if done in NMI.
-- No Customer Vault / saved-card implementation is included. Names and addresses still reuse the customer's saved profile; sensitive payment details are tokenized by NMI. Signed payment state uses the gateway security key: key rotation requires a migration/reconciliation plan for outstanding authorizations, refunds and historical webhook verification.
-- Money-moving requests use a single attempt with a 30-second timeout; the wrapper disables the plugin's automatic POST retries, refund-to-void fallback, and acceptance of failed ACH voids. On an ambiguous response, check NMI and order history before submitting another payment/refund. This is not an exactly-once gateway guarantee: a failed browser response does not mean no authorization/debit occurred.
-- Verify AVS/CVV and any required 3-D Secure/SCA rules with the acquirer before launch. The upstream billing mapper sends AVS fields only when name, street, city, province/state and postal code are all present; do not assume international AVS or SCA coverage from installation alone.
-
-#### Merchant-account shortlist — public sources checked 26 October 2026
-
-These are providers' published offers, **not confirmed approval or negotiated pricing for Vetud**. Final merchant-country eligibility, exact SKUs, gateway, acquiring bank, processing currency, fees, reserves and payout terms must be confirmed in writing.
-
-| Specialist | Published position and next step |
-|---|---|
-| [AllayPay](https://allaypay.com/industries/peptides-merchant-services/) | Explicit domestic-US RUO offer, including qualified startups without LegitScript. Startup upfront reserves and 5–10% rolling/upfront reserves are stated. Its banner also advertises a $100k/month minimum: clarify which program applies. Offers NMI/Authorize.net. |
-| [PayFirmly](https://www.payfirmly.com/blogs/payment-processor-for-peptides-businesses) | Advertises peptide/research-chemical acquiring and its own gateway. Ask whether it can provision NMI; its own API is not automatically compatible with this adapter. Country, startup criteria and fees need a quote. |
-| [Instabill](https://instabill.com/merchant-services/merchant-accounts/offshore/) | Publishes international/offshore high-risk placement and bank-specific settlement terms. No current, explicit RUO approval commitment was verified. Request SKU-specific eligibility and the actual gateway. |
-| [Signature Payments](https://signaturepayments.com/industries/peptides/) | Explicitly markets RUO research suppliers but distinguishes RUO from clinical/telehealth underwriting. Request country/startup eligibility and NMI provisioning; not a blanket acceptance guarantee. |
-| [SensaPay](https://sensapay.com/high-risk-industries/peptide-merchant-account) | Markets research-supplier/peptide accounts, tokenization and 3DS. Its peptide FAQ repeats unrelated adult-business rate text, so do not use those numbers as a peptide quote. Obtain written terms and gateway details. |
-| [Easy Pay Direct](https://www.easypaydirect.com/blog/peptide-merchant-account-fast-and-easy-payment-processing/) | Peptide article requires LegitScript. Its newer [compliance page](https://www.easypaydirect.com/help-center/merchant-accounts-overview/compliance-legal-requirements/compliance-requirements-for-merchants/) lists peptides as typically prohibited. Not a confirmed uncertified-RUO route. |
-| [Corepay](https://corepay.net/industries/best-peptide-merchant-accounts/) | Explicitly excludes RUO sellers and targets licensed healthcare/LegitScript-certified operators. Exclude from a pure-RUO shortlist unless its underwriting policy changes. |
-| [2Accept](https://www.2accept.net/industries/peptides) | Explicit RUO offer with product/buyer review. Published peptide text starts around 3.5% for certified ecommerce and says RUO is higher; headline tier rates are not an RUO quote. Confirm startup criteria, reserves and NMI availability. |
-| [Moneck](https://moneck.com/peptide-merchant-account/) | Advertises peptide accounts and negotiates reserves, payout minimums, country/registration, FX and API terms individually. RUO startup/LegitScript requirements are not settled by that page. |
-| [Truevo](https://truevo.com/online-payments/) | Malta-based acquirer with hosted/API checkout and multicurrency acceptance. No official public confirmation of the claimed no-LegitScript RUO acceptance was verified. Ask its underwriting team before selecting it. |
-
-For a qualifying US RUO business, AllayPay, Signature Payments and 2Accept are reasonable **prequalification enquiries**, subject to the real product formats and startup volume. For a non-US entity, confirm the merchant and bank countries first. Do not submit identical applications claiming eligibility, alter product descriptions to conceal use, or accept headline rates as contractual terms.
-
-AllayPay's published RUO checklist additionally asks for a 21+ gate, product lab reports, registered buyers, research field/company and explicit acknowledgements; guest checkout is not acceptable for that program. The current storefront's general checkout and pen/spray catalog must be reviewed with the underwriter before applying. Do not fabricate COAs, research credentials or corporate details.
-
 ### PayPal (removed)
 
 PayPal was removed on 2026-11-25. Migration `vetud-payments-03-retire-paypal` takes it off every region; refunds for past PayPal payments are made in PayPal.
 
 ### Card payments
 
-Stripe was removed on 2026-11-11. Migration `vetud-payments-02-retire-stripe` takes it off every region; past Stripe payments stay on their orders, and refunds for them are made in Stripe's Dashboard. NMI, described above, is the prepared card option if cards are offered again.
+The shop takes no card payments. Stripe was removed on 2026-11-11 (migration `vetud-payments-02-retire-stripe`). PayGate (card and crypto), NMI and BlueSnap were removed for good on 2026-12-23: their code is gone, and migration `vetud-payments-06-remove-card-providers` takes them off every region. Past payments stay on their orders; refunds for them are made in each provider's own dashboard. The shop's ways to pay are Wise (bank transfer with a receipt upload), Cash App (Amboss, US deliveries only) and MakePay crypto.
 
 ### Countries and currencies
 
@@ -457,7 +366,7 @@ The build fetches regions and products from the backend, so deploy the backend f
 
 - **Product image storage**: configure Medusa's S3 file provider (e.g. Cloudflare R2). Railway disks are wiped on redeploy, so uploads need external storage.
 - **Customer accounts**: login and order history (the Medusa store API supports it).
-- **Card payments**: add a Medusa payment provider. The checkout's payment step already lists whatever providers the region has.
+- **Another payment method**: add a Medusa payment provider, then add its id to `CHECKOUT_PROVIDERS` in `vetud-shop/frontend/src/lib/payment-providers.ts` and a label in the checkout. The checkout only lists providers it knows.
 - **Instant catalog updates**: a Medusa subscriber that calls a storefront revalidation route on product changes.
 
 ## Useful commands

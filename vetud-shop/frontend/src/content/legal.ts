@@ -49,7 +49,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         heading: "4. Prices and payment",
         paragraphs: [
           "Prices are shown in the currency of your selected region. Taxes and duties are shown at checkout where applicable; import duties for your country may be charged by the carrier.",
-          "You can pay with the payment methods offered at checkout, which may include card, cryptocurrency and bank transfer. For bank transfer orders, stock is reserved for 3 business days after the order is placed, and orders not paid within that time may be cancelled.",
+          "You can pay with the payment methods offered at checkout, which may include bank transfer with Wise, Cash App (for US deliveries) and cryptocurrency. For bank transfer orders, stock is reserved for 3 business days after the order is placed, and orders not paid within that time may be cancelled.",
         ],
       },
       {
@@ -57,7 +57,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         paragraphs: [
           `By submitting an order and entering your payment details on this website, you authorize ${COMPANY} and its payment processors to charge the payment method you provide for the total amount shown at checkout, including the product price, shipping and any applicable taxes. This is an authorization given electronically over the internet, and it has the same effect as your written signature.`,
           "You confirm that you are the authorized holder of the payment method, or that you have the holder's permission to use it, and that the billing details you provide are accurate and complete. We may ask you to verify your identity or your payment method before we ship an order, and we may delay or cancel an order that fails verification.",
-          `Card details are handled by our payment processor and are not stored on our servers. We will not charge your payment method for any amount beyond the total you approved at checkout without your separate authorization. If you have a problem with a charge, please contact us at ${EMAIL} before you contact your bank, so that we can resolve it quickly. See our Chargeback policy.`,
+          `Payments are made on our payment providers' own pages, and your payment details are not stored on our servers. We will not charge your payment method for any amount beyond the total you approved at checkout without your separate authorization. If you have a problem with a charge, please contact us at ${EMAIL} before you contact your bank, so that we can resolve it quickly. See our Chargeback policy.`,
         ],
       },
       {

@@ -293,7 +293,7 @@ describe("Amboss payments", () => {
     )
   })
 
-  it("offers Cash App · Bitcoin to US deliveries only", () => {
+  it("offers Cash App to US deliveries only", () => {
     const config = getAmbossConfig()
     expect(ambossAllowedFor(config, "tester@example.com", "US")).toBe(true)
     expect(ambossAllowedFor(config, "tester@example.com", "us")).toBe(true)

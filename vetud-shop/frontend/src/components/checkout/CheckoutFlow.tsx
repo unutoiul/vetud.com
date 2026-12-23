@@ -36,10 +36,8 @@ import Stack from "@mui/material/Stack"
 import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
 import { useRouter } from "next/navigation"
-import dynamic from "next/dynamic"
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { MAKEPAY_PROVIDER_ID, MAKEPAY_STORAGE, readMakePayRedirect } from "@/lib/makepay"
-import { PAYGATE_CARD, PAYGATE_CRYPTO, isPaygate, readPaygateRedirect, type PaygateConfig } from "@/lib/paygate"
 import { AMBOSS_PAY_LINK, AMBOSS_PROVIDER_ID, readAmbossRedirect, type AmbossConfig } from "@/lib/amboss"
 import { SITE } from "@/lib/config"
 import { sdk } from "@/lib/medusa/sdk"
@@ -47,8 +45,6 @@ import { useMoney } from "@/lib/money"
 import { arrivalDates, hasShippingPrice, worthOffering } from "@/lib/shipping"
 import { transitDays, type DayRange } from "@/lib/carriers"
 import { serializeOrderReceipt } from "@/lib/order-receipt"
-import { NMI_PROVIDER_ID, nmiCartFingerprint, readNmiSession, type NmiConfig, type NmiToken } from "@/lib/nmi"
-import { BLUESNAP_PROVIDER_ID, readBlueSnapSession, type BlueSnapConfig, type BlueSnapToken } from "@/lib/bluesnap"
 import { isOfferedPaymentProvider } from "@/lib/payment-providers"
 import { AuthPanel } from "../account/AccountPage"
 import { useAccount } from "../account/AccountProvider"
@@ -61,47 +57,11 @@ import { CashAppLogo } from "./CashAppLogo"
 import { WiseCheckoutNote, WiseLogo } from "./WisePayment"
 import { brand } from "@/theme/tokens"
 
-const NmiPaymentForm = dynamic(() => import("./NmiPaymentForm"), {
-  ssr: false,
-  loading: () => <Skeleton variant="rounded" height={240} />,
-})
-const BlueSnapPaymentForm = dynamic(() => import("./BlueSnapPaymentForm"), {
-  ssr: false,
-  loading: () => <Skeleton variant="rounded" height={240} />,
-})
-
-/** Card providers whose form returns a one-time token that is sent with the order. */
-const TOKEN_PROVIDERS = [NMI_PROVIDER_ID, BLUESNAP_PROVIDER_ID]
-
 /** Display labels are translated without changing payment provider identifiers. */
 const PAYMENT_LABELS: Record<
   string,
   { title: string; titleKey?: "payBank" | "payCrypto"; description: string; icon?: IconName }
 > = {
-  [PAYGATE_CARD]: {
-    icon: "card",
-    title: "Credit / debit card · PayGate",
-    description:
-      "Place your order, then complete payment on PayGate's secure checkout. Any provider fees are shown before you pay.",
-  },
-  [PAYGATE_CRYPTO]: {
-    icon: "coin",
-    title: "Cryptocurrency · PayGate",
-    description:
-      "Place your order, then choose a supported cryptocurrency on PayGate. Network fees are shown before you pay.",
-  },
-  [NMI_PROVIDER_ID]: {
-    icon: "card",
-    title: "Credit / debit card or eligible bank account",
-    description:
-      "Enter payment details securely below. Cards are authorized now and captured when ready to ship. Bank debit is available only when enabled and must settle before shipment.",
-  },
-  [BLUESNAP_PROVIDER_ID]: {
-    icon: "card",
-    title: "Credit / debit card",
-    description:
-      "Pay securely by card below, or with Apple Pay or Google Pay where your device supports it. Card details go straight to our payment provider, BlueSnap.",
-  },
   pp_system_default: {
     icon: "bank",
     title: "Wise or bank transfer",
@@ -110,9 +70,9 @@ const PAYMENT_LABELS: Record<
   },
   [AMBOSS_PROVIDER_ID]: {
     icon: "coin",
-    title: "Cash App · Bitcoin",
+    title: "Cash App",
     description:
-      "Place your order, then pay with Bitcoin over Lightning on Amboss's secure checkout: scan the code with Cash App, Strike or any Lightning wallet. Your order is confirmed as soon as your payment arrives.",
+      "Place your order, then scan the code on the secure payment page with Cash App. Your order is confirmed as soon as your payment arrives.",
   },
   [MAKEPAY_PROVIDER_ID]: {
     icon: "coin",
@@ -122,29 +82,18 @@ const PAYMENT_LABELS: Record<
       "Place your order, then pay on MakePay's secure hosted page. Your order is confirmed as soon as the network confirms your payment.",
   },
 }
-/** BlueSnap while Apple Pay and Google Pay are switched off: cards only. */
-const BLUESNAP_CARD_ONLY_LABEL = {
-  ...PAYMENT_LABELS[BLUESNAP_PROVIDER_ID],
-  description: "Pay securely by card below. Card details go straight to our payment provider, BlueSnap.",
-}
-
 /** Providers whose session is bound to one amount, so choosing them always starts a fresh session. */
 function needsFreshSession(providerId: string) {
-  return (
-    isPaygate(providerId) ||
-    providerId === MAKEPAY_PROVIDER_ID ||
-    providerId === AMBOSS_PROVIDER_ID ||
-    TOKEN_PROVIDERS.includes(providerId)
-  )
+  return providerId === MAKEPAY_PROVIDER_ID || providerId === AMBOSS_PROVIDER_ID
 }
 
 /**
- * Hosted payment pages (PayGate, MakePay, Amboss) are prepared when the shopper presses pay, not when the
+ * Hosted payment pages (MakePay, Amboss) are prepared when the shopper presses pay, not when the
  * method is chosen: no waiting after a click, and no payment page opened at the provider for
  * every checkout visit.
  */
 function preparedOnPay(providerId: string) {
-  return isPaygate(providerId) || providerId === MAKEPAY_PROVIDER_ID || providerId === AMBOSS_PROVIDER_ID
+  return providerId === MAKEPAY_PROVIDER_ID || providerId === AMBOSS_PROVIDER_ID
 }
 
 /** The payment method this browser used last, offered first next time (a convenience only). */
@@ -334,7 +283,6 @@ function Checkout({
   const [loadedProviders, setLoadedProviders] = useState<{
     key: string
     list: HttpTypes.StorePaymentProvider[]
-    wallets?: boolean
   } | null>(null)
   const sessions = cart.payment_collection?.payment_sessions ?? []
   // The customer's own pick first, then the one the shop chose for an order link, then this browser's last.
@@ -363,8 +311,8 @@ function Checkout({
   const hasDelivery = hasAddress && Boolean(method)
   const addressKey = [address?.country_code, address?.postal_code, address?.address_1].join("|")
   const optionsKey = [cart.id, cart.region_id, addressKey, cart.item_total].join("|")
-  // The email too: card payment can be limited to test checkouts (BLUESNAP_TEST_EMAILS). The delivery
-  // country too: Cash App · Bitcoin (Amboss) is for US deliveries only.
+  // The email too: Cash App can be limited to test checkouts (AMBOSS_TEST_EMAILS). The delivery
+  // country too: Cash App (Amboss) is for US deliveries only.
   const providersKey = [cart.id, cart.region_id, cart.currency_code, cart.email, address?.country_code].join("|")
   const options = useMemo(
     () => (loadedOptions?.key === optionsKey ? offeredOptions(loadedOptions.list, address?.country_code) : null),
@@ -403,14 +351,6 @@ function Checkout({
     let cancelled = false
     Promise.all([
       sdk.store.payment.listPaymentProviders({ region_id: cart.region_id ?? "" }),
-      sdk.client.fetch<NmiConfig>("/store/nmi/config", { method: "GET", cache: "no-store" }).catch(() => null),
-      sdk.client.fetch<PaygateConfig>("/store/paygate/config", { method: "GET", cache: "no-store" }).catch(() => null),
-      sdk.client
-        .fetch<BlueSnapConfig>(`/store/carts/${encodeURIComponent(cart.id)}/bluesnap-config`, {
-          method: "GET",
-          cache: "no-store",
-        })
-        .catch(() => null),
       sdk.client
         .fetch<AmbossConfig>(`/store/carts/${encodeURIComponent(cart.id)}/amboss-config`, {
           method: "GET",
@@ -418,20 +358,11 @@ function Checkout({
         })
         .catch(() => null),
     ])
-      .then(([{ payment_providers }, config, paygate, bluesnap, amboss]) => {
+      .then(([{ payment_providers }, amboss]) => {
         if (cancelled) return
         setLoadedProviders({
           key: providersKey,
-          list: payment_providers.filter((provider) =>
-            isOfferedPaymentProvider(provider.id, {
-              nmi: config,
-              paygate,
-              bluesnap,
-              amboss,
-              currency: cart.currency_code,
-            }),
-          ),
-          wallets: Boolean(bluesnap?.wallets_enabled),
+          list: payment_providers.filter((provider) => isOfferedPaymentProvider(provider.id, { amboss })),
         })
       })
       .catch((err) => {
@@ -611,47 +542,21 @@ function Checkout({
     void startPayment(chosenProvider)
   })
 
-  const placeOrder = (card?: { provider: string; token: NmiToken | BlueSnapToken }) =>
+  const placeOrder = () =>
     guard(async (assertCurrent) => {
       // A hosted payment page is opened now, for exactly this total.
-      let checkoutCart = preparedOnPay(chosenProvider)
+      const checkoutCart = preparedOnPay(chosenProvider)
         ? await preparePayment(chosenProvider, assertCurrent)
         : await syncCart()
       assertCurrent()
       if (Number(checkoutCart.total) !== Number(cart.total)) {
         throw new Error("Your account pricing has been applied. Please review the updated total before paying.")
       }
-      const cardSession = TOKEN_PROVIDERS.find((id) =>
-        checkoutCart.payment_collection?.payment_sessions?.some((session) => session.provider_id === id),
-      )
-      if (cardSession || card) {
-        if (
-          !cardSession ||
-          !card ||
-          card.provider !== cardSession ||
-          nmiCartFingerprint(checkoutCart) !== nmiCartFingerprint(cart)
-        ) {
-          setCart(checkoutCart)
-          throw new Error("Your checkout changed. Review your order and re-enter your secure payment details.")
-        }
-        // Send only the one-use token and consent; never echo signed session
-        // state, billing, amounts, card numbers or bank numbers to this route.
-        await sdk.store.payment.initiatePaymentSession(checkoutCart, { provider_id: card.provider, data: card.token })
-        assertCurrent()
-        const { cart: refreshed } = await sdk.store.cart.retrieve(checkoutCart.id, { fields: CART_FIELDS })
-        assertCurrent()
-        if (nmiCartFingerprint(refreshed) !== nmiCartFingerprint(checkoutCart)) {
-          setCart(refreshed)
-          throw new Error("Your total or delivery details changed. Review the order before paying.")
-        }
-        checkoutCart = refreshed
-      }
       // Validate hosted redirects before reserving the order, then open the payment page.
       const isMakePay = checkoutCart.payment_collection?.payment_sessions?.some(
         (session) => session.provider_id === MAKEPAY_PROVIDER_ID,
       )
       const redirect = isMakePay ? readMakePayRedirect(checkoutCart) : null
-      const paygateRedirect = isPaygate(chosenProvider) ? readPaygateRedirect(checkoutCart) : null
       const ambossRedirect =
         chosenProvider === AMBOSS_PROVIDER_ID ? readAmbossRedirect(checkoutCart, countryCode) : null
       const result = await sdk.store.cart.complete(checkoutCart.id)
@@ -667,19 +572,17 @@ function Checkout({
       } catch {
         // The confirmation page fetches the order when storage is unavailable.
       }
-      if (paygateRedirect || ambossRedirect) {
-        if (ambossRedirect) {
-          try {
-            // The confirmation page offers it again if the shopper comes back without paying.
-            window.sessionStorage.setItem(AMBOSS_PAY_LINK(result.order.id), ambossRedirect.url)
-          } catch {
-            // Members still find it in their order history.
-          }
+      if (ambossRedirect) {
+        try {
+          // The confirmation page offers it again if the shopper comes back without paying.
+          window.sessionStorage.setItem(AMBOSS_PAY_LINK(result.order.id), ambossRedirect.url)
+        } catch {
+          // Members still find it in their order history.
         }
         onCompleted(result.order.id)
         clearCart()
-        // The order is placed; it's marked paid only when Amboss or PayGate confirms the payment.
-        window.location.assign((ambossRedirect ?? paygateRedirect)!.url)
+        // The order is placed; it's marked paid only when Amboss confirms the payment.
+        window.location.assign(ambossRedirect.url)
         return
       }
       if (redirect) {
@@ -815,10 +718,7 @@ function Checkout({
                 >
                   <Stack spacing={1.25}>
                     {providers.map((provider) => {
-                      const label =
-                        provider.id === BLUESNAP_PROVIDER_ID && !loadedProviders?.wallets
-                          ? BLUESNAP_CARD_ONLY_LABEL
-                          : (PAYMENT_LABELS[provider.id] ?? { title: provider.id, description: "" })
+                      const label = PAYMENT_LABELS[provider.id] ?? { title: provider.id, description: "" }
                       const selected = chosenProvider === provider.id
                       return (
                         <Box
@@ -861,12 +761,7 @@ function Checkout({
                       cart={cart}
                       provider={chosenProvider}
                       busy={busy}
-                      onRefresh={() => void startPayment(chosenProvider)}
                       onPlaceOrder={() => void placeOrder()}
-                      onNmiToken={async (token) => {
-                        await placeOrder({ provider: NMI_PROVIDER_ID, token })
-                      }}
-                      onBlueSnapToken={(token) => placeOrder({ provider: BLUESNAP_PROVIDER_ID, token })}
                     />
                   ) : (
                     <Stack direction="row" spacing={1.5} sx={{ mt: 3, alignItems: "center", color: "text.secondary" }}>
@@ -1642,81 +1537,37 @@ function PayPanel({
   cart,
   provider,
   busy,
-  onRefresh,
   onPlaceOrder,
-  onNmiToken,
-  onBlueSnapToken,
 }: {
   cart: HttpTypes.StoreCart
   provider: string
   busy: boolean
-  onRefresh: () => void
   onPlaceOrder: () => void
-  onNmiToken: (token: NmiToken) => Promise<void>
-  onBlueSnapToken: (token: BlueSnapToken) => Promise<boolean>
 }) {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
   const money = useMoney()
   const total = money(Number(cart.total ?? 0), cart.currency_code)
-  const nmiSession = provider === NMI_PROVIDER_ID ? readNmiSession(cart) : null
-  const blueSnapSession = provider === BLUESNAP_PROVIDER_ID ? readBlueSnapSession(cart) : null
-  const refresh = (
-    <Alert severity="warning" action={<Button onClick={onRefresh}>{act("refresh")}</Button>}>
-      {ct("Your secure payment session needs refreshing.")}
-    </Alert>
-  )
 
   return (
     <Box sx={{ mt: 3, pt: 3, borderTop: "1px solid", borderColor: "divider" }}>
-      {provider === NMI_PROVIDER_ID ? (
-        nmiSession ? (
-          <NmiPaymentForm
-            key={`${nmiSession.id}:${nmiCartFingerprint(cart)}`}
-            session={nmiSession}
-            busy={busy}
-            onToken={onNmiToken}
-          />
-        ) : (
-          refresh
-        )
-      ) : provider === BLUESNAP_PROVIDER_ID ? (
-        blueSnapSession ? (
-          <BlueSnapPaymentForm
-            key={`${blueSnapSession.id}:${nmiCartFingerprint(cart)}`}
-            cart={cart}
-            session={blueSnapSession}
-            busy={busy}
-            onToken={onBlueSnapToken}
-          />
-        ) : (
-          refresh
-        )
-      ) : (
-        <Button
-          variant="contained"
-          size="large"
-          onClick={onPlaceOrder}
-          disabled={busy}
-          startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <LockOutlinedIcon />}
-          sx={{ minWidth: { xs: 0, sm: 260 }, width: { xs: "100%", sm: "auto" } }}
-        >
-          {ct(busy ? act("placingOrder") : act("orderAmount", { action: act("placeOrder"), amount: total }))}
-        </Button>
-      )}
+      <Button
+        variant="contained"
+        size="large"
+        onClick={onPlaceOrder}
+        disabled={busy}
+        startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <LockOutlinedIcon />}
+        sx={{ minWidth: { xs: 0, sm: 260 }, width: { xs: "100%", sm: "auto" } }}
+      >
+        {ct(busy ? act("placingOrder") : act("orderAmount", { action: act("placeOrder"), amount: total }))}
+      </Button>
       <Typography variant="body2" sx={{ color: "text.secondary", mt: 2, fontSize: 13 }}>
         {ct(
-          provider === BLUESNAP_PROVIDER_ID
-            ? "By paying and placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. We ship after your payment is confirmed."
-            : provider === NMI_PROVIDER_ID
-              ? "By authorizing payment and placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Cards are captured when ready to dispatch. Bank debits must settle before dispatch."
-              : isPaygate(provider)
-                ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Continue to PayGate to pay. You can resume an unpaid payment from your order history. We ship after payment is verified."
-                : provider === AMBOSS_PROVIDER_ID
-                  ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to Amboss to pay with Bitcoin over Lightning, for example from Cash App. If you don't finish, you can return to the payment from your order confirmation. We ship once your payment is confirmed."
-                  : provider === MAKEPAY_PROVIDER_ID
-                    ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to MakePay to complete your payment; we ship as soon as it is confirmed."
-                    : "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Next you'll see your Wise payment details; we ship as soon as payment is received.",
+          provider === AMBOSS_PROVIDER_ID
+            ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to a secure page to pay with Cash App. If you don't finish, you can return to the payment from your order confirmation. We ship once your payment is confirmed."
+            : provider === MAKEPAY_PROVIDER_ID
+              ? "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. You will be taken to MakePay to complete your payment; we ship as soon as it is confirmed."
+              : "By placing your order you agree to our terms of sale and confirm the products are for laboratory research use only. Next you'll see your Wise payment details; we ship as soon as payment is received.",
         )}
       </Typography>
     </Box>
