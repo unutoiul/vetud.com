@@ -1,4 +1,4 @@
-import { MAX_QUANTITY, OFFER, PRODUCT_IDS, STRENGTHS, type ProductId, type Strength } from "@/config/site"
+import { MAX_QUANTITY, PRODUCT_IDS, STRENGTHS, type ProductId, type Strength } from "@/config/site"
 import { COUNTRY_CODES } from "@/lib/countries"
 import { priceOf, pricingCountry } from "@/lib/pricing"
 
@@ -27,7 +27,7 @@ export type OrderInput = {
   city: string
   postalCode: string
   note: string
-  /** The subscriber code as typed; the server decides whether it counts. */
+  /** A discount code as typed; the server asks the shop whether it counts (lib/promo.ts). */
   promoCode: string
   /** Honeypot: people never see this field, so it must stay empty. */
   website?: string
@@ -45,25 +45,28 @@ export const LIMITS = {
   promoCode: 32,
 }
 
+/** A discount code the shop accepted, and how many percent it takes off the order (on top of the offer). */
+export type AppliedCode = { code: string; percent: number }
+
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 export const PHONE_PATTERN = /^\+?[\d\s().-]{6,32}$/
 
 /**
  * Every amount on an order, in whole units of the currency of the country it ships to (see
- * lib/pricing.ts): regular price, the offer price, and the extra subscriber discount when a valid
- * code was given.
+ * lib/pricing.ts): regular price, the offer price, and the discount code's percentage off that when
+ * a valid code was given (0 without one).
  */
 export function orderTotal(
   product: ProductId,
   strength: Strength,
   quantity: number,
-  withCode: boolean,
+  codePercent: number,
   shipTo: string | null | undefined,
 ) {
   const { regular, sale } = priceOf(product, strength, pricingCountry(shipTo))
   const regularTotal = regular * quantity
   const subtotal = sale * quantity
-  const codeDiscount = withCode ? Math.round((subtotal * OFFER.subscriberPercent) / 100) : 0
+  const codeDiscount = codePercent > 0 ? Math.round((subtotal * codePercent) / 100) : 0
   const total = subtotal - codeDiscount
   return { regular, unit: sale, regularTotal, subtotal, codeDiscount, total, saved: regularTotal - total }
 }

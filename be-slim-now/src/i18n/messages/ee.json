@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent}%"
   },
   "promoBar": {
-    "sale": "−{percent}% igalt pennilt",
-    "subscribe": "Telli uudiskiri ja saad veel −{percent}% (kuni −{best}%)"
+    "sale": "−{percent}% igalt pennilt"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -97,7 +96,6 @@
       "text": "Kiirem täiskõhutunne, vähem sööki. GIP + GLP-1 teevad töö ära."
     },
     "buyFrom": "Osta kohe · alates {price}",
-    "extraCode": "Lisakood −{percent}%",
     "guaranteedLabel": "Garantii:",
     "guarantees": [
       "raha tagasi, kui partii puhtus on alla 99%",
@@ -133,7 +131,6 @@
       "Puhtus ≥99%, partii COA",
       "Saadame 24 h jooksul, diskreetne pakend"
     ],
-    "subscriberCode": "Veel {percent}% soodsamalt sinu tellijakoodiga",
     "buy": "Osta kohe · {price}",
     "paymentNote": "Turvaline makse pärast tellimuse esitamist"
   },
@@ -383,7 +380,6 @@
     "codePlaceholder": "Sinu kood",
     "apply": "Rakenda",
     "applied": "Rakendatud",
-    "getCode": "Hangi kood veel {percent}% soodustuseks",
     "codeApplied": "Kood {code} rakendatud: veel {percent}% soodsamalt",
     "codeInvalid": "See kood ei kehti.",
     "codeCheckFailed": "Koodi ei õnnestunud kontrollida. Proovi uuesti.",
@@ -474,29 +470,5 @@
     "receiptTooBig": "Fail on suurem kui 4 MB. Saada parem ekraanipilt.",
     "receiptRefused": "Me ei saanud seda makse kinnitust vastu võtta. Kirjuta meile ja aitame.",
     "receiptFailed": "Üleslaadimine ebaõnnestus. Proovi uuesti või kirjuta meile."
-  },
-  "promo": {
-    "eyebrow": "Ainult tellijatele",
-    "eyebrowReady": "Sinu kood on valmis",
-    "headline": "Veel {percent} soodsamalt",
-    "onTop": "Lisaks {saleLabel} −{percent}% soodustusele · kokku kuni −{best}%",
-    "emailedNote": "Saatsime selle ka e-postiga ja see on juba sinu tellimusvormil.",
-    "copyAria": "Kopeeri kood {code}",
-    "copy": "Kopeeri",
-    "copied": "Kopeeritud",
-    "yourCode": "Sinu kood: {code}",
-    "orderWithCode": "Telli kohe minu koodiga",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Enimmüüdud, sinu koodiga",
-    "emailLabel": "Sinu e-post",
-    "emailRequired": "Sisesta oma e-post, et koodi saada.",
-    "emailError": "Kontrolli e-posti, see peaks olema kujul name@example.com.",
-    "emailTypo": "Kas mõtlesid {email}?",
-    "emailPlaceholder": "nimi@example.com",
-    "reveal": "Näita minu {percent}% koodi",
-    "consent": "Saad VETUDi pakkumisi e-postiga. Saad tellimusest igal ajal loobuda.",
-    "noThanks": "Ei, aitäh",
-    "genericError": "Midagi läks valesti. Proovi uuesti.",
-    "noConnection": "Ühendus puudub. Proovi uuesti."
   }
 }

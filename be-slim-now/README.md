@@ -5,7 +5,7 @@ One page that sells two products, Tirzepatide (TZ-2) and Retatrutide pens by VET
 On top of that:
 
 - **Christmas offer:** a percentage off every regular price (30% now, `OFFER.salePercent`; every percentage on the page, in the title and in the emails follows it). The regular price is shown struck through; buyers pay the offer price.
-- **Subscriber code:** a pop-up offers an extra 10% for an email address. The visitor gets the code on screen and by email, it's filled into their order form, and the server checks it before giving the discount. Subscribers are saved as Resend contacts.
+- **Discount codes:** typed in the order form (e.g. `KRISTIAN`, 5% on top of the offer). They are Medusa promotions in the VETUD shop, so the same codes work in the shop's cart; the server asks the shop before giving the discount. (The "extra 10%" subscriber pop-up and its `VETUD10` code were removed on 2026-12-23.)
 
 Built with Next.js 16, React 19 and Ant Design 6. It is independent of `vetud-shop/` and `vetud-education/` and shares no code with them.
 
@@ -26,18 +26,18 @@ npm run lint && npm run typecheck && npm run build
 | Product names, label codes, pictures | `src/config/site.ts` (`PRODUCTS`) |
 | Prices, one list per currency (USD, EUR, GBP, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON) | `src/config/site.ts` (`PRICE_LISTS`) |
 | Which countries are in the country picker, their currency and number format | `src/config/markets.ts` (`MARKETS`) |
-| The launch offer (percent) and the subscriber discount percent | `src/config/site.ts` (`OFFER`); `salePercent: 0` ends the sale. The label ("Christmas", in each language) is `offer.saleLabel` in the message files (`OFFER.saleLabel` is the emails' copy) |
-| The subscriber code itself | env var `PROMO_CODE` (default `VETUD10`) |
+| The launch offer (percent) | `src/config/site.ts` (`OFFER`); `salePercent: 0` ends the sale. The label ("Christmas", in each language) is `offer.saleLabel` in the message files (`OFFER.saleLabel` is the emails' copy) |
+| Discount codes (e.g. `KRISTIAN`, 5%) | Medusa Admin of the VETUD shop > Promotions. The same codes work in the shop's cart and here: the order form asks the shop (`src/lib/promo.ts` → `GET /beslimnow/promotions/:code`). A code counts here when it is active, typed in (not automatic) and a percentage off the whole order with no conditions; it comes on top of the offer |
 | Telegram / WhatsApp / LINE / email | `src/config/site.ts` (`CONTACTS`). An empty value hides that button |
 | Colours, fonts, Ant Design theme | `src/theme/tokens.ts` (every colour is a named token there) |
 | Page sections | `src/components/*` (PromoBar, Header, Hero, Products, HowToOrder, Quality, Faq, Footer) |
 | Hero: word timing and the three selling points under the headline | timing in `src/components/Hero.tsx` (`HEADLINE_START`, `WORD_GAP`); the points are `hero.offerPoint`, `hero.weightPoint` and `hero.appetitePoint` in the message files (the weight figure is retatrutide in `TRIAL_DATA`, `src/config/site.ts`); the pieces are in `src/components/animated.tsx` |
-| The order form / the pop-up | `src/components/OrderModal.tsx` / `src/components/PromoModal.tsx` |
+| The order form | `src/components/OrderModal.tsx` |
 | Payment details in the buyer's email | env vars `PAYMENT_INSTRUCTIONS`, `PAYMENT_BANK_DETAILS`, `PAYMENT_CRYPTO_DETAILS` |
 | Online payment: when it's offered, what each result does | `src/lib/payment.ts`; the providers' APIs are in `src/lib/collectnexchange.ts` (cards) and `src/lib/amboss.ts` (crypto, through the shop's server); the buyer's order page is `src/components/OrderPayment.tsx` (texts: `pay` in the message files) |
 | Email wording and layout | `emails/templates/*.html` + `.txt`, then `npm run emails:publish` |
 
-The server never trusts a price sent by the browser: `POST /api/order` works out the total from `src/config/site.ts` and the code from `PROMO_CODE`.
+The server never trusts a price sent by the browser: `POST /api/order` works out the total from `src/config/site.ts`, and a code's percentage from the shop's Medusa promotions.
 
 ## Prices by country
 
@@ -71,8 +71,6 @@ The headline rises in word by word, "50% off." counts up with a brighter green l
 - **Entrances are CSS animations** in the server HTML (`enter()` in `animated.tsx`), so they play on first paint and the hero is never blank while JavaScript loads. The background picture only scales (no fade), so it still counts as painted at once for Largest Contentful Paint (about 0.55 s locally).
 - **Everything live** (count-ups, light sweeps, floating, mouse parallax, hover) uses [Motion](https://motion.dev) (`motion` package, pinned).
 - Visitors with "reduce motion" on get plain fades and no loops. Screen readers hear the headline once, in full.
-
-The pop-up opens by itself after 12 seconds or when the mouse leaves the page, at most once every three days per browser, never over the order form, and never again once the visitor has the code.
 
 ## Online payment (Collect&Exchange)
 
@@ -111,8 +109,7 @@ All emails are Resend templates, built from `emails/` with the same VETUD Peptid
 - `payment-received` to the buyer, once their payment arrives.
 - `payment-admin` to `STORE_OWNER_EMAIL`: an order was paid online, or paid twice.
 - `order-admin` to `STORE_OWNER_EMAIL`: every field the buyer filled in. Reply-to is the buyer.
-- `promo-code` to a new subscriber: their code. Reply-to is the site address too.
-- `subscribe-admin` to `STORE_OWNER_EMAIL`: who subscribed.
+- `promo-code` and `subscribe-admin` belonged to the removed subscriber pop-up and are no longer sent.
 
 ```bash
 npm run emails:build     # checks the templates, writes emails/dist/

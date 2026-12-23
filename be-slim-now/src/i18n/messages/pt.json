@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent}%"
   },
   "promoBar": {
-    "sale": "−{percent}% em cada caneta",
-    "subscribe": "Subscreva e ganhe mais −{percent}% (até −{best}%)"
+    "sale": "−{percent}% em cada caneta"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Saciedade mais rápida, menos comida. GIP + GLP-1 fazem o trabalho."
     },
     "buyFrom": "Comprar agora · desde {price}",
-    "extraCode": "Código extra −{percent}%",
     "guaranteedLabel": "Garantido:",
     "guarantees": [
       "reembolso se um lote tiver menos de 99% de pureza",
@@ -134,7 +132,6 @@
       "Pureza ≥99%, COA do lote",
       "Envio em 24 h, embalagem discreta"
     ],
-    "subscriberCode": "Mais {percent}% de desconto com o seu código de subscritor",
     "buy": "Comprar agora · {price}",
     "paymentNote": "Pagamento seguro depois de encomendar"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "O seu código",
     "apply": "Aplicar",
     "applied": "Aplicado",
-    "getCode": "Obtenha um código com mais {percent}%",
     "codeApplied": "Código {code} aplicado: mais {percent}% de desconto",
     "codeInvalid": "Esse código não é válido.",
     "codeCheckFailed": "Não foi possível verificar o código. Tente novamente.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Esse ficheiro tem mais de 4 MB. Envie antes uma captura de ecrã.",
     "receiptRefused": "Não conseguimos aceitar este comprovativo. Envie-nos uma mensagem e ajudamos.",
     "receiptFailed": "O carregamento falhou. Tente novamente ou envie-nos uma mensagem."
-  },
-  "promo": {
-    "eyebrow": "Exclusivo para subscritores",
-    "eyebrowReady": "O seu código está pronto",
-    "headline": "Mais {percent} de desconto",
-    "onTop": "Além dos −{percent}% da {saleLabel} · até −{best}% no total",
-    "emailedNote": "Também lho enviámos por email e já está aplicado no seu formulário de encomenda.",
-    "copyAria": "Copiar o código {code}",
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "yourCode": "O seu código: {code}",
-    "orderWithCode": "Encomendar agora com o meu código",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Mais vendida, com o seu código",
-    "emailLabel": "O seu email",
-    "emailRequired": "Introduza o seu email para receber o código.",
-    "emailError": "Verifique o seu email: deve ser do tipo name@example.com.",
-    "emailTypo": "Queria dizer {email}?",
-    "emailPlaceholder": "nome@example.com",
-    "reveal": "Ver o meu código de {percent}%",
-    "consent": "Vai receber ofertas da VETUD por email. Pode cancelar a subscrição a qualquer momento.",
-    "noThanks": "Não, obrigado",
-    "genericError": "Algo correu mal. Tente novamente.",
-    "noConnection": "Sem ligação. Tente novamente."
   }
 }

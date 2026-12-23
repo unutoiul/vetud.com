@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent}%"
   },
   "promoBar": {
-    "sale": "−{percent}% на всяка писалка",
-    "subscribe": "Абонирайте се за още −{percent}% (до −{best}%)"
+    "sale": "−{percent}% на всяка писалка"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "По-бързо засищане, по-малко храна. GIP + GLP-1 вършат работата."
     },
     "buyFrom": "Купете сега · от {price}",
-    "extraCode": "Допълнителен код −{percent}%",
     "guaranteedLabel": "Гаранция:",
     "guarantees": [
       "възстановяване на сумата, ако партида покаже чистота под 99%",
@@ -134,7 +132,6 @@
       "Чистота ≥99%, COA на партидата",
       "Изпращане до 24 ч, дискретна опаковка"
     ],
-    "subscriberCode": "Още {percent}% отстъпка с вашия абонаментен код",
     "buy": "Купете сега · {price}",
     "paymentNote": "Сигурно плащане след поръчката"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Вашият код",
     "apply": "Приложи",
     "applied": "Приложен",
-    "getCode": "Вземете код за още {percent}%",
     "codeApplied": "Кодът {code} е приложен: още {percent}% отстъпка",
     "codeInvalid": "Този код не е валиден.",
     "codeCheckFailed": "Кодът не можа да бъде проверен. Опитайте отново.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Файлът е по-голям от 4 MB. Изпратете по-добре екранна снимка.",
     "receiptRefused": "Не успяхме да приемем тази разписка. Пишете ни и ще помогнем.",
     "receiptFailed": "Качването не успя. Опитайте отново или ни пишете."
-  },
-  "promo": {
-    "eyebrow": "Само за абонати",
-    "eyebrowReady": "Вашият код е готов",
-    "headline": "Още {percent} отстъпка",
-    "onTop": "Освен −{percent}% за {saleLabel} · общо до −{best}%",
-    "emailedNote": "Изпратихме ви го и по имейл и той вече е приложен във формуляра ви за поръчка.",
-    "copyAria": "Копиране на кода {code}",
-    "copy": "Копирай",
-    "copied": "Копирано",
-    "yourCode": "Вашият код: {code}",
-    "orderWithCode": "Поръчайте сега с моя код",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Най-продавана, с вашия код",
-    "emailLabel": "Вашият имейл",
-    "emailRequired": "Въведете имейла си, за да получите кода.",
-    "emailError": "Проверете имейла си: трябва да е като name@example.com.",
-    "emailTypo": "Имахте предвид {email}?",
-    "emailPlaceholder": "name@example.com",
-    "reveal": "Покажи моя код за {percent}%",
-    "consent": "Ще получавате оферти от VETUD по имейл. Можете да се отпишете по всяко време.",
-    "noThanks": "Не, благодаря",
-    "genericError": "Нещо се обърка. Опитайте отново.",
-    "noConnection": "Няма връзка. Опитайте отново."
   }
 }

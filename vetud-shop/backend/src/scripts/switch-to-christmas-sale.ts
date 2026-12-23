@@ -6,11 +6,12 @@ import { readSaleSettings, saleState } from "../lib/storewide-sale"
 import { createStorewideSaleWorkflow, updateStorewideSaleWorkflow } from "../workflows/storewide-sale"
 
 /**
- * The Christmas offer replaces Black Friday (owner's request, 2026-12-01): 30% off every product for
- * everyone, shown in the announcement bar, until the end of 25 December. Percentage and dates:
+ * The Christmas offer replaces Black Friday (owner's request, 2026-12-01): a percentage off every
+ * product for everyone, shown in the announcement bar, until the end of 25 December. It started at
+ * 30%; the owner lowered it to 20% on 2026-12-23 (migration vetud-offer-05). Percentage and dates:
  * Admin > Sales.
  */
-export const CHRISTMAS_SALE = { title: "Christmas", percent_off: 30, ends_at: "2026-12-25T23:59:00.000Z" }
+export const CHRISTMAS_SALE = { title: "Christmas", percent_off: 20, ends_at: "2026-12-25T23:59:00.000Z" }
 
 type SaleRow = {
   id: string
@@ -22,10 +23,10 @@ type SaleRow = {
 }
 
 /**
- * 1. The Black Friday sale (or whichever store-wide sale is running) becomes the 30% Christmas sale,
+ * 1. The Black Friday sale (or whichever store-wide sale is running) becomes the Christmas sale,
  *    even if Black Friday has already ended; its prices are recalculated. Without one, it is created.
  * 2. Every pop-up sign-up code is switched off, so no code stacks on the sale.
- * Safe to run again: once the Christmas sale is at 30%, nothing changes.
+ * Safe to run again: once the Christmas sale is at CHRISTMAS_SALE.percent_off, nothing changes.
  */
 export default async function switchToChristmasSale({ container }: ExecArgs) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)

@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent} %"
   },
   "promoBar": {
-    "sale": "−{percent} % na vsak peresnik",
-    "subscribe": "Naročite se na novice za dodatnih −{percent} % (do −{best} %)"
+    "sale": "−{percent} % na vsak peresnik"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Hitrejša sitost, manj hrane. GIP + GLP-1 opravita delo."
     },
     "buyFrom": "Kupite zdaj · od {price}",
-    "extraCode": "Dodatna koda −{percent} %",
     "guaranteedLabel": "Jamstvo:",
     "guarantees": [
       "vračilo denarja, če ima serija čistost pod 99 %",
@@ -134,7 +132,6 @@
       "Čistost ≥99 %, COA serije",
       "Pošljemo v 24 urah, diskretno zapakirano"
     ],
-    "subscriberCode": "Dodatnih {percent} % popusta z vašo naročniško kodo",
     "buy": "Kupite zdaj · {price}",
     "paymentNote": "Varno plačilo po oddaji naročila"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Vaša koda",
     "apply": "Uveljavi",
     "applied": "Uveljavljeno",
-    "getCode": "Pridobite kodo za dodatnih {percent} %",
     "codeApplied": "Koda {code} uveljavljena: dodatnih {percent} % popusta",
     "codeInvalid": "Ta koda ni veljavna.",
     "codeCheckFailed": "Kode ni bilo mogoče preveriti. Poskusite znova.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Datoteka je večja od 4 MB. Raje pošljite posnetek zaslona.",
     "receiptRefused": "Tega potrdila nismo mogli sprejeti. Pišite nam in pomagali vam bomo.",
     "receiptFailed": "Nalaganje ni uspelo. Poskusite znova ali nam pišite."
-  },
-  "promo": {
-    "eyebrow": "Ekskluzivno za naročnike",
-    "eyebrowReady": "Vaša koda je pripravljena",
-    "headline": "Dodatnih {percent} popusta",
-    "onTop": "Poleg popusta {saleLabel} −{percent} % · skupaj do −{best} %",
-    "emailedNote": "Poslali smo vam jo tudi po e-pošti in je že vpisana v vaš obrazec za naročilo.",
-    "copyAria": "Kopiraj kodo {code}",
-    "copy": "Kopiraj",
-    "copied": "Kopirano",
-    "yourCode": "Vaša koda: {code}",
-    "orderWithCode": "Naroči zdaj z mojo kodo",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Najbolje prodajan, z vašo kodo",
-    "emailLabel": "Vaša e-pošta",
-    "emailRequired": "Vnesite e-pošto, da prejmete kodo.",
-    "emailError": "Preverite e-pošto, videti mora kot name@example.com.",
-    "emailTypo": "Ste mislili {email}?",
-    "emailPlaceholder": "ime@example.com",
-    "reveal": "Pokaži mojo kodo za {percent} %",
-    "consent": "Prejemali boste ponudbe VETUD po e-pošti. Odjavite se lahko kadar koli.",
-    "noThanks": "Ne, hvala",
-    "genericError": "Nekaj je šlo narobe. Poskusite znova.",
-    "noConnection": "Ni povezave. Poskusite znova."
   }
 }

@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: {percent}% off"
   },
   "promoBar": {
-    "sale": "−{percent}% on every pen",
-    "subscribe": "Subscribe for an extra −{percent}% (up to −{best}%)"
+    "sale": "−{percent}% on every pen"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -97,7 +96,6 @@
       "text": "Feel full sooner and eat less. GIP + GLP-1 do the work."
     },
     "buyFrom": "Buy now · from {price}",
-    "extraCode": "Extra −{percent}% code",
     "guaranteedLabel": "Guaranteed:",
     "guarantees": [
       "refund if a lot tests below 99% purity",
@@ -133,7 +131,6 @@
       "≥99% purity, COA for the lot",
       "Dispatched within 24 h, discreetly packed"
     ],
-    "subscriberCode": "Extra {percent}% off with your subscriber code",
     "buy": "Buy now · {price}",
     "paymentNote": "Secure payment once your order is placed"
   },
@@ -383,7 +380,6 @@
     "codePlaceholder": "Your code",
     "apply": "Apply",
     "applied": "Applied",
-    "getCode": "Get an extra {percent}% code",
     "codeApplied": "Code {code} applied: extra {percent}% off",
     "codeInvalid": "That code isn't valid.",
     "codeCheckFailed": "Couldn't check the code. Please try again.",
@@ -474,29 +470,5 @@
     "receiptTooBig": "That file is larger than 4 MB. Send a screenshot instead.",
     "receiptRefused": "We couldn't take this receipt. Message us and we'll help.",
     "receiptFailed": "The upload didn't go through. Please try again, or message us."
-  },
-  "promo": {
-    "eyebrow": "Subscriber exclusive",
-    "eyebrowReady": "Your code is ready",
-    "headline": "Extra {percent} off",
-    "onTop": "On top of the {saleLabel} {percent}% · up to {best}% off in total",
-    "emailedNote": "We've also emailed it to you, and it's already applied to your order form.",
-    "copyAria": "Copy code {code}",
-    "copy": "Copy",
-    "copied": "Copied",
-    "yourCode": "Your code: {code}",
-    "orderWithCode": "Order now with my code",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Best seller, with your code",
-    "emailLabel": "Your email",
-    "emailRequired": "Enter your email to get your code.",
-    "emailError": "Check your email: it should look like name@example.com.",
-    "emailTypo": "Did you mean {email}?",
-    "emailPlaceholder": "you@example.com",
-    "reveal": "Reveal my {percent}% code",
-    "consent": "You'll get VETUD offers by email. Unsubscribe any time.",
-    "noThanks": "No thanks",
-    "genericError": "Something went wrong. Please try again.",
-    "noConnection": "No connection. Please try again."
   }
 }

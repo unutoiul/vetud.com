@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent} %"
   },
   "promoBar": {
-    "sale": "−{percent} % på varje penna",
-    "subscribe": "Prenumerera för ytterligare −{percent} % (upp till −{best} %)"
+    "sale": "−{percent} % på varje penna"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Mätt snabbare, mindre mat. GIP + GLP-1 gör jobbet."
     },
     "buyFrom": "Köp nu · från {price}",
-    "extraCode": "Extrakod −{percent} %",
     "guaranteedLabel": "Garanterat:",
     "guarantees": [
       "pengarna tillbaka om en batch testar under 99 % renhet",
@@ -134,7 +132,6 @@
       "≥99 % renhet, COA för batchen",
       "Skickas inom 24 h, diskret förpackad"
     ],
-    "subscriberCode": "Ytterligare {percent} % rabatt med din prenumerantkod",
     "buy": "Köp nu · {price}",
     "paymentNote": "Säker betalning när du har beställt"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Din kod",
     "apply": "Använd",
     "applied": "Tillagd",
-    "getCode": "Få en kod för ytterligare {percent} %",
     "codeApplied": "Koden {code} tillagd: ytterligare {percent} % rabatt",
     "codeInvalid": "Koden är inte giltig.",
     "codeCheckFailed": "Det gick inte att kontrollera koden. Försök igen.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Filen är större än 4 MB. Skicka en skärmbild i stället.",
     "receiptRefused": "Vi kunde inte ta emot det här kvittot. Skriv till oss så hjälper vi dig.",
     "receiptFailed": "Uppladdningen misslyckades. Försök igen eller skriv till oss."
-  },
-  "promo": {
-    "eyebrow": "Exklusivt för prenumeranter",
-    "eyebrowReady": "Din kod är klar",
-    "headline": "Ytterligare {percent} rabatt",
-    "onTop": "Utöver {saleLabel}-rabatten på {percent} % · upp till {best} % totalt",
-    "emailedNote": "Vi har också mejlat den till dig, och den är redan tillagd i ditt beställningsformulär.",
-    "copyAria": "Kopiera koden {code}",
-    "copy": "Kopiera",
-    "copied": "Kopierad",
-    "yourCode": "Din kod: {code}",
-    "orderWithCode": "Beställ nu med min kod",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Bästsäljare, med din kod",
-    "emailLabel": "Din e-post",
-    "emailRequired": "Ange din e-post för att få din kod.",
-    "emailError": "Kontrollera e-posten, den ska se ut som name@example.com.",
-    "emailTypo": "Menade du {email}?",
-    "emailPlaceholder": "namn@example.com",
-    "reveal": "Visa min kod på {percent} %",
-    "consent": "Du får erbjudanden från VETUD via e-post. Du kan avsluta när som helst.",
-    "noThanks": "Nej tack",
-    "genericError": "Något gick fel. Försök igen.",
-    "noConnection": "Ingen anslutning. Försök igen."
   }
 }

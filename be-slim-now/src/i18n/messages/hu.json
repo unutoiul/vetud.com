@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent}%"
   },
   "promoBar": {
-    "sale": "−{percent}% minden tollra",
-    "subscribe": "Iratkozzon fel további −{percent}% kedvezményért (akár −{best}%)"
+    "sale": "−{percent}% minden tollra"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -97,7 +96,6 @@
       "text": "Hamarabb jön a teltség, kevesebb az evés. A GIP + GLP-1 elvégzi a munkát."
     },
     "buyFrom": "Megveszem · már {price}",
-    "extraCode": "Extra −{percent}% kód",
     "guaranteedLabel": "Garancia:",
     "guarantees": [
       "visszatérítés, ha egy tétel tisztasága 99% alatti",
@@ -133,7 +131,6 @@
       "≥99% tisztaság, a tétel COA-ja",
       "Feladás 24 órán belül, diszkrét csomagolás"
     ],
-    "subscriberCode": "További {percent}% kedvezmény a feliratkozói kódjával",
     "buy": "Megveszem · {price}",
     "paymentNote": "Biztonságos fizetés a rendelés leadása után"
   },
@@ -383,7 +380,6 @@
     "codePlaceholder": "Az Ön kódja",
     "apply": "Alkalmaz",
     "applied": "Alkalmazva",
-    "getCode": "Kérjen kódot további {percent}% kedvezményhez",
     "codeApplied": "{code} kód alkalmazva: további {percent}% kedvezmény",
     "codeInvalid": "Ez a kód nem érvényes.",
     "codeCheckFailed": "Nem sikerült ellenőrizni a kódot. Kérjük, próbálja újra.",
@@ -474,29 +470,5 @@
     "receiptTooBig": "A fájl nagyobb 4 MB-nál. Küldjön inkább egy képernyőképet.",
     "receiptRefused": "Ezt az igazolást nem tudtuk elfogadni. Írjon nekünk, és segítünk.",
     "receiptFailed": "A feltöltés nem sikerült. Kérjük, próbálja újra, vagy írjon nekünk."
-  },
-  "promo": {
-    "eyebrow": "Csak feliratkozóknak",
-    "eyebrowReady": "Elkészült a kódja",
-    "headline": "További {percent} kedvezmény",
-    "onTop": "A {saleLabel} −{percent}% kedvezményén felül · összesen akár −{best}%",
-    "emailedNote": "E-mailben is elküldtük, és már szerepel a rendelési űrlapon.",
-    "copyAria": "{code} kód másolása",
-    "copy": "Másolás",
-    "copied": "Másolva",
-    "yourCode": "Az Ön kódja: {code}",
-    "orderWithCode": "Rendelés most a kódommal",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Bestseller, az Ön kódjával",
-    "emailLabel": "Az Ön e-mail-címe",
-    "emailRequired": "Adja meg e-mail-címét, hogy megkapja a kódot.",
-    "emailError": "Ellenőrizze az e-mail-címet, például: name@example.com.",
-    "emailTypo": "Erre gondolt: {email}?",
-    "emailPlaceholder": "nev@example.com",
-    "reveal": "{percent}%-os kódom megjelenítése",
-    "consent": "VETUD ajánlatokat fog kapni e-mailben. Bármikor leiratkozhat.",
-    "noThanks": "Köszönöm, nem",
-    "genericError": "Hiba történt. Kérjük, próbálja újra.",
-    "noConnection": "Nincs kapcsolat. Kérjük, próbálja újra."
   }
 }

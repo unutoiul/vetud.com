@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent} %"
   },
   "promoBar": {
-    "sale": "−{percent} % kiekvienam švirkštikliui",
-    "subscribe": "Užsiprenumeruokite ir gaukite dar −{percent} % (iki −{best} %)"
+    "sale": "−{percent} % kiekvienam švirkštikliui"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -97,7 +96,6 @@
       "text": "Greitesnis sotumas, mažiau maisto. GIP + GLP-1 atlieka darbą."
     },
     "buyFrom": "Pirkti dabar · nuo {price}",
-    "extraCode": "Papildomas kodas −{percent} %",
     "guaranteedLabel": "Garantija:",
     "guarantees": [
       "pinigų grąžinimas, jei partijos grynumas mažesnis nei 99 %",
@@ -133,7 +131,6 @@
       "Grynumas ≥99 %, partijos COA",
       "Išsiunčiame per 24 val., diskreti pakuotė"
     ],
-    "subscriberCode": "Dar {percent} % nuolaida su jūsų prenumeratoriaus kodu",
     "buy": "Pirkti dabar · {price}",
     "paymentNote": "Saugus mokėjimas pateikus užsakymą"
   },
@@ -383,7 +380,6 @@
     "codePlaceholder": "Jūsų kodas",
     "apply": "Taikyti",
     "applied": "Pritaikyta",
-    "getCode": "Gaukite kodą dar {percent} % nuolaidai",
     "codeApplied": "Kodas {code} pritaikytas: dar {percent} % nuolaida",
     "codeInvalid": "Šis kodas negalioja.",
     "codeCheckFailed": "Nepavyko patikrinti kodo. Bandykite dar kartą.",
@@ -474,29 +470,5 @@
     "receiptTooBig": "Failas didesnis nei 4 MB. Geriau atsiųskite ekrano kopiją.",
     "receiptRefused": "Negalėjome priimti šio kvito. Parašykite mums ir padėsime.",
     "receiptFailed": "Įkelti nepavyko. Bandykite dar kartą arba parašykite mums."
-  },
-  "promo": {
-    "eyebrow": "Tik prenumeratoriams",
-    "eyebrowReady": "Jūsų kodas paruoštas",
-    "headline": "Dar {percent} nuolaida",
-    "onTop": "Papildomai prie {saleLabel} −{percent} % nuolaidos · iš viso iki −{best} %",
-    "emailedNote": "Jį taip pat atsiuntėme el. paštu, ir jis jau įrašytas jūsų užsakymo formoje.",
-    "copyAria": "Kopijuoti kodą {code}",
-    "copy": "Kopijuoti",
-    "copied": "Nukopijuota",
-    "yourCode": "Jūsų kodas: {code}",
-    "orderWithCode": "Užsakyti dabar su mano kodu",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Perkamiausias, su jūsų kodu",
-    "emailLabel": "Jūsų el. paštas",
-    "emailRequired": "Įveskite el. paštą, kad gautumėte kodą.",
-    "emailError": "Patikrinkite el. paštą, jis turėtų atrodyti kaip name@example.com.",
-    "emailTypo": "Ar turėjote omenyje {email}?",
-    "emailPlaceholder": "vardas@example.com",
-    "reveal": "Rodyti mano {percent} % kodą",
-    "consent": "Gausite VETUD pasiūlymus el. paštu. Atsisakyti galite bet kada.",
-    "noThanks": "Ne, ačiū",
-    "genericError": "Kažkas nepavyko. Bandykite dar kartą.",
-    "noConnection": "Nėra ryšio. Bandykite dar kartą."
   }
 }

@@ -10,15 +10,16 @@
 /**
  * The offer. `salePercent` comes off every regular price, and is what buyers pay (the server works
  * the price out from here). Every percentage on the page, in the page title and in the emails is
- * read from here. The extra subscriber discount comes on top; its code is set in the
- * PROMO_CODE env var (default VETUD10) and is only revealed after subscribing.
- * Set salePercent to 0 to end the sale.
+ * read from here. Set salePercent to 0 to end the sale.
+ *
+ * Discount codes (e.g. KRISTIAN, 5%) come on top. They are Medusa promotions in the VETUD shop
+ * (Admin > Promotions), so the same codes work in the shop's cart and here (src/lib/promo.ts).
+ * The subscriber pop-up and its extra 10% code (VETUD10) were removed on 2026-12-23.
  */
 export const OFFER = {
-  salePercent: 30,
+  salePercent: 20,
   /** For the emails. The page's label is offer.saleLabel in the messages. */
   saleLabel: "Christmas",
-  subscriberPercent: 10,
 }
 
 export const SITE = {
@@ -186,10 +187,6 @@ export type PriceListId = keyof typeof PRICE_LISTS
 export const MAX_QUANTITY = 10
 
 export const strengthLabel = (strength: Strength) => strength.replace("mg", " mg")
-
-/** The most a buyer can save with the offer and the subscriber code together (30% then 10% = 37%). */
-export const bestCombinedPercent = () =>
-  Math.round(100 - ((100 - OFFER.salePercent) * (100 - OFFER.subscriberPercent)) / 100)
 
 export type ContactKey = keyof typeof CONTACTS
 

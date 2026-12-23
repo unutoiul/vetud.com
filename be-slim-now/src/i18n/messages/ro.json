@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent}%"
   },
   "promoBar": {
-    "sale": "−{percent}% la fiecare pen",
-    "subscribe": "Abonați-vă pentru încă −{percent}% (până la −{best}%)"
+    "sale": "−{percent}% la fiecare pen"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Sațietate mai rapidă, mai puțină mâncare. GIP + GLP-1 fac treaba."
     },
     "buyFrom": "Cumpărați acum · de la {price}",
-    "extraCode": "Cod extra −{percent}%",
     "guaranteedLabel": "Garantat:",
     "guarantees": [
       "rambursare dacă un lot are puritate sub 99%",
@@ -134,7 +132,6 @@
       "Puritate ≥99%, COA pentru lot",
       "Expediere în 24 h, ambalare discretă"
     ],
-    "subscriberCode": "Încă {percent}% reducere cu codul dumneavoastră de abonat",
     "buy": "Cumpărați acum · {price}",
     "paymentNote": "Plată securizată după plasarea comenzii"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Codul dumneavoastră",
     "apply": "Aplicați",
     "applied": "Aplicat",
-    "getCode": "Obțineți un cod pentru încă {percent}%",
     "codeApplied": "Codul {code} a fost aplicat: încă {percent}% reducere",
     "codeInvalid": "Acest cod nu este valid.",
     "codeCheckFailed": "Codul nu a putut fi verificat. Vă rugăm să încercați din nou.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Fișierul depășește 4 MB. Trimiteți mai bine o captură de ecran.",
     "receiptRefused": "Nu am putut accepta această dovadă de plată. Scrieți-ne și vă ajutăm.",
     "receiptFailed": "Încărcarea nu a reușit. Încercați din nou sau scrieți-ne."
-  },
-  "promo": {
-    "eyebrow": "Exclusiv pentru abonați",
-    "eyebrowReady": "Codul dumneavoastră este gata",
-    "headline": "Încă {percent} reducere",
-    "onTop": "Pe lângă −{percent}% de {saleLabel} · până la −{best}% în total",
-    "emailedNote": "V-am trimis codul și pe e-mail și este deja aplicat în formularul de comandă.",
-    "copyAria": "Copiați codul {code}",
-    "copy": "Copiați",
-    "copied": "Copiat",
-    "yourCode": "Codul dumneavoastră: {code}",
-    "orderWithCode": "Comandați acum cu codul meu",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Cel mai vândut, cu codul dumneavoastră",
-    "emailLabel": "E-mailul dumneavoastră",
-    "emailRequired": "Introduceți e-mailul pentru a primi codul.",
-    "emailError": "Verificați e-mailul: ar trebui să arate ca name@example.com.",
-    "emailTypo": "Ați vrut să scrieți {email}?",
-    "emailPlaceholder": "nume@example.com",
-    "reveal": "Afișați codul meu de {percent}%",
-    "consent": "Veți primi oferte VETUD pe e-mail. Vă puteți dezabona oricând.",
-    "noThanks": "Nu, mulțumesc",
-    "genericError": "Ceva nu a funcționat. Încercați din nou.",
-    "noConnection": "Fără conexiune. Încercați din nou."
   }
 }

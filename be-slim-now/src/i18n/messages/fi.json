@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent} %"
   },
   "promoBar": {
-    "sale": "−{percent} % jokaisesta kynästä",
-    "subscribe": "Tilaa uutiskirje ja saat lisäksi −{percent} % (jopa −{best} %)"
+    "sale": "−{percent} % jokaisesta kynästä"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -97,7 +96,6 @@
       "text": "Nopeampi kylläisyys, vähemmän syömistä. GIP + GLP-1 hoitavat työn."
     },
     "buyFrom": "Osta nyt · alkaen {price}",
-    "extraCode": "Lisäkoodi −{percent} %",
     "guaranteedLabel": "Taattu:",
     "guarantees": [
       "rahat takaisin, jos erän puhtaus on alle 99 %",
@@ -133,7 +131,6 @@
       "Puhtaus ≥99 %, erän COA",
       "Lähtee 24 tunnissa, huomaamaton pakkaus"
     ],
-    "subscriberCode": "Lisäksi {percent} % alennus tilaajakoodillasi",
     "buy": "Osta nyt · {price}",
     "paymentNote": "Turvallinen maksu tilauksen jälkeen"
   },
@@ -383,7 +380,6 @@
     "codePlaceholder": "Koodisi",
     "apply": "Käytä",
     "applied": "Käytössä",
-    "getCode": "Hanki koodi {percent} %:n lisäalennukseen",
     "codeApplied": "Koodi {code} käytössä: {percent} % lisäalennus",
     "codeInvalid": "Koodi ei ole voimassa.",
     "codeCheckFailed": "Koodia ei voitu tarkistaa. Yritä uudelleen.",
@@ -474,29 +470,5 @@
     "receiptTooBig": "Tiedosto on yli 4 MB. Lähetä mieluummin kuvakaappaus.",
     "receiptRefused": "Emme voineet hyväksyä tätä kuittia. Lähetä meille viesti, niin autamme.",
     "receiptFailed": "Lataus epäonnistui. Yritä uudelleen tai lähetä meille viesti."
-  },
-  "promo": {
-    "eyebrow": "Vain tilaajille",
-    "eyebrowReady": "Koodisi on valmis",
-    "headline": "Lisäksi {percent} alennusta",
-    "onTop": "{saleLabel}-alennuksen {percent} % lisäksi · yhteensä jopa {best} %",
-    "emailedNote": "Lähetimme sen myös sähköpostiisi, ja se on jo lisätty tilauslomakkeeseesi.",
-    "copyAria": "Kopioi koodi {code}",
-    "copy": "Kopioi",
-    "copied": "Kopioitu",
-    "yourCode": "Koodisi: {code}",
-    "orderWithCode": "Tilaa nyt koodillani",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Myydyin, koodillasi",
-    "emailLabel": "Sähköpostisi",
-    "emailRequired": "Anna sähköpostisi, niin saat koodin.",
-    "emailError": "Tarkista sähköposti, sen pitäisi olla muotoa name@example.com.",
-    "emailTypo": "Tarkoititko {email}?",
-    "emailPlaceholder": "nimi@example.com",
-    "reveal": "Näytä {percent} %:n koodini",
-    "consent": "Saat VETUDin tarjouksia sähköpostiin. Voit perua tilauksen milloin tahansa.",
-    "noThanks": "Ei kiitos",
-    "genericError": "Jokin meni pieleen. Yritä uudelleen.",
-    "noConnection": "Ei yhteyttä. Yritä uudelleen."
   }
 }

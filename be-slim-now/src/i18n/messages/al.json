@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent}%"
   },
   "promoBar": {
-    "sale": "−{percent}% për çdo stilolaps",
-    "subscribe": "Abonohuni për −{percent}% shtesë (deri në −{best}%)"
+    "sale": "−{percent}% për çdo stilolaps"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Ngopje më e shpejtë, më pak ushqim. GIP + GLP-1 bëjnë punën."
     },
     "buyFrom": "Blini tani · nga {price}",
-    "extraCode": "Kod shtesë −{percent}%",
     "guaranteedLabel": "E garantuar:",
     "guarantees": [
       "rimbursim nëse një seri rezulton me pastërti nën 99%",
@@ -134,7 +132,6 @@
       "Pastërti ≥99%, COA e serisë",
       "Dërgim brenda 24 orësh, paketim diskret"
     ],
-    "subscriberCode": "{percent}% zbritje shtesë me kodin tuaj të abonentit",
     "buy": "Blini tani · {price}",
     "paymentNote": "Pagesë e sigurt pasi të bëni porosinë"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Kodi juaj",
     "apply": "Apliko",
     "applied": "U aplikua",
-    "getCode": "Merrni një kod për {percent}% shtesë",
     "codeApplied": "Kodi {code} u aplikua: {percent}% zbritje shtesë",
     "codeInvalid": "Ky kod nuk është i vlefshëm.",
     "codeCheckFailed": "Kodi nuk mund të verifikohej. Provoni përsëri.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Skedari është më i madh se 4 MB. Dërgoni më mirë një pamje ekrani.",
     "receiptRefused": "Nuk mundëm ta pranojmë këtë dëshmi. Na shkruani dhe do t'ju ndihmojmë.",
     "receiptFailed": "Ngarkimi nuk u krye. Provoni përsëri ose na shkruani."
-  },
-  "promo": {
-    "eyebrow": "Ekskluzive për abonentët",
-    "eyebrowReady": "Kodi juaj është gati",
-    "headline": "{percent} zbritje shtesë",
-    "onTop": "Përveç −{percent}% të {saleLabel} · deri në −{best}% gjithsej",
-    "emailedNote": "Jua dërguam edhe me email dhe është aplikuar tashmë në formularin tuaj të porosisë.",
-    "copyAria": "Kopjo kodin {code}",
-    "copy": "Kopjo",
-    "copied": "U kopjua",
-    "yourCode": "Kodi juaj: {code}",
-    "orderWithCode": "Porosit tani me kodin tim",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Më i shituri, me kodin tuaj",
-    "emailLabel": "Email-i juaj",
-    "emailRequired": "Shkruani email-in për të marrë kodin.",
-    "emailError": "Kontrolloni email-in, duhet të duket si name@example.com.",
-    "emailTypo": "Mos donit të shkruani {email}?",
-    "emailPlaceholder": "emri@example.com",
-    "reveal": "Shfaq kodin tim prej {percent}%",
-    "consent": "Do të merrni oferta të VETUD me email. Mund të çabonoheni në çdo kohë.",
-    "noThanks": "Jo, faleminderit",
-    "genericError": "Diçka shkoi keq. Provoni përsëri.",
-    "noConnection": "Nuk ka lidhje. Provoni përsëri."
   }
 }

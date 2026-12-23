@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent}%"
   },
   "promoBar": {
-    "sale": "−{percent}% af hverjum penna",
-    "subscribe": "Skráðu þig og fáðu −{percent}% til viðbótar (allt að −{best}%)"
+    "sale": "−{percent}% af hverjum penna"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Fyrr saddur, minni matur. GIP + GLP-1 vinna verkið."
     },
     "buyFrom": "Kaupa núna · frá {price}",
-    "extraCode": "Aukakóði −{percent}%",
     "guaranteedLabel": "Tryggt:",
     "guarantees": [
       "endurgreiðsla ef lota mælist undir 99% hreinleika",
@@ -134,7 +132,6 @@
       "≥99% hreinleiki, COA lotunnar",
       "Sent innan 24 klst., látlausar umbúðir"
     ],
-    "subscriberCode": "{percent}% aukaafsláttur með áskrifendakóðanum þínum",
     "buy": "Kaupa núna · {price}",
     "paymentNote": "Örugg greiðsla eftir að þú pantar"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Kóðinn þinn",
     "apply": "Nota",
     "applied": "Notaður",
-    "getCode": "Fáðu kóða fyrir {percent}% aukaafslátt",
     "codeApplied": "Kóðinn {code} notaður: {percent}% aukaafsláttur",
     "codeInvalid": "Þessi kóði er ekki gildur.",
     "codeCheckFailed": "Ekki tókst að athuga kóðann. Reyndu aftur.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Skráin er stærri en 4 MB. Sendu frekar skjáskot.",
     "receiptRefused": "Við gátum ekki tekið við þessari kvittun. Sendu okkur skilaboð og við hjálpum.",
     "receiptFailed": "Upphleðslan tókst ekki. Reyndu aftur eða sendu okkur skilaboð."
-  },
-  "promo": {
-    "eyebrow": "Aðeins fyrir áskrifendur",
-    "eyebrowReady": "Kóðinn þinn er tilbúinn",
-    "headline": "{percent} aukaafsláttur",
-    "onTop": "Ofan á {saleLabel}-afsláttinn upp á {percent}% · allt að {best}% samtals",
-    "emailedNote": "Við sendum hann líka í tölvupósti og hann er þegar kominn inn í pöntunarformið þitt.",
-    "copyAria": "Afrita kóðann {code}",
-    "copy": "Afrita",
-    "copied": "Afritað",
-    "yourCode": "Kóðinn þinn: {code}",
-    "orderWithCode": "Panta núna með kóðanum mínum",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Söluhæstur, með kóðanum þínum",
-    "emailLabel": "Netfangið þitt",
-    "emailRequired": "Sláðu inn netfangið þitt til að fá kóðann.",
-    "emailError": "Athugaðu netfangið, það ætti að líta út eins og name@example.com.",
-    "emailTypo": "Áttirðu við {email}?",
-    "emailPlaceholder": "nafn@example.com",
-    "reveal": "Sýna {percent}% kóðann minn",
-    "consent": "Þú færð tilboð frá VETUD í tölvupósti. Þú getur afskráð þig hvenær sem er.",
-    "noThanks": "Nei takk",
-    "genericError": "Eitthvað fór úrskeiðis. Reyndu aftur.",
-    "noConnection": "Engin tenging. Reyndu aftur."
   }
 }

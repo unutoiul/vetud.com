@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckOutlined, FireFilled, GiftFilled, ShoppingOutlined, StarFilled, ZoomInOutlined } from "@ant-design/icons"
+import { CheckOutlined, FireFilled, ShoppingOutlined, StarFilled, ZoomInOutlined } from "@ant-design/icons"
 import { Button, Col, Flex, Image as AntImage, Row, Segmented, Tag, Typography } from "antd"
 import NextImage from "next/image"
 import { useState } from "react"
@@ -14,7 +14,7 @@ import { useOrder } from "./OrderProvider"
 import { Section, SectionHeading } from "./ui"
 
 function ProductCard({ product }: { product: Product }) {
-  const { openOrder, openPromo } = useOrder()
+  const { openOrder } = useOrder()
   const [strength, setStrength] = useState<Strength>("40mg")
   const [shown, setShown] = useState(0)
   const [previewOpen, setPreviewOpen] = useState(false)
@@ -295,13 +295,6 @@ function ProductCard({ product }: { product: Product }) {
               {feature}
             </span>
           ))}
-          <Typography.Link
-            onClick={openPromo}
-            style={{ fontSize: 14, color: colors.sale, fontWeight: 600, display: "flex", gap: 10 }}
-          >
-            <GiftFilled style={{ marginTop: 3 }} />
-            {format(t.subscriberCode, { percent: OFFER.subscriberPercent })}
-          </Typography.Link>
         </Flex>
 
         <Button

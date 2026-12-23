@@ -12,10 +12,10 @@ import {
   wiseConfirmationVariables,
   type EmailTemplate,
 } from "@/lib/email/templates"
-import { orderTotal, parseOrder } from "@/lib/order"
+import { orderTotal, parseOrder, type AppliedCode } from "@/lib/order"
 import { onlyWise, orderPageUrl, paymentMethods } from "@/lib/payment"
 import { currencyOf, pricingCountry } from "@/lib/pricing"
-import { isPromoCode } from "@/lib/promo"
+import { checkPromoCode } from "@/lib/promo"
 import { limited } from "@/lib/rate-limit"
 
 /**
@@ -47,12 +47,24 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Please check the highlighted fields.", fields: parsed.errors }, { status: 400 })
   const { order } = parsed
 
-  const withCode = isPromoCode(order.promoCode)
-  if (order.promoCode && !withCode) {
-    return NextResponse.json(
-      { error: "That discount code isn't valid.", fields: { promoCode: "This code isn't valid." } },
-      { status: 400 },
-    )
+  // A discount code is a Medusa promotion in the shop; the shop says whether it counts and how much.
+  let code: AppliedCode | null = null
+  if (order.promoCode) {
+    try {
+      code = await checkPromoCode(order.promoCode)
+    } catch (error) {
+      console.error("[order] couldn't check the discount code", error)
+      return NextResponse.json(
+        { error: "We couldn't check your discount code. Please try again in a moment, or remove the code." },
+        { status: 503 },
+      )
+    }
+    if (!code) {
+      return NextResponse.json(
+        { error: "That discount code isn't valid.", fields: { promoCode: "This code isn't valid." } },
+        { status: 400 },
+      )
+    }
   }
 
   const placedAt = new Date()
@@ -62,7 +74,7 @@ export async function POST(request: NextRequest) {
   if (order.website) return NextResponse.json({ orderNumber: number })
 
   // Priced for the country it ships to, exactly as the form showed it.
-  const amounts = orderTotal(order.product, order.strength, order.quantity, withCode, order.country)
+  const amounts = orderTotal(order.product, order.strength, order.quantity, code?.percent ?? 0, order.country)
   const { total } = amounts
   const currency = currencyOf(pricingCountry(order.country))
 
@@ -79,7 +91,7 @@ export async function POST(request: NextRequest) {
     subtotal: amounts.subtotal,
     code_discount: amounts.codeDiscount,
     total,
-    promo_code: withCode ? order.promoCode.toUpperCase() : null,
+    promo_code: code?.code ?? null,
     name: order.name,
     email: order.email,
     phone: order.phone,
@@ -111,12 +123,12 @@ export async function POST(request: NextRequest) {
   // link, in the older confirmation template until order-pay-wise is published.
   const buyerEmail = (): { template: EmailTemplate; variables: Record<string, string> } =>
     !payUrl
-      ? { template: "order-confirmation", variables: confirmationVariables(order, number, withCode) }
+      ? { template: "order-confirmation", variables: confirmationVariables(order, number, code) }
       : !onlyWise(methods)
-        ? { template: "order-pay-online", variables: payOnlineVariables(order, number, withCode, payUrl) }
+        ? { template: "order-pay-online", variables: payOnlineVariables(order, number, code, payUrl) }
         : RESEND_TEMPLATE_IDS["order-pay-wise"]
-          ? { template: "order-pay-wise", variables: payWiseVariables(order, number, withCode, payUrl) }
-          : { template: "order-confirmation", variables: wiseConfirmationVariables(order, number, withCode, payUrl) }
+          ? { template: "order-pay-wise", variables: payWiseVariables(order, number, code, payUrl) }
+          : { template: "order-confirmation", variables: wiseConfirmationVariables(order, number, code, payUrl) }
 
   const owner = process.env.STORE_OWNER_EMAIL || CONTACTS.email
   const [buyer, admin] = await Promise.allSettled([
@@ -124,7 +136,7 @@ export async function POST(request: NextRequest) {
     sendTemplate({
       template: "order-admin",
       to: owner,
-      variables: adminVariables(order, number, placedAt, withCode),
+      variables: adminVariables(order, number, placedAt, code),
       replyTo: order.email,
     }),
   ])
@@ -154,7 +166,7 @@ export async function POST(request: NextRequest) {
   }
 
   console.info(
-    `[order ${number}] ${order.quantity} × ${order.product} ${order.strength} to ${order.country}${withCode ? " +code" : ""} = ${total} ${currency}`,
+    `[order ${number}] ${order.quantity} × ${order.product} ${order.strength} to ${order.country}${code ? ` +${code.code}` : ""} = ${total} ${currency}`,
   )
   return NextResponse.json({ orderNumber: number, total, currency, payUrl })
 }

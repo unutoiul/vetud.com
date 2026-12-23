@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent}%"
   },
   "promoBar": {
-    "sale": "−{percent}% katrai pildspalvai",
-    "subscribe": "Abonējiet un saņemiet vēl −{percent}% (līdz −{best}%)"
+    "sale": "−{percent}% katrai pildspalvai"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -97,7 +96,6 @@
       "text": "Ātrāka sāta sajūta, mazāk ēdiena. GIP + GLP-1 paveic darbu."
     },
     "buyFrom": "Pirkt tagad · no {price}",
-    "extraCode": "Papildu kods −{percent}%",
     "guaranteedLabel": "Garantija:",
     "guarantees": [
       "naudas atmaksa, ja partijas tīrība ir zem 99%",
@@ -133,7 +131,6 @@
       "Tīrība ≥99%, partijas COA",
       "Nosūtām 24 h laikā, diskrēts iepakojums"
     ],
-    "subscriberCode": "Vēl {percent}% atlaide ar jūsu abonenta kodu",
     "buy": "Pirkt tagad · {price}",
     "paymentNote": "Droša apmaksa pēc pasūtījuma veikšanas"
   },
@@ -383,7 +380,6 @@
     "codePlaceholder": "Jūsu kods",
     "apply": "Piemērot",
     "applied": "Piemērots",
-    "getCode": "Saņemt kodu vēl {percent}% atlaidei",
     "codeApplied": "Kods {code} piemērots: vēl {percent}% atlaide",
     "codeInvalid": "Šis kods nav derīgs.",
     "codeCheckFailed": "Kodu neizdevās pārbaudīt. Lūdzu, mēģiniet vēlreiz.",
@@ -474,29 +470,5 @@
     "receiptTooBig": "Fails ir lielāks par 4 MB. Labāk nosūtiet ekrānuzņēmumu.",
     "receiptRefused": "Mēs nevarējām pieņemt šo apliecinājumu. Rakstiet mums, un mēs palīdzēsim.",
     "receiptFailed": "Augšupielāde neizdevās. Mēģiniet vēlreiz vai rakstiet mums."
-  },
-  "promo": {
-    "eyebrow": "Tikai abonentiem",
-    "eyebrowReady": "Jūsu kods ir gatavs",
-    "headline": "Vēl {percent} atlaide",
-    "onTop": "Papildus {saleLabel} −{percent}% atlaidei · kopā līdz −{best}%",
-    "emailedNote": "Mēs to nosūtījām arī e-pastā, un tas jau ir pievienots jūsu pasūtījuma formai.",
-    "copyAria": "Kopēt kodu {code}",
-    "copy": "Kopēt",
-    "copied": "Nokopēts",
-    "yourCode": "Jūsu kods: {code}",
-    "orderWithCode": "Pasūtīt tagad ar manu kodu",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Pārdotākā, ar jūsu kodu",
-    "emailLabel": "Jūsu e-pasts",
-    "emailRequired": "Ievadiet e-pastu, lai saņemtu kodu.",
-    "emailError": "Pārbaudiet e-pastu, tam jāizskatās kā name@example.com.",
-    "emailTypo": "Vai domājāt {email}?",
-    "emailPlaceholder": "vards@example.com",
-    "reveal": "Parādīt manu {percent}% kodu",
-    "consent": "Jūs saņemsiet VETUD piedāvājumus e-pastā. Atrakstīties varat jebkurā laikā.",
-    "noThanks": "Nē, paldies",
-    "genericError": "Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
-    "noConnection": "Nav savienojuma. Mēģiniet vēlreiz."
   }
 }

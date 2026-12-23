@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent} %"
   },
   "promoBar": {
-    "sale": "−{percent} % na svaki pen",
-    "subscribe": "Pretplatite se za dodatnih −{percent} % (do −{best} %)"
+    "sale": "−{percent} % na svaki pen"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Brža sitost, manje hrane. GIP + GLP-1 obavljaju posao."
     },
     "buyFrom": "Kupi sada · od {price}",
-    "extraCode": "Dodatni kod −{percent} %",
     "guaranteedLabel": "Garancija:",
     "guarantees": [
       "povrat novca ako serija pokaže čistoću ispod 99 %",
@@ -134,7 +132,6 @@
       "Čistoća ≥99 %, COA serije",
       "Šaljemo u roku od 24 h, diskretno upakovano"
     ],
-    "subscriberCode": "Dodatnih {percent} % popusta uz vaš pretplatnički kod",
     "buy": "Kupi sada · {price}",
     "paymentNote": "Sigurno plaćanje nakon narudžbe"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Vaš kod",
     "apply": "Primijeni",
     "applied": "Primijenjeno",
-    "getCode": "Dobijte kod za dodatnih {percent} %",
     "codeApplied": "Kod {code} primijenjen: dodatnih {percent} % popusta",
     "codeInvalid": "Taj kod nije važeći.",
     "codeCheckFailed": "Kod nije moguće provjeriti. Pokušajte ponovo.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Datoteka je veća od 4 MB. Pošaljite radije snimak ekrana.",
     "receiptRefused": "Ovu potvrdu nismo mogli prihvatiti. Javite nam se i pomoći ćemo.",
     "receiptFailed": "Učitavanje nije uspjelo. Pokušajte ponovo ili nam se javite."
-  },
-  "promo": {
-    "eyebrow": "Ekskluzivno za pretplatnike",
-    "eyebrowReady": "Vaš kod je spreman",
-    "headline": "Dodatnih {percent} popusta",
-    "onTop": "Uz {saleLabel} popust od {percent} % · ukupno do {best} %",
-    "emailedNote": "Poslali smo vam ga i e-mailom, a već je upisan u vaš obrazac za narudžbu.",
-    "copyAria": "Kopiraj kod {code}",
-    "copy": "Kopiraj",
-    "copied": "Kopirano",
-    "yourCode": "Vaš kod: {code}",
-    "orderWithCode": "Naruči sada sa mojim kodom",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Najprodavaniji, sa vašim kodom",
-    "emailLabel": "Vaš e-mail",
-    "emailRequired": "Unesite e-mail da biste dobili kod.",
-    "emailError": "Provjerite e-mail, treba izgledati kao name@example.com.",
-    "emailTypo": "Da li ste mislili {email}?",
-    "emailPlaceholder": "ime@example.com",
-    "reveal": "Prikaži moj kod od {percent} %",
-    "consent": "Dobijaćete ponude kompanije VETUD e-mailom. Odjaviti se možete u bilo kojem trenutku.",
-    "noThanks": "Ne, hvala",
-    "genericError": "Nešto nije u redu. Pokušajte ponovo.",
-    "noConnection": "Nema veze. Pokušajte ponovo."
   }
 }

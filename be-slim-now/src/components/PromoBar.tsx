@@ -1,15 +1,13 @@
 "use client"
 
-import { GiftFilled, TagFilled } from "@ant-design/icons"
-import { OFFER, bestCombinedPercent } from "@/config/site"
+import { TagFilled } from "@ant-design/icons"
+import { OFFER } from "@/config/site"
 import { colors, fonts } from "@/theme/tokens"
 import { format } from "@/i18n/format"
 import { useMessages } from "./MessagesProvider"
-import { useOrder } from "./OrderProvider"
 
 /** The offer strip above the header: night navy, with the numbers in lime. */
 export default function PromoBar() {
-  const { openPromo } = useOrder()
   const m = useMessages()
   if (!OFFER.salePercent) return null
   return (
@@ -33,26 +31,6 @@ export default function PromoBar() {
           {format(m.promoBar.sale, { percent: OFFER.salePercent })}
         </strong>
       </span>
-      <span style={{ opacity: 0.45, margin: "0 12px" }}>|</span>
-      <button
-        type="button"
-        onClick={openPromo}
-        style={{
-          background: "none",
-          border: 0,
-          padding: 0,
-          color: colors.onNavy,
-          font: "inherit",
-          fontWeight: 700,
-          textDecoration: "underline",
-          textUnderlineOffset: 3,
-          textDecorationColor: colors.green,
-          cursor: "pointer",
-        }}
-      >
-        <GiftFilled style={{ color: colors.green, marginRight: 6 }} />
-        {format(m.promoBar.subscribe, { percent: OFFER.subscriberPercent, best: bestCombinedPercent() })}
-      </button>
     </div>
   )
 }

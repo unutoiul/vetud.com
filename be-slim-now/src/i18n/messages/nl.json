@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: {percent}% korting"
   },
   "promoBar": {
-    "sale": "−{percent}% op elke pen",
-    "subscribe": "Abonneer je voor nog eens −{percent}% (tot −{best}%)"
+    "sale": "−{percent}% op elke pen"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Sneller vol, minder eten. GIP + GLP-1 doen het werk."
     },
     "buyFrom": "Nu kopen · vanaf {price}",
-    "extraCode": "Extra code −{percent}%",
     "guaranteedLabel": "Gegarandeerd:",
     "guarantees": [
       "geld terug als een batch onder 99% zuiverheid test",
@@ -134,7 +132,6 @@
       "≥99% zuiverheid, COA van de batch",
       "Verzonden binnen 24 uur, discreet verpakt"
     ],
-    "subscriberCode": "Nog eens {percent}% korting met je abonneecode",
     "buy": "Nu kopen · {price}",
     "paymentNote": "Veilig betalen nadat je hebt besteld"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Je code",
     "apply": "Toepassen",
     "applied": "Toegepast",
-    "getCode": "Vraag een code aan voor nog eens {percent}%",
     "codeApplied": "Code {code} toegepast: nog eens {percent}% korting",
     "codeInvalid": "Deze code is niet geldig.",
     "codeCheckFailed": "De code kon niet worden gecontroleerd. Probeer het opnieuw.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Dat bestand is groter dan 4 MB. Stuur liever een screenshot.",
     "receiptRefused": "We konden dit betaalbewijs niet aannemen. Stuur ons een bericht, dan helpen we je.",
     "receiptFailed": "Het uploaden is niet gelukt. Probeer het opnieuw of stuur ons een bericht."
-  },
-  "promo": {
-    "eyebrow": "Exclusief voor abonnees",
-    "eyebrowReady": "Je code staat klaar",
-    "headline": "Nog eens {percent} korting",
-    "onTop": "Bovenop de {saleLabel}-korting van {percent}% · in totaal tot {best}% korting",
-    "emailedNote": "We hebben hem je ook gemaild, en hij staat al in je bestelformulier.",
-    "copyAria": "Code {code} kopiëren",
-    "copy": "Kopiëren",
-    "copied": "Gekopieerd",
-    "yourCode": "Je code: {code}",
-    "orderWithCode": "Nu bestellen met mijn code",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Bestseller, met je code",
-    "emailLabel": "Je e-mailadres",
-    "emailRequired": "Vul je e-mailadres in om je code te krijgen.",
-    "emailError": "Controleer je e-mailadres, bijvoorbeeld name@example.com.",
-    "emailTypo": "Bedoelde je {email}?",
-    "emailPlaceholder": "naam@example.com",
-    "reveal": "Toon mijn code van {percent}%",
-    "consent": "Je ontvangt aanbiedingen van VETUD per e-mail. Je kunt je altijd afmelden.",
-    "noThanks": "Nee, bedankt",
-    "genericError": "Er ging iets mis. Probeer het opnieuw.",
-    "noConnection": "Geen verbinding. Probeer het opnieuw."
   }
 }

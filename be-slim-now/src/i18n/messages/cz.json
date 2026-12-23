@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: sleva {percent} %"
   },
   "promoBar": {
-    "sale": "−{percent} % na každé pero",
-    "subscribe": "Přihlaste se k odběru a získejte dalších −{percent} % (až −{best} %)"
+    "sale": "−{percent} % na každé pero"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Rychlejší sytost, méně jídla. GIP + GLP-1 odvedou práci."
     },
     "buyFrom": "Koupit · od {price}",
-    "extraCode": "Kód na dalších −{percent} %",
     "guaranteedLabel": "Záruka:",
     "guarantees": [
       "vrácení peněz, pokud šarže vykáže čistotu pod 99 %",
@@ -134,7 +132,6 @@
       "Čistota ≥99 %, COA k šarži",
       "Odeslání do 24 h, diskrétní balení"
     ],
-    "subscriberCode": "Dalších {percent} % slevy s vaším odběratelským kódem",
     "buy": "Koupit · {price}",
     "paymentNote": "Bezpečná platba po odeslání objednávky"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Váš kód",
     "apply": "Uplatnit",
     "applied": "Uplatněno",
-    "getCode": "Získat kód na dalších {percent} %",
     "codeApplied": "Kód {code} uplatněn: dalších {percent} % slevy",
     "codeInvalid": "Tento kód není platný.",
     "codeCheckFailed": "Kód se nepodařilo ověřit. Zkuste to prosím znovu.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Soubor je větší než 4 MB. Pošlete raději snímek obrazovky.",
     "receiptRefused": "Toto potvrzení jsme nemohli přijmout. Napište nám a pomůžeme vám.",
     "receiptFailed": "Nahrání se nezdařilo. Zkuste to prosím znovu, nebo nám napište."
-  },
-  "promo": {
-    "eyebrow": "Exkluzivně pro odběratele",
-    "eyebrowReady": "Váš kód je připraven",
-    "headline": "Dalších {percent} slevy",
-    "onTop": "Navíc ke slevě {saleLabel} {percent} % · celkem až {best} %",
-    "emailedNote": "Poslali jsme vám ho i e-mailem a je už vyplněný ve vašem objednávkovém formuláři.",
-    "copyAria": "Zkopírovat kód {code}",
-    "copy": "Kopírovat",
-    "copied": "Zkopírováno",
-    "yourCode": "Váš kód: {code}",
-    "orderWithCode": "Objednat s mým kódem",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Nejprodávanější, s vaším kódem",
-    "emailLabel": "Váš e-mail",
-    "emailRequired": "Zadejte svůj e-mail a získejte kód.",
-    "emailError": "Zkontrolujte e-mail, měl by vypadat jako name@example.com.",
-    "emailTypo": "Měli jste na mysli {email}?",
-    "emailPlaceholder": "jmeno@example.com",
-    "reveal": "Zobrazit můj kód na {percent} %",
-    "consent": "Budete dostávat nabídky VETUD e-mailem. Odhlásit se můžete kdykoli.",
-    "noThanks": "Ne, děkuji",
-    "genericError": "Něco se pokazilo. Zkuste to prosím znovu.",
-    "noConnection": "Žádné připojení. Zkuste to prosím znovu."
   }
 }

@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: {percent} % Rabatt"
   },
   "promoBar": {
-    "sale": "−{percent} % auf jeden Pen",
-    "subscribe": "Abonnieren und zusätzlich −{percent} % sparen (bis zu −{best} %)"
+    "sale": "−{percent} % auf jeden Pen"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Schneller satt, weniger essen. GIP + GLP-1 machen die Arbeit."
     },
     "buyFrom": "Jetzt kaufen · ab {price}",
-    "extraCode": "Extra-Code: −{percent} %",
     "guaranteedLabel": "Garantiert:",
     "guarantees": [
       "Erstattung, wenn eine Charge unter 99 % Reinheit liegt",
@@ -134,7 +132,6 @@
       "≥99 % Reinheit, COA zur Charge",
       "Versand innerhalb von 24 h, diskret verpackt"
     ],
-    "subscriberCode": "Zusätzlich {percent} % Rabatt mit Ihrem Abonnenten-Code",
     "buy": "Jetzt kaufen · {price}",
     "paymentNote": "Sichere Zahlung nach Ihrer Bestellung"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "Ihr Code",
     "apply": "Einlösen",
     "applied": "Eingelöst",
-    "getCode": "Extra-Code über {percent} % holen",
     "codeApplied": "Code {code} eingelöst: zusätzlich {percent} % Rabatt",
     "codeInvalid": "Dieser Code ist nicht gültig.",
     "codeCheckFailed": "Der Code konnte nicht geprüft werden. Bitte versuchen Sie es erneut.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Diese Datei ist größer als 4 MB. Senden Sie stattdessen einen Screenshot.",
     "receiptRefused": "Diesen Beleg konnten wir nicht annehmen. Schreiben Sie uns, dann helfen wir Ihnen.",
     "receiptFailed": "Der Upload hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns."
-  },
-  "promo": {
-    "eyebrow": "Exklusiv für Abonnenten",
-    "eyebrowReady": "Ihr Code ist bereit",
-    "headline": "Zusätzlich {percent} Rabatt",
-    "onTop": "Zusätzlich zu {saleLabel} −{percent} % · insgesamt bis zu {best} % Rabatt",
-    "emailedNote": "Wir haben ihn Ihnen auch per E-Mail geschickt, und er ist bereits in Ihrem Bestellformular eingetragen.",
-    "copyAria": "Code {code} kopieren",
-    "copy": "Kopieren",
-    "copied": "Kopiert",
-    "yourCode": "Ihr Code: {code}",
-    "orderWithCode": "Jetzt mit meinem Code bestellen",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "Bestseller, mit Ihrem Code",
-    "emailLabel": "Ihre E-Mail-Adresse",
-    "emailRequired": "Geben Sie Ihre E-Mail-Adresse ein, um Ihren Code zu erhalten.",
-    "emailError": "Bitte prüfen Sie Ihre E-Mail-Adresse, z. B. name@example.com.",
-    "emailTypo": "Meinten Sie {email}?",
-    "emailPlaceholder": "name@example.com",
-    "reveal": "Meinen {percent}-%-Code anzeigen",
-    "consent": "Sie erhalten Angebote von VETUD per E-Mail. Abmeldung jederzeit möglich.",
-    "noThanks": "Nein, danke",
-    "genericError": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-    "noConnection": "Keine Verbindung. Bitte versuchen Sie es erneut."
   }
 }

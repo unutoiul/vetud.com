@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckCircleFilled, GiftFilled, SafetyCertificateFilled, ShoppingOutlined } from "@ant-design/icons"
+import { CheckCircleFilled, SafetyCertificateFilled, ShoppingOutlined } from "@ant-design/icons"
 import { Button, Col, Flex, Grid, Row, Typography } from "antd"
 import {
   motion,
@@ -323,7 +323,7 @@ function SellingPoints({ delay }: { delay: number }) {
 
 export default function Hero() {
   const m = useMessages()
-  const { openOrder, openPromo } = useOrder()
+  const { openOrder } = useOrder()
   const { country, lowestPrice, money } = useCountry()
   const reduce = useReducedMotion()
   /** Owner, 2026-12-18: warehouses in the EU and the US; orders to the US ship from the US one. */
@@ -500,33 +500,6 @@ export default function Hero() {
                     >
                       {format(m.hero.buyFrom, { price: money(lowestPrice()) })}
                       <Shine delay={2.4} every={4.2} />
-                    </Button>
-                  </motion.div>
-                  <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} style={ctaWidth}>
-                    <Button
-                      size="large"
-                      icon={
-                        <motion.span
-                          style={{ display: "inline-flex" }}
-                          animate={{ rotate: [0, -14, 11, -7, 4, 0] }}
-                          transition={{ duration: 0.9, repeat: Infinity, repeatDelay: 5, delay: 3.2 }}
-                        >
-                          <GiftFilled />
-                        </motion.span>
-                      }
-                      onClick={openPromo}
-                      style={{
-                        height: 58,
-                        padding: "0 22px",
-                        fontSize: 16,
-                        fontWeight: 600,
-                        color: colors.navy,
-                        borderColor: colors.green,
-                        background: colors.white,
-                        ...ctaWidth,
-                      }}
-                    >
-                      {format(m.hero.extraCode, { percent: OFFER.subscriberPercent })}
                     </Button>
                   </motion.div>
                 </Flex>

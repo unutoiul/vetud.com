@@ -205,6 +205,12 @@ export default defineMiddlewares({
       middlewares: [requireBeslimnowSecret, validateAndTransformBody(BeslimnowReceiptSchema)],
     },
     {
+      // Its order form checks a typed discount code against Medusa promotions (lib/promo-codes.ts).
+      method: ["GET"],
+      matcher: "/beslimnow/promotions/:code",
+      middlewares: [requireBeslimnowSecret],
+    },
+    {
       // Amboss for its order page: whether a buyer may use it, and their invoices (keys stay here).
       method: ["GET"],
       matcher: "/beslimnow/amboss/*",

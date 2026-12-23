@@ -2,7 +2,6 @@
 
 import {
   CheckCircleFilled,
-  GiftFilled,
   LockOutlined,
   MailOutlined,
   SafetyCertificateOutlined,
@@ -43,14 +42,13 @@ import {
 } from "@/config/site"
 import { format, rich } from "@/i18n/format"
 import { countryName, internationalPhone } from "@/lib/countries"
-import { EMAIL_PATTERN, LIMITS, PHONE_PATTERN, orderTotal, type ContactApp } from "@/lib/order"
+import { EMAIL_PATTERN, LIMITS, PHONE_PATTERN, orderTotal, type AppliedCode, type ContactApp } from "@/lib/order"
 import { currencyOf, formatPrice, priceOf, pricingCountry } from "@/lib/pricing"
 import { colors, fonts } from "@/theme/tokens"
 import { useCountry } from "./CountryProvider"
 import { CountryFlag, filterCountry, renderCountryOption, useCountryGroups } from "./CountrySelect"
 import { CONTACT_COLORS, ContactIcon } from "./icons/ContactIcon"
 import { useMessages } from "./MessagesProvider"
-import { useOrder } from "./OrderProvider"
 import PhoneField from "./PhoneField"
 
 type FormValues = {
@@ -88,12 +86,10 @@ export default function OrderModal({
   const [done, setDone] = useState<{ orderNumber: string; email: string; total: number; country: CountryCode } | null>(
     null,
   )
-  const { promoCode, openPromo } = useOrder()
-  // null = untouched: the visitor's saved subscriber code (if any) is shown and applied.
-  const [codeInput, setCodeInput] = useState<string | null>(null)
-  const [manualCode, setManualCode] = useState<string | null>(null)
-  const appliedCode = codeInput === null ? promoCode : manualCode
-  const inputValue = codeInput ?? promoCode ?? ""
+  // A discount code (a Medusa promotion in the shop, e.g. KRISTIAN) and the percentage the shop gave it.
+  const [inputValue, setInputValue] = useState("")
+  const [applied, setApplied] = useState<AppliedCode | null>(null)
+  const appliedCode = applied?.code ?? null
   const [checkingCode, setCheckingCode] = useState(false)
 
   const product = Form.useWatch("product", form) ?? initial.product
@@ -108,11 +104,11 @@ export default function OrderModal({
   const shipTo: string = Form.useWatch("country", form) ?? visitorCountry
   const priceCountry = pricingCountry(shipTo)
   const money = (amount: number) => formatPrice(amount, priceCountry)
-  const amounts = orderTotal(product, strength, safeQuantity, !!appliedCode, priceCountry)
+  const amounts = orderTotal(product, strength, safeQuantity, applied?.percent ?? 0, priceCountry)
   const { total } = amounts
 
   const applyCode = useCallback(
-    async (raw: string, quiet = false) => {
+    async (raw: string) => {
       const code = raw.trim().toUpperCase()
       if (!code) return
       setCheckingCode(true)
@@ -122,16 +118,19 @@ export default function OrderModal({
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ code }),
         })
-        const data = (await res.json().catch(() => ({}))) as { valid?: boolean }
-        if (data.valid) {
-          setManualCode(code)
-          setCodeInput(code)
-          if (!quiet) message.success(format(t.codeApplied, { code, percent: OFFER.subscriberPercent }))
-        } else if (!quiet) {
+        const data = (await res.json().catch(() => ({}))) as { valid?: boolean; percent?: number }
+        // 503: the shop couldn't be asked, so the code may well be fine.
+        if (res.status >= 500) throw new Error(`promo ${res.status}`)
+        const percent = Number(data.percent)
+        if (data.valid && percent > 0) {
+          setApplied({ code, percent })
+          setInputValue(code)
+          message.success(format(t.codeApplied, { code, percent }))
+        } else {
           message.error(t.codeInvalid)
         }
       } catch {
-        if (!quiet) message.error(t.codeCheckFailed)
+        message.error(t.codeCheckFailed)
       } finally {
         setCheckingCode(false)
       }
@@ -198,7 +197,7 @@ export default function OrderModal({
       setDone({
         orderNumber: data.orderNumber,
         email: all.email,
-        total: data.total ?? orderTotal(all.product, all.strength, submittedQuantity, !!appliedCode, all.country).total,
+        total: data.total ?? orderTotal(all.product, all.strength, submittedQuantity, applied?.percent ?? 0, all.country).total,
         country: pricingCountry(all.country),
       })
       form.resetFields(["note", "quantity"])
@@ -401,8 +400,8 @@ export default function OrderModal({
                     <Input
                       value={inputValue}
                       onChange={(event) => {
-                        setCodeInput(event.target.value)
-                        setManualCode(null)
+                        setInputValue(event.target.value)
+                        setApplied(null)
                       }}
                       onPressEnter={(event) => {
                         event.preventDefault()
@@ -421,11 +420,6 @@ export default function OrderModal({
                     </Button>
                   </Space.Compact>
                 </Form.Item>
-                {!appliedCode && (
-                  <Typography.Link onClick={openPromo} style={{ fontSize: 13, color: colors.sale, fontWeight: 600 }}>
-                    <GiftFilled /> {format(t.getCode, { percent: OFFER.subscriberPercent })}
-                  </Typography.Link>
-                )}
 
                 <Divider style={{ margin: "16px 0" }} />
                 <Flex vertical gap={6} style={{ fontSize: 14 }}>
@@ -441,9 +435,9 @@ export default function OrderModal({
                       <span>−{money(amounts.regularTotal - amounts.subtotal)}</span>
                     </Flex>
                   )}
-                  {appliedCode && (
+                  {applied && (
                     <Flex justify="space-between" style={{ color: colors.success, fontWeight: 600 }}>
-                      <span>{format(t.codeLine, { code: appliedCode, percent: OFFER.subscriberPercent })}</span>
+                      <span>{format(t.codeLine, { code: applied.code, percent: applied.percent })}</span>
                       <span>−{money(amounts.codeDiscount)}</span>
                     </Flex>
                   )}

@@ -4,7 +4,7 @@ import { MARKETS } from "@/config/markets"
 import type { Payment } from "@/lib/collectnexchange"
 import { countryName } from "@/lib/countries"
 import type { SavedOrder } from "@/lib/db"
-import { CONTACT_APP_LABELS, orderTotal, type OrderInput } from "@/lib/order"
+import { CONTACT_APP_LABELS, orderTotal, type AppliedCode, type OrderInput } from "@/lib/order"
 import { formatPrice, formatPriceWithCode, pricingCountry } from "@/lib/pricing"
 
 /**
@@ -30,10 +30,10 @@ function escape(value: string) {
 const escapeAll = (variables: Record<string, string>) =>
   Object.fromEntries(Object.entries(variables).map(([key, value]) => [key, escape(value)]))
 
-function shared(order: OrderInput, orderNumber: string, withCode: boolean) {
+function shared(order: OrderInput, orderNumber: string, code: AppliedCode | null) {
   const product = PRODUCTS[order.product]
   // Amounts in the currency of the country the order ships to, written the way people there write them.
-  const amounts = orderTotal(order.product, order.strength, order.quantity, withCode, order.country)
+  const amounts = orderTotal(order.product, order.strength, order.quantity, code?.percent ?? 0, order.country)
   const country = pricingCountry(order.country)
   const money = (amount: number) => formatPrice(amount, country)
   const contactPref =
@@ -44,7 +44,7 @@ function shared(order: OrderInput, orderNumber: string, withCode: boolean) {
     OFFER.salePercent
       ? `${OFFER.saleLabel} −${OFFER.salePercent}%: −${money(amounts.regularTotal - amounts.subtotal)}`
       : "",
-    withCode ? `Subscriber code ${order.promoCode} −${OFFER.subscriberPercent}%: −${money(amounts.codeDiscount)}` : "",
+    code ? `Code ${code.code} −${code.percent}%: −${money(amounts.codeDiscount)}` : "",
   ]
     .filter(Boolean)
     .join("\n")
@@ -63,13 +63,13 @@ function shared(order: OrderInput, orderNumber: string, withCode: boolean) {
   }
 }
 
-export function confirmationVariables(order: OrderInput, orderNumber: string, withCode: boolean) {
+export function confirmationVariables(order: OrderInput, orderNumber: string, code: AppliedCode | null) {
   const payment = [process.env.PAYMENT_BANK_DETAILS, process.env.PAYMENT_CRYPTO_DETAILS]
     .map((line) => line?.trim())
     .filter(Boolean)
     .join("\n")
   // The buyer's own contact choice (CONTACT_PREF) stays out of their email: it only goes to the owner.
-  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
+  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, code)
   delete variables.CONTACT_PREF
   return {
     ...escapeAll({
@@ -100,8 +100,8 @@ function contactVariables() {
 }
 
 /** The confirmation for an order that can be paid online: a button to its payment page instead of bank details. */
-export function payOnlineVariables(order: OrderInput, orderNumber: string, withCode: boolean, payUrl: string) {
-  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
+export function payOnlineVariables(order: OrderInput, orderNumber: string, code: AppliedCode | null, payUrl: string) {
+  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, code)
   delete variables.CONTACT_PREF
   return { ...escapeAll({ ...variables, PAY_URL: payUrl }), ...contactVariables() }
 }
@@ -110,8 +110,8 @@ export function payOnlineVariables(order: OrderInput, orderNumber: string, withC
  * The confirmation for an order paid with Wise (owner, 2026-12-23): the QR code, the Wise link and a
  * button to the order page, where the buyer uploads the receipt.
  */
-export function payWiseVariables(order: OrderInput, orderNumber: string, withCode: boolean, orderUrl: string) {
-  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
+export function payWiseVariables(order: OrderInput, orderNumber: string, code: AppliedCode | null, orderUrl: string) {
+  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, code)
   delete variables.CONTACT_PREF
   return {
     ...escapeAll({ ...variables, WISE_URL: WISE.payUrl, WISE_LINK: WISE.label, PAY_URL: orderUrl }),
@@ -120,8 +120,8 @@ export function payWiseVariables(order: OrderInput, orderNumber: string, withCod
 }
 
 /** The same steps for the older confirmation template, until order-pay-wise is published. */
-export function wiseConfirmationVariables(order: OrderInput, orderNumber: string, withCode: boolean, orderUrl: string) {
-  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, withCode)
+export function wiseConfirmationVariables(order: OrderInput, orderNumber: string, code: AppliedCode | null, orderUrl: string) {
+  const variables: Partial<ReturnType<typeof shared>> = shared(order, orderNumber, code)
   delete variables.CONTACT_PREF
   return {
     ...escapeAll({
@@ -191,9 +191,9 @@ export function paidAdminVariables(order: SavedOrder, payment: Payment, twice: b
   })
 }
 
-export function adminVariables(order: OrderInput, orderNumber: string, placedAt: Date, withCode: boolean) {
+export function adminVariables(order: OrderInput, orderNumber: string, placedAt: Date, code: AppliedCode | null) {
   return escapeAll({
-    ...shared(order, orderNumber, withCode),
+    ...shared(order, orderNumber, code),
     CUSTOMER_EMAIL: order.email,
     PHONE: order.phone,
     NOTE: order.note || "None",
@@ -201,20 +201,6 @@ export function adminVariables(order: OrderInput, orderNumber: string, placedAt:
   })
 }
 
-export function promoCodeVariables(code: string) {
-  return escapeAll({
-    SITE_URL: SITE.url,
-    CODE: code,
-    PERCENT: `${OFFER.subscriberPercent}%`,
-    OFFER_LINE: OFFER.salePercent
-      ? `It comes on top of our ${OFFER.saleLabel} offer of ${OFFER.salePercent}% off every pen.`
-      : "Use it on any pen.",
-  })
-}
-
-export function subscribeAdminVariables(email: string, at: Date) {
-  return escapeAll({ SITE_URL: SITE.url, SUBSCRIBER_EMAIL: email, SUBSCRIBED_AT: utc(at) })
-}
 /** Turns a new-client sign-up into the new-client Resend template's variables. */
 export function newClientVariables(name: string, overrides: Partial<Record<string, string>> = {}) {
   return escapeAll({

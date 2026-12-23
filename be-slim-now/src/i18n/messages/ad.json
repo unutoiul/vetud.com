@@ -9,8 +9,7 @@
     "sealAria": "{saleLabel}: −{percent} %"
   },
   "promoBar": {
-    "sale": "−{percent} % en cada ploma",
-    "subscribe": "Subscriu-te i aconsegueix un −{percent} % extra (fins a −{best} %)"
+    "sale": "−{percent} % en cada ploma"
   },
   "header": {
     "logoAlt": "BeSlimNow",
@@ -98,7 +97,6 @@
       "text": "Sacietat més ràpida i menys menjar. GIP + GLP-1 fan la feina."
     },
     "buyFrom": "Compra ara · des de {price}",
-    "extraCode": "Codi extra −{percent} %",
     "guaranteedLabel": "Garantit:",
     "guarantees": [
       "reemborsament si un lot dona menys del 99 % de puresa",
@@ -134,7 +132,6 @@
       "Puresa ≥99 %, COA del lot",
       "Enviament en 24 h, embalatge discret"
     ],
-    "subscriberCode": "Un {percent} % extra amb el teu codi de subscriptor",
     "buy": "Compra ara · {price}",
     "paymentNote": "Pagament segur després de fer la comanda"
   },
@@ -384,7 +381,6 @@
     "codePlaceholder": "El teu codi",
     "apply": "Aplica",
     "applied": "Aplicat",
-    "getCode": "Aconsegueix un codi d'un {percent} % extra",
     "codeApplied": "Codi {code} aplicat: un {percent} % extra de descompte",
     "codeInvalid": "Aquest codi no és vàlid.",
     "codeCheckFailed": "No s'ha pogut comprovar el codi. Torna-ho a provar.",
@@ -475,29 +471,5 @@
     "receiptTooBig": "Aquest fitxer fa més de 4 MB. Envia millor una captura de pantalla.",
     "receiptRefused": "No hem pogut acceptar aquest comprovant. Escriu-nos i t'ajudarem.",
     "receiptFailed": "No s'ha pogut pujar. Torna-ho a provar o escriu-nos."
-  },
-  "promo": {
-    "eyebrow": "Exclusiu per a subscriptors",
-    "eyebrowReady": "El teu codi és a punt",
-    "headline": "Un {percent} extra de descompte",
-    "onTop": "A més del −{percent} % del {saleLabel} · fins a un −{best} % en total",
-    "emailedNote": "També te l'hem enviat per correu i ja està aplicat al teu formulari de comanda.",
-    "copyAria": "Copia el codi {code}",
-    "copy": "Copia",
-    "copied": "Copiat",
-    "yourCode": "El teu codi: {code}",
-    "orderWithCode": "Compra ara amb el meu codi",
-    "exampleTitle": "{product} 40 mg",
-    "exampleNote": "La més venuda, amb el teu codi",
-    "emailLabel": "El teu correu",
-    "emailRequired": "Escriu el teu correu per rebre el codi.",
-    "emailError": "Revisa el correu: hauria de ser com name@example.com.",
-    "emailTypo": "Volies dir {email}?",
-    "emailPlaceholder": "nom@example.com",
-    "reveal": "Mostra el meu codi del {percent} %",
-    "consent": "Rebràs ofertes de VETUD per correu. Et pots donar de baixa quan vulguis.",
-    "noThanks": "No, gràcies",
-    "genericError": "Alguna cosa ha fallat. Torna-ho a provar.",
-    "noConnection": "Sense connexió. Torna-ho a provar."
   }
 }
