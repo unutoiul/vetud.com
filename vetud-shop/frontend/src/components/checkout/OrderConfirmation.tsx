@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl"
 
 import { CheckCircleIcon, ArrowUpRightIcon as NorthEastIcon } from "@/components/brand/Icon"
 import Alert from "@mui/material/Alert"
-import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import Grid from "@mui/material/Grid"
 import Skeleton from "@mui/material/Skeleton"
@@ -196,42 +195,6 @@ export default function OrderConfirmation() {
           />
         ) : null}
 
-        <Typography variant="h5" component="h3" sx={{ mb: 2 }}>
-          {ct("What happens next")}
-        </Typography>
-        <Stack spacing={2}>
-          {[
-            ...(manual
-              ? [
-                  [
-                    "01",
-                    "Pay with Wise",
-                    "Pay the amount due with your order number as reference, then upload your receipt above.",
-                  ],
-                ]
-              : []),
-            [
-              "02",
-              "We confirm and pack",
-              paid
-                ? "We confirm your order by email and pack it with lot documentation."
-                : "Once the payment arrives we confirm by email and pack your order with lot documentation.",
-            ],
-            ["03", "Tracked delivery", "You receive a tracking link as soon as the parcel ships."],
-          ].map(([step, title, text]) => (
-            <Stack key={step} direction="row" spacing={2}>
-              <Typography variant="mono" sx={{ color: "secondary.main", pt: "2px" }}>
-                {ct(step)}
-              </Typography>
-              <Box>
-                <Typography sx={{ fontWeight: 600 }}>{ct(title)}</Typography>
-                <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                  {ct(text)}
-                </Typography>
-              </Box>
-            </Stack>
-          ))}
-        </Stack>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 4 }}>
           <ButtonLink href={customer ? "/account/orders" : "/tracking"} variant="outlined">
             {ct(customer ? act("ordersTracking") : act("trackParcel"))}
