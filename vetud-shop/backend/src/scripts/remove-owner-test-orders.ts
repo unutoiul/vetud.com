@@ -20,7 +20,34 @@ function ownerName(person: Named) {
   return /\blucas\b/.test(name) && /\bfranco\b/.test(name) ? true : /\bunutoiu\b/.test(name)
 }
 
-export default async function removeOwnerTestOrders({ container }: ExecArgs) {
+type OrderRow = {
+  id: string
+  display_id?: number | null
+  email?: string | null
+  created_at?: unknown
+  shipping_address?: Named
+  billing_address?: Named
+  customer?: Named
+}
+
+export default async function removeOwnerTestOrders(args: ExecArgs) {
+  await removeOrders(
+    args,
+    "Owner test orders",
+    (order) =>
+      OWNER_EMAILS.has(
+        String(order.email ?? "")
+          .trim()
+          .toLowerCase(),
+      ) ||
+      ownerName(order.shipping_address) ||
+      ownerName(order.billing_address) ||
+      ownerName(order.customer),
+  )
+}
+
+/** Deletes, for good, the orders `pick` chooses, with everything attached to them (see above). */
+export async function removeOrders({ container }: ExecArgs, label: string, pick: (order: OrderRow) => boolean) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const link = container.resolve(ContainerRegistrationKeys.LINK)
@@ -43,21 +70,11 @@ export default async function removeOwnerTestOrders({ container }: ExecArgs) {
       "fulfillments.canceled_at",
     ],
   })
-  const orders = data.filter(
-    (order) =>
-      OWNER_EMAILS.has(
-        String(order.email ?? "")
-          .trim()
-          .toLowerCase(),
-      ) ||
-      ownerName(order.shipping_address) ||
-      ownerName(order.billing_address) ||
-      ownerName(order.customer),
-  )
+  const orders = data.filter((order) => pick(order as OrderRow))
   const list = orders.map(
     (order) => `#${order.display_id} (${new Date(order.created_at as string).toISOString().slice(0, 10)})`,
   )
-  logger.info(`Owner test orders: ${orders.length} of ${data.length}${list.length ? `: ${list.join(", ")}` : ""}`)
+  logger.info(`${label}: ${orders.length} of ${data.length}${list.length ? `: ${list.join(", ")}` : ""}`)
   if (!orders.length || process.env.DRY_RUN === "true") return
 
   const ids = orders.map((order) => order.id)
@@ -87,5 +104,5 @@ export default async function removeOwnerTestOrders({ container }: ExecArgs) {
     if (found.length) await receipts.deletePaymentReceipts(found.map((receipt) => receipt.id))
   }
   await container.resolve(Modules.ORDER).deleteOrders(ids)
-  logger.info(`Deleted ${ids.length} owner test order(s) for good.`)
+  logger.info(`Deleted ${ids.length} order(s) for good.`)
 }
