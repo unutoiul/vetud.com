@@ -59,6 +59,10 @@ export function orderPaymentNotice(order: Pick<CustomerOrder, "payment_summary">
   }
 }
 
+/** An unpaid Wise order's confirmation: the buyer pays and uploads the receipt on that page. */
+export const WISE_PAYMENT_MESSAGE =
+  "Your items are reserved. Pay with Wise below, then upload your receipt here. We ship as soon as the payment is confirmed."
+
 /** The confirmation page's payment line. Never infer payment success from a return URL's ?paid=1 flag. */
 export function confirmationPayment(
   order: Pick<CustomerOrder, "payment_status" | "payment_summary">,
@@ -105,7 +109,7 @@ export function confirmationPayment(
     paid,
     manual,
     message: manual
-      ? "Your items are reserved. Pay with Wise below, then upload your receipt here. We ship as soon as the payment is confirmed."
+      ? WISE_PAYMENT_MESSAGE
       : "Check your order history or selected payment provider for the current payment status. Do not make an additional bank transfer.",
   }
 }

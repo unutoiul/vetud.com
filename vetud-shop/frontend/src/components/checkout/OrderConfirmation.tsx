@@ -15,7 +15,7 @@ import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { AMBOSS_PAY_LINK, ambossOrderLink } from "@/lib/amboss"
 import { sdk } from "@/lib/medusa/sdk"
-import { confirmationPayment, orderNumber, type CustomerOrder } from "@/lib/orders"
+import { confirmationPayment, orderNumber, WISE_PAYMENT_MESSAGE, type CustomerOrder } from "@/lib/orders"
 import { parseOrderReceipt, receiptCartId } from "@/lib/order-receipt"
 import { ButtonLink } from "../common/links"
 import { useAccount } from "../account/AccountProvider"
@@ -65,6 +65,8 @@ export default function OrderConfirmation() {
     authoritative: boolean
     guestCartId?: string | null
     payLink?: string | null
+    /** A guest's unpaid Wise order, as the shop confirmed it for the order's email address. */
+    wise?: boolean
   }>({ id: "", order: null, authoritative: false })
   // Reloads the order after a guest puts it into an account.
   const [refreshes, setRefreshes] = useState(0)
@@ -87,14 +89,30 @@ export default function OrderConfirmation() {
         // Fall back to the copy saved at checkout (same browser tab): the member's, or a guest's.
         const memberCopy = customerId ? readStoredOrder(id, customerId) : null
         const guestCopy = memberCopy ? null : readStoredOrder(id)
-        setResult({
+        const copy = memberCopy ?? guestCopy
+        const fallback = {
           id,
           customerId,
-          order: memberCopy ?? guestCopy,
+          order: copy,
           authoritative: false,
           guestCartId: guestCopy ? readGuestCartId(id) : null,
           payLink: ambossOrderLink(readPayLink(id), countryCode),
-        })
+        }
+        setResult(fallback)
+        if (!copy?.email) return
+        // A guest can't read the order from an account, but the order's email address proves it's
+        // theirs to the receipt route, which says whether it's an unpaid Wise order: then the Wise
+        // details and the receipt upload are shown here too.
+        sdk.client
+          .fetch<{ order: { manual_payment: boolean; paid: boolean; canceled: boolean } }>(
+            "/store/payment-receipts/order",
+            { method: "POST", body: { order_id: id, email: copy.email }, cache: "no-store" },
+          )
+          .then(({ order: found }) => {
+            if (!cancelled && found.manual_payment && !found.paid && !found.canceled)
+              setResult({ ...fallback, wise: true })
+          })
+          .catch(() => {})
       })
     return () => {
       cancelled = true
@@ -117,7 +135,11 @@ export default function OrderConfirmation() {
   }
 
   const number = orderNumber(order)
-  const { paid, manual, message } = confirmationPayment(order, authoritative)
+  const payment = confirmationPayment(order, authoritative)
+  const wiseGuest = !authoritative && Boolean(result.wise)
+  const { paid } = payment
+  const manual = payment.manual || wiseGuest
+  const message = wiseGuest ? WISE_PAYMENT_MESSAGE : payment.message
   const payLink = !paid && current ? result.payLink : null
 
   return (
