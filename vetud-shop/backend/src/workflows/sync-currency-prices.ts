@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/frame
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { BASE_CURRENCY, getExchangeRates, roundMoney } from "../lib/currencies"
 import { isUsZoneOption, ZONE_COUNTRY_FIELD } from "../lib/shipping-zones"
+import { BESLIMNOW_PEN_PRICES, beslimnowAmount } from "../seed/beslimnow-pen-prices"
 
 type PriceRow = {
   id: string
@@ -45,6 +46,8 @@ const time = (value: PriceRow["updated_at"]) => (value ? new Date(value).getTime
  *     product variants and shipping options into every store currency (prices in other
  *     currencies are removed from shipping options). Since 2026-11-05 shoppers choose their
  *     currency whatever the country, so a delivery zone needs a price in each of them.
+ *     The pens also sold on beslimnow.com get its euro and pound prices instead of converted
+ *     ones, while their USD price is still BeSlimNow's (seed/beslimnow-pen-prices.ts).
  * Only regular prices change. Sale price lists follow on their own (jobs/sync-storewide-sales.ts).
  */
 const syncCurrencyPricesStep = createStep(
@@ -69,13 +72,23 @@ const syncCurrencyPricesStep = createStep(
         `No exchange rate for ${missing.join(", ").toUpperCase()}`,
       )
 
-    const [{ data: variantLinks }, { data: shippingLinks }, { data: shippingOptions }] = await Promise.all([
+    const [{ data: variantLinks }, { data: shippingLinks }, { data: shippingOptions }, { data: pens }] = await Promise.all([
       input.scope === "shipping"
         ? Promise.resolve({ data: [] })
         : query.graph({ entity: "product_variant_price_set", fields: ["price_set_id"] }),
       query.graph({ entity: "shipping_option_price_set", fields: ["shipping_option_id", "price_set_id"] }),
       query.graph({ entity: "shipping_option", fields: ["id", "type.code", ZONE_COUNTRY_FIELD] }),
+      query.graph({
+        entity: "product_variant",
+        fields: ["sku", "price_set.id"],
+        filters: { sku: Object.keys(BESLIMNOW_PEN_PRICES) },
+      }),
     ])
+    const penSkus = new Map(
+      (pens as unknown as { sku: string; price_set?: { id: string } | null }[]).flatMap((pen) =>
+        pen.price_set ? [[pen.price_set.id, pen.sku] as const] : [],
+      ),
+    )
     const optionById = new Map(shippingOptions.map((option) => [option.id, option]))
     const shipping = (shippingLinks as { shipping_option_id: string; price_set_id: string }[]).flatMap((link) => {
       const option = optionById.get(link.shipping_option_id)
@@ -145,7 +158,12 @@ const syncCurrencyPricesStep = createStep(
       const usd = usdOf.get(setId)
       if (usd === undefined) continue
       const targets = shippingSets.get(setId)?.currencies ?? currencies
-      for (const currency of targets) setAmount(setId, currency, roundMoney(usd * rates[currency], currency))
+      for (const currency of targets)
+        setAmount(
+          setId,
+          currency,
+          beslimnowAmount(penSkus.get(setId), usd, currency) ?? roundMoney(usd * rates[currency], currency),
+        )
       if (shippingSets.has(setId)) {
         for (const [currency, price] of regular.get(setId) ?? [])
           if (currency !== BASE_CURRENCY && !targets.includes(currency)) remove.push(price.id)

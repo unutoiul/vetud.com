@@ -141,7 +141,8 @@ export type PriceList = {
  * Regular prices (before the offer) in each currency, in whole units. Buyers pay these minus
  * OFFER.salePercent, and the server works every total out from here.
  *
- * - USD matches the shop's pen prices (vetud-shop/backend/src/seed/dual-chamber-catalog.ts, pen column).
+ * - USD, EUR and GBP are also the shop's Pen kit box prices for these two products
+ *   (vetud-shop/backend/src/seed/beslimnow-pen-prices.ts): change both together.
  * - The others were converted from USD at mid-2026 exchange rates and rounded to a price ending in
  *   9 or 90. They are plain numbers: change any of them freely.
  * - To charge some countries differently, add a list here (e.g. `EUR_EAST` with currency "EUR")
