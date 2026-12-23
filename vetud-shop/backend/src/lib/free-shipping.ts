@@ -28,13 +28,21 @@ export function freeShippingThresholds(amountUsd: number, currencies: string[], 
   return thresholds
 }
 
-/** What the site promises today in each currency; the lowest amount if two regions share a currency. */
-export function promisedThresholds(regions: { currency_code: string; metadata?: Record<string, unknown> | null }[]) {
+/**
+ * What the site promises today in each currency; the lowest amount if two regions share a currency.
+ * With `sold`, only the currencies Standard shipping is sold in: a region left over in another
+ * currency (no countries since the store sells in USD, EUR and GBP only) promises nothing to anyone.
+ */
+export function promisedThresholds(
+  regions: { currency_code: string; metadata?: Record<string, unknown> | null }[],
+  sold?: ReadonlySet<string>,
+) {
   const promised: Record<string, number> = {}
   for (const region of regions) {
     const value = region.metadata?.free_shipping_threshold
     if (typeof value !== "number" || !(value > 0)) continue
     const currency = region.currency_code.toLowerCase()
+    if (sold && !sold.has(currency)) continue
     promised[currency] = Math.min(value, promised[currency] ?? Infinity)
   }
   return promised

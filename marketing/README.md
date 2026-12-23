@@ -13,6 +13,10 @@ The Christmas set sells peptides, led by weight management (Semaglutide, Tirzepa
 
 `partner-kristian` is the partner email **to Kristian** (not to customers or the subscriber list): the code **KRISTIAN** gives Kristian's audience 5% off at vetudpeptides.com and beslimnow.com, on top of any sale, with no end date (a Medusa promotion, Admin > Promotions), and Kristian earns **15% commission** on every sale made with the code, on both sites. It has no prices in it, so it doesn't go out of date when a sale ends. It's saved in the VETUD Resend account as the **template** "Partner · KRISTIAN code (15% commission)" (`templateId` in `campaigns.json`), not as a broadcast: it goes to one person, and a broadcast needs a segment (the plan's 3 are taken). It has no unsubscribe link for that reason. Orders with the code show it: the shop's Medusa order promotions and BeSlimNow's `promo_code`.
 
+## Partner email: Vitals Thailand
+
+`partner-vitals-thailand` is a one-to-one wholesale offer to Vitals Thailand (vitals.co.th): 65% off VETUD's US list prices on orders of $3,000 or more, **pen kit boxes only** (owner: no vials): Semaglutide, Tirzepatide, Retatrutide at 10/20/40 mg, then Tesamorelin, AOD-9604, 5-Amino-1MQ, MOTS-c from-prices. It says VETUD is based in Bangkok and offers to meet in person ("Book a meeting" opens an email to contact@vetud.com). Prices are the live US list prices of 23 December 2026 × 0.35; recheck them if list prices change. Thailand isn't a shop country, so orders go by email or WhatsApp → partner invoice → bank transfer; there is no discount code. Saved as a draft template in both Resend accounts (`templateId`, `templateIdOldAccount` in `campaigns.json`).
+
 Each campaign has an `.html` file (the email) and a `.txt` file (the plain-text part). Subjects, preview text, sender and audience are in `campaigns.json`.
 
 ## Before sending

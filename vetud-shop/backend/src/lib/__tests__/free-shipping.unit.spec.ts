@@ -34,4 +34,13 @@ describe("free shipping thresholds", () => {
       ]),
     ).toEqual({ usd: 200, eur: 185 })
   })
+
+  it("leaves out currencies shipping isn't sold in", () => {
+    const regions = [
+      { currency_code: "EUR", metadata: { free_shipping_threshold: 200 } },
+      { currency_code: "PLN", metadata: { free_shipping_threshold: 878 } },
+    ]
+    expect(promisedThresholds(regions, new Set(["usd", "eur", "gbp"]))).toEqual({ eur: 200 })
+    expect(promisedThresholds(regions)).toEqual({ eur: 200, pln: 878 })
+  })
 })

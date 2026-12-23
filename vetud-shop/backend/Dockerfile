@@ -17,5 +17,10 @@ ARG DISABLE_MEDUSA_ADMIN=false
 # the running services use their existing Railway encryption key.
 RUN MAKEPAY_ENCRYPTION_KEY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= npm run build
 
+# The built server's own dependencies, installed here rather than when the container starts: the
+# server has a volume (uploads), so Railway stops the old copy before the new one starts, and an
+# install at start kept the shop offline for about two minutes on every deploy.
+RUN cd .medusa/server && npm install --no-audit --no-fund
+
 EXPOSE 9000
 CMD ["npm", "run", "start:railway"]

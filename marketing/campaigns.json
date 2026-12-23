@@ -26,5 +26,16 @@
     "segmentId": null,
     "id": null,
     "templateId": "11f8ab29-95a1-4b65-9b68-65a7c073ed5c"
+  },
+  "partner-vitals-thailand": {
+    "name": "Partner · Vitals Thailand (65% off pen kits)",
+    "subject": "Vitals x VETUD: 65% off pen kit boxes, and let's meet in Bangkok",
+    "previewText": "We're in Bangkok too. 65% off VETUD pen kit boxes for Vitals on every order from $3,000: Semaglutide, Tirzepatide and Retatrutide. Let's meet.",
+    "from": "Vetud Peptides <contact@vetud.com>",
+    "replyTo": "contact@vetud.com",
+    "segmentId": null,
+    "id": null,
+    "templateId": "81ffe76d-ebe8-473c-bc90-bb60d52c4e0d",
+    "templateIdOldAccount": "b471ddc8-4a2a-4f86-904f-ee152e3c00c7"
   }
 }

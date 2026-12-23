@@ -204,7 +204,10 @@ export const repairFreeShippingStep = createStep(
       .resolve(Modules.REGION)
       .listRegions({}, { select: ["id", "name", "currency_code", "metadata"] })
     const sets = await standardPriceSets(container)
-    const promised = promisedThresholds(regions)
+    // Only currencies Standard is sold in can be kept free: the regions left in PLN, CHF and the like
+    // (no countries) were flagged and "fixed" every hour without anything to fix.
+    const sold = new Set(sets.flatMap((set) => [...chargedCurrencies(set)]))
+    const promised = promisedThresholds(regions, sold)
     const broken = Object.entries(promised)
       .filter(([currency, threshold]) => !keepsPromise(sets, currency, threshold))
       .map(([currency]) => currency)
@@ -243,6 +246,7 @@ export async function readFreeShipping(container: MedusaContainer) {
     .resolve(Modules.REGION)
     .listRegions({}, { select: ["id", "name", "currency_code", "metadata"] })
   const sets = await standardPriceSets(container)
+  const sold = new Set(sets.flatMap((set) => [...chargedCurrencies(set)]))
   const usd = regions.find((region) => region.currency_code.toLowerCase() === BASE_CURRENCY)?.metadata
     ?.free_shipping_threshold
   return {
@@ -256,13 +260,14 @@ export async function readFreeShipping(container: MedusaContainer) {
         name: region.name,
         currency_code: region.currency_code,
         threshold,
-        // Shown on the site and applied at checkout must agree; anything else is flagged in Admin.
+        // Shown on the site and applied at checkout must agree; anything else is flagged in Admin. A
+        // currency Standard isn't sold in has nothing to agree with (an emptied region).
         in_sync:
           threshold === null
             ? !sets.some((set) =>
                 pricesOf(set).some((price) => isFreeOverPrice(price) && price.currency_code.toLowerCase() === currency),
               )
-            : keepsPromise(sets, currency, threshold),
+            : !sold.has(currency) || keepsPromise(sets, currency, threshold),
       }
     }),
   }
