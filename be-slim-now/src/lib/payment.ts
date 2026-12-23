@@ -127,10 +127,16 @@ async function methodsFor(config: CollectConfig, currency: string, country: stri
 
 type Buyer = { email: string; currency: string; country: string }
 
+/**
+ * Card payments (Collect&Exchange) are off for now (owner, 2026-12-23): buyers pay with Wise, or
+ * Cash App for US deliveries. Set back to true to offer cards again; nothing else needs changing.
+ */
+const CARDS_ON = false
+
 /** Collect&Exchange's methods for this buyer, with every reason they may be off. Never throws. */
 async function cardMethods({ email, currency, country }: Buyer): Promise<string[] | null> {
   const config = ready()
-  if (!config || (testers().length && !isTester(email))) return null
+  if (!CARDS_ON || !config || (testers().length && !isTester(email))) return null
   try {
     return await methodsFor(config, currency, country)
   } catch (error) {
