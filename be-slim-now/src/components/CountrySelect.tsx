@@ -4,7 +4,7 @@ import { Select } from "antd"
 import type { DefaultOptionType } from "antd/es/select"
 import Image from "next/image"
 import { useMemo, type ReactNode } from "react"
-import { DEFAULT_COUNTRY, MARKETS, MARKET_CODES, isMarket } from "@/config/markets"
+import { DEFAULT_COUNTRY, MARKETS, MARKET_CODES, OVERSEAS, isMarket } from "@/config/markets"
 import { COUNTRY_CODES } from "@/lib/countries"
 import { currencyOf, pricingCountry } from "@/lib/pricing"
 import { format } from "@/i18n/format"
@@ -60,7 +60,6 @@ const ALIASES: Record<string, string> = {
   NL: "holland",
   CZ: "czech republic",
   MK: "macedonia",
-  VA: "holy see vatican",
   BA: "bosnia herzegovina",
   AE: "uae emirates",
   KR: "korea",
@@ -73,8 +72,9 @@ const fold = (text: string) =>
     .toLowerCase()
 
 /**
- * The country list, grouped: the United States, then every European country, then (for the order
- * form) every other country we ship to, which pays US prices. Names come from Intl.DisplayNames:
+ * The country list, grouped: the United States, then every European country, then the other
+ * countries, which pay US prices: Australia and Canada in the header, and (in the order form) every
+ * other country we ship to. Names come from Intl.DisplayNames:
  * English for the page, plus each picker country's name in its own language.
  */
 type GroupNames = { us: string; europe: string; other: string; otherTitle: string }
@@ -102,17 +102,15 @@ function buildGroups(withOtherCountries: boolean, names: GroupNames): CountryGro
     {
       label: names.europe,
       title: names.europe,
-      options: MARKET_CODES.filter((code) => code !== DEFAULT_COUNTRY)
+      options: MARKET_CODES.filter((code) => code !== DEFAULT_COUNTRY && !OVERSEAS.includes(code))
         .map(toOption)
         .sort(byName),
     },
   ]
-  if (withOtherCountries) {
-    const others = COUNTRY_CODES.filter((code) => !isMarket(code))
-      .map(toOption)
-      .sort(byName)
-    groups.push({ label: names.other, title: names.otherTitle, options: others })
-  }
+  const others = [...OVERSEAS, ...(withOtherCountries ? COUNTRY_CODES.filter((code) => !isMarket(code)) : [])]
+    .map(toOption)
+    .sort(byName)
+  groups.push({ label: names.other, title: names.otherTitle, options: others })
   return groups
 }
 

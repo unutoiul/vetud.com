@@ -1,0 +1,474 @@
+{
+  "meta": {
+    "title": "{saleLabel} −{percent}% · Tirzepatide & Retatrutide Pens · BeSlimNow",
+    "description": "Tirzepatide (TZ-2) and Retatrutide pens by VETUD. 20 mg or 40 mg, ≥99% purity with a COA for every lot. {saleLabel}: {percent}% off. Order in under a minute."
+  },
+  "offer": {
+    "saleLabel": "Christmas",
+    "sealOff": "OFF",
+    "sealAria": "{saleLabel}: {percent}% off"
+  },
+  "promoBar": {
+    "sale": "−{percent}% on every pen"
+  },
+  "header": {
+    "logoAlt": "BeSlimNow",
+    "backToTop": "BeSlimNow, back to top",
+    "navLabel": "Sections",
+    "nav": {
+      "products": "Pens",
+      "dualChamber": "The pen",
+      "compare": "Compare",
+      "how": "How to order",
+      "faq": "FAQ"
+    }
+  },
+  "countryPicker": {
+    "aria": "Country and currency: {country}, prices in {currency}",
+    "hint": "Your country sets the prices and the currency.",
+    "groupUs": "United States",
+    "groupEurope": "Europe",
+    "groupOther": "Other countries · prices in USD",
+    "groupOtherTitle": "Other countries"
+  },
+  "products": {
+    "tz2": {
+      "fullName": "Tirzepatide (TZ-2) Pen",
+      "tagline": "Dual GIP / GLP-1 receptor agonist",
+      "description": "The dual agonist the whole field talks about, in VETUD's precision pen. One pen, 12 needles and a booklet per box.",
+      "badge": "Very popular",
+      "penAlt": "VETUD Tirzepatide pen",
+      "gallery": [
+        {
+          "label": "Box",
+          "alt": "VETUD Tirzepatide pen box, closed"
+        },
+        {
+          "label": "Inside",
+          "alt": "VETUD Tirzepatide box, open: pen, 12 needles and booklet"
+        }
+      ]
+    },
+    "retatrutide": {
+      "fullName": "Retatrutide Pen",
+      "tagline": "Triple GIP / GLP-1 / glucagon agonist",
+      "description": "The next-generation triple agonist, in VETUD's precision pen. One pen, 12 needles and a booklet per box.",
+      "badge": "Best seller",
+      "penAlt": "VETUD Retatrutide pen",
+      "gallery": [
+        {
+          "label": "Box",
+          "alt": "VETUD Retatrutide pen box, closed"
+        },
+        {
+          "label": "Inside",
+          "alt": "VETUD Retatrutide box, open: pen, 12 needles and booklet"
+        }
+      ]
+    }
+  },
+  "hero": {
+    "saleChip": "−{percent}% on every pen, both strengths",
+    "eyebrow": "VETUD Peptide Series · The pens everyone is asking for",
+    "headlineSr": "Tirzepatide & Retatrutide pens, now {percent}% off.",
+    "headlineLineOne": [
+      "Tirzepatide",
+      "&",
+      "Retatrutide"
+    ],
+    "headlineLineTwo": [
+      "pens,",
+      "now"
+    ],
+    "headlineOffer": "{percent}% off.",
+    "offerPoint": {
+      "value": "−{percent}%",
+      "title": "Every pen. This week only.",
+      "text": "Tirzepatide or Retatrutide, 20 or 40 mg."
+    },
+    "weightPoint": {
+      "value": "{percent}%",
+      "title": "of body weight. Gone.",
+      "text": "Average in Retatrutide's 48-week human trial."
+    },
+    "appetitePoint": {
+      "title": "Hunger, switched off.",
+      "text": "Feel full sooner and eat less. GIP + GLP-1 do the work."
+    },
+    "buyFrom": "Buy now · from {price}",
+    "guaranteedLabel": "Guaranteed:",
+    "guarantees": [
+      "refund if a lot tests below 99% purity",
+      "reship or refund if your parcel is lost"
+    ],
+    "trust": [
+      "≥99% purity, HPLC + MS verified",
+      "COA with every lot",
+      "Dispatched within 24 h",
+      "Discreet packaging"
+    ],
+    "warehouseUs": "Ships from our US warehouse",
+    "warehouses": "Ships from our EU and US warehouses",
+    "penTagFrom": "from {price}"
+  },
+  "productsSection": {
+    "eyebrow": "{saleLabel} · −{percent}% on every pen",
+    "title": "The two most-wanted pens.",
+    "titleHalf": "Half price.",
+    "titleOff": "{percent}% off.",
+    "subtitle": "Lose up to 24% of your body weight effortlessly with Tirzepatide or Retatrutide. No exercise needed—just real results. Choose yours, click ‘Buy Now,’ and transform in under a minute.",
+    "enlargeAria": "Enlarge pictures of the {product}",
+    "enlarge": "Enlarge",
+    "thumbAlt": "{label} view",
+    "inStock": "In stock",
+    "strengthAria": "Strength",
+    "saleSave": "−{percent}% · save {price}",
+    "perMg": "{price} per mg",
+    "bestValue": "Best value · save {percent}% per mg",
+    "switchTo40": "Save {percent}% per mg with 40 mg →",
+    "features": [
+      "1 pen + 12 disposable needles + instruction booklet",
+      "≥99% purity, COA for the lot",
+      "Dispatched within 24 h, discreetly packed"
+    ],
+    "buy": "Buy now · {price}",
+    "paymentNote": "Secure payment once your order is placed"
+  },
+  "dualChamber": {
+    "eyebrow": "The VETUD dual-chamber pen",
+    "title": "Built like a pharmacy pen.",
+    "subtitle": "Two chambers, one cartridge: freeze-dried peptide on top, BAC water below, kept apart until you combine them. Then it locks into the reusable VETUD pen.",
+    "diagramAlt": "The VETUD cartridge holds freeze-dried peptide and BAC water and sits inside the pen's cartridge holder",
+    "enlarge": "Enlarge",
+    "benefits": [
+      {
+        "title": "Sealed until the moment you mix",
+        "text": "The freeze-dried peptide sits in its own chamber, kept away from the liquid by a stopper. Nothing degrades on the shelf, nothing is mixed before you want it."
+      },
+      {
+        "title": "BAC water already in the cartridge",
+        "text": "The second chamber holds the bacteriostatic water. No extra vials to buy, no measuring, no transfers. Everything you need ships in one box."
+      },
+      {
+        "title": "Precision counter, reusable pen body",
+        "text": "The cartridge clicks into the VETUD pen with its counter window. Keep the pen, swap the cartridge. Clean, exact, and built to be used again."
+      }
+    ],
+    "cta": "Get my pen",
+    "video": "Watch it work · 40 seconds"
+  },
+  "compare": {
+    "eyebrow": "Side by side",
+    "title": "Which pen is yours?",
+    "subtitle": "Two molecules, one pen, one price per mg to compare. Both ship with the same purity, the same box and the same offer.",
+    "rows": {
+      "label": {
+        "label": "Label on the pen",
+        "tz2": "TZ-2",
+        "retatrutide": "Retatrutide"
+      },
+      "what": {
+        "label": "What it is",
+        "tz2": "Dual agonist: GIP + GLP-1 receptors",
+        "retatrutide": "Triple agonist: GIP + GLP-1 + glucagon receptors"
+      },
+      "generation": {
+        "label": "Generation",
+        "tz2": "Current generation · the most requested",
+        "retatrutide": "Next generation · the newest"
+      },
+      "status": {
+        "label": "Development status",
+        "tz2": "Molecule approved as a medicine",
+        "retatrutide": "Investigational, in phase 3 trials"
+      },
+      "strengths": {
+        "label": "Strengths",
+        "tz2": "20 mg · 40 mg",
+        "retatrutide": "20 mg · 40 mg"
+      },
+      "box": {
+        "label": "In the box",
+        "tz2": "1 pen · 12 needles · booklet",
+        "retatrutide": "1 pen · 12 needles · booklet"
+      },
+      "purity": {
+        "label": "Purity",
+        "tz2": "≥99%, COA for the lot",
+        "retatrutide": "≥99%, COA for the lot"
+      },
+      "dispatch": {
+        "label": "Dispatch",
+        "tz2": "Within 24 h of payment",
+        "retatrutide": "Within 24 h of payment"
+      }
+    },
+    "priceRow": "{strength} · {saleLabel} −{percent}%",
+    "perMgRow": "Price per mg (40 mg)",
+    "buyProduct": "Buy {product}",
+    "buy": "Buy now"
+  },
+  "trialChart": {
+    "eyebrow": "Human trials",
+    "title": "Average body weight lost in human trials",
+    "subtitle": "Each medicine compared with its trial's placebo group. Ordered by reported average; this is not a head-to-head ranking. Trials differ in people, doses and length.",
+    "medicine": "Medicine",
+    "placebo": "Placebo",
+    "percent": "{value}%",
+    "placeboValue": "Placebo {value}%",
+    "caption": "Each human trial had different people, doses and lengths, so compare with care. The bars describe medicines studied under medical supervision with diet and exercise advice, not VETUD's research product.",
+    "trials": {
+      "Retatrutide": {
+        "status": "Experimental",
+        "dose": "12 mg weekly",
+        "study": "Phase 2 · 48 weeks · 338 people"
+      },
+      "Tirzepatide": {
+        "status": "Approved",
+        "dose": "15 mg weekly (Zepbound)",
+        "study": "SURMOUNT-1 · 72 weeks · 2,539 people"
+      },
+      "Semaglutide": {
+        "status": "Approved",
+        "dose": "2.4 mg weekly injection (Wegovy)",
+        "study": "STEP 1 · 68 weeks · 1,961 people"
+      }
+    }
+  },
+  "howToOrder": {
+    "eyebrow": "How to order",
+    "title": "From click to doorstep in four steps.",
+    "subtitle": "One way to order, built to be fast. You always know where your order stands.",
+    "steps": [
+      {
+        "title": "Choose your pen",
+        "text": "Tirzepatide or Retatrutide, 20 mg or 40 mg. Press Buy now."
+      },
+      {
+        "title": "Fill one short form",
+        "text": "Name, email, phone and address. No account, no basket, under a minute."
+      },
+      {
+        "title": "Get the email",
+        "text": "Your confirmation arrives right away, with the payment details and your order number."
+      },
+      {
+        "title": "We dispatch in 24 h",
+        "text": "Once payment arrives your pens are dispatched, discreetly packed, with tracking."
+      }
+    ],
+    "cta": "Start my order"
+  },
+  "quality": {
+    "eyebrow": "Quality you can check",
+    "title": "Lab results, not promises.",
+    "subtitle": "Every VETUD lot is HPLC + MS tested and documented before it ships. Ask us for the COA of the lot you receive, any time, and we send it.",
+    "stats": [
+      {
+        "value": "≥99%",
+        "label": "Purity",
+        "text": "HPLC + MS verified on every lot"
+      },
+      {
+        "value": "COA",
+        "label": "Every lot",
+        "text": "Certificate of analysis on request, matched to your lot number"
+      },
+      {
+        "value": "24 h",
+        "label": "Dispatch",
+        "text": "Dispatched within one working day of payment"
+      },
+      {
+        "value": "12",
+        "label": "Needles in every box",
+        "text": "With the pen and an instruction booklet, ready to go"
+      }
+    ]
+  },
+  "facility": {
+    "eyebrow": "Behind every pen",
+    "title": "Made clean. Kept cold.",
+    "subtitle": "Photos from where VETUD products are filled and stored: a cleanroom filling line, then refrigerated cabinets until your order ships.",
+    "enlarge": "Enlarge",
+    "enlargeAria": "Enlarge: {title}",
+    "photos": [
+      {
+        "alt": "A worker in a cleanroom gown, mask and gloves carrying a tray of capped vials past the filling machine",
+        "eyebrow": "Filling",
+        "title": "Filled in a cleanroom",
+        "text": "Stoppered and capped by machine, handled by staff in full gowns, masks and gloves."
+      },
+      {
+        "alt": "Labelled bins of vials on the shelves of a glass-door refrigerated cabinet",
+        "eyebrow": "Storage",
+        "title": "Kept refrigerated",
+        "text": "Every lot labelled and kept in glass-door cold cabinets until it ships."
+      },
+      {
+        "alt": "A row of lit glass-door refrigerated cabinets full of labelled stock",
+        "eyebrow": "Stock",
+        "title": "Ready to ship",
+        "text": "Stock on hand, so your order leaves within 24 hours of payment."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, answered.",
+    "items": [
+      {
+        "q": "How do I pay?",
+        "a": "If online payment is available for your country, we take you to a secure payment page as soon as you place your order. The first time you pay there, our payment provider asks for your tax ID and date of birth, because the law requires it. If online payment isn't available, your confirmation email has the payment details: use your order number as the payment reference."
+      },
+      {
+        "q": "How fast do you ship?",
+        "a": "Orders are dispatched within 24 hours of payment (working days), with a tracking number sent by email and, if you chose one, on your messaging app. We dispatch from our warehouses in the EU and the US; orders to the US ship from the US warehouse."
+      },
+      {
+        "q": "What do your guarantees cover?",
+        "a": "Two things. Purity: every lot is tested, and if a lot tests below 99% purity we refund it. Delivery: if your parcel is lost on the way, we reship it or refund you. Message us with your order number and we'll sort it out."
+      },
+      {
+        "q": "What's in the box?",
+        "a": "Each VETUD box holds one pen in the strength you chose, 12 disposable needles and an instruction booklet, labelled with the product and lot. The outer packaging is plain and discreet."
+      },
+      {
+        "q": "What's the difference between 20 mg and 40 mg?",
+        "a": "The amount of peptide in the pen. The 40 mg pen costs less per mg, which is why it's marked Best value."
+      },
+      {
+        "q": "Can I get the certificate of analysis (COA)?",
+        "a": "Yes. Every lot is tested by HPLC for purity and by MS (mass spectrometry) for identity. Message us with your order number and we'll send the COA for the lot you received."
+      },
+      {
+        "q": "Can I change or cancel my order?",
+        "a": "Yes, until it ships. Reply to your confirmation email or message us: {contacts}."
+      }
+    ]
+  },
+  "footer": {
+    "logoAlt": "BeSlimNow",
+    "copyright": "© {year} {brand}. All rights reserved."
+  },
+  "consent": {
+    "label": "Cookie choice",
+    "text": "We'd like to use analytics cookies (Google Analytics and Microsoft Clarity) to see how this page is used and make it better. Nothing is used for advertising.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Cookie settings"
+  },
+  "contact": {
+    "messageUs": "Message us",
+    "apps": {
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "line": "LINE",
+      "email": "Email"
+    }
+  },
+  "order": {
+    "yourOrder": "Your order",
+    "shipTo": "Deliver to",
+    "pricesIn": "· prices in {currency}",
+    "chooseCountry": "Choose a country",
+    "chooseCountryError": "Choose a country.",
+    "pen": "Pen",
+    "strength": "Strength",
+    "quantity": "Quantity",
+    "discountCode": "Discount code",
+    "codePlaceholder": "Your code",
+    "apply": "Apply",
+    "applied": "Applied",
+    "codeApplied": "Code {code} applied: extra {percent}% off",
+    "codeInvalid": "That code isn't valid.",
+    "codeCheckFailed": "Couldn't check the code. Please try again.",
+    "regularLine": "{quantity} × {price} regular price",
+    "saleLine": "{saleLabel} −{percent}%",
+    "codeLine": "Code {code} −{percent}%",
+    "total": "Total",
+    "youSave": "You save {price}",
+    "perks": [
+      "≥99% purity, COA with every lot",
+      "Dispatched within 24 h of payment",
+      "Secure payment once your order is placed"
+    ],
+    "title": "Where should we send it?",
+    "subtitle": "No account, no basket. One short form and you're done.",
+    "fullName": "Full name",
+    "fullNameError": "Enter your full name.",
+    "email": "Email",
+    "emailError": "Enter a valid email.",
+    "phone": "Phone",
+    "phoneCode": "Country code",
+    "phoneError": "Enter your phone number.",
+    "phonePlaceholder": "Phone number",
+    "contactApp": "Best way to reach you",
+    "contactAppEmailOnly": "Email only",
+    "handleHint": {
+      "whatsapp": "WhatsApp number, if different from your phone",
+      "telegram": "Your Telegram username, e.g. @name",
+      "line": "Your LINE ID"
+    },
+    "address": "Street address",
+    "addressError": "Enter the street address.",
+    "city": "City",
+    "cityError": "Enter the city.",
+    "postalCode": "Postcode",
+    "postalCodeError": "Enter the postcode.",
+    "note": "Note (optional)",
+    "placeOrder": "Place order · {price}",
+    "confirmationNote": "You'll get a confirmation email with payment details right away. Questions? Write to {email}.",
+    "genericError": "Something went wrong. Please try again or message us.",
+    "noConnection": "No connection. Please try again or message us.",
+    "doneTitle": "Order {orderNumber} is reserved",
+    "doneText": "We sent the payment details to <b>{email}</b>. Total to pay: <b>{total}</b>.",
+    "doneSpam": "Can't find it? Check your spam folder or message us below.",
+    "doneButton": "Done"
+  },
+  "pay": {
+    "unpaidTitle": "Finish your payment",
+    "unpaidText": "Order {orderNumber} is reserved for you. Pay on the secure payment page and we dispatch within 24 hours.",
+    "payButton": "Pay {total}",
+    "identityNote": "The payment page belongs to our provider, Collect&Exchange. The first time you pay, they ask for your tax ID, date of birth and address, because the law requires it. We never see your card details.",
+    "chooseMethod": "How would you like to pay?",
+    "card": "Card",
+    "pendingTitle": "Checking your payment",
+    "pendingText": "This page updates by itself as soon as the payment is confirmed. Not finished paying? Go back to the payment page.",
+    "continueButton": "Back to the payment page",
+    "failedTitle": "The payment didn't go through",
+    "failedText": "Order {orderNumber} is still reserved for you. You can try again.",
+    "tryAgain": "Try again",
+    "paidTitle": "Payment received. Thank you!",
+    "paidText": "We're packing order {orderNumber}. It is dispatched within 24 hours (working days), and we'll email you the tracking number.",
+    "closedTitle": "This order is closed",
+    "closedText": "Order {orderNumber} was cancelled or refunded. Not what you expected? Message us.",
+    "unavailable": "The payment page isn't available right now. Please try again in a few minutes, or message us and we'll help you pay.",
+    "backToSite": "Back to the site",
+    "wiseText": "Order {orderNumber} is reserved for you. Pay with Wise, then upload your receipt here. We dispatch within 24 hours of the payment arriving.",
+    "wiseMethod": "Wise",
+    "wiseHeading": "Pay with Wise",
+    "wiseReserved": "Your pens are reserved",
+    "wiseAmount": "Amount due",
+    "wiseReference": "Payment reference",
+    "copy": "Copy",
+    "copied": "Copied",
+    "wiseStep1": "Scan the QR code or open the link, and pay the amount due with Wise.",
+    "wiseStep2": "Put your order number in the payment reference.",
+    "wiseStep3": "Upload a screenshot or PDF of your receipt below.",
+    "wiseButton": "Pay {total} with Wise",
+    "wiseQrAlt": "Wise payment QR code",
+    "wiseOther": "Pay another way",
+    "receiptTitle": "Already paid?",
+    "receiptDrop": "Upload your receipt",
+    "receiptHint": "Tap to choose a screenshot, photo or PDF, or drop it here. Up to 4 MB.",
+    "receiptUploading": "Uploading your receipt…",
+    "receiptDone": "Receipt received. We'll check the payment in Wise and email you as soon as it's confirmed.",
+    "receiptAnother": "Send another file",
+    "cancel": "Cancel",
+    "receiptBadType": "Upload a photo or screenshot (JPG, PNG, WEBP, HEIC) or a PDF of your receipt.",
+    "receiptTooBig": "That file is larger than 4 MB. Send a screenshot instead.",
+    "receiptRefused": "We couldn't take this receipt. Message us and we'll help.",
+    "receiptFailed": "The upload didn't go through. Please try again, or message us."
+  }
+}

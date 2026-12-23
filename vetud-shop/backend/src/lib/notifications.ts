@@ -50,5 +50,7 @@ export function emailSettings() {
 
 /** Query results can hold BigNumber values; a JSON round trip turns them into plain numbers. */
 export function toPlain<T>(value: T): T {
+  // JSON.stringify(undefined) is undefined, which JSON.parse can't read (a query that found nothing).
+  if (value === undefined) return value
   return JSON.parse(JSON.stringify(value))
 }

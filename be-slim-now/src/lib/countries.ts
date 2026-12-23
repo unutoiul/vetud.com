@@ -1,6 +1,6 @@
 /** ISO 3166-1 alpha-2 codes for the shipping country picker. Names come from Intl.DisplayNames. */
 const CODES =
-  "AD AE AF AG AI AL AM AO AR AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FO FR GA GB GD GE GH GI GL GM GN GR GT GU GW GY HK HN HR HT HU ID IE IL IN IQ IS IT JM JO JP KE KG KH KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NZ OM PA PE PF PG PH PK PL PR PS PT PY QA RE RO RS RW SA SB SC SE SG SI SK SL SM SN SO SR SV SZ TC TD TG TH TJ TL TM TN TO TR TT TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WS XK ZA ZM ZW".split(
+  "AD AE AF AG AI AL AM AO AR AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FO FR GA GB GD GE GH GI GL GM GN GR GT GU GW GY HK HN HR HT HU ID IE IL IN IQ IS IT JM JO JP KE KG KH KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NZ OM PA PE PF PG PH PK PL PR PS PT PY QA RE RO RS RW SA SB SC SE SG SI SK SL SM SN SO SR SV SZ TC TD TG TH TJ TL TM TN TO TR TT TW TZ UA UG US UY UZ VC VE VG VI VN VU WS XK ZA ZM ZW".split(
     " ",
   )
 
@@ -202,7 +202,6 @@ export const DIAL_CODES: Readonly<Record<string, string>> = {
   US: "1",
   UY: "598",
   UZ: "998",
-  VA: "39",
   VC: "1",
   VE: "58",
   VG: "1",
@@ -262,11 +261,10 @@ export const PHONE_EXAMPLES: Readonly<Record<string, string>> = {
   SK: "912 123 456",
   SM: "66 12 34 56",
   UA: "67 123 4567",
-  VA: "06 6981 2345",
   XK: "44 123 456",
 }
 
-/** Italy, San Marino and the Vatican keep the leading 0 after the country code; everyone else drops it. */
+/** Italy and San Marino keep the leading 0 after the country code; everyone else drops it. */
 const KEEPS_ZERO = new Set(["39", "378"])
 
 /**

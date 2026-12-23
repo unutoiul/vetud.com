@@ -4,7 +4,7 @@
 // Pictures the earlier shop campaigns made (best-sellers-hero.jpg, retatrutide.jpg, tirzepatide.jpg,
 // semaglutide.jpg) are already live and are reused as they are; the new product cards are made exactly
 // like them (vetud-shop/emails/campaigns/images.mjs), so every card in a grid looks the same.
-// Usage, from the repo root: node "Vetud Peptides Marketing/images.mjs"
+// Usage, from the repo root: node marketing/images.mjs
 import { mkdirSync, statSync } from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"

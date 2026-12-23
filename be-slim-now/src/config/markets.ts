@@ -1,8 +1,10 @@
 import type { PriceListId } from "./site"
 
 /**
- * The countries in the header's country picker: the United States and every European country we
- * ship to (Russia isn't in the shipping list, so it isn't here either). Each country names:
+ * The countries in the header's country picker: the United States, every European country we
+ * ship to (Russia isn't in the shipping list, so it isn't here either), and Australia and Canada,
+ * which pay US prices (OVERSEAS below). The Vatican was taken out on 2026-12-23 (owner). Each
+ * country names:
  *
  * - `prices`: the price list it pays (PRICE_LISTS in src/config/site.ts). Countries outside the
  *   euro area with a currency we don't price in (Iceland, the Western Balkans, Moldova, Ukraine,
@@ -14,6 +16,8 @@ import type { PriceListId } from "./site"
  */
 export const MARKETS = {
   US: { prices: "USD", locale: "en-US" },
+  AU: { prices: "USD", locale: "en-AU" },
+  CA: { prices: "USD", locale: "en-CA" },
   AD: { prices: "EUR", locale: "ca-AD" },
   AL: { prices: "EUR", locale: "sq-AL" },
   AT: { prices: "EUR", locale: "de-AT" },
@@ -57,13 +61,19 @@ export const MARKETS = {
   SK: { prices: "EUR", locale: "sk-SK" },
   SM: { prices: "EUR", locale: "it-SM" },
   UA: { prices: "EUR", locale: "uk-UA" },
-  VA: { prices: "EUR", locale: "it-VA" },
   XK: { prices: "EUR", locale: "sq-XK" },
 } as const satisfies Record<string, { prices: PriceListId; locale: string }>
 
 export type CountryCode = keyof typeof MARKETS
 
 export const DEFAULT_COUNTRY: CountryCode = "US"
+
+/**
+ * Picker countries outside Europe besides the US (owner, 2026-12-23). They pay US prices, shown as
+ * "US$" so nobody reads them as Australian or Canadian dollars, and sit under "Other countries ·
+ * prices in USD" in the picker rather than under Europe.
+ */
+export const OVERSEAS: readonly CountryCode[] = ["AU", "CA"]
 
 export const MARKET_CODES = Object.keys(MARKETS) as CountryCode[]
 

@@ -280,7 +280,14 @@ function toBase64(blob: Blob) {
   })
 }
 
+/** The browser got no answer at all (offline, or the shop restarting): Chrome, Firefox and Safari word it differently. */
+function isNetworkError(error: unknown) {
+  const message = error && typeof error === "object" && "message" in error ? String(error.message) : ""
+  return /failed to fetch|networkerror|load failed|network request failed/i.test(message)
+}
+
 function errorText(error: unknown) {
+  if (isNetworkError(error)) return "We couldn't reach the shop just now. Check your connection and try again in a minute."
   if (error && typeof error === "object" && "message" in error) return String((error as { message: unknown }).message)
   return "The upload didn't go through. Please try again."
 }
@@ -314,9 +321,16 @@ function ReceiptUpload({
       const blob = await shrinkPhoto(file)
       if (blob.size > MAX_BYTES) throw new Error(ct("The file is larger than 8 MB. Send a screenshot instead."))
       const data = await toBase64(blob)
-      const { receipts: saved } = await sdk.client.fetch<{ receipts: Receipt[] }>("/store/payment-receipts", {
-        method: "POST",
-        body: { order_id: orderId, ...proof, file_name: file.name || "receipt", data },
+      const upload = () =>
+        sdk.client.fetch<{ receipts: Receipt[] }>("/store/payment-receipts", {
+          method: "POST",
+          body: { order_id: orderId, ...proof, file_name: file.name || "receipt", data },
+        })
+      // One quiet second try when the connection drops, before the buyer sees an error.
+      const { receipts: saved } = await upload().catch(async (failure: unknown) => {
+        if (!isNetworkError(failure)) throw failure
+        await new Promise((resolve) => setTimeout(resolve, 3000))
+        return upload()
       })
       setAdding(false)
       onUploaded(saved)

@@ -4,8 +4,8 @@
 // The pictures must be live first: run images.mjs, commit, deploy the storefront.
 // Drafts live in the VETUD Resend account (not the backend's): needs RESEND_API_KEY_VETUD, in the
 // environment or in .env.resend at the repo root. The IDs in campaigns.json belong to that account.
-// Usage, from the repo root: node "Vetud Peptides Marketing/broadcast.mjs" <campaign-name>
-//   e.g. node "Vetud Peptides Marketing/broadcast.mjs" weight-management-2026
+// Usage, from the repo root: node marketing/broadcast.mjs <campaign-name>
+//   e.g. node marketing/broadcast.mjs weight-management-2026
 import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -13,6 +13,8 @@ import { fileURLToPath } from "node:url"
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const MANIFEST = path.join(HERE, "campaigns.json")
 const SHOP_URL = "https://www.vetudpeptides.com"
+/** Pictures may come from the shop or, for emails that cover both sites, from BeSlimNow. */
+const IMAGE_HOSTS = [SHOP_URL, "https://www.beslimnow.com"]
 /** Gmail clips messages above 102 KB. */
 const MAX_BYTES = 100 * 1024
 
@@ -32,6 +34,10 @@ const name = process.argv[2]
 const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"))
 const campaign = manifest[name]
 if (!campaign) throw new Error(`Name a campaign from campaigns.json: ${Object.keys(manifest).join(", ")}`)
+// A broadcast needs an audience. Partner emails have none (the plan's 3 segments are taken), so they
+// are kept as Resend templates instead (templateId in campaigns.json).
+if (!campaign.segmentId)
+  throw new Error(`${name} has no segment: it's saved as Resend template ${campaign.templateId}, not a broadcast`)
 
 const html = readFileSync(path.join(HERE, `${name}.html`), "utf8")
 const text = readFileSync(path.join(HERE, `${name}.txt`), "utf8")
@@ -43,7 +49,8 @@ for (const body of [html, text])
 // The shop and vetud.com stay apart: no links to the education site (its address as a mailbox is fine).
 if (/https?:\/\/(www\.)?vetud\.com/i.test(html + text)) problems.push("links to vetud.com, the education site")
 for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g))
-  if (!src.startsWith(`${SHOP_URL}/`)) problems.push(`image outside ${SHOP_URL}: ${src}`)
+  if (!IMAGE_HOSTS.some((host) => src.startsWith(`${host}/`)))
+    problems.push(`image outside ${IMAGE_HOSTS.join(" and ")}: ${src}`)
 if (problems.length) throw new Error(`${name}: ${problems.join("; ")}`)
 
 // Every picture must be served before the campaign goes out.

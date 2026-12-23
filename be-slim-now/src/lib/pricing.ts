@@ -1,4 +1,4 @@
-import { DEFAULT_COUNTRY, MARKETS, isMarket, type CountryCode } from "@/config/markets"
+import { DEFAULT_COUNTRY, MARKETS, OVERSEAS, isMarket, type CountryCode } from "@/config/markets"
 import { OFFER, PRICE_LISTS, PRODUCT_IDS, STRENGTHS, type ProductId, type Strength } from "@/config/site"
 
 /**
@@ -39,14 +39,15 @@ export function formatPrice(amount: number, country: CountryCode) {
   const digits = Math.abs(amount) < 100 && !Number.isInteger(amount) ? 2 : 0
   const { locale } = MARKETS[country]
   const currency = currencyOf(country)
-  const key = `${locale}|${currency}|${digits}`
+  const key = `${country}|${locale}|${currency}|${digits}`
   let formatter = formatters.get(key)
   if (!formatter) {
-    // narrowSymbol: "€" rather than "EUR" in Iceland or Ukraine, "lei" in Romania.
+    // narrowSymbol: "€" rather than "EUR" in Iceland or Ukraine, "lei" in Romania. Australia and
+    // Canada pay US dollars, so they get "USD 398" / "US$398", never a bare "$".
     formatter = new Intl.NumberFormat(locale, {
       style: "currency",
       currency,
-      currencyDisplay: "narrowSymbol",
+      currencyDisplay: OVERSEAS.includes(country) ? "symbol" : "narrowSymbol",
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     })

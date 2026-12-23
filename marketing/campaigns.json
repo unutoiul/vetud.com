@@ -16,5 +16,15 @@
     "replyTo": "contact@vetud.com",
     "segmentId": "468cd6cc-2da6-47f0-ace9-3c69c8f4bc84",
     "id": "210f07bb-7995-47d2-99c8-6078dc464053"
+  },
+  "partner-kristian": {
+    "name": "Partner · KRISTIAN code (15% commission)",
+    "subject": "Your VETUD partner code KRISTIAN: 15% commission on every sale",
+    "previewText": "Your code KRISTIAN gives your audience 5% off at vetudpeptides.com and beslimnow.com, and you earn 15% commission on every sale made with it.",
+    "from": "Vetud Peptides <contact@vetud.com>",
+    "replyTo": "contact@vetud.com",
+    "segmentId": null,
+    "id": null,
+    "templateId": "11f8ab29-95a1-4b65-9b68-65a7c073ed5c"
   }
 }
