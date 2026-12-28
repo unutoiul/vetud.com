@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { SITE } from "@/lib/config"
+import { reportBookPurchase } from "@/lib/google-ads"
 import { AppLink } from "../common/links"
 import { BOOK, bookOrder } from "./book"
 import BookCover from "./BookCover"
@@ -28,7 +29,8 @@ const numberSx = { color: "brand.cyan", fontWeight: 700 }
 
 /**
  * Where Stripe sends a buyer back after paying. It checks the payment with our server and tells them
- * the download link is on its way by email (sent by our server from Stripe's webhook).
+ * the download link is on its way by email (sent by our server from Stripe's webhook). A confirmed
+ * payment is also counted in Google Ads (lib/google-ads.ts).
  */
 export default function BookThankYou() {
   const ct = useContentTranslator()
@@ -40,6 +42,8 @@ export default function BookThankYou() {
     let live = true
     bookOrder(sessionId)
       .then((order) => {
+        // Counted only once our server has confirmed the payment with Stripe.
+        if (order.paid) reportBookPurchase(sessionId, BOOK.amount, BOOK.currency)
         if (!live) return
         setState(order.paid ? { status: "paid", email: order.email } : { status: "unpaid" })
       })

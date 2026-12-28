@@ -6,6 +6,7 @@ import { lang } from "next/root-params"
 import { Suspense } from "react"
 import AccountProvider from "@/components/account/AccountProvider"
 import ClarityAnalytics from "@/components/common/ClarityAnalytics"
+import GoogleAdsTag from "@/components/common/GoogleAdsTag"
 import { LanguageProvider } from "@/components/common/language"
 import Footer from "@/components/layout/Footer"
 import Header from "@/components/layout/Header"
@@ -84,6 +85,7 @@ export default async function LanguageLayout({ children }: LayoutProps<"/[lang]"
                 </Box>
                 <Footer />
                 <ClarityAnalytics language={language} />
+                <GoogleAdsTag />
                 <Suspense fallback={null}>
                   <WelcomeExperience />
                 </Suspense>

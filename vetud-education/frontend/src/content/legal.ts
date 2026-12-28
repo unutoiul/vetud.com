@@ -25,7 +25,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     slug: "privacy",
     title: "Privacy policy",
     summary: "What we collect on the education site, why, and the choices you have.",
-    updated: UPDATED,
+    updated: "28 December 2026",
     sections: [
       {
         heading: "Who is responsible",
@@ -53,14 +53,15 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Who handles it for us",
         paragraphs: [
-          "We use Vercel to host the website, Railway to host our servers and database, Resend to send email, Brevo and Klaviyo to send our email list and book reminders, Stripe to sell our book and take payment for it, and Microsoft Clarity to see how pages are used. They process data for us under their own security and data protection terms. Some may process it outside your country.",
+          "We use Vercel to host the website, Railway to host our servers and database, Resend to send email, Brevo and Klaviyo to send our email list and book reminders, Stripe to sell our book and take payment for it, Microsoft Clarity to see how pages are used, and Google Ads to count the book sales that come from our ads. They process data for us under their own security and data protection terms. Some may process it outside your country.",
         ],
       },
       {
         heading: "Browser storage",
         paragraphs: [
-          "We keep your sign-in in your browser's local storage and your language choice in a cookie. When you confirm you are 21 or older, a cookie remembers that for a year so we don't ask again; it stores nothing else about you. We use no advertising cookies.",
+          "We keep your sign-in in your browser's local storage and your language choice in a cookie. When you confirm you are 21 or older, a cookie remembers that for a year so we don't ask again; it stores nothing else about you.",
           "We use Microsoft Clarity to see how people use the site (clicks, scrolling and recordings of visits) so we can improve it. Anything you type is hidden, and your account page is hidden in full. If your browser is set to a European time zone, Clarity uses no cookies; elsewhere it sets analytics cookies.",
+          "We advertise our book with Google Ads, and the Google tag on our pages lets Google count how many book purchases come from those ads. When you buy the book, Google receives the price and an order reference, never your name, email address or card details, along with technical data such as your IP address and browser. Outside Europe the tag sets an advertising cookie that remembers you arrived from one of our ads. If your browser is set to a European time zone or sends a Global Privacy Control signal, it sets no cookies and Google counts the sale without them. We don't use Google to show you personalised ads or to build lists of visitors.",
         ],
       },
       {
@@ -77,7 +78,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "Email list: until you unsubscribe, using the link in any of our emails. We keep the record of your agreement for as long as we may need to show it.",
           "Contact messages: up to 24 months.",
           "Book purchases: as long as tax and accounting law requires (usually six years).",
-          "Microsoft Clarity keeps visit recordings for 30 days and usage summaries for up to 13 months. Server logs are kept for the short periods our hosts set.",
+          "Microsoft Clarity keeps visit recordings for 30 days and usage summaries for up to 13 months. Google keeps ad and purchase measurement data under its own retention terms; its advertising cookie lasts up to 90 days. Server logs are kept for the short periods our hosts set.",
         ],
       },
       {

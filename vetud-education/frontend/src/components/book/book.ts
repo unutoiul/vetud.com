@@ -10,6 +10,9 @@ import { sdk } from "@/lib/medusa/sdk"
 export const BOOK = {
   title: "Peptides: The Complete Guide",
   price: "$4.99",
+  /** The same price as a number, for counting a sale in Google Ads. The backend's price (src/lib/book.ts) is what Stripe charges. */
+  amount: 4.99,
+  currency: "USD",
   cover: "/images/book/peptides-the-complete-guide.jpg",
   width: 1086,
   height: 1448,
