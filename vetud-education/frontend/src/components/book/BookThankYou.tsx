@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { SITE } from "@/lib/config"
+import { clarityEvent } from "@/lib/clarity"
 import { reportBookPurchase } from "@/lib/google-ads"
 import { AppLink } from "../common/links"
 import { BOOK, bookOrder } from "./book"
@@ -27,10 +28,20 @@ const stepSx = {
 }
 const numberSx = { color: "brand.cyan", fontWeight: 700 }
 
+const counted = new Set<string>()
+
+/** Counts a sale our server has confirmed with Stripe, once per page: in Google Ads and in Clarity. */
+function countPurchase(sessionId: string) {
+  if (counted.has(sessionId)) return
+  counted.add(sessionId)
+  reportBookPurchase(sessionId, BOOK.amount, BOOK.currency)
+  clarityEvent("book_purchase")
+}
+
 /**
  * Where Stripe sends a buyer back after paying. It checks the payment with our server and tells them
  * the download link is on its way by email (sent by our server from Stripe's webhook). A confirmed
- * payment is also counted in Google Ads (lib/google-ads.ts).
+ * payment is also counted in Google Ads (lib/google-ads.ts) and marked in Clarity (lib/clarity.ts).
  */
 export default function BookThankYou() {
   const ct = useContentTranslator()
@@ -43,7 +54,7 @@ export default function BookThankYou() {
     bookOrder(sessionId)
       .then((order) => {
         // Counted only once our server has confirmed the payment with Stripe.
-        if (order.paid) reportBookPurchase(sessionId, BOOK.amount, BOOK.currency)
+        if (order.paid) countPurchase(sessionId)
         if (!live) return
         setState(order.paid ? { status: "paid", email: order.email } : { status: "unpaid" })
       })

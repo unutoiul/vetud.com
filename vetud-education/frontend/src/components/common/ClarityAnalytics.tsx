@@ -1,23 +1,18 @@
 "use client"
 
-import Clarity from "@microsoft/clarity"
 import { useEffect } from "react"
-import { CLARITY_HOSTS, CLARITY_ID, cookielessAnalytics } from "@/lib/analytics"
+import { visitSource } from "@/lib/campaign"
+import { startClarity } from "@/lib/clarity"
 
-let started = false
-
-/** Starts Microsoft Clarity once the page is idle, on the live site only (see lib/analytics.ts). */
+/**
+ * Starts Microsoft Clarity once the page is idle, on the live site only (see lib/analytics.ts).
+ * Where the visit came from is read straight away, before the visitor can move on from the page
+ * their link opened.
+ */
 export default function ClarityAnalytics({ language }: { language: string }) {
   useEffect(() => {
-    if (!CLARITY_ID || !CLARITY_HOSTS.includes(window.location.hostname)) return
-    const run = () => {
-      if (!started) {
-        Clarity.init(CLARITY_ID)
-        started = true
-      }
-      Clarity.consentV2({ ad_Storage: "denied", analytics_Storage: cookielessAnalytics() ? "denied" : "granted" })
-      Clarity.setTag("language", language)
-    }
+    const source = visitSource()
+    const run = () => startClarity(language, source)
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(run, { timeout: 4000 })
       return () => window.cancelIdleCallback(id)
