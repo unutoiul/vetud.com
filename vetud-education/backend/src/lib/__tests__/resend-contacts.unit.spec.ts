@@ -17,8 +17,13 @@ jest.mock("resend", () => ({
       create: async ({ email, properties, segments }: any) => {
         calls.push(`create ${email}`)
         const props: Props = {}
-        for (const [key, value] of Object.entries(properties ?? {})) props[key] = { type: "string", value: String(value) }
-        contacts.set(email, { properties: props, unsubscribed: false, segments: (segments ?? []).map((s: any) => s.id) })
+        for (const [key, value] of Object.entries(properties ?? {}))
+          props[key] = { type: "string", value: String(value) }
+        contacts.set(email, {
+          properties: props,
+          unsubscribed: false,
+          segments: (segments ?? []).map((s: any) => s.id),
+        })
         return { data: { id: "c1" }, error: null }
       },
       update: async ({ email, properties }: any) => {
@@ -42,12 +47,17 @@ jest.mock("resend", () => ({
   })),
 }))
 
-import { saveBookContact, saveBookContactQuietly } from "../resend-contacts"
+import {
+  addListContact,
+  RESEND_BOOK_BUYERS_SEGMENT_ID,
+  RESEND_LIST_SEGMENT_ID,
+  saveBookContact,
+  saveBookContactQuietly,
+} from "../resend-contacts"
 
 const value = (email: string, key: string) => contacts.get(email)?.properties[key]?.value
 
 beforeEach(() => {
-  delete process.env.RESEND_BOOK_SEGMENT_ID
   contacts.clear()
   calls.length = 0
   process.env.RESEND_API_KEY = "re_test"
@@ -132,15 +142,16 @@ describe("saveBookContactQuietly", () => {
   })
 })
 
-describe("saveBookContact with a book segment", () => {
-  it("puts a new contact in the segment", async () => {
-    process.env.RESEND_BOOK_SEGMENT_ID = "seg_book"
+describe("the book buyers' segment", () => {
+  it("takes a new buyer straight away, and nobody who hasn't paid", async () => {
+    await saveBookContact("buyer@example.com", { purchased: true, site: "education" })
+    expect(contacts.get("buyer@example.com")?.segments).toEqual([RESEND_BOOK_BUYERS_SEGMENT_ID])
     await saveBookContact("reader@example.com", { purchased: false, site: "education" })
-    expect(contacts.get("reader@example.com")?.segments).toEqual(["seg_book"])
+    await saveBookContact("reader@example.com", { purchased: false, site: "education" })
+    expect(contacts.get("reader@example.com")?.segments).toEqual([])
   })
 
   it("adds an existing contact once and keeps its other segments", async () => {
-    process.env.RESEND_BOOK_SEGMENT_ID = "seg_book"
     contacts.set("old@example.com", {
       properties: { source: { type: "string", value: "VETUD shop pop-up" } },
       unsubscribed: false,
@@ -148,13 +159,24 @@ describe("saveBookContact with a book segment", () => {
     })
     await saveBookContact("old@example.com", { purchased: true, site: "education" })
     await saveBookContact("old@example.com", { purchased: true, site: "education" })
-    expect(contacts.get("old@example.com")?.segments).toEqual(["shop", "seg_book"])
+    expect(contacts.get("old@example.com")?.segments).toEqual(["shop", RESEND_BOOK_BUYERS_SEGMENT_ID])
     expect(value("old@example.com", "book_purchased")).toBe("true")
     expect(value("old@example.com", "source")).toBe("VETUD shop pop-up")
   })
+})
 
-  it("does not touch segments when none is set", async () => {
-    await saveBookContact("reader@example.com", { purchased: false })
-    expect(calls.some((call) => call.startsWith("segment"))).toBe(false)
+describe("addListContact", () => {
+  it("adds a new subscriber with the list's source and segment", async () => {
+    await addListContact("sub@example.com", "en", { resubscribe: true })
+    expect(value("sub@example.com", "source")).toBe("vetud.com email list")
+    expect(contacts.get("sub@example.com")?.segments).toEqual([RESEND_LIST_SEGMENT_ID])
+  })
+
+  it("keeps the source of someone who came through the book first", async () => {
+    await saveBookContact("buyer@example.com", { purchased: true, site: "education" })
+    await addListContact("buyer@example.com", "fr")
+    expect(value("buyer@example.com", "source")).toBe("vetud.com book")
+    expect(value("buyer@example.com", "language")).toBe("fr")
+    expect(contacts.get("buyer@example.com")?.segments).toEqual([RESEND_BOOK_BUYERS_SEGMENT_ID, RESEND_LIST_SEGMENT_ID])
   })
 })

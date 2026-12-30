@@ -84,7 +84,7 @@ export async function recordBookContactQuietly(scope: MedusaContainer, email: st
   }
 }
 
-/** The step in our database and in Resend (book_purchased, source, optional segment). Never throws. */
+/** The step in our database and in Resend (book_purchased, source, buyers' segment). Never throws. */
 export async function trackBookContact(scope: MedusaContainer, email: string, event: BookEvent) {
   await recordBookContactQuietly(scope, email, event)
   await saveBookContactQuietly(scope, email, {

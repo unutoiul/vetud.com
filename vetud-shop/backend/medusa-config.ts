@@ -55,6 +55,8 @@ const modules: ModuleConfig[] = [
   { resolve: "./src/modules/beslimnow" },
   // Receipts buyers upload after paying by Wise or bank transfer, on the shop and BeSlimNow (2026-12-23).
   { resolve: "./src/modules/payment-receipt" },
+  // Who is looking, started, ordered or paid, one row per email address (owner, 2026-12-30).
+  { resolve: "./src/modules/shop-contact" },
   // Product images and other uploads. Files are written to `<server dir>/static` and served at
   // /static; on Railway that folder is a persistent volume (see README).
   {

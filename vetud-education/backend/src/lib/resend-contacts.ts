@@ -21,27 +21,40 @@ function resend() {
   return key ? (client ??= new Resend(key)) : null
 }
 
+/** The contact's properties, or null when Resend doesn't have this address. */
+async function contactProperties(api: Resend, email: string) {
+  const found = await api.contacts.get({ email })
+  if (found.error?.name === "not_found") return null
+  if (found.error) throw new Error(`Resend couldn't look up contact ${email}: ${found.error.message}`)
+  return (found.data?.properties ?? {}) as Record<string, { value?: unknown } | undefined>
+}
+
 /**
  * Adds or updates a confirmed subscriber in Resend and puts them in the email-list segment; safe to
- * repeat. Resend's own "unsubscribed" flag (set by the unsubscribe link of a Resend broadcast) is kept,
+ * repeat. Someone Resend already knows (from the book, say) keeps the "source" they first came from.
+ * Resend's own "unsubscribed" flag (set by the unsubscribe link of a Resend broadcast) is kept,
  * except when `resubscribe` is true: the person has just confirmed a new sign-up themselves.
  * (Creating a contact that already exists would clear the flag, so existing contacts are updated.)
  */
 export async function addListContact(email: string, locale: string, { resubscribe = false } = {}) {
   const api = resend()
   if (!api) return false
-  const properties = { source: RESEND_LIST_SOURCE, language: locale }
-  const updated = await api.contacts.update({ email, properties, ...(resubscribe ? { unsubscribed: false } : {}) })
-  if (updated.error?.name === "not_found") {
+  const known = await contactProperties(api, email)
+  const properties = { ...(known?.source?.value ? {} : { source: RESEND_LIST_SOURCE }), language: locale }
+  if (!known) {
     const created = await api.contacts.create({ email, properties, segments: [{ id: RESEND_LIST_SEGMENT_ID }] })
     if (created.error) throw new Error(`Resend refused contact ${email}: ${created.error.message}`)
     return true
   }
+  const updated = await api.contacts.update({ email, properties, ...(resubscribe ? { unsubscribed: false } : {}) })
   if (updated.error) throw new Error(`Resend couldn't update contact ${email}: ${updated.error.message}`)
   const added = await api.contacts.segments.add({ email, segmentId: RESEND_LIST_SEGMENT_ID })
   if (added.error) throw new Error(`Resend couldn't add ${email} to the email list: ${added.error.message}`)
   return true
 }
+
+/** The segment "Peptides - The Complete Guide - Ordered": everyone who paid for the book. */
+export const RESEND_BOOK_BUYERS_SEGMENT_ID = "34af9296-da0f-4a89-b38a-a6a59bd021ba"
 
 /** "source" on contacts first seen through the book, by the site where they started. */
 export const RESEND_BOOK_SOURCE = { education: "vetud.com book", shop: "VETUD shop book" } as const
@@ -60,18 +73,15 @@ type BookContact = {
  * or numbers, so the yes/no is text; empty means the person never went through the book.
  * A buyer is never set back to "false". An existing contact keeps its source, language, segments and
  * unsubscribe choice. They are never put in the email-list segment: they asked for the book, not the list.
- * The book has a segment of its own when RESEND_BOOK_SEGMENT_ID is set (the plan allows three segments,
- * all in use on 2026-12-16): leads and buyers go in it, told apart by book_purchased.
+ * Buyers are also put in the buyers' segment (2026-12-30). People who haven't paid are in no segment, only
+ * told apart by book_purchased "false": the plan allows three segments and all three are in use.
  */
 export async function saveBookContact(email: string, { purchased, locale, site, country }: BookContact) {
   const api = resend()
   if (!api) return false
   const value = purchased ? "true" : "false"
-  const found = await api.contacts.get({ email })
-  if (found.error && found.error.name !== "not_found") {
-    throw new Error(`Resend couldn't look up contact ${email}: ${found.error.message}`)
-  }
-  if (!found.data) {
+  const known = await contactProperties(api, email)
+  if (!known) {
     const source = site === "shop" ? RESEND_BOOK_SOURCE.shop : RESEND_BOOK_SOURCE.education
     const properties = {
       source,
@@ -79,33 +89,24 @@ export async function saveBookContact(email: string, { purchased, locale, site, 
       ...(locale ? { language: locale } : {}),
       ...(country ? { country } : {}),
     }
-    const segment = bookSegmentId()
     const created = await api.contacts.create({
       email,
       properties,
-      ...(segment ? { segments: [{ id: segment }] } : {}),
+      ...(purchased ? { segments: [{ id: RESEND_BOOK_BUYERS_SEGMENT_ID }] } : {}),
     })
     if (created.error) throw new Error(`Resend refused contact ${email}: ${created.error.message}`)
     return true
   }
-  const current = found.data.properties?.book_purchased?.value
+  const current = known.book_purchased?.value
   if (current !== "true" && current !== value) {
     const updated = await api.contacts.update({ email, properties: { book_purchased: value } })
     if (updated.error) throw new Error(`Resend couldn't update contact ${email}: ${updated.error.message}`)
   }
-  await addToBookSegment(api, email)
+  if (purchased) {
+    const added = await api.contacts.segments.add({ email, segmentId: RESEND_BOOK_BUYERS_SEGMENT_ID })
+    if (added.error) throw new Error(`Resend couldn't add ${email} to the book buyers: ${added.error.message}`)
+  }
   return true
-}
-
-/** The Resend segment for book leads and buyers, or null while there isn't one. */
-const bookSegmentId = () => process.env.RESEND_BOOK_SEGMENT_ID?.trim() || null
-
-/** Puts an existing contact in the book segment. Safe to repeat; does nothing without the segment. */
-async function addToBookSegment(api: Resend, email: string) {
-  const segment = bookSegmentId()
-  if (!segment) return
-  const added = await api.contacts.segments.add({ email, segmentId: segment })
-  if (added.error) throw new Error(`Resend couldn't add ${email} to the book segment: ${added.error.message}`)
 }
 
 /** saveBookContact for the book routes: never throws, so the order goes ahead; a failure is logged. */

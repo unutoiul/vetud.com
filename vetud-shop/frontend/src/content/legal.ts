@@ -100,7 +100,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     slug: "privacy",
     title: "Privacy policy",
     summary: "What personal data we collect, why, and your rights.",
-    updated: "29 November 2026",
+    updated: "30 December 2026",
     sections: [
       {
         heading: "Controller",
@@ -110,25 +110,26 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         heading: "Data we collect",
         paragraphs: [
           "Order data: name, email, shipping and billing address, phone number (optional) and order contents. Contact data: what you send through the contact form. Technical data: a cart identifier stored in your browser, and server logs.",
+          "Checkout progress: once you give your email address in our shop, we note whether you only signed up, started a checkout, placed an order or paid, and your country, so we can help with unfinished orders and know who our customers are.",
           "Book requests and purchases: your email address (to send you the link to the book's page and, after payment, the download link) and the payment record. Stripe takes your card details on its own payment page; we never see or store them. The book is sold through the VETUD learning site's systems (vetud.com), which send these emails.",
         ],
       },
       {
         heading: "Why we use it",
         paragraphs: [
-          "To process and deliver orders and send related emails (contract), to answer your messages (legitimate interest), and to meet accounting and legal obligations (legal obligation).",
+          "To process and deliver orders and send related emails (contract), to answer your messages (legitimate interest), to keep track of unfinished orders and customers (legitimate interest), and to meet accounting and legal obligations (legal obligation).",
         ],
       },
       {
         heading: "Service providers",
         paragraphs: [
-          "We use providers that process data on our behalf: website hosting (Vercel), commerce backend hosting (Railway), transactional email (Resend), Stripe (to sell our PDF book and take payment for it), site analytics (Microsoft Clarity) and our bank. They may process data outside your country under appropriate safeguards.",
+          "We use providers that process data on our behalf: website hosting (Vercel), commerce backend hosting (Railway), email and our contact list (Resend), Stripe (to sell our PDF book and take payment for it), site analytics (Microsoft Clarity) and our bank. They may process data outside your country under appropriate safeguards.",
         ],
       },
       {
         heading: "Retention",
         paragraphs: [
-          "Order records and book purchases are kept for 6 years for accounting and tax purposes. Contact messages are kept for 30 days.",
+          "Order records and book purchases are kept for 6 years for accounting and tax purposes. Contact messages are kept for 30 days. If you start a checkout but don't order, we keep your email address and that status until you ask us to delete them.",
         ],
       },
       {

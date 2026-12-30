@@ -25,7 +25,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     slug: "privacy",
     title: "Privacy policy",
     summary: "What we collect on the education site, why, and the choices you have.",
-    updated: "29 December 2026",
+    updated: "30 December 2026",
     sections: [
       {
         heading: "Who is responsible",
@@ -40,7 +40,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "What you publish: community posts, photos, votes, your display name and any biography. These are public.",
           "Email list: your address, your language, the wording you agreed to, and when you agreed and confirmed.",
           "Contact messages: your name, email address and whatever you write to us.",
-          "Book requests and purchases: your email address (to send you the link to the book's page and, after payment, the download link, and, if you start an order but don't finish it, a reminder about it) and the payment record. Stripe takes your card details on its own payment page; we never see or store them.",
+          "Book requests and purchases: your email address (to send you the link to the book's page and, after payment, the download link, and, if you start an order but don't finish it, a reminder about it) and the payment record. We note whether you only asked for the book, started to pay or bought it, and whether you came from this site or our shop. Stripe takes your card details on its own payment page; we never see or store them.",
           "Technical data needed to run the site, such as server logs.",
         ],
       },
@@ -53,7 +53,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Who handles it for us",
         paragraphs: [
-          "We use Vercel to host the website, Railway to host our servers and database, Resend to send email, Brevo and Klaviyo to send our email list and book reminders, Stripe to sell our book and take payment for it, Microsoft Clarity to see how pages are used, and Google Ads to count the book sales that come from our ads. They process data for us under their own security and data protection terms. Some may process it outside your country.",
+          "We use Vercel to host the website, Railway to host our servers and database, Resend to send email and keep our contact list (your address and whether you bought the book), Brevo and Klaviyo to send our email list and book reminders, Stripe to sell our book and take payment for it, Microsoft Clarity to see how pages are used, and Google Ads to count the book sales that come from our ads. They process data for us under their own security and data protection terms. Some may process it outside your country.",
         ],
       },
       {
@@ -78,7 +78,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "Your account and what you publish: until you delete your account or ask us to delete them.",
           "Email list: until you unsubscribe, using the link in any of our emails. We keep the record of your agreement for as long as we may need to show it.",
           "Contact messages: up to 24 months.",
-          "Book purchases: as long as tax and accounting law requires (usually six years).",
+          "Book purchases: as long as tax and accounting law requires (usually six years). If you asked for the book but didn't buy it, we keep your address until you ask us to delete it.",
           "Microsoft Clarity keeps visit recordings for 30 days and usage summaries for up to 13 months. Google keeps ad and purchase measurement data under its own retention terms; its advertising cookie lasts up to 90 days. Server logs are kept for the short periods our hosts set.",
         ],
       },
