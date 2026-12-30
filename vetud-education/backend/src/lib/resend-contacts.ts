@@ -21,12 +21,18 @@ function resend() {
   return key ? (client ??= new Resend(key)) : null
 }
 
-/** The contact's properties, or null when Resend doesn't have this address. */
-async function contactProperties(api: Resend, email: string) {
+/** The contact, or null when Resend doesn't have this address. */
+async function findContact(api: Resend, email: string) {
   const found = await api.contacts.get({ email })
   if (found.error?.name === "not_found") return null
   if (found.error) throw new Error(`Resend couldn't look up contact ${email}: ${found.error.message}`)
-  return (found.data?.properties ?? {}) as Record<string, { value?: unknown } | undefined>
+  return found.data
+}
+
+/** The contact's properties, or null when Resend doesn't have this address. */
+async function contactProperties(api: Resend, email: string) {
+  const contact = await findContact(api, email)
+  return contact && ((contact.properties ?? {}) as Record<string, { value?: unknown } | undefined>)
 }
 
 /**
@@ -117,6 +123,34 @@ export async function saveBookContactQuietly(scope: MedusaContainer, email: stri
     const reason = error instanceof Error ? error.message : String(error)
     scope.resolve(ContainerRegistrationKeys.LOGGER).warn(`Book contact for ${email}: ${reason}`)
   }
+}
+
+/** The segment "VETUD Shop + BeSlimNow subscribers"; the shop's backend fills it with its own subscribers. */
+export const RESEND_SHOP_SEGMENT_ID = "468cd6cc-2da6-47f0-ace9-3c69c8f4bc84"
+
+/**
+ * Someone who agreed on the book form to emails about the shop's peptides joins the shop's subscribers.
+ * False when they have unsubscribed in Resend before: they stay out, and must not be mailed.
+ */
+export async function addShopSubscriber(email: string, contact: Omit<BookContact, "purchased">) {
+  const api = resend()
+  if (!api) return false
+  const known = await findContact(api, email)
+  if (known?.unsubscribed) return false
+  if (!known) await saveBookContact(email, { ...contact, purchased: false })
+  const added = await api.contacts.segments.add({ email, segmentId: RESEND_SHOP_SEGMENT_ID })
+  if (added.error) throw new Error(`Resend couldn't add ${email} to the shop's subscribers: ${added.error.message}`)
+  return true
+}
+
+/** Marks a contact unsubscribed, so no Resend broadcast reaches them. One Resend doesn't know is fine. */
+export async function stopContact(email: string) {
+  const api = resend()
+  if (!api) return false
+  const stopped = await api.contacts.update({ email, unsubscribed: true })
+  if (stopped.error && stopped.error.name !== "not_found")
+    throw new Error(`Resend couldn't unsubscribe ${email}: ${stopped.error.message}`)
+  return true
 }
 
 /** Takes an address out of the email-list segment. A contact that isn't there (or in Resend) is fine. */

@@ -40,20 +40,20 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "What you publish: community posts, photos, votes, your display name and any biography. These are public.",
           "Email list: your address, your language, the wording you agreed to, and when you agreed and confirmed.",
           "Contact messages: your name, email address and whatever you write to us.",
-          "Book requests and purchases: your email address (to send you the link to the book's page and, after payment, the download link, and, if you start an order but don't finish it, a reminder about it) and the payment record. We note whether you only asked for the book, started to pay or bought it, and whether you came from this site or our shop. Stripe takes your card details on its own payment page; we never see or store them.",
+          "Book requests and purchases: your email address (to send you the link to the book's page and, after payment, the download link, and, if you start an order but don't finish it, a reminder about it) and the payment record. We note whether you only asked for the book, started to pay or bought it, and whether you came from this site or our shop. If you tick the box for emails about the peptides in our shop, vetudpeptides.com, we note when you agreed. Stripe takes your card details on its own payment page; we never see or store them.",
           "Technical data needed to run the site, such as server logs.",
         ],
       },
       {
         heading: "Why we use it",
         paragraphs: [
-          "To run your account and the community because you asked us to (contract), to keep the community safe and to moderate it (legitimate interests), to remind you about a book order you started (legitimate interests; every reminder lets you opt out), and to send the email list only if you agreed and confirmed (consent).",
+          "To run your account and the community because you asked us to (contract), to keep the community safe and to moderate it (legitimate interests), to remind you about a book order you started (legitimate interests; every reminder lets you opt out), to send the email list only if you agreed and confirmed (consent), and to email you about the peptides in our shop only if the box for it was ticked when you gave us your address (consent; every email has an unsubscribe link).",
         ],
       },
       {
         heading: "Who handles it for us",
         paragraphs: [
-          "We use Vercel to host the website, Railway to host our servers and database, Resend to send email and keep our contact list (your address and whether you bought the book), Brevo and Klaviyo to send our email list and book reminders, Stripe to sell our book and take payment for it, Microsoft Clarity to see how pages are used, and Google Ads to count the book sales that come from our ads. They process data for us under their own security and data protection terms. Some may process it outside your country.",
+          "We use Vercel to host the website, Railway to host our servers and database, Resend to send email and keep our contact list (your address, whether you bought the book and whether you agreed to emails from our shop), Brevo and Klaviyo to send our email list and book reminders, Stripe to sell our book and take payment for it, Microsoft Clarity to see how pages are used, Google Ads to count the book sales that come from our ads, and the Meta Pixel to measure our Facebook and Instagram ads. They process data for us under their own security and data protection terms. Some may process it outside your country.",
         ],
       },
       {
@@ -63,13 +63,14 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "We use Microsoft Clarity to see how people use the site (clicks, scrolling and recordings of visits) so we can improve it. Anything you type is hidden, and your account page is hidden in full. If your browser is set to a European time zone, Clarity uses no cookies; elsewhere it sets analytics cookies. When you buy the book, Clarity notes that the visit ended in a purchase.",
           "If you arrive through one of our links or ads, the site remembers which one (such as “tiktok” and the campaign name, never anything about you) in your browser's session storage, which is cleared when you close the tab, so we can see in Clarity which campaigns bring visitors.",
           "We advertise our book with Google Ads, and the Google tag on our pages lets Google count how many book purchases come from those ads. When you buy the book, Google receives the price and an order reference, never your name, email address or card details, along with technical data such as your IP address and browser. Outside Europe the tag sets an advertising cookie that remembers you arrived from one of our ads. If your browser is set to a European time zone or sends a Global Privacy Control signal, it sets no cookies and Google counts the sale without them. We don't use Google to show you personalised ads or to build lists of visitors.",
+          "We also use the Meta Pixel to measure our ads on Facebook and Instagram and to show them to people who may be interested. When you open a page, Meta receives its address, which can show which peptide you are reading about, along with technical data such as your IP address and browser, and the pixel sets advertising cookies. Meta can link this to your Facebook or Instagram account and uses it under its own privacy policy. We don't send Meta your name, email address, what you type or click, or what you buy. The pixel doesn't load at all if your browser is set to a European time zone or sends a Global Privacy Control signal. You can also limit this in your Facebook or Instagram settings, under “Your activity off Meta technologies”.",
         ],
       },
       {
         heading: "Videos and sharing",
         paragraphs: [
           "Videos on this site are hosted by YouTube. They load from youtube-nocookie.com only when you press play; YouTube (Google) then receives data under its own privacy policy.",
-          "The share buttons are ordinary links. Nothing is sent to Facebook, X or WhatsApp unless you click one, and then that service's own privacy policy applies. We use no Facebook or Meta tracking.",
+          "The share buttons are ordinary links. Nothing is sent to Facebook, X or WhatsApp unless you click one, and then that service's own privacy policy applies. The Meta Pixel described above is separate from these buttons.",
         ],
       },
       {
@@ -79,7 +80,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "Email list: until you unsubscribe, using the link in any of our emails. We keep the record of your agreement for as long as we may need to show it.",
           "Contact messages: up to 24 months.",
           "Book purchases: as long as tax and accounting law requires (usually six years). If you asked for the book but didn't buy it, we keep your address until you ask us to delete it.",
-          "Microsoft Clarity keeps visit recordings for 30 days and usage summaries for up to 13 months. Google keeps ad and purchase measurement data under its own retention terms; its advertising cookie lasts up to 90 days. Server logs are kept for the short periods our hosts set.",
+          "Microsoft Clarity keeps visit recordings for 30 days and usage summaries for up to 13 months. Google keeps ad and purchase measurement data under its own retention terms; its advertising cookie lasts up to 90 days. Meta keeps what the pixel sends under its own terms; its cookies also last up to 90 days. Server logs are kept for the short periods our hosts set.",
         ],
       },
       {

@@ -14,7 +14,7 @@ import type { StoreBookRequestBody } from "../validators"
  * whatever the address, and gives nothing away: the page accepts a typed address anyway.
  */
 export async function POST(req: MedusaRequest<StoreBookRequestBody>, res: MedusaResponse) {
-  const { email, locale, site, country } = req.validatedBody
+  const { email, locale, site, country, shop_email: shopEmail } = req.validatedBody
   const address = email.trim().toLowerCase()
   const query = new URLSearchParams({ t: offerToken(address) }).toString()
   const buyUrl = `${bookPageUrl({ site, locale, country })}?${query}`
@@ -41,5 +41,6 @@ export async function POST(req: MedusaRequest<StoreBookRequestBody>, res: Medusa
     properties: { language: locale, book_url: buyUrl },
   })
   // Our book_contact row and a Resend contact with book_purchased "false" (owner requests 2026-12-12, 2026-12-16).
-  void trackBookContact(req.scope, address, { step: "requested", locale, site, country })
+  // With the tick, jobs/send-shop-picks.ts emails them the shop's best-known peptides half an hour later.
+  void trackBookContact(req.scope, address, { step: "requested", locale, site, country, shopEmail })
 }

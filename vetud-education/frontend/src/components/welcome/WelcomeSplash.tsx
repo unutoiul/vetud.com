@@ -21,6 +21,7 @@ import { AppLink } from "../common/links"
 import { subscribeToEmailList } from "../newsletter/subscription"
 import { BOOK, requestBook, startBookCheckout } from "../book/book"
 import BookCover from "../book/BookCover"
+import ShopEmailChoice, { useShopEmailChoice } from "../book/ShopEmailChoice"
 import { useLanguage } from "../common/language"
 import Button from "@mui/material/Button"
 import NewsletterPreview from "./NewsletterPreview"
@@ -288,6 +289,7 @@ export default function WelcomeSplash({
   const language = useLanguage()
   const [email, setEmail] = useState("")
   const [website, setWebsite] = useState("")
+  const [shopEmail, setShopEmail] = useShopEmailChoice()
   const [showErrors, setShowErrors] = useState(false)
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle")
   const [payStatus, setPayStatus] = useState<"idle" | "opening" | "error">("idle")
@@ -329,7 +331,7 @@ export default function WelcomeSplash({
     setStatus("sending")
     try {
       // The book: we email a link to its page, where they pay. The newsletter: a sign-up to confirm.
-      if (book) await requestBook({ email, language, website })
+      if (book) await requestBook({ email, language, shopEmail, website })
       else await subscribeToEmailList({ email, consent: true, language, website })
       setStatus("success")
       onSubscribed()
@@ -509,6 +511,8 @@ export default function WelcomeSplash({
                     width: "100%",
                     position: "relative",
                     maxWidth: { xs: 120, sm: 210, md: 290 },
+                    // Small iPhones (667 px high): a smaller cover, so the whole form shows without scrolling.
+                    "@media (max-width: 599.95px) and (max-height: 700px)": { maxWidth: 96 },
                     mx: "auto",
                     mt: { md: 3 },
                     p: 0,
@@ -631,6 +635,15 @@ export default function WelcomeSplash({
                       />
                     </label>
                   </Box>
+                  {book ? (
+                    <ShopEmailChoice
+                      dark
+                      checked={shopEmail}
+                      onChange={setShopEmail}
+                      disabled={status === "sending"}
+                      sx={{ mt: { xs: 0.75, md: 1.25 } }}
+                    />
+                  ) : null}
                   {status === "error" ? (
                     <Alert severity="error" sx={{ mt: 2 }}>
                       {ct(

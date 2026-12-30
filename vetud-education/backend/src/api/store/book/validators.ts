@@ -15,11 +15,15 @@ const Site = {
     .optional(),
 }
 
+/** The optional tick on both forms: they agree to emails about the shop's peptides. */
+const ShopEmail = { shop_email: z.boolean().default(false) }
+
 /** The pop-up: the visitor's email address, to send them the link to the book's page. */
 export const StoreBookRequestSchema = z.object({
   email: Email,
   locale: z.enum(LIST_LOCALES).default("en"),
   ...Site,
+  ...ShopEmail,
   // Honeypot: real visitors never see or fill this field.
   website: z.string().max(0).optional(),
 })
@@ -31,6 +35,7 @@ export const StoreBookCheckoutSchema = z
     email: Email.optional(),
     locale: z.enum(LIST_LOCALES).default("en"),
     ...Site,
+    ...ShopEmail,
     website: z.string().max(0).optional(),
   })
   .refine((body) => body.token || body.email, { message: "An email address is needed." })

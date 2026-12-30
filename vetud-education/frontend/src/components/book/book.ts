@@ -47,10 +47,21 @@ function remember(value: "requested" | "bought") {
 }
 
 /** Step 1: email the visitor the link to the book's page. */
-export async function requestBook(input: { email: string; language: string; website?: string }) {
+export async function requestBook(input: {
+  email: string
+  language: string
+  /** They agreed to emails about the shop's peptides. */
+  shopEmail?: boolean
+  website?: string
+}) {
   const result = await sdk.client.fetch<{ success: boolean }>("/store/book/request", {
     method: "POST",
-    body: { email: input.email.trim(), locale: input.language, ...(input.website ? { website: input.website } : {}) },
+    body: {
+      email: input.email.trim(),
+      locale: input.language,
+      ...(input.shopEmail ? { shop_email: true } : {}),
+      ...(input.website ? { website: input.website } : {}),
+    },
   })
   if (result.success !== true) throw new Error("The book link was not sent")
   remember("requested")
@@ -63,12 +74,20 @@ export async function bookOfferEmail(token: string) {
 }
 
 /** Step 2: the address of Stripe's payment page, for the email link's token or a typed address. */
-export async function startBookCheckout(input: { token?: string; email?: string; language: string; website?: string }) {
+export async function startBookCheckout(input: {
+  token?: string
+  email?: string
+  language: string
+  /** They agreed to emails about the shop's peptides; only asked when they type their address. */
+  shopEmail?: boolean
+  website?: string
+}) {
   const { url } = await sdk.client.fetch<{ url: string | null }>("/store/book/checkout", {
     method: "POST",
     body: {
       locale: input.language,
       ...(input.token ? { token: input.token } : { email: input.email?.trim() }),
+      ...(input.shopEmail ? { shop_email: true } : {}),
       ...(input.website ? { website: input.website } : {}),
     },
   })

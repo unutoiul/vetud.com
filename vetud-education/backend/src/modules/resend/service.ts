@@ -67,6 +67,7 @@ class ResendNotificationProviderService extends AbstractNotificationProviderServ
         template: { id: templateId, variables: email.variables },
         ...(email.subject ? { subject: email.subject } : {}),
         replyTo: email.replyTo ?? this.options.reply_to,
+        ...(email.headers ? { headers: email.headers } : {}),
         attachments: notification.attachments?.map((attachment) => ({
           content: attachment.content,
           filename: attachment.filename,

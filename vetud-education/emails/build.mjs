@@ -2,7 +2,8 @@
 // unsubscribe line at the bottom) around each template's body in templates/. Output goes to dist/.
 // No education notice or "VETUD · vetud.com" line in the footer (owner, 2026-12-16: "not needed").
 // The layout matches the shop's emails (vetud-shop/emails), with vetud.com links and never a link to
-// the shop. The logo is the VETUD Science Lab PNG served by vetud.com, so the owner can tell these emails
+// the shop. The one exception is shop-picks ("page": true), the shop's own advert: a whole HTML page, used
+// as it is, that only goes to people who agreed to it on the book form (owner request 2026-12-30). The logo is the VETUD Science Lab PNG served by vetud.com, so the owner can tell these emails
 // from the shop's, which carry the Peptide Series logo (owner, 2026-11-29).
 // Usage: node build.mjs        (checks and writes dist/<name>.html and dist/<name>.txt)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -42,6 +43,9 @@ export const VARIABLE_FALLBACKS = { UNSUBSCRIBE_URL: "mailto:contact@vetud.com?s
 const MAX_BYTES = 100 * 1024
 
 export const manifest = JSON.parse(readFileSync(path.join(ROOT, "templates.json"), "utf8"))
+
+/** Pictures in the shop's advert are the shop's own, already online for its campaigns. */
+const SHOP_PICTURES = "https://www.vetudpeptides.com/brand/email/"
 
 const forReaders = (meta) => meta.audience !== "owner"
 
@@ -131,15 +135,18 @@ export function buildAll() {
     const lang = meta.lang ?? "en"
     const rows = readFileSync(path.join(ROOT, "templates", `${name}.html`), "utf8")
     const unsubscribe = forReaders(meta)
-    const html = layout({
-      lang,
-      preheader: meta.preheader,
-      rows,
-      unsubscribe,
-      bookLink: meta.bookLink,
-      audience: meta.audience,
-    })
-    const text = plainText(readFileSync(path.join(ROOT, "templates", `${name}.txt`), "utf8"), lang, unsubscribe)
+    const words = readFileSync(path.join(ROOT, "templates", `${name}.txt`), "utf8")
+    const html = meta.page
+      ? rows
+      : layout({
+          lang,
+          preheader: meta.preheader,
+          rows,
+          unsubscribe,
+          bookLink: meta.bookLink,
+          audience: meta.audience,
+        })
+    const text = meta.page ? words : plainText(words, lang, unsubscribe)
     const variables = variablesOf(meta)
     const problems = []
     const used = new Set(
@@ -155,7 +162,7 @@ export function buildAll() {
     if (/pep\.company/i.test(text)) problems.push("the text version mentions the shop")
     if (/pep.company/i.test(html.replace(/href="[^"]*"/g, ""))) problems.push("loads something from the shop")
     for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g))
-      if (src !== LOGO_URL && !(meta.bookLink && (src === BOOK_COVER_URL || src === BOOK_HERO_URL)))
+      if (meta.page ? !src.startsWith(SHOP_PICTURES) : src !== LOGO_URL && !(meta.bookLink && (src === BOOK_COVER_URL || src === BOOK_HERO_URL)))
         problems.push(`Unexpected template image: ${src}`)
     if (Buffer.byteLength(html) > MAX_BYTES)
       problems.push(`HTML is ${Buffer.byteLength(html)} bytes, over Gmail's clipping limit`)

@@ -18,12 +18,12 @@ const FROM_BOOK = new URLSearchParams({
   utm_campaign: "book",
 }).toString()
 
-/** Four peptides from the book that the shop sells. Their pictures are this site's own copies. */
+/** The best-known peptides in the book (owner, 2026-12-30), all sold by the shop. Their pictures are this site's own copies. */
 const PICKS = [
+  { name: "Semaglutide", slug: "semaglutide" },
+  { name: "Tirzepatide", slug: "tirzepatide" },
+  { name: "Retatrutide", slug: "retatrutide" },
   { name: "BPC-157", slug: "bpc-157" },
-  { name: "GHK-Cu", slug: "ghk-cu" },
-  { name: "TB-500", slug: "tb-500" },
-  { name: "NAD+", slug: "nad-plus" },
 ]
 
 const newTab = { component: "a", target: "_blank", rel: "noopener" } as const

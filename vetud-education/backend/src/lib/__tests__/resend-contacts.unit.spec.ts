@@ -26,12 +26,13 @@ jest.mock("resend", () => ({
         })
         return { data: { id: "c1" }, error: null }
       },
-      update: async ({ email, properties }: any) => {
+      update: async ({ email, properties, unsubscribed }: any) => {
         calls.push(`update ${email} ${JSON.stringify(properties)}`)
         const found = contacts.get(email)
         if (!found) return { data: null, error: { name: "not_found", message: "Contact not found" } }
         for (const [key, value] of Object.entries(properties ?? {}))
           found.properties[key] = { type: "string", value: String(value) }
+        if (unsubscribed !== undefined) found.unsubscribed = unsubscribed
         return { data: { id: "c1" }, error: null }
       },
       segments: {
@@ -49,10 +50,13 @@ jest.mock("resend", () => ({
 
 import {
   addListContact,
+  addShopSubscriber,
   RESEND_BOOK_BUYERS_SEGMENT_ID,
   RESEND_LIST_SEGMENT_ID,
+  RESEND_SHOP_SEGMENT_ID,
   saveBookContact,
   saveBookContactQuietly,
+  stopContact,
 } from "../resend-contacts"
 
 const value = (email: string, key: string) => contacts.get(email)?.properties[key]?.value
@@ -178,5 +182,28 @@ describe("addListContact", () => {
     expect(value("buyer@example.com", "source")).toBe("vetud.com book")
     expect(value("buyer@example.com", "language")).toBe("fr")
     expect(contacts.get("buyer@example.com")?.segments).toEqual([RESEND_BOOK_BUYERS_SEGMENT_ID, RESEND_LIST_SEGMENT_ID])
+  })
+})
+
+describe("people who agreed to the shop's emails on the book form", () => {
+  it("join the shop's subscribers and keep what is known about them", async () => {
+    await saveBookContact("shop@example.com", { purchased: true, site: "education" })
+    expect(await addShopSubscriber("shop@example.com", { site: "education" })).toBe(true)
+    expect(contacts.get("shop@example.com")?.segments).toEqual([RESEND_BOOK_BUYERS_SEGMENT_ID, RESEND_SHOP_SEGMENT_ID])
+    expect(value("shop@example.com", "book_purchased")).toBe("true")
+  })
+
+  it("are added to Resend first when it doesn't know them yet", async () => {
+    expect(await addShopSubscriber("fresh@example.com", { site: "education", locale: "en" })).toBe(true)
+    expect(contacts.get("fresh@example.com")?.segments).toEqual([RESEND_SHOP_SEGMENT_ID])
+    expect(value("fresh@example.com", "book_purchased")).toBe("false")
+  })
+
+  it("stay out once they have unsubscribed", async () => {
+    await saveBookContact("gone@example.com", { purchased: false, site: "education" })
+    await stopContact("gone@example.com")
+    expect(await addShopSubscriber("gone@example.com", { site: "education" })).toBe(false)
+    expect(contacts.get("gone@example.com")).toMatchObject({ unsubscribed: true, segments: [] })
+    await expect(stopContact("nobody@example.com")).resolves.toBe(true)
   })
 })

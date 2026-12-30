@@ -8,6 +8,7 @@ import AccountProvider from "@/components/account/AccountProvider"
 import ClarityAnalytics from "@/components/common/ClarityAnalytics"
 import GoogleAdsTag from "@/components/common/GoogleAdsTag"
 import { LanguageProvider } from "@/components/common/language"
+import MetaPixel from "@/components/common/MetaPixel"
 import Footer from "@/components/layout/Footer"
 import Header from "@/components/layout/Header"
 import WelcomeExperience from "@/components/welcome/WelcomeExperience"
@@ -86,6 +87,9 @@ export default async function LanguageLayout({ children }: LayoutProps<"/[lang]"
                 <Footer />
                 <ClarityAnalytics language={language} />
                 <GoogleAdsTag />
+                <Suspense fallback={null}>
+                  <MetaPixel />
+                </Suspense>
                 <Suspense fallback={null}>
                   <WelcomeExperience />
                 </Suspense>

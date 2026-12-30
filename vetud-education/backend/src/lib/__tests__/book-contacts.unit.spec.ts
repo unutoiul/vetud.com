@@ -15,6 +15,7 @@ const row = (over: Partial<BookContactRow> = {}): BookContactRow => ({
   currency: null,
   requested_at: null,
   checkout_started_at: null,
+  shop_email_agreed_at: null,
   ...over,
 })
 
@@ -65,6 +66,15 @@ describe("bookContactValues", () => {
     expect(later).toMatchObject({ purchased: true, stripe_session_id: "cs_live_a", purchased_at: T1 })
     const twice = bookContactValues(paid as BookContactRow, { step: "paid", at: T2, sessionId: "cs_live_b", amount: 499 })
     expect(twice).toMatchObject({ purchased: true, stripe_session_id: "cs_live_a", purchased_at: T1 })
+  })
+
+  it("notes when they first agreed to the shop's emails, and only when they did", () => {
+    expect(bookContactValues(null, { step: "requested", at: T0 }).shop_email_agreed_at).toBeNull()
+    expect(bookContactValues(null, { step: "requested", at: T0, shopEmail: false }).shop_email_agreed_at).toBeNull()
+    const agreed = bookContactValues(row({ requested_at: T0 }), { step: "checkout", at: T1, shopEmail: true })
+    expect(agreed.shop_email_agreed_at).toEqual(T1)
+    const paid = bookContactValues(agreed as BookContactRow, { step: "paid", at: T2 })
+    expect(paid.shop_email_agreed_at).toEqual(T1)
   })
 
   it("fills in a missing country but never replaces one", () => {

@@ -18,4 +18,5 @@ export const RESEND_TEMPLATE_IDS: Partial<Record<EmailTemplate, string>> = {
   "book-offer": "fe46784b-b694-41b3-a516-fd27ddc40d15",
   "book-checkout-started": "dcb5a962-0e53-42ab-8200-b82cd7ccc3fb",
   "book-owner-alert": "16f2cecc-0a87-4bbc-9d13-75758789a8de",
+  "shop-picks": "795aa0f5-d364-43c6-b9d4-ebbfa5ee7a14",
 }

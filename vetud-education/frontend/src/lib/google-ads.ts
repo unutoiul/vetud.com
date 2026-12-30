@@ -28,7 +28,8 @@ declare global {
 let started = false
 const reported = new Set<string>()
 
-function noAdCookies() {
+/** Whether this browser gets no advertising cookies: a European time zone, or Global Privacy Control. */
+export function noAdCookies() {
   const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
   return gpc || cookielessAnalytics()
 }

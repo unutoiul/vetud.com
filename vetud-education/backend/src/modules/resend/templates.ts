@@ -9,7 +9,7 @@ import {
 
 /**
  * Every education email is a published Resend template, with the VETUD logo, vetud.com links and no
- * links to the shop. Their sources and shared layout are in vetud-education/emails, and their IDs in
+ * links to the shop (except SHOP_PICKS, which people agree to on the book form). Their sources and shared layout are in vetud-education/emails, and their IDs in
  * template-ids.ts (written by publish.mjs there). This file only turns each notification's data into
  * its template's variables: change wording or layout in vetud-education/emails, not here.
  */
@@ -33,6 +33,8 @@ export const EmailTemplates = {
   BOOK_CHECKOUT_STARTED: "book-checkout-started",
   /** The owner's alert for each step of a book order (link asked for, checkout opened, paid). */
   BOOK_OWNER_ALERT: "book-owner-alert",
+  /** The shop's best-known peptides, once, to people who ticked the box on the book form. */
+  SHOP_PICKS: "shop-picks",
 } as const
 
 export type EmailTemplate = (typeof EmailTemplates)[keyof typeof EmailTemplates]
@@ -83,6 +85,8 @@ type Built = {
   /** Overrides the template's subject; plain text, never escaped. */
   subject?: string
   replyTo?: string
+  /** Advertising: mail apps also get the unsubscribe link, for their own "Unsubscribe" button. */
+  marketing?: boolean
 }
 
 const builders: Record<string, (data: Data) => Built> = {
@@ -127,6 +131,7 @@ const builders: Record<string, (data: Data) => Built> = {
   [EmailTemplates.BOOK_OFFER]: (data) => ({ variables: { BUY_URL: String(data.buy_url) } }),
   [EmailTemplates.BOOK_PURCHASE]: (data) => ({ variables: { DOWNLOAD_URL: String(data.download_url) } }),
   [EmailTemplates.BOOK_CHECKOUT_STARTED]: (data) => ({ variables: { BUY_URL: String(data.buy_url) } }),
+  [EmailTemplates.SHOP_PICKS]: () => ({ variables: {}, marketing: true }),
   [EmailTemplates.BOOK_OWNER_ALERT]: (data) => bookOwnerAlert(data as unknown as BookOwnerAlertData),
   [EmailTemplates.EMAIL_LIST_SIGNUP_ADMIN]: (data) => emailListSignupAlert(data as unknown as EmailListSignupAlertData),
 }
@@ -150,13 +155,15 @@ export function buildEmail(template: string, data: Record<string, unknown>, to?:
   if (!builder) return null
   const built = builder(data as Data)
   // Without JWT_SECRET there is no signed link; the template then falls back to "email us to unsubscribe".
-  const variables =
-    to && process.env.JWT_SECRET && !OWNER_TEMPLATES.has(template)
-      ? { ...built.variables, UNSUBSCRIBE_URL: unsubscribeUrl(to, data.locale) }
-      : built.variables
+  const unsubscribe =
+    to && process.env.JWT_SECRET && !OWNER_TEMPLATES.has(template) ? unsubscribeUrl(to, data.locale) : null
+  const variables = Object.fromEntries(Object.entries(built.variables).map(([key, value]) => [key, escape(value)]))
+  // Our own link, already percent-encoded. Not escaped, or its "&" would break it in the plain-text version.
+  if (unsubscribe) variables.UNSUBSCRIBE_URL = unsubscribe
   return {
     template: built.template ?? (template as EmailTemplate),
-    variables: Object.fromEntries(Object.entries(variables).map(([key, value]) => [key, escape(value)])),
+    variables,
+    headers: built.marketing && unsubscribe ? { "List-Unsubscribe": `<${unsubscribe}>` } : undefined,
     subject: built.subject,
     replyTo: built.replyTo,
   }

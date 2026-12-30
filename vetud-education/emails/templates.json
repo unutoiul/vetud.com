@@ -169,5 +169,13 @@
     ],
     "id": "16f2cecc-0a87-4bbc-9d13-75758789a8de",
     "audience": "owner"
+  },
+  "shop-picks": {
+    "name": "VETUD Edu · Shop's best-known peptides",
+    "alias": "vetud-edu-shop-picks",
+    "subject": "The peptides people ask about most",
+    "page": true,
+    "variables": [],
+    "id": "795aa0f5-d364-43c6-b9d4-ebbfa5ee7a14"
   }
 }

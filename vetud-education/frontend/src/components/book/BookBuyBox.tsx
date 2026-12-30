@@ -14,6 +14,7 @@ import Icon from "../brand/Icon"
 import { useLanguage } from "../common/language"
 import { AppLink } from "../common/links"
 import { bookOfferEmail, startBookCheckout } from "./book"
+import ShopEmailChoice, { useShopEmailChoice } from "./ShopEmailChoice"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -46,6 +47,7 @@ function BookCheckoutForm({ token }: { token: string }) {
   // undefined while checking the link; null when there is no valid link.
   const [linkEmail, setLinkEmail] = useState<string | null | undefined>(token ? undefined : null)
   const [email, setEmail] = useState("")
+  const [shopEmail, setShopEmail] = useShopEmailChoice()
   const [showErrors, setShowErrors] = useState(false)
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle")
   // "Use another email": a forwarded email link still lets someone else pay with their own address.
@@ -82,7 +84,7 @@ function BookCheckoutForm({ token }: { token: string }) {
     if (linkEmail === undefined || status === "sending") return
     setStatus("sending")
     try {
-      window.location.assign(await startBookCheckout(typed ? { email, language } : { token, language }))
+      window.location.assign(await startBookCheckout(typed ? { email, language, shopEmail } : { token, language }))
     } catch {
       setStatus("error")
     }
@@ -136,6 +138,12 @@ function BookCheckoutForm({ token }: { token: string }) {
                 placeholder: "name@example.com",
               },
             }}
+          />
+          <ShopEmailChoice
+            checked={shopEmail}
+            onChange={setShopEmail}
+            disabled={status === "sending"}
+            sx={{ mt: 1 }}
           />
         </Box>
       ) : (
@@ -199,6 +207,11 @@ function BookCheckoutForm({ token }: { token: string }) {
           "& a": { textDecoration: "underline", textUnderlineOffset: "2px" },
         }}
       >
+        {/* Stripe decides what it shows: its Managed Payments offers Cash App Pay to US visitors only
+            (checked live 2026-12-30), so this line names it for the US without asking where they are. */}
+        <Box component="p" sx={{ m: 0, fontWeight: 700 }}>
+          {ct("Pay by card, Apple Pay, Google Pay or Cash App (US).")}
+        </Box>
         {ct("Stripe sells the book for us and sends your receipt.")}{" "}
         <AppLink href="/legal/terms-of-use" target="_blank" rel="noopener">
           {ct("Terms")}

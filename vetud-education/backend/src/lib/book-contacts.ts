@@ -17,6 +17,8 @@ export type BookEvent = {
   sessionId?: string
   amount?: number | null
   currency?: string | null
+  /** They left the form with "email me about the shop's peptides" ticked. */
+  shopEmail?: boolean
 }
 
 /** The columns of a book_contact row that the rules below read. */
@@ -31,6 +33,7 @@ export type BookContactRow = {
   currency: string | null
   requested_at: Date | string | null
   checkout_started_at: Date | string | null
+  shop_email_agreed_at: Date | string | null
 }
 
 const time = (value: Date | string | null | undefined) => (value ? new Date(value) : null)
@@ -55,6 +58,8 @@ export function bookContactValues(existing: BookContactRow | null | undefined, e
     currency: existing?.currency ?? null,
     requested_at: time(existing?.requested_at),
     checkout_started_at: time(existing?.checkout_started_at),
+    // The first yes counts. Leaving the box empty a second time doesn't take it back; unsubscribing does.
+    shop_email_agreed_at: time(existing?.shop_email_agreed_at) ?? (event.shopEmail ? at : null),
   }
   if (event.step === "requested") {
     // The first time they asked is the one that counts.

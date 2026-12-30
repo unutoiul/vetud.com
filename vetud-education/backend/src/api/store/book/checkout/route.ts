@@ -14,7 +14,7 @@ const VETUD_MARK = "https://www.vetud.com/brand/vetud-mark-square.png"
  * link (or typed on the page) and returns the address of Stripe's payment page.
  */
 export async function POST(req: MedusaRequest<StoreBookCheckoutBody>, res: MedusaResponse) {
-  const { token, locale, site, country } = req.validatedBody
+  const { token, locale, site, country, shop_email: shopEmail } = req.validatedBody
   const email = token ? readOfferToken(token) : req.validatedBody.email
   if (!email)
     throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "This link has expired. Enter your email address to continue.")
@@ -68,5 +68,12 @@ export async function POST(req: MedusaRequest<StoreBookCheckoutBody>, res: Medus
     properties: { language: locale, book_url: finishUrl, stripe_session: session.id },
   })
   // Also covers addresses typed on the book's page, which skip the pop-up (owner request 2026-12-12).
-  void trackBookContact(req.scope, address, { step: "checkout", locale, site, country })
+  // The form shows the shop tick only when they type an address, so a link's token never carries one.
+  void trackBookContact(req.scope, address, {
+    step: "checkout",
+    locale,
+    site,
+    country,
+    shopEmail: !token && shopEmail,
+  })
 }
