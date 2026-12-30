@@ -2,15 +2,14 @@ import type { ReactNode } from "react"
 import Box from "@mui/material/Box"
 import { BOOK_CHAPTERS, BOOK_PEPTIDE_COUNT, BOOK_TOPICS } from "@/content/book"
 import { useContentTranslator } from "@/i18n/use-content-translator"
-import { SITE } from "@/lib/config"
 import { brand } from "@/theme/tokens"
 import Icon from "../brand/Icon"
 import { AppLink } from "../common/links"
 import { BOOK } from "./book"
 import BookScene from "./BookScene"
 
-/** Layout breakpoint of this page (phones). */
 const PHONE = "@media (max-width:759px)"
+const STACKED_CONTENTS = "@media (max-width:899px)"
 const SERIF = 'Georgia, "Times New Roman", serif'
 
 const container = { width: "min(calc(100% - 2 * clamp(20px, 5vw, 72px)), 1184px)", mx: "auto" } as const
@@ -18,29 +17,6 @@ const heading = { m: 0, fontFamily: SERIF, fontWeight: 400, lineHeight: 1.08, le
 const h2 = { ...heading, fontSize: "clamp(34px, 3.45vw, 50px)" } as const
 const h3 = { ...heading, fontSize: "clamp(26px, 2.4vw, 34px)" } as const
 const body = { m: 0, color: "brand.slate625", lineHeight: 1.65 } as const
-const numberBadge = {
-  display: "grid",
-  placeItems: "center",
-  flex: "none",
-  width: 30,
-  height: 30,
-  border: "1px solid",
-  borderColor: "brand.slate225",
-  borderRadius: "50%",
-  color: "brand.teal725",
-  fontSize: 13,
-  fontWeight: 700,
-} as const
-const iconTile = {
-  display: "grid",
-  placeItems: "center",
-  width: 44,
-  height: 44,
-  flex: "none",
-  borderRadius: "12px",
-  bgcolor: "brand.slate50",
-  color: "brand.teal725",
-} as const
 const textLink = {
   display: "inline-flex",
   alignItems: "center",
@@ -249,176 +225,270 @@ export default function BookLanding({ buyBox }: { buyBox: ReactNode }) {
         component="section"
         id="contents"
         aria-labelledby="contents-title"
-        sx={{ py: "clamp(46px, 6vw, 84px)", borderTop: "1px solid", borderColor: "brand.slate125" }}
+        sx={{
+          // Offset the site's 120px scroll padding so the section starts at the sticky header.
+          scrollMarginTop: { xs: "-44px", md: "-28px" },
+          py: "clamp(32px, 4.5vw, 68px)",
+          borderTop: "1px solid",
+          borderColor: "brand.slate125",
+          overflowWrap: "anywhere",
+        }}
       >
         <Box sx={container}>
-          <Box component="h2" id="contents-title" sx={h2}>
-            {ct("Inside the book")}
-          </Box>
           <Box
-            component="p"
+            component="header"
             sx={{
-              ...body,
-              mt: "16px",
-              maxWidth: "62ch",
-              fontSize: "clamp(16px, 1.2vw, 18px)",
-              [PHONE]: { mt: "10px" },
-            }}
-          >
-            {ct(
-              "26 guides, one for each compound, and a separate section on nasal sprays. Some of the compounds are prescription medicines. Others are experimental and not approved for people. Each guide says which, and separates what published studies did from what people do in practice.",
-            )}
-          </Box>
-
-          <Box component="h3" sx={{ ...h3, mt: "clamp(30px, 3.4vw, 46px)" }}>
-            {ct("What every guide covers")}
-          </Box>
-          <Box
-            component="ol"
-            sx={{
-              m: "18px 0 0",
-              p: 0,
-              listStyle: "none",
               display: "grid",
-              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-              gap: "12px",
-              "@media (max-width:1023px)": { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
-              [PHONE]: { gridTemplateColumns: "minmax(0, 1fr)", gap: "8px" },
+              gridTemplateColumns: "minmax(0, .85fr) minmax(0, 1.65fr)",
+              gap: "clamp(32px, 6vw, 90px)",
+              mb: "clamp(28px, 3vw, 44px)",
+              [STACKED_CONTENTS]: { gridTemplateColumns: "minmax(0, 1fr)", gap: 0, mb: "16px" },
             }}
           >
-            {BOOK_CHAPTERS.map((chapter, index) => (
-              <Box
-                component="li"
-                key={chapter.title}
-                sx={{
-                  display: "flex",
-                  gap: "14px",
-                  alignItems: "flex-start",
-                  p: "18px 18px 20px",
-                  border: "1px solid",
-                  borderColor: "brand.slate125",
-                  borderRadius: "14px",
-                  [PHONE]: { p: "14px 14px 16px", gap: "12px" },
-                }}
-              >
-                <Box component="span" aria-hidden="true" sx={numberBadge}>
-                  {index + 1}
-                </Box>
-                <div>
-                  <Box component="h4" sx={{ m: 0, fontSize: 17, fontWeight: 650, lineHeight: "30px" }}>
-                    {ct(chapter.title)}
-                  </Box>
-                  <Box component="p" sx={{ ...body, mt: "2px", fontSize: 14, lineHeight: 1.55 }}>
-                    {ct(chapter.text)}
-                  </Box>
-                </div>
-              </Box>
-            ))}
+            <Box component="h2" id="contents-title" sx={h2}>
+              {ct("Inside the book")}
+            </Box>
+            <Box
+              component="p"
+              sx={{
+                ...body,
+                fontSize: "clamp(1rem, 1.2vw, 1.125rem)",
+                textWrap: "balance",
+                [STACKED_CONTENTS]: { mt: "10px", textWrap: "pretty" },
+              }}
+            >
+              {ct(
+                "26 guides, one for each compound, and a separate section on nasal sprays. Some of the compounds are prescription medicines. Others are experimental and not approved for people. Each guide says which, and separates what published studies did from what people do in practice.",
+              )}
+            </Box>
+            <Box
+              component="a"
+              href="#book-topics"
+              sx={{ ...textLink, display: "none", justifySelf: "start", [STACKED_CONTENTS]: { display: "inline-flex" } }}
+            >
+              {ct("Jump to the seven topics")}
+              <Icon name="chevronDown" />
+            </Box>
           </Box>
-        </Box>
 
-        <Box
-          sx={{
-            ...container,
-            mt: "clamp(40px, 5vw, 72px)",
-            display: "grid",
-            gridTemplateColumns: "minmax(0, .85fr) minmax(0, 1.65fr)",
-            gap: "clamp(32px, 6vw, 90px)",
-            [PHONE]: { gridTemplateColumns: "minmax(0, 1fr)", gap: "18px" },
-          }}
-        >
-          <div>
-            <Box component="h3" sx={h3}>
-              {ct("The seven topics")}
-            </Box>
-            <Box component="p" sx={{ ...body, mt: "12px", maxWidth: "34ch", [PHONE]: { mt: "8px", maxWidth: "50ch" } }}>
-              {ct("How the 26 guides are grouped in the book.")}
-            </Box>
-          </div>
           <Box
-            component="ul"
-            sx={{ m: 0, p: 0, listStyle: "none", borderTop: "1px solid", borderColor: "brand.slate125" }}
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)",
+              gap: "clamp(36px, 5vw, 76px)",
+              [STACKED_CONTENTS]: { gridTemplateColumns: "minmax(0, 1fr)", gap: "32px" },
+            }}
           >
-            {BOOK_TOPICS.map((topic) => (
+            <Box sx={{ pt: "clamp(24px, 2.5vw, 36px)", [STACKED_CONTENTS]: { pt: 0 } }}>
+              <Box component="h3" sx={h3}>
+                {ct("What every guide covers")}
+              </Box>
+              <Box component="ol" sx={{ m: "20px 0 0", p: 0, listStyle: "none", [PHONE]: { mt: "14px" } }}>
+                {BOOK_CHAPTERS.map((chapter, index) => (
+                  <Box
+                    component="li"
+                    key={chapter.title}
+                    sx={{
+                      display: "grid",
+                      gridTemplateColumns: "1.5rem minmax(0, 1fr)",
+                      gap: "clamp(14px, 1.5vw, 22px)",
+                      py: "clamp(14px, 1.2vw, 18px)",
+                      borderTop: "1px solid",
+                      borderColor: "brand.slate125",
+                      "&:last-child": { pb: 0 },
+                    }}
+                  >
+                    <Box
+                      component="span"
+                      aria-hidden="true"
+                      sx={{
+                        fontFamily: SERIF,
+                        fontSize: "1.5rem",
+                        lineHeight: 1,
+                        color: "brand.teal725",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {index + 1}.
+                    </Box>
+                    <div>
+                      <Box component="h4" sx={{ m: 0, fontSize: "1.0625rem", fontWeight: 700, lineHeight: 1.4 }}>
+                        {ct(chapter.title)}
+                      </Box>
+                      <Box
+                        component="p"
+                        sx={{ ...body, mt: "4px", fontSize: "0.9375rem", lineHeight: 1.55, textWrap: "pretty" }}
+                      >
+                        {ct(chapter.text)}
+                      </Box>
+                    </div>
+                  </Box>
+                ))}
+              </Box>
+            </Box>
+
+            <Box
+              component="section"
+              id="book-topics"
+              aria-labelledby="book-topics-title"
+              tabIndex={-1}
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                bgcolor: "brand.teal850",
+                color: "brand.onNavy",
+                borderRadius: "18px",
+                p: "clamp(24px, 2.5vw, 36px)",
+                [PHONE]: { p: "24px 20px 12px", borderRadius: "14px" },
+              }}
+            >
+              <Box component="h3" id="book-topics-title" sx={h3}>
+                {ct("The seven topics")}
+              </Box>
               <Box
-                component="li"
-                key={topic.id}
+                component="p"
+                sx={{ m: "8px 0 20px", color: "brand.onNavyMuted", lineHeight: 1.5, fontSize: "0.9375rem" }}
+              >
+                {ct("How the 26 guides are grouped in the book.")}
+              </Box>
+              <Box
+                component="ul"
                 sx={{
+                  m: 0,
+                  p: 0,
+                  listStyle: "none",
+                  flex: 1,
                   display: "flex",
-                  alignItems: "center",
-                  gap: "16px",
-                  p: "14px 4px",
-                  lineHeight: 1.4,
-                  borderBottom: "1px solid",
-                  borderColor: "brand.slate125",
-                  [PHONE]: { gap: "12px", p: "11px 0" },
+                  flexDirection: "column",
                 }}
               >
-                <Box component="span" sx={{ ...iconTile, "& svg": { fontSize: 22 } }}>
-                  <Icon name={topic.icon} />
-                </Box>
-                <Box
-                  component="span"
-                  sx={{
-                    flex: 1,
-                    minWidth: 0,
-                    fontSize: "clamp(16px, 1.4vw, 20px)",
-                    fontWeight: 650,
-                    [PHONE]: { fontSize: 16 },
-                  }}
-                >
-                  {ct(topic.title)}
-                </Box>
-                <Box
-                  component="span"
-                  sx={{
-                    fontSize: 13,
-                    fontVariantNumeric: "tabular-nums",
-                    color: "brand.slate625",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {topic.guides === 1
-                    ? ct("1 guide")
-                    : ct.template("{v0} guides", { v0: topic.guides }, { translateValues: false })}
-                </Box>
+                {BOOK_TOPICS.map((topic) => (
+                  <Box
+                    component="li"
+                    key={topic.id}
+                    sx={{
+                      flex: "1 0 auto",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "14px",
+                      py: "15px",
+                      borderTop: "1px solid",
+                      borderColor: "brand.whiteA16",
+                      [PHONE]: { gap: "10px", py: "13px" },
+                    }}
+                  >
+                    <Icon name={topic.icon} sx={{ fontSize: 23, color: "brand.teal225" }} />
+                    <Box
+                      component="span"
+                      sx={{ flex: 1, fontSize: "clamp(1rem, 1.25vw, 1.125rem)", lineHeight: 1.4, fontWeight: 600 }}
+                    >
+                      {ct(topic.title)}
+                    </Box>
+                    <Box
+                      component="span"
+                      sx={{
+                        fontSize: "0.875rem",
+                        fontVariantNumeric: "tabular-nums",
+                        color: "brand.onNavyMuted",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {topic.guides === 1
+                        ? ct("1 guide")
+                        : ct.template("{v0} guides", { v0: topic.guides }, { translateValues: false })}
+                    </Box>
+                  </Box>
+                ))}
               </Box>
-            ))}
+            </Box>
           </Box>
         </Box>
 
-        {/* Who publishes the book and what it is not. Google asks advertisers not to leave out their identity
-            or affiliations, so the shop is stated here in words, without a link or an offer. */}
         <Box
           component="aside"
           aria-labelledby="book-notice-title"
           sx={{
             ...container,
+            display: "grid",
+            gridTemplateAreas: `"mark title copy" "mark link copy"`,
+            gridTemplateColumns: "auto minmax(224px, 1fr) minmax(0, 2.15fr)",
+            columnGap: "clamp(16px, 1.8vw, 24px)",
             mt: "clamp(32px, 4vw, 56px)",
-            p: "clamp(20px, 2.6vw, 32px)",
+            px: "clamp(20px, 3vw, 40px)",
+            border: "1px solid",
+            borderColor: "brand.slate125",
             borderRadius: "14px",
             bgcolor: "brand.mintWash",
+            [PHONE]: {
+              gridTemplateAreas: `"mark title" "copy copy" "link link"`,
+              gridTemplateColumns: "auto minmax(0, 1fr)",
+              columnGap: "14px",
+              pb: "10px",
+            },
           }}
         >
-          <Box component="h3" id="book-notice-title" sx={{ m: 0, fontSize: 18, fontWeight: 650, lineHeight: 1.4 }}>
+          <Box
+            component="svg"
+            aria-hidden="true"
+            viewBox="0 0 48 72"
+            sx={{ gridArea: "mark", width: 48, color: "brand.teal725", [PHONE]: { width: 36 } }}
+          >
+            <path fill="currentColor" d="M0 0h48v72L24 60 0 72Z" />
+            <path
+              d="M24 26q-5-4-13-3v18q8-1 13 3 5-4 13-3V23q-8-1-13 3v18"
+              fill="none"
+              stroke={brand.white}
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+          </Box>
+          <Box
+            component="h3"
+            id="book-notice-title"
+            sx={{
+              ...h3,
+              gridArea: "title",
+              alignSelf: "end",
+              mt: "clamp(24px, 2.5vw, 36px)",
+              [PHONE]: { mt: "18px", alignSelf: "start" },
+            }}
+          >
             {ct("Before you buy")}
           </Box>
-          <Box component="p" sx={{ ...body, mt: "8px", maxWidth: "80ch", fontSize: 15 }}>
+          <Box
+            component="p"
+            sx={{
+              ...body,
+              gridArea: "copy",
+              display: "flex",
+              alignItems: "center",
+              my: "clamp(24px, 2.5vw, 36px)",
+              pl: "clamp(24px, 3.5vw, 52px)",
+              borderLeft: "1px solid",
+              borderColor: "brand.lineStrong",
+              fontSize: "clamp(1rem, 1.25vw, 1.125rem)",
+              textWrap: "balance",
+              [PHONE]: { m: "14px 0 4px", pl: 0, borderLeft: 0, textWrap: "pretty" },
+            }}
+          >
             {ct(
               "This book is general education for adults. It is not medical advice and not a recommendation to use any compound. Talk to a doctor before making any decision about your health or a medicine.",
-            )}{" "}
-            <AppLink href="/legal/disclaimer" sx={{ color: "brand.teal725", textDecoration: "underline" }}>
-              {ct("Read the medical disclaimer")}
-            </AppLink>
+            )}
           </Box>
-          <Box component="p" sx={{ ...body, mt: "10px", maxWidth: "80ch", fontSize: 15 }}>
-            {ct(
-              "Published by Vetud LTD, 120 Kings Road, London SW6 3BX, United Kingdom. Vetud also runs a separate peptide shop.",
-            )}{" "}
-            <Box component="a" href={`mailto:${SITE.email}`} sx={{ color: "brand.teal725" }}>
-              {SITE.email}
-            </Box>
-          </Box>
+          <AppLink
+            href="/legal/disclaimer"
+            sx={{
+              ...textLink,
+              gridArea: "link",
+              placeSelf: "start",
+              lineHeight: 1.4,
+              mb: "clamp(14px, 1.8vw, 26px)",
+              [PHONE]: { mb: 0 },
+            }}
+          >
+            {ct("Read the medical disclaimer")}
+            <Icon name="arrowRight" />
+          </AppLink>
         </Box>
       </Box>
 
