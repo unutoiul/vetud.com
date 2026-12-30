@@ -78,8 +78,6 @@ export async function startBookCheckout(input: {
   token?: string
   email?: string
   language: string
-  /** They agreed to emails about the shop's peptides; only asked when they type their address. */
-  shopEmail?: boolean
   website?: string
 }) {
   const { url } = await sdk.client.fetch<{ url: string | null }>("/store/book/checkout", {
@@ -87,7 +85,6 @@ export async function startBookCheckout(input: {
     body: {
       locale: input.language,
       ...(input.token ? { token: input.token } : { email: input.email?.trim() }),
-      ...(input.shopEmail ? { shop_email: true } : {}),
       ...(input.website ? { website: input.website } : {}),
     },
   })

@@ -341,7 +341,7 @@ export default async function BookFeature() {
                   {ct(topic.title)}
                 </Box>
                 <Box component="span" sx={{ color: brand.onNavyMuted, fontSize: 13, fontWeight: 650 }}>
-                  {topic.peptides.length}
+                  {topic.guides}
                 </Box>
               </Box>
             ))}

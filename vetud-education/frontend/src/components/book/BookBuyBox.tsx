@@ -13,14 +13,15 @@ import { useContentTranslator } from "@/i18n/use-content-translator"
 import Icon from "../brand/Icon"
 import { useLanguage } from "../common/language"
 import { AppLink } from "../common/links"
-import { bookOfferEmail, startBookCheckout } from "./book"
-import ShopEmailChoice, { useShopEmailChoice } from "./ShopEmailChoice"
+import { BOOK, bookOfferEmail, startBookCheckout } from "./book"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /**
  * The price and the pay button on the book's page. Opened from the email link (?t=…), it already
  * knows the address; opened directly, it asks for one. The button opens Stripe Checkout.
+ * Ads lead to this page, so it offers nothing from the shop: Google, Facebook and Instagram don't allow ads
+ * for unapproved peptides (owner, 2026-12-30). The pop-up on the other pages has the shop-email tick box.
  */
 export default function BookBuyBox() {
   const param = useSearchParams().get("t") ?? ""
@@ -47,7 +48,6 @@ function BookCheckoutForm({ token }: { token: string }) {
   // undefined while checking the link; null when there is no valid link.
   const [linkEmail, setLinkEmail] = useState<string | null | undefined>(token ? undefined : null)
   const [email, setEmail] = useState("")
-  const [shopEmail, setShopEmail] = useShopEmailChoice()
   const [showErrors, setShowErrors] = useState(false)
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle")
   // "Use another email": a forwarded email link still lets someone else pay with their own address.
@@ -84,20 +84,14 @@ function BookCheckoutForm({ token }: { token: string }) {
     if (linkEmail === undefined || status === "sending") return
     setStatus("sending")
     try {
-      window.location.assign(await startBookCheckout(typed ? { email, language, shopEmail } : { token, language }))
+      window.location.assign(await startBookCheckout(typed ? { email, language } : { token, language }))
     } catch {
       setStatus("error")
     }
   }
 
   return (
-    <Box
-      component="form"
-      aria-label={ct("Buy the PDF")}
-      onSubmit={pay}
-      noValidate
-      aria-busy={status === "sending"}
-    >
+    <Box component="form" aria-label={ct("Buy the PDF")} onSubmit={pay} noValidate aria-busy={status === "sending"}>
       {linkEmail === undefined ? (
         <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1.25, mt: 2.5, color: "text.secondary" }}>
           <CircularProgress size={16} color="inherit" />
@@ -138,12 +132,6 @@ function BookCheckoutForm({ token }: { token: string }) {
                 placeholder: "name@example.com",
               },
             }}
-          />
-          <ShopEmailChoice
-            checked={shopEmail}
-            onChange={setShopEmail}
-            disabled={status === "sending"}
-            sx={{ mt: 1 }}
           />
         </Box>
       ) : (
@@ -194,7 +182,9 @@ function BookCheckoutForm({ token }: { token: string }) {
         endIcon={status === "sending" ? undefined : <Icon name="arrowRight" />}
         sx={{ mt: 2, minHeight: 52, borderRadius: "8px", fontSize: 16, fontWeight: 700 }}
       >
-        {status === "sending" ? ct("Opening secure checkout...") : ct("Download PDF")}
+        {status === "sending"
+          ? ct("Opening secure checkout...")
+          : ct.template("Buy the PDF for {v0}", { v0: BOOK.price }, { translateValues: false })}
       </Button>
 
       <Typography

@@ -30,7 +30,7 @@ export function useShopEmailChoice() {
   return [choice ?? startsTicked, setChoice] as const
 }
 
-/** The optional box under the email field of both book forms. */
+/** The optional box under the pop-up's email field. The book's own page doesn't have it: ads lead there. */
 export default function ShopEmailChoice({
   checked,
   onChange,

@@ -22,13 +22,29 @@ const CLIENT_KEYS = new Set<string>(clientKeys)
 const clientOnly = <T>(record: Record<string, T>) =>
   Object.fromEntries(Object.entries(record).filter(([key]) => CLIENT_KEYS.has(key)))
 
+/**
+ * The home page's texts its client component (PeptideExplorer) reads; the rest is rendered on the server.
+ * These texts go to every page, so the medicine names stay out of the book page, which ads lead to.
+ */
+const CLIENT_HERO_KEYS = [
+  "featuredGuides",
+  "series",
+  "placeboChange",
+  "readNamedGuide",
+  "openGuide",
+  "allGuides",
+  "featured",
+] as const
+
 /** What the browser receives: the menus and the text client components show, not whole guides. */
 export async function getClientI18n(language: Language) {
   const full = await getLanguageI18n(language)
+  const hero = full.messages.LearnHero
   return {
     ...full,
     messages: {
       ...full.messages,
+      LearnHero: Object.fromEntries(CLIENT_HERO_KEYS.map((key) => [key, hero[key]])),
       Content: clientOnly(full.messages.Content),
       ContentTemplates: clientOnly(full.messages.ContentTemplates),
     },
