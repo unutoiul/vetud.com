@@ -41,6 +41,6 @@ export async function POST(req: MedusaRequest<StoreBookRequestBody>, res: Medusa
     properties: { language: locale, book_url: buyUrl },
   })
   // Our book_contact row and a Resend contact with book_purchased "false" (owner requests 2026-12-12, 2026-12-16).
-  // With the tick, jobs/send-shop-picks.ts emails them the shop's best-known peptides half an hour later.
+  // With the tick, a second email follows straight away: the shop's best-known peptides (lib/shop-picks.ts).
   void trackBookContact(req.scope, address, { step: "requested", locale, site, country, shopEmail })
 }

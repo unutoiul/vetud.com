@@ -2,6 +2,7 @@ import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { recordBookContactWorkflow } from "../workflows/record-book-contact"
 import { saveBookContactQuietly } from "./resend-contacts"
+import { sendShopPicks } from "./shop-picks"
 
 /** The steps of buying the book, in the order they happen. */
 export type BookStep = "requested" | "checkout" | "paid"
@@ -89,7 +90,10 @@ export async function recordBookContactQuietly(scope: MedusaContainer, email: st
   }
 }
 
-/** The step in our database and in Resend (book_purchased, source, buyers' segment). Never throws. */
+/**
+ * The step in our database and in Resend (book_purchased, source, buyers' segment), then, for someone who
+ * ticked the box, the shop's email: the routes call this after the book's own email. Never throws.
+ */
 export async function trackBookContact(scope: MedusaContainer, email: string, event: BookEvent) {
   await recordBookContactQuietly(scope, email, event)
   await saveBookContactQuietly(scope, email, {
@@ -98,4 +102,5 @@ export async function trackBookContact(scope: MedusaContainer, email: string, ev
     site: event.site,
     country: event.country ?? undefined,
   })
+  if (event.shopEmail) await sendShopPicks(scope, email)
 }

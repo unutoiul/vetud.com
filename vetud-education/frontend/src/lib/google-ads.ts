@@ -16,6 +16,14 @@ import { cookielessAnalytics, LIVE_HOSTS } from "./analytics"
 export const GOOGLE_ADS_ID = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-1063403339").trim()
 const BOOK_PURCHASE = "5tX_CLmS0dYdEMv-iPsD"
 
+/**
+ * The owner's second Google tag (owner, 2026-12-30), for the Google Ads account AW-18565445353. It shares
+ * gtag, the consent above and the single gtag("js") call with the tag above, so nothing on the page runs
+ * twice: Google's own snippet for it would set up gtag and call gtag("js") a second time.
+ */
+export const GOOGLE_TAG_CONTAINER = "GTM-5KRXQ3HQ"
+export const SECOND_ADS_ACCOUNT = "AW-18565445353"
+
 type Gtag = (...args: unknown[]) => void
 
 declare global {
@@ -59,10 +67,16 @@ function googleTag(): Gtag | null {
     gtag("js", new Date())
     gtag("config", GOOGLE_ADS_ID)
     if (LIVE_HOSTS.includes(window.location.hostname)) {
-      const script = document.createElement("script")
-      script.async = true
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_ADS_ID)}`
-      document.head.appendChild(script)
+      for (const src of [
+        `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_ADS_ID)}`,
+        `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_CONTAINER}`,
+      ]) {
+        if (document.querySelector(`script[src="${src}"]`)) continue
+        const script = document.createElement("script")
+        script.async = true
+        script.src = src
+        document.head.appendChild(script)
+      }
     }
   }
   return gtag
@@ -85,6 +99,14 @@ export function reportBookPurchase(sessionId: string, value: number, currency: s
   reported.add(sessionId)
   gtag("event", "conversion", {
     send_to: `${GOOGLE_ADS_ID}/${BOOK_PURCHASE}`,
+    value,
+    currency,
+    transaction_id: sessionId,
+  })
+  // The same sale for the second account, as the event "purchase": a conversion set to that event counts
+  // each order once (the order reference), however often the thank-you page is opened.
+  gtag("event", "purchase", {
+    send_to: SECOND_ADS_ACCOUNT,
     value,
     currency,
     transaction_id: sessionId,
