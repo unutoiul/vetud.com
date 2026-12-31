@@ -54,6 +54,8 @@ export const FOOTER_LINKS = {
   information: [
     { label: "My orders & tracking", href: "/account/orders" },
     { label: "Shipping policy", href: "/legal/shipping" },
+    { label: "How to read a certificate", href: "/research-documentation" },
+    { label: "How our catalog works", href: "/research-catalog" },
     { label: "Contact support", href: "/contact" },
   ],
   legal: [

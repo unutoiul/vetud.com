@@ -45,6 +45,16 @@ const PAGES = [
     path: "/standards",
     note: "how Vetud documents, describes, packs and supports what it sells, and how to request a certificate of analysis (HPLC + MS verified)",
   },
+  {
+    title: "How to read a certificate of analysis",
+    path: "/research-documentation",
+    note: "lot number, identity by mass spectrometry, purity by HPLC, net peptide content, and how to request a certificate",
+  },
+  {
+    title: "How our catalog is organized",
+    path: "/research-catalog",
+    note: "the formats, what the milligrams mean, what each product page lists and checks on arrival",
+  },
   { title: "Tracking", path: "/tracking", note: "follow a parcel with the tracking number from the shipping email" },
   { title: "Contact", path: "/contact" },
 ]

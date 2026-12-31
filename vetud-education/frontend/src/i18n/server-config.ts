@@ -36,6 +36,9 @@ const CLIENT_HERO_KEYS = [
   "featured",
 ] as const
 
+/** The community's starter questions name medicines and are only rendered on the server. */
+const isStarterQuestion = (key: string) => key.startsWith("topicPrompt")
+
 /** What the browser receives: the menus and the text client components show, not whole guides. */
 export async function getClientI18n(language: Language) {
   const full = await getLanguageI18n(language)
@@ -45,6 +48,9 @@ export async function getClientI18n(language: Language) {
     messages: {
       ...full.messages,
       LearnHero: Object.fromEntries(CLIENT_HERO_KEYS.map((key) => [key, hero[key]])),
+      Actions: Object.fromEntries(
+        Object.entries(full.messages.Actions).filter(([key]) => !isStarterQuestion(key)),
+      ),
       Content: clientOnly(full.messages.Content),
       ContentTemplates: clientOnly(full.messages.ContentTemplates),
     },

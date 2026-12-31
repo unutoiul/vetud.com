@@ -1,10 +1,11 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { subscribedInBrowser } from "../newsletter/subscription"
 import { bookHandledInBrowser } from "../book/book"
-import WelcomeSplash, { type WelcomeOffer } from "./WelcomeSplash"
+import type { WelcomeOffer } from "./WelcomeSplash"
 import EntrySplash from "./EntrySplash"
 import { entryVisitor, rememberEntryVisitor, type EntryVisitor } from "./entry-session"
 import {
@@ -13,6 +14,10 @@ import {
   startWelcomeForSession,
   welcomeClosedForVisit,
 } from "./session"
+
+// Loaded only where it can open: it brings the whole article list, which is heavy and full of medicine names,
+// and the book page that ads lead to must not carry those.
+const WelcomeSplash = dynamic(() => import("./WelcomeSplash"), { ssr: false })
 
 // Pages opened from an email link or a payment, where a full-screen sign-up would get in the way.
 const QUIET_PATHS = /^\/[^/]+\/(newsletter|book)(\/|$)/
@@ -66,7 +71,8 @@ export default function WelcomeExperience() {
     }
   }, [cooldownUntil])
 
-  const asking = subscribed === false && !QUIET_PATHS.test(pathname)
+  const quiet = QUIET_PATHS.test(pathname)
+  const asking = subscribed === false && !quiet
   // After signing up, the thank-you stays until it is closed, and the splash doesn't return.
   const open = !!visitor && cooldownUntil === 0 && (thanking || (asking && !closed))
 
@@ -82,20 +88,22 @@ export default function WelcomeExperience() {
           setVisitor(accepted)
         }}
       />
-      <WelcomeSplash
-        open={open}
-        offer={OFFER}
-        onDismiss={() => {
-          closeWelcomeForVisit()
-          setClosed(true)
-          setThanking(false)
-        }}
-        onSubscribed={() => {
-          dismissWelcomeForSession()
-          setSubscribed(true)
-          setThanking(true)
-        }}
-      />
+      {(!quiet || thanking) && (
+        <WelcomeSplash
+          open={open}
+          offer={OFFER}
+          onDismiss={() => {
+            closeWelcomeForVisit()
+            setClosed(true)
+            setThanking(false)
+          }}
+          onSubscribed={() => {
+            dismissWelcomeForSession()
+            setSubscribed(true)
+            setThanking(true)
+          }}
+        />
+      )}
     </>
   )
 }

@@ -1,5 +1,6 @@
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { translateAction } from "@/i18n/actions"
+import { translatePrompt } from "@/i18n/topic-prompts"
 import { useTranslations } from "next-intl"
 import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography"
@@ -221,9 +222,9 @@ export function StarterPrompts({ topic, prompts }: { topic?: CommunityTopic; pro
   return (
     <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1, textAlign: "left" }}>
       {prompts.map((prompt) => (
-        <Box component="li" key={translateAction(act, prompt)}>
+        <Box component="li" key={translatePrompt(act, prompt)}>
           <AppLink
-            href={`/community/new?kind=question${topic ? `&topic=${topic.id}` : ""}&title=${encodeURIComponent(translateAction(act, prompt))}`}
+            href={`/community/new?kind=question${topic ? `&topic=${topic.id}` : ""}&title=${encodeURIComponent(translatePrompt(act, prompt))}`}
             underline="none"
             sx={{
               display: "flex",
@@ -243,7 +244,7 @@ export function StarterPrompts({ topic, prompts }: { topic?: CommunityTopic; pro
           >
             <Icon name="plus" sx={{ fontSize: 16, color: "brand.blue", flexShrink: 0 }} />
             <Box component="span" sx={{ flex: 1 }}>
-              {translateAction(act, prompt)}
+              {translatePrompt(act, prompt)}
             </Box>
             <Box component="span" sx={{ fontSize: 12.5, color: "brand.blue", fontWeight: 600, whiteSpace: "nowrap" }}>
               {act("askThis")}
