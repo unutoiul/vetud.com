@@ -4,11 +4,11 @@ import { alpha } from "@mui/material/styles"
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { brand } from "@/theme/tokens"
 
-/** From this width the header has room for the note next to the logo, beside the desktop menu (at 1320px the
- * longer GMP wording pushed "Peptide calculator" and the currency onto two lines). */
-export const MANUFACTURER_NOTE_IN_HEADER = "@media (min-width: 1400px)"
+/** From this width the header has room for the note next to the logo, beside the desktop menu, in every
+ * language (since "Build your own kit" joined the menu; it was 1400px before). */
+export const MANUFACTURER_NOTE_IN_HEADER = "@media (min-width: 1520px)"
 /** Below it, the homepage hero shows the note instead. */
-export const MANUFACTURER_NOTE_IN_HERO = "@media (max-width: 1399.95px)"
+export const MANUFACTURER_NOTE_IN_HERO = "@media (max-width: 1519.95px)"
 
 /**
  * Who VETUD is (owner, 2026-12-21): "we represent a peptides manufacturer from China with 20 years in
@@ -63,22 +63,24 @@ export default function ManufacturerNote({ variant = "header" }: { variant?: "he
         flexDirection: "column",
         justifyContent: "center",
         minWidth: 0,
+        overflow: "hidden",
         pl: 2,
         borderLeft: "1px solid",
         borderColor: "brand.lineStrong",
-        lineHeight: 1.35,
+        "& > span": {
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
+          fontSize: 11.5,
+          lineHeight: 1.4,
+          "@media (min-width: 1700px)": { fontSize: 12.5 },
+        },
       }}
     >
-      <Typography
-        component="span"
-        sx={{ fontSize: { xs: 11.5, xl: 12.5 }, whiteSpace: "nowrap", fontWeight: 700, color: "brand.navy" }}
-      >
+      <Typography component="span" sx={{ fontWeight: 700, color: "brand.navy" }}>
         {lines[0]}
       </Typography>
-      <Typography
-        component="span"
-        sx={{ fontSize: { xs: 11.5, xl: 12.5 }, whiteSpace: "nowrap", color: "text.secondary" }}
-      >
+      <Typography component="span" sx={{ color: "text.secondary" }}>
         {lines[1]}
       </Typography>
     </Box>

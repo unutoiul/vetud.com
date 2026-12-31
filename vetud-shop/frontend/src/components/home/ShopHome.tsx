@@ -9,6 +9,7 @@ import CustomerReviews from "@/components/home/CustomerReviews"
 import FactoryVideo from "@/components/home/FactoryVideo"
 import HeroDelivery, { HeroDeliveryStrip } from "@/components/home/HeroDelivery"
 import HomeCatalog from "@/components/home/HomeCatalog"
+import HomeTools from "@/components/home/HomeTools"
 import ManufacturerSection from "@/components/home/ManufacturerSection"
 import TrustBar from "@/components/home/TrustBar"
 import Section from "@/components/common/Section"
@@ -37,7 +38,8 @@ function countryName(countryCode: string, locale: string) {
 
 /**
  * The home page: the collection over the factory film with delivery to the visitor's country, shipping
- * facts, the whole catalog by category, product facts, then customer reviews.
+ * facts, the kit builder and the calculator, the whole catalog by category, the manufacturer, then
+ * customer reviews.
  */
 export default async function ShopHome() {
   const ct = await getContentTranslator()
@@ -122,6 +124,8 @@ export default async function ShopHome() {
       </Box>
 
       <TrustBar region={region} countryCode={countryCode} />
+
+      {products.length ? <HomeTools products={products} /> : null}
 
       {products.length ? (
         <Section tone="white" tight aria-labelledby="home-products-title">

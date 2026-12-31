@@ -13,6 +13,9 @@ export const NAV_LABEL_KEYS = {
 
 export type NavHref = keyof typeof NAV_LABEL_KEYS
 
+/** The shop's two tools, each opened from a card (common/ToolLink): the kit builder and the calculator. */
+export const TOOLS = ["/build-your-own-kit", "/calculator"] as const satisfies NavHref[]
+
 type NavLink = { label: string; href: NavHref }
 
 /** Links out to the education site (www.vetud.com). `key` is the label's message key (Common namespace). */
@@ -24,18 +27,19 @@ export const EDUCATION_LINKS = [
 ] as const
 
 /**
- * The desktop header after the "Products" menu: the product menu leads, then the book (owner,
- * 2026-12-02), then the peptide calculator, which took the place of the link out to the education
- * site (owner, 2026-12-21). Education, news, videos and the community are in the footer.
+ * The desktop header after the "Products" menu: the kit builder (owner, 2026-12-31), the peptide
+ * calculator, which took the place of the link out to the education site (owner, 2026-12-21), then the
+ * book (owner, 2026-12-02). Education, news, videos and the community are in the footer.
  */
 export const HEADER_LINKS: NavLink[] = [
-  { label: "Book", href: "/book" },
+  { label: "Build your own kit", href: "/build-your-own-kit" },
   { label: "Peptide calculator", href: "/calculator" },
+  { label: "Book", href: "/book" },
 ]
 
 /**
  * The strip under the desktop "Products" panel (the phone menu no longer lists them: owner, 2026-12-16).
- * The peptide calculator has its own card in the panel and the phone menu instead (owner, 2026-12-21).
+ * The calculator and the kit builder have their own cards in the panel and the phone menu (common/ToolLink).
  */
 export const SECONDARY_LINKS: NavLink[] = [
   { label: "Our standards", href: "/standards" },

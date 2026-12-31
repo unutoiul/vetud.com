@@ -16,6 +16,7 @@ import AcceptedPaymentMethods from "../common/AcceptedPaymentMethods"
 import { useStore } from "../store/StoreProvider"
 import CartLineItem from "./CartLineItem"
 import FreeShippingProgress from "./FreeShippingProgress"
+import KitNudge from "./KitNudge"
 import CartSavings from "./CartSavings"
 import OrderTotals from "./OrderTotals"
 import PromoCodeField from "./PromoCodeField"
@@ -24,6 +25,7 @@ import { brand } from "@/theme/tokens"
 export default function CartView() {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
+  const t = useTranslations("Common")
   const { cart, cartReady, error, clearError, region } = useStore()
 
   if (!cartReady) {
@@ -51,9 +53,14 @@ export default function CartView() {
           {ct("Your cart is empty.")}
         </Typography>
         <Typography sx={{ color: "text.secondary" }}>{ct("Add products from the catalog to get started.")}</Typography>
-        <ButtonLink href="/shop" variant="contained" endIcon={<NorthEastIcon />}>
-          {act("shopCatalog")}
-        </ButtonLink>
+        <Stack direction="row" spacing={1.5} useFlexGap sx={{ flexWrap: "wrap" }}>
+          <ButtonLink href="/shop" variant="contained" endIcon={<NorthEastIcon />}>
+            {act("shopCatalog")}
+          </ButtonLink>
+          <ButtonLink href="/build-your-own-kit" variant="outlined">
+            {t("kit")}
+          </ButtonLink>
+        </Stack>
       </Stack>
     )
   }
@@ -69,6 +76,7 @@ export default function CartView() {
           </Alert>
         ) : null}
         <FreeShippingProgress itemTotal={Number(cart.item_total ?? 0)} currencyCode={currency} />
+        <KitNudge items={items} />
         <Box sx={{ mt: 1 }}>
           {items.map((item) => (
             <CartLineItem key={item.id} item={item} currencyCode={currency} />

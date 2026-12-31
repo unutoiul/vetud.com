@@ -13,6 +13,8 @@ import { ButtonLink } from "@/components/common/links"
 import Section from "@/components/common/Section"
 import { AppLink } from "@/components/common/links"
 import VideoHero, { SHOP_HERO_VIDEO } from "@/components/common/VideoHero"
+import ToolLink from "@/components/common/ToolLink"
+import { TOOLS } from "@/components/layout/nav"
 import ProductGrid from "@/components/product/ProductGrid"
 import ShopToolbar from "@/components/shop/ShopToolbar"
 import CategoryFilters from "@/components/shop/CategoryFilters"
@@ -165,7 +167,19 @@ export default function ShopPage({ searchParams }: PageProps<"/[countryCode]/sho
           {act("compareFormats")}
         </AppLink>
       </VideoHero>
-      <Section tone="white" tight sx={{ pt: { xs: 3, md: 5 } }}>
+      <Section tone="white" tight sx={{ pt: { xs: 2.5, md: 4 } }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+            gap: { xs: 1, sm: 1.5 },
+            mb: { xs: 2.5, md: 4 },
+          }}
+        >
+          {TOOLS.map((href) => (
+            <ToolLink key={href} href={href} tile />
+          ))}
+        </Box>
         <Suspense fallback={<ResultsSkeleton />}>
           <ShopResults searchParams={searchParams} />
         </Suspense>

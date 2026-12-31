@@ -3,13 +3,15 @@ import Skeleton from "@mui/material/Skeleton"
 import Typography from "@mui/material/Typography"
 import { Suspense } from "react"
 import Section from "@/components/common/Section"
+import ToolLink from "@/components/common/ToolLink"
+import { kitIntroduction } from "@/components/kit/kit-copy"
 import KitBuilder from "@/components/kit/KitBuilder"
 import FaqAccordion, { type FaqItem } from "@/components/standards/FaqAccordion"
 import { getPageLocalization } from "@/i18n/metadata"
 import { getContentTranslator } from "@/i18n/server-content"
 import { SITE } from "@/lib/config"
 import { categoryFacets } from "@/lib/catalog-filters"
-import { kitSupplies, kitVials, type KitTier } from "@/lib/kit"
+import { kitSupplies, kitVials } from "@/lib/kit"
 import { getCurrentRegion } from "@/lib/medusa/current-region"
 import { getKitTiers } from "@/lib/medusa/kit-offer"
 import { listCatalogProducts, listCategories } from "@/lib/medusa/products"
@@ -51,29 +53,6 @@ const DISCOUNT_FAQ: FaqItem[] = [
   },
 ]
 
-async function introduction(tiers: KitTier[]) {
-  const ct = await getContentTranslator()
-  const percent = (value: number) => new Intl.NumberFormat(ct.locale, { style: "percent" }).format(value / 100)
-  const [first, second] = tiers
-  if (!first) return ct("Pick any vials, in any mix, and add them to your cart in one go.")
-  if (!second)
-    return ct.template(
-      "Pick any vials, in any mix. Take {v0} and {v1} comes off every vial.",
-      { v0: first.min_vials, v1: percent(first.percent_off) },
-      { translateValues: false },
-    )
-  return ct.template(
-    "Pick any vials, in any mix. Take {v0} and {v1} comes off every vial. Take {v2} and it’s {v3}.",
-    {
-      v0: first.min_vials,
-      v1: percent(first.percent_off),
-      v2: tiers[tiers.length - 1].min_vials,
-      v3: percent(tiers[tiers.length - 1].percent_off),
-    },
-    { translateValues: false },
-  )
-}
-
 async function KitTitle() {
   const ct = await getContentTranslator()
   return (
@@ -84,6 +63,7 @@ async function KitTitle() {
 }
 
 async function Kit() {
+  const ct = await getContentTranslator()
   const { region } = await getCurrentRegion()
   const [catalog, categories, tiers] = await Promise.all([
     listCatalogProducts(region.id),
@@ -104,7 +84,7 @@ async function Kit() {
     >
       <KitTitle />
       <Typography sx={{ mt: 1.25, mb: { xs: 3, md: 4 }, maxWidth: 640, color: "text.secondary" }}>
-        {await introduction(tiers)}
+        {kitIntroduction(ct, tiers)}
       </Typography>
     </KitBuilder>
   )
@@ -155,6 +135,9 @@ export default async function BuildYourOwnKitPage() {
           <Suspense fallback={<Skeleton variant="rounded" height={320} />}>
             <KitQuestions />
           </Suspense>
+          <Box sx={{ mt: 3, maxWidth: 420 }}>
+            <ToolLink href="/calculator" />
+          </Box>
           <Typography sx={{ mt: 3, fontSize: 14, lineHeight: 1.7, color: "text.secondary" }}>
             {ct(SITE.ruoNotice)}
           </Typography>

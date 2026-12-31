@@ -9,13 +9,14 @@ import Image from "next/image"
 import { useState } from "react"
 import Icon from "@/components/brand/Icon"
 import { ButtonLink, LocalizedNextLink } from "@/components/common/links"
+import ToolLink from "@/components/common/ToolLink"
 import ProductArt from "@/components/product/ProductArt"
 import { translateAction } from "@/i18n/actions"
 import { useContentTranslator } from "@/i18n/use-content-translator"
 import { educationHref } from "@/lib/config"
 import { useMoney } from "@/lib/money"
 import { productsIn, type MenuProduct, type ProductMenuData } from "@/lib/product-menu"
-import { NAV_LABEL_KEYS, SECONDARY_LINKS } from "./nav"
+import { NAV_LABEL_KEYS, SECONDARY_LINKS, TOOLS } from "./nav"
 import { brand } from "@/theme/tokens"
 
 /** Products shown in the desktop menu before "View all", and in the phone menu. */
@@ -100,66 +101,6 @@ const productLinkSx = {
   color: "inherit",
   transition: "background-color .15s",
   "&:hover, &:focus-visible": { bgcolor: "brand.mintWash" },
-}
-
-/** The shop's two tools, offered with the products on desktop and phones: the calculator (owner, 2026-12-21) and the kit builder. */
-const TOOLS = [
-  { href: "/build-your-own-kit", icon: "package", text: "Mix any vials in one order" },
-  { href: "/calculator", icon: "calculator", text: "Syringe units for a vial or pen" },
-] as const
-
-function ToolLink({ tool, onNavigate }: { tool: (typeof TOOLS)[number]; onNavigate: () => void }) {
-  const ct = useContentTranslator()
-  const t = useTranslations("Common")
-  return (
-    <Box
-      component={LocalizedNextLink}
-      href={tool.href}
-      onClick={onNavigate}
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: 1.5,
-        p: 1.25,
-        border: "1px solid",
-        borderColor: "divider",
-        borderRadius: "12px",
-        bgcolor: "brand.mintWash",
-        color: "text.primary",
-        textDecoration: "none",
-        transition: "border-color .15s",
-        "&:hover, &:focus-visible": { borderColor: "brand.blue" },
-      }}
-    >
-      <Box
-        aria-hidden
-        sx={{
-          display: "grid",
-          placeItems: "center",
-          width: 42,
-          height: 42,
-          flexShrink: 0,
-          borderRadius: "10px",
-          bgcolor: brand.white,
-          color: "brand.blue",
-        }}
-      >
-        <Icon name={tool.icon} sx={{ fontSize: 24 }} />
-      </Box>
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography component="span" sx={{ display: "block", fontWeight: 650, fontSize: 14, lineHeight: 1.35 }}>
-          {t(NAV_LABEL_KEYS[tool.href])}
-        </Typography>
-        <Typography
-          component="span"
-          sx={{ display: "block", mt: 0.25, fontSize: 12, lineHeight: 1.4, color: "text.secondary" }}
-        >
-          {ct(tool.text)}
-        </Typography>
-      </Box>
-      <Icon name="arrowRight" sx={{ fontSize: 18, color: "brand.blue" }} />
-    </Box>
-  )
 }
 
 /** "All products" first, then each category, with translated names and product counts. */
@@ -319,7 +260,7 @@ export function ProductMegaMenu({
     >
       <Box
         sx={{
-          maxWidth: 1488,
+          maxWidth: 1600,
           mx: "auto",
           px: 6,
           pt: 3.5,
@@ -408,8 +349,8 @@ export function ProductMegaMenu({
               gap: 1.5,
             }}
           >
-            {TOOLS.map((tool) => (
-              <ToolLink key={tool.href} tool={tool} onNavigate={onNavigate} />
+            {TOOLS.map((href) => (
+              <ToolLink key={href} href={href} onClick={onNavigate} />
             ))}
           </Box>
         </Box>
@@ -417,7 +358,7 @@ export function ProductMegaMenu({
       <Box sx={{ borderTop: "1px solid", borderColor: "divider", bgcolor: "brand.mintWash" }}>
         <Box
           sx={{
-            maxWidth: 1488,
+            maxWidth: 1600,
             mx: "auto",
             px: 6,
             py: 1.25,
@@ -514,8 +455,8 @@ export function ProductMenuSection({
         {ct("Search products, codes or lot numbers")}
       </Box>
       <Box sx={{ mb: 3.5, display: "grid", gap: 1 }}>
-        {TOOLS.map((tool) => (
-          <ToolLink key={tool.href} tool={tool} onNavigate={onNavigate} />
+        {TOOLS.map((href) => (
+          <ToolLink key={href} href={href} onClick={onNavigate} />
         ))}
       </Box>
       <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 2, mb: 2 }}>

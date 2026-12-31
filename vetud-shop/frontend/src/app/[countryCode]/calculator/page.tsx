@@ -5,6 +5,7 @@ import PeptideCalculator from "@/components/calculator/PeptideCalculator"
 import Icon from "@/components/brand/Icon"
 import { LocalizedNextLink } from "@/components/common/links"
 import Section from "@/components/common/Section"
+import ToolLink from "@/components/common/ToolLink"
 import FaqAccordion, { type FaqItem } from "@/components/standards/FaqAccordion"
 import { getPageLocalization } from "@/i18n/metadata"
 import { getContentTranslator } from "@/i18n/server-content"
@@ -158,6 +159,9 @@ export default async function CalculatorPage() {
                 </Box>
               </li>
             ))}
+          </Box>
+          <Box sx={{ mt: 1.5 }}>
+            <ToolLink href="/build-your-own-kit" />
           </Box>
         </Box>
       </Section>

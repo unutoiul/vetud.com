@@ -34,6 +34,9 @@ import {
   setSaving,
   variantsWith,
 } from "@/lib/product-formats"
+import { countsTowardsKit } from "@/lib/kit"
+import ToolLink from "../common/ToolLink"
+import { kitSteps } from "../kit/kit-copy"
 import { useStore } from "../store/StoreProvider"
 import FreeShippingProgress from "../cart/FreeShippingProgress"
 import { useProductSelection } from "./ProductSelection"
@@ -62,7 +65,7 @@ export default function PurchasePanel({
 }) {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
-  const { addItem, cart, cartReady, pending, error, clearError, region } = useStore()
+  const { addItem, cart, cartReady, pending, error, clearError, region, kitTiers } = useStore()
   // The format is shared with the gallery: choosing one here shows its photo, choosing a photo there picks it here.
   const { format: pickedFormat, version, source, setFormat } = useProductSelection()
   const variants = sortedVariants(product)
@@ -615,6 +618,14 @@ export default function PurchasePanel({
         <Alert severity="success" role="status" onClose={() => setAdded(false)}>
           {ct("Added to your cart.")}
         </Alert>
+      ) : null}
+      {/* On everything sold as a vial, whichever format is open: vials count towards the kit discount, and
+          they're what the calculator works out. */}
+      {variants.some((item) => countsTowardsKit(product.handle, item.title)) ? (
+        <Box sx={{ display: "grid", gridTemplateColumns: { sm: "repeat(2, minmax(0, 1fr))" }, gap: 1 }}>
+          <ToolLink href="/build-your-own-kit" text={kitSteps(ct, kitTiers)} />
+          <ToolLink href="/calculator" />
+        </Box>
       ) : null}
       <AcceptedPaymentMethods />
       {error ? (

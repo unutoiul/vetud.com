@@ -37,6 +37,7 @@ const navLinkSx = (active: boolean) => ({
   gap: 0.5,
   fontSize: 13,
   fontWeight: 600,
+  whiteSpace: "nowrap",
   textDecoration: "none",
   color: active ? "brand.blue" : "brand.navySoft",
   py: 1.5,
@@ -72,8 +73,8 @@ function MainNav({ active, products, triggerRef }: MainNavProps) {
       component="nav"
       aria-label={act("mainNav")}
       direction="row"
-      spacing={3.5}
-      sx={{ display: { xs: "none", lg: "flex" }, mx: "auto", alignItems: "center" }}
+      spacing={2.75}
+      sx={{ display: { xs: "none", lg: "flex" }, flexShrink: 0, mx: "auto", alignItems: "center" }}
     >
       <Box
         ref={triggerRef}
@@ -87,10 +88,11 @@ function MainNav({ active, products, triggerRef }: MainNavProps) {
         sx={{
           ...navLinkSx(active === "/shop" || products.open),
           border: 0,
+          px: 0,
           bgcolor: "transparent",
-          font: "inherit",
-          fontSize: 13,
-          fontWeight: 600,
+          // Not `font: inherit`: it comes after the shared size and weight, and undid them.
+          fontFamily: "inherit",
+          lineHeight: "inherit",
           cursor: "pointer",
           "&:focus-visible": {
             outline: "2px solid",
@@ -247,7 +249,7 @@ export default function Header({ catalog }: { catalog: ProductMenuData }) {
           sx={{
             minHeight: { xs: 76, md: 92 },
             width: "100%",
-            maxWidth: 1488,
+            maxWidth: 1600,
             mx: "auto",
             px: { xs: 1.5, sm: 2, md: 6 },
             gap: { xs: 0, sm: 0.25, md: 1.5 },

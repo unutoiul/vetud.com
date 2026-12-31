@@ -94,12 +94,17 @@ export function kitSupplies(catalog: HttpTypes.StoreProduct[]) {
   ).flatMap((product) => toKitProduct(product, sortedVariants(product)) ?? [])
 }
 
-/** The vials already in the cart, which count towards the discount too (same rule as the backend). */
+/** Whether a size counts towards the kit discount: research vials only (same rule as the backend). */
+export const countsTowardsKit = (handle?: string | null, variantTitle?: string | null) =>
+  handle !== "bacteriostatic-water" && /^Vial\b/.test(variantTitle ?? "")
+
+/** The vials already in the cart, which count towards the discount too. */
 export function cartVials(items: HttpTypes.StoreCartLineItem[] | null | undefined) {
-  return (items ?? []).filter(
-    (item) => item.product_handle !== "bacteriostatic-water" && /^Vial\b/.test(item.variant_title ?? ""),
-  )
+  return (items ?? []).filter((item) => countsTowardsKit(item.product_handle, item.variant_title))
 }
+
+/** The highest discount a kit can reach, or 0 while there is none. */
+export const topKitDiscount = (tiers: KitTier[]) => Math.max(0, ...tiers.map((tier) => tier.percent_off))
 
 /** The step this many vials reaches, and the next one up. */
 export function kitProgress(vials: number, tiers: KitTier[]) {

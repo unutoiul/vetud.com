@@ -18,6 +18,7 @@ import StoreProvider from "@/components/store/StoreProvider"
 import { BASE_URL, PRERENDERED_COUNTRIES, SITE } from "@/lib/config"
 import { categoryFacets } from "@/lib/catalog-filters"
 import { listDeliveryCountries } from "@/lib/medusa/delivery"
+import { getKitTiers } from "@/lib/medusa/kit-offer"
 import { listCatalogProducts, listCategories } from "@/lib/medusa/products"
 import { getStoreRegion, listCountryCodes, listCountryOptions } from "@/lib/medusa/regions"
 import { sortProducts } from "@/lib/product"
@@ -62,9 +63,10 @@ export default async function CountryLayout({ children }: LayoutProps<"/[country
   if (!region) {
     throw new Error("No regions found. Is the Medusa backend running and seeded?")
   }
-  const [countries, deliveryCountries, catalog] = await Promise.all([
+  const [countries, deliveryCountries, kitTiers, catalog] = await Promise.all([
     listCountryOptions(),
     listDeliveryCountries(),
+    getKitTiers(),
     // The header's product menu and search suggestions; the site still renders without them.
     Promise.all([listCatalogProducts(region.id), listCategories()])
       .then(([products, categories]) =>
@@ -97,6 +99,7 @@ export default async function CountryLayout({ children }: LayoutProps<"/[country
               }}
               countries={countries}
               deliveryCountries={deliveryCountries}
+              kitTiers={kitTiers}
             >
               <AccountProvider>
                 <Box

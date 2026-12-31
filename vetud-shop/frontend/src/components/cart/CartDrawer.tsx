@@ -17,12 +17,14 @@ import CartAnnouncer from "./CartAnnouncer"
 import CartLineItem from "./CartLineItem"
 import CartSavings from "./CartSavings"
 import FreeShippingProgress from "./FreeShippingProgress"
+import KitNudge from "./KitNudge"
 import AcceptedPaymentMethods from "../common/AcceptedPaymentMethods"
 import { brand } from "@/theme/tokens"
 
 export default function CartDrawer() {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
+  const t = useTranslations("Common")
   const money = useMoney()
   const { cart, drawerOpen, closeDrawer, itemCount, error, clearError, region } = useStore()
   const items = [...(cart?.items ?? [])].sort((a, b) =>
@@ -78,6 +80,7 @@ export default function CartDrawer() {
             <>
               <Box sx={{ pt: 2 }}>
                 <FreeShippingProgress itemTotal={itemTotal} currencyCode={currency} />
+                <KitNudge items={items} onNavigate={closeDrawer} />
               </Box>
               {items.map((item) => (
                 <CartLineItem key={item.id} item={item} currencyCode={currency} onNavigate={closeDrawer} />
@@ -93,6 +96,9 @@ export default function CartDrawer() {
               </Typography>
               <ButtonLink href="/shop" variant="contained" onClick={closeDrawer} endIcon={<NorthEastIcon />}>
                 {act("shopCatalog")}
+              </ButtonLink>
+              <ButtonLink href="/build-your-own-kit" variant="outlined" onClick={closeDrawer}>
+                {t("kit")}
               </ButtonLink>
             </Stack>
           )}

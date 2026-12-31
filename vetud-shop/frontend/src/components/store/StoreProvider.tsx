@@ -3,6 +3,7 @@
 import type { HttpTypes } from "@medusajs/types"
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { sdk } from "@/lib/medusa/sdk"
+import type { KitTier } from "@/lib/kit"
 import type { CountryOption } from "@/lib/medusa/regions"
 
 export const CART_FIELDS = [
@@ -58,6 +59,8 @@ type StoreContextValue = {
   countries: CountryOption[]
   /** Every country checkout delivers to (ISO codes): the whole world, wider than `countries`. */
   deliveryCountries: string[]
+  /** The kit discount steps running now, smallest first; empty while there are none. */
+  kitTiers: KitTier[]
   cart: HttpTypes.StoreCart | null
   cartReady: boolean
   pending: boolean
@@ -115,6 +118,7 @@ type StoreProviderProps = {
   region: RegionSummary
   countries: CountryOption[]
   deliveryCountries: string[]
+  kitTiers: KitTier[]
   children: ReactNode
 }
 
@@ -123,6 +127,7 @@ export default function StoreProvider({
   region,
   countries,
   deliveryCountries,
+  kitTiers,
   children,
 }: StoreProviderProps) {
   const [cart, setCartState] = useState<HttpTypes.StoreCart | null>(null)
@@ -331,6 +336,7 @@ export default function StoreProvider({
       region,
       countries,
       deliveryCountries,
+      kitTiers,
       cart,
       cartReady,
       pending,
@@ -356,6 +362,7 @@ export default function StoreProvider({
       region,
       countries,
       deliveryCountries,
+      kitTiers,
       cart,
       cartReady,
       pending,
