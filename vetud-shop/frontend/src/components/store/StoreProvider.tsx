@@ -7,6 +7,7 @@ import type { CountryOption } from "@/lib/medusa/regions"
 
 export const CART_FIELDS = [
   "*items",
+  "*items.adjustments",
   "*items.product",
   "+items.product.metadata",
   "*items.product.categories",
@@ -66,6 +67,8 @@ type StoreContextValue = {
   openDrawer: () => void
   closeDrawer: () => void
   addItem: (variantId: string, quantity: number) => Promise<boolean>
+  /** Several products at once (a kit), in one request where possible. */
+  addItems: (items: { variantId: string; quantity: number }[]) => Promise<boolean>
   updateItem: (lineId: string, quantity: number) => Promise<void>
   removeItem: (lineId: string) => Promise<void>
   refreshCart: () => Promise<HttpTypes.StoreCart | null>
@@ -85,6 +88,26 @@ function errorMessage(error: unknown) {
     return String((error as { message: unknown }).message)
   }
   return "Something went wrong. Please try again."
+}
+
+type NewLine = { variant_id: string; quantity: number }
+
+/** One request for the whole list; one per product on a backend without the kit route. */
+async function addLines(cartId: string, lines: NewLine[]) {
+  try {
+    const { cart } = await sdk.client.fetch<HttpTypes.StoreCartResponse>(`/store/carts/${cartId}/kit`, {
+      method: "POST",
+      body: { items: lines },
+      query: { fields: CART_FIELDS },
+    })
+    return cart
+  } catch (error) {
+    if ((error as { status?: number }).status !== 404) throw error
+  }
+  let cart: HttpTypes.StoreCart | undefined
+  for (const line of lines) ({ cart } = await sdk.store.cart.createLineItem(cartId, line, { fields: CART_FIELDS }))
+  if (!cart) throw new Error("Something went wrong. Please try again.")
+  return cart
 }
 
 type StoreProviderProps = {
@@ -207,6 +230,26 @@ export default function StoreProvider({
     [ensureCart, run, setCart],
   )
 
+  const addItems = useCallback(
+    async (items: { variantId: string; quantity: number }[]) => {
+      if (!items.length) return false
+      const lines = items.map(({ variantId, quantity }) => ({ variant_id: variantId, quantity }))
+      const result = await run(async () => {
+        const current = cartRef.current
+        const version = cartVersion.current
+        const updated = current
+          ? await addLines(current.id, lines)
+          : (await sdk.store.cart.create({ region_id: region.id, items: lines }, { fields: CART_FIELDS })).cart
+        if (current ? cartRef.current?.id !== current.id : version !== cartVersion.current) return false
+        setCart(updated)
+        setDrawerOpen(true)
+        return true
+      })
+      return result === true
+    },
+    [region.id, run, setCart],
+  )
+
   const updateItem = useCallback(
     async (lineId: string, quantity: number) => {
       await run(async () => {
@@ -297,6 +340,7 @@ export default function StoreProvider({
       openDrawer: () => setDrawerOpen(true),
       closeDrawer: () => setDrawerOpen(false),
       addItem,
+      addItems,
       updateItem,
       removeItem,
       refreshCart,
@@ -318,6 +362,7 @@ export default function StoreProvider({
       error,
       drawerOpen,
       addItem,
+      addItems,
       updateItem,
       removeItem,
       refreshCart,

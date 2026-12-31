@@ -21,7 +21,10 @@ export default function PromoCodeField() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   if (!cart) return null
-  const applied = (cart.promotions ?? []).flatMap((promotion) => (promotion?.code ? [promotion.code] : []))
+  // Automatic discounts (the kit steps) aren't codes the shopper typed; CartSavings names them.
+  const applied = (cart.promotions ?? []).flatMap((promotion) =>
+    promotion?.code && !(promotion as { is_automatic?: boolean }).is_automatic ? [promotion.code] : [],
+  )
 
   const apply = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()

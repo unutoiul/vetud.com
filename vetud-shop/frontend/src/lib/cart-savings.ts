@@ -1,4 +1,9 @@
-type SaleLine = { unit_price?: number | null; compare_at_unit_price?: number | null; quantity?: number | null }
+type SaleLine = {
+  unit_price?: number | null
+  compare_at_unit_price?: number | null
+  quantity?: number | null
+  adjustments?: ({ code?: string | null; amount?: number | null } | null)[] | null
+}
 
 const cents = (value: number) => Math.round(value * 100) / 100
 
@@ -29,4 +34,12 @@ export function cartSaving(items: SaleLine[] | null | undefined) {
   }
   if (!(saved > 0) || !(regular > 0)) return null
   return { saved: cents(saved), percent: Math.round((saved / regular) * 100) }
+}
+
+/** What the kit discount (automatic promotions KIT-5 and KIT-10) takes off the cart, or 0. */
+export function kitSaving(items: SaleLine[] | null | undefined) {
+  const adjustments = (items ?? []).flatMap((item) => item.adjustments ?? [])
+  return cents(
+    adjustments.reduce((sum, item) => sum + (item?.code?.startsWith("KIT-") ? Number(item.amount ?? 0) : 0), 0),
+  )
 }

@@ -102,14 +102,19 @@ const productLinkSx = {
   "&:hover, &:focus-visible": { bgcolor: "brand.mintWash" },
 }
 
-/** The peptide calculator, offered with the products on desktop and phones (owner, 2026-12-21). */
-function CalculatorLink({ onNavigate }: { onNavigate: () => void }) {
+/** The shop's two tools, offered with the products on desktop and phones: the calculator (owner, 2026-12-21) and the kit builder. */
+const TOOLS = [
+  { href: "/build-your-own-kit", icon: "package", text: "Mix any vials in one order" },
+  { href: "/calculator", icon: "calculator", text: "Syringe units for a vial or pen" },
+] as const
+
+function ToolLink({ tool, onNavigate }: { tool: (typeof TOOLS)[number]; onNavigate: () => void }) {
   const ct = useContentTranslator()
   const t = useTranslations("Common")
   return (
     <Box
       component={LocalizedNextLink}
-      href="/calculator"
+      href={tool.href}
       onClick={onNavigate}
       sx={{
         display: "flex",
@@ -139,17 +144,17 @@ function CalculatorLink({ onNavigate }: { onNavigate: () => void }) {
           color: "brand.blue",
         }}
       >
-        <Icon name="calculator" sx={{ fontSize: 24 }} />
+        <Icon name={tool.icon} sx={{ fontSize: 24 }} />
       </Box>
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography component="span" sx={{ display: "block", fontWeight: 650, fontSize: 14, lineHeight: 1.35 }}>
-          {t("calculator")}
+          {t(NAV_LABEL_KEYS[tool.href])}
         </Typography>
         <Typography
           component="span"
           sx={{ display: "block", mt: 0.25, fontSize: 12, lineHeight: 1.4, color: "text.secondary" }}
         >
-          {ct("Syringe units for a vial or pen")}
+          {ct(tool.text)}
         </Typography>
       </Box>
       <Icon name="arrowRight" sx={{ fontSize: 18, color: "brand.blue" }} />
@@ -393,8 +398,19 @@ export function ProductMegaMenu({
               {ct.template("See all {v0} products", { v0: products.length })}
             </ButtonLink>
           ) : null}
-          <Box sx={{ mt: 3, ml: 1, maxWidth: 380 }}>
-            <CalculatorLink onNavigate={onNavigate} />
+          <Box
+            sx={{
+              mt: 3,
+              ml: 1,
+              maxWidth: 780,
+              display: "grid",
+              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+              gap: 1.5,
+            }}
+          >
+            {TOOLS.map((tool) => (
+              <ToolLink key={tool.href} tool={tool} onNavigate={onNavigate} />
+            ))}
           </Box>
         </Box>
       </Box>
@@ -497,8 +513,10 @@ export function ProductMenuSection({
         <Icon name="search" sx={{ fontSize: 20 }} />
         {ct("Search products, codes or lot numbers")}
       </Box>
-      <Box sx={{ mb: 3.5 }}>
-        <CalculatorLink onNavigate={onNavigate} />
+      <Box sx={{ mb: 3.5, display: "grid", gap: 1 }}>
+        {TOOLS.map((tool) => (
+          <ToolLink key={tool.href} tool={tool} onNavigate={onNavigate} />
+        ))}
       </Box>
       <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 2, mb: 2 }}>
         <Typography
@@ -512,14 +530,8 @@ export function ProductMenuSection({
           {ct(products.length)} {ct(products.length === 1 ? "product" : "products")}
         </Typography>
       </Box>
-      {catalog.categories.length ? (
-        <CategorySelect catalog={catalog} active={category} onPick={setCategory} />
-      ) : null}
-      <Box
-        component="ul"
-        aria-live="polite"
-        sx={{ listStyle: "none", m: 0, mt: 2, p: 0, display: "grid", gap: 0.25 }}
-      >
+      {catalog.categories.length ? <CategorySelect catalog={catalog} active={category} onPick={setCategory} /> : null}
+      <Box component="ul" aria-live="polite" sx={{ listStyle: "none", m: 0, mt: 2, p: 0, display: "grid", gap: 0.25 }}>
         {shown.map((product) => (
           <li key={product.id}>
             <Box

@@ -5,6 +5,7 @@ export const NAV_LABEL_KEYS = {
   "/shop": "shop",
   "/standards": "standards",
   "/calculator": "calculator",
+  "/build-your-own-kit": "kit",
   "/book": "book",
   "/tracking": "tracking",
   "/contact": "contact",
@@ -45,6 +46,7 @@ export const SECONDARY_LINKS: NavLink[] = [
 export const FOOTER_LINKS = {
   explore: [
     { label: "Shop", href: "/shop" },
+    { label: "Build your own kit", href: "/build-your-own-kit" },
     { label: "Our standards", href: "/standards" },
     { label: "Peptide calculator", href: "/calculator" },
     { label: "Book", href: "/book" },

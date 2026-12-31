@@ -4,7 +4,7 @@
 // The pictures must be live first: run `node campaigns/images.mjs`, commit, deploy the storefront.
 // Drafts live in the VETUD Resend account (not the backend's): needs RESEND_API_KEY_VETUD, in the
 // environment or in .env.resend at the repo root. The IDs in campaigns.json belong to that account.
-// Usage: node campaigns/broadcast.mjs <campaign-name>        e.g. christmas-best-sellers-2026
+// Usage: node campaigns/broadcast.mjs <campaign-name>        (a key in campaigns.json)
 import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"

@@ -31,6 +31,11 @@ const PAGES = [
     note: "every research material, with available amounts, regional prices, stock and lot documentation",
   },
   {
+    title: "Build your own kit",
+    path: "/build-your-own-kit",
+    note: "any research vials in one kit, in any mix of peptides and sizes, with optional BAC water and syringes; shows the kit discount running now",
+  },
+  {
     title: "The dual-chamber pen, explained",
     path: "/dual-chamber-pen",
     note: "how the pen kit box, dual-chamber vials and vials differ",

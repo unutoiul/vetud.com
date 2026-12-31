@@ -20,6 +20,7 @@ import { ambossGuardRoutes, prepareAmbossSession } from "./amboss-guards"
 import { cartBillingRoutes } from "./cart-billing"
 import { checkoutEmailGuardRoutes } from "./checkout-email-guard"
 import { StoreSetCheckoutEmailSchema } from "./store/carts/[id]/contact/validators"
+import { StoreAddKitSchema } from "./store/carts/[id]/kit/validators"
 import { StoreSignInCodeSchema } from "./store/sign-in-code/validators"
 import { requireBeslimnowSecret } from "./beslimnow/guard"
 import { BeslimnowOrderSchema } from "./beslimnow/orders/validators"
@@ -68,6 +69,15 @@ export default defineMiddlewares({
         authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true }),
         requireCartOwner,
         validateAndTransformBody(StoreSetCheckoutEmailSchema),
+        validateAndTransformQuery(StoreGetCartsCart, cartQueryConfig.retrieveTransformQueryConfig),
+      ],
+    },
+    {
+      // "Build your own kit": every vial and supply of the kit in one request.
+      method: ["POST"],
+      matcher: "/store/carts/:id/kit",
+      middlewares: [
+        validateAndTransformBody(StoreAddKitSchema),
         validateAndTransformQuery(StoreGetCartsCart, cartQueryConfig.retrieveTransformQueryConfig),
       ],
     },

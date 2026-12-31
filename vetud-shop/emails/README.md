@@ -30,8 +30,8 @@ Newsletter subscribers are also Resend contacts (`backend/src/lib/resend-contact
 `campaigns/` holds one-off marketing emails sent as Resend Broadcasts to the "VETUD Shop + BeSlimNow subscribers" segment. They are whole HTML pages (not built with the layout above), with Resend's own `{{{RESEND_UNSUBSCRIBE_URL}}}` link.
 
 ```bash
-node campaigns/images.mjs                                  # pictures → frontend/public/brand/email/campaign/
-node campaigns/broadcast.mjs christmas-best-sellers-2026   # creates or updates the Broadcast draft; never sends
+node campaigns/images.mjs                      # pictures → frontend/public/brand/email/campaign/
+node campaigns/broadcast.mjs <campaign-name>   # creates or updates the Broadcast draft; never sends
 ```
 
 Broadcasts live in the VETUD Resend account (vetud.com, vetudpeptides.com and beslimnow.com verified), not the one the backend sends through: `broadcast.mjs` reads `RESEND_API_KEY_VETUD` from the environment or from `.env.resend` at the repo root (gitignored), and the IDs in `campaigns.json` belong to that account.
