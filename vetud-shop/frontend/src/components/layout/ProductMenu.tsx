@@ -343,9 +343,9 @@ export function ProductMegaMenu({
             sx={{
               mt: 3,
               ml: 1,
-              maxWidth: 780,
               display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+              // The same three columns as the products above.
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
               gap: 1.5,
             }}
           >

@@ -78,7 +78,14 @@ export default function ToolLink({ href, text, tile, onClick }: ToolLinkProps) {
         </Typography>
         <Typography
           component="span"
-          sx={{ display: "block", mt: 0.25, fontSize: 12.5, lineHeight: 1.4, color: "text.secondary", textWrap: "balance" }}
+          sx={{
+            display: "block",
+            mt: 0.25,
+            fontSize: 12.5,
+            lineHeight: 1.4,
+            color: "text.secondary",
+            textWrap: "balance",
+          }}
         >
           {line}
         </Typography>

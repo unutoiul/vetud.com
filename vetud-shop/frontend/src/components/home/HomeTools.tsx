@@ -110,11 +110,11 @@ function ToolCard({
         },
         gridTemplateAreas: {
           xs: navy ? '"text" "action" "picture"' : '"text picture" "action action"',
-          sm: '"text picture" "action picture"',
+          sm: '". picture" "text picture" "action picture" ". picture"',
         },
-        gridTemplateRows: { sm: "1fr 1fr" },
+        // The empty rows above and below keep the words together, centred beside the picture.
+        gridTemplateRows: { sm: "1fr auto auto 1fr" },
         columnGap: { xs: 2, sm: 4 },
-        rowGap: 2.5,
         minWidth: 0,
         p: { xs: 2.5, md: 4 },
         borderRadius: "16px",
@@ -126,7 +126,7 @@ function ToolCard({
         "& .tool-action::after": { content: '""', position: "absolute", inset: 0, borderRadius: "16px" },
       }}
     >
-      <Box sx={{ gridArea: "text", alignSelf: { sm: "end" }, minWidth: 0 }}>
+      <Box sx={{ gridArea: "text", minWidth: 0 }}>
         <Typography id={id} component="h2" variant="h3" sx={{ fontSize: { xs: 26, md: 30 }, textWrap: "balance" }}>
           {title}
         </Typography>
@@ -134,8 +134,10 @@ function ToolCard({
           {text}
         </Typography>
       </Box>
-      <Box sx={{ gridArea: "action", alignSelf: "start" }}>{action}</Box>
-      <Box sx={{ gridArea: "picture", alignSelf: "center", minWidth: 0 }}>{children}</Box>
+      <Box sx={{ gridArea: "action", mt: 2.5 }}>{action}</Box>
+      <Box sx={{ gridArea: "picture", alignSelf: "center", minWidth: 0, mt: { xs: navy ? 3 : 0, sm: 0 } }}>
+        {children}
+      </Box>
     </Box>
   )
 }
