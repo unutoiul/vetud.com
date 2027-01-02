@@ -141,7 +141,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Cookies and storage",
         paragraphs: [
-          "We store a cart identifier in your browser's local storage so your cart persists between visits. Once you ask for our book, we note that there too, so the book offer isn't shown again. We do not use advertising cookies.",
+          "We store a cart identifier in your browser's local storage so your cart persists between visits. When you order without signing in, we also note the order's number there, so we can fill in your delivery address the next time you order from the same browser; you can turn this off at checkout. Once you ask for our book, we note that there too, so the book offer isn't shown again. We do not use advertising cookies.",
           "We use Microsoft Clarity to see how people use the site (clicks, scrolling and recordings of visits) so we can improve it. Anything you type is hidden, and checkout, account and order pages are hidden in full. For visitors in the EEA, the UK and Switzerland, Clarity uses no cookies; elsewhere it sets analytics cookies.",
         ],
       },

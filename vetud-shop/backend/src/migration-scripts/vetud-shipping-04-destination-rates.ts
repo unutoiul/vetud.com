@@ -6,7 +6,8 @@ import { updateShippingRatesWorkflow } from "../workflows/update-shipping-rates"
 
 /**
  * Runs once during deploy (owner's request, 2026-12-18): delivery goes from $24.95 / $50 to
- * $29.95 / $59.95, and to $39.95 / $69.95 in the US delivery zone, which now has its own prices.
+ * $29.95 / $59.95, and to $39.95 / $69.95 in the US delivery zone, which now has its own prices
+ * (lowered on 2027-01-01, vetud-shipping-06; a new database gets the lower ones straight away).
  * Free shipping over a cart total is left as it is. Later changes can be made in
  * Admin > Settings > Locations & Shipping.
  */

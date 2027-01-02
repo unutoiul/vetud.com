@@ -70,19 +70,21 @@ function writePendingEmail(email: string | null) {
 /**
  * Sign in, or create an account, with a 6-digit code emailed to you: there are no passwords
  * (owner, 2026-11-19). A sign-in lasts 30 days. `initialEmail` fills the email field, for example
- * with what the shopper typed at checkout.
+ * with what the shopper typed at checkout. In the "address" context that email is already given, so
+ * there is no field for it: the code brings back the shopper's earlier delivery addresses.
  */
 export function AuthPanel({
   context = "account",
   initialEmail = "",
 }: {
-  context?: "account" | "checkout"
+  context?: "account" | "checkout" | "address"
   initialEmail?: string
 }) {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
   const t = useTranslations("Account")
-  const atCheckout = context === "checkout"
+  const atCheckout = context !== "account"
+  const forAddress = context === "address"
   const { requestCode, verifyCode, pending, error, clearError } = useAccount()
   const [email, setEmail] = useState(initialEmail)
   const [sentTo, setSentTo] = useState<string | null>(null)
@@ -164,26 +166,28 @@ export function AuthPanel({
             {ct(message)}
           </Alert>
         ) : null}
-        <TextField
-          label={act("email")}
-          type="email"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          helperText={ct("No password needed. We'll email you a 6-digit code; if you're new, it creates your account.")}
-          slotProps={{ htmlInput: { autoComplete: "email", spellCheck: false, inputMode: "email" } }}
-        />
+        {forAddress ? null : (
+          <TextField
+            label={act("email")}
+            type="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            helperText={ct("No password needed. We'll email you a 6-digit code; if you're new, it creates your account.")}
+            slotProps={{ htmlInput: { autoComplete: "email", spellCheck: false, inputMode: "email" } }}
+          />
+        )}
         <Button
           type="submit"
-          variant="contained"
+          variant={forAddress ? "outlined" : "contained"}
           size="large"
           disabled={pending}
           startIcon={
             pending ? <CircularProgress size={16} color="inherit" /> : <Icon name="mail" sx={{ fontSize: 17 }} />
           }
-          sx={{ mt: 3, width: { xs: "100%", sm: "auto" } }}
+          sx={{ mt: forAddress ? 0 : 3, width: { xs: "100%", sm: "auto" } }}
         >
-          {ct("Email me a sign-in code")}
+          {ct(forAddress ? "Email me a code" : "Email me a sign-in code")}
         </Button>
       </Box>
     ) : (
@@ -230,15 +234,17 @@ export function AuthPanel({
           }
           sx={{ mt: 3, width: { xs: "100%", sm: "auto" } }}
         >
-          {t("signin")}
+          {forAddress ? ct("Show my addresses") : t("signin")}
         </Button>
         <Stack direction="row" useFlexGap spacing={1} sx={{ mt: 1.5, flexWrap: "wrap" }}>
           <Button type="button" disabled={pending || wait > 0} onClick={() => void send()} sx={{ minHeight: 44 }}>
             {wait > 0 ? ct.template("Send a new code in {v0} s", { v0: wait }) : ct("Send a new code")}
           </Button>
-          <Button type="button" onClick={changeEmail} sx={{ minHeight: 44 }}>
-            {ct("Use a different email")}
-          </Button>
+          {forAddress ? null : (
+            <Button type="button" onClick={changeEmail} sx={{ minHeight: 44 }}>
+              {ct("Use a different email")}
+            </Button>
+          )}
         </Stack>
       </Box>
     )

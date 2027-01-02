@@ -36,7 +36,7 @@ import Stack from "@mui/material/Stack"
 import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
 import { useRouter } from "next/navigation"
-import { Suspense, useEffect, useMemo, useRef, useState } from "react"
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { MAKEPAY_PROVIDER_ID, MAKEPAY_STORAGE, readMakePayRedirect } from "@/lib/makepay"
 import { AMBOSS_PAY_LINK, AMBOSS_PROVIDER_ID, readAmbossRedirect, type AmbossConfig } from "@/lib/amboss"
 import { SITE } from "@/lib/config"
@@ -45,6 +45,7 @@ import { useMoney } from "@/lib/money"
 import { arrivalDates, hasShippingPrice, worthOffering } from "@/lib/shipping"
 import { transitDays, type DayRange } from "@/lib/carriers"
 import { serializeOrderReceipt } from "@/lib/order-receipt"
+import { rememberPlacedOrder } from "@/lib/past-orders"
 import { isOfferedPaymentProvider } from "@/lib/payment-providers"
 import { AuthPanel } from "../account/AccountPage"
 import { useAccount } from "../account/AccountProvider"
@@ -54,6 +55,7 @@ import AddressFields, { toAddressValues, validateAddress, type AddressValues } f
 import CarrierLogos from "./CarrierLogos"
 import CheckoutOrderSummary from "./CheckoutOrderSummary"
 import { CashAppLogo } from "./CashAppLogo"
+import { usePastAddresses } from "./use-past-addresses"
 import { WiseCheckoutNote, WiseLogo } from "./WisePayment"
 import { brand } from "@/theme/tokens"
 
@@ -213,16 +215,13 @@ function CheckoutContent() {
   const act = useTranslations("Actions")
   const { cart, cartReady } = useStore()
   const { customer, loading: accountLoading } = useAccount()
-  const [completedOrderId, setCompletedOrderId] = useState<string | null>(null)
+  const [placed, setPlaced] = useState<PlacedOrder | null>(null)
 
-  if (completedOrderId) {
-    return (
-      <Stack spacing={2} sx={{ py: 8, alignItems: "center" }}>
-        <CircularProgress color="secondary" />
-        <Typography>{ct("Order placed. Opening your confirmation…")}</Typography>
-      </Stack>
-    )
-  }
+  // Next keeps a page's state after you leave it (Activity), so without this a later visit to the
+  // checkout would still say "Order placed" and never move on.
+  useLayoutEffect(() => () => setPlaced(null), [])
+
+  if (placed) return <OrderPlaced {...placed} />
 
   if (!cartReady || accountLoading) {
     return <Skeleton variant="rounded" height={420} />
@@ -243,19 +242,64 @@ function CheckoutContent() {
 
   // Guests order with just an email (owner request 2026-11-17); members are signed in.
   // Signing in part-way through starts the form afresh for the member.
+  return <Checkout key={customer?.id ?? "guest"} cart={cart} customer={customer ?? null} onPlaced={setPlaced} />
+}
+
+/** Where a placed order goes next: the payment provider's own page when there is one, else its confirmation. */
+type PlacedOrder = { confirmation: string; payment?: string }
+
+/**
+ * Shown for the moment between placing the order and the next page. It never depends on that page
+ * opening by itself: a slow one gets a button, and the confirmation is then loaded as a full page.
+ */
+function OrderPlaced({ confirmation, payment }: PlacedOrder) {
+  const ct = useContentTranslator()
+  const [slow, setSlow] = useState(false)
+
+  // The long checkout has just become one line; from the button at its end, only the footer would be in view.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }, [])
+
+  useEffect(() => {
+    const offer = window.setTimeout(() => setSlow(true), 3000)
+    // A payment page that is still loading is left alone: asking for it again would start it over.
+    const reload = payment ? undefined : window.setTimeout(() => window.location.replace(confirmation), 8000)
+    // Back from the payment page can restore this screen exactly as it was left.
+    const restored = (event: PageTransitionEvent) => {
+      if (event.persisted) window.location.replace(confirmation)
+    }
+    window.addEventListener("pageshow", restored)
+    return () => {
+      window.clearTimeout(offer)
+      window.clearTimeout(reload)
+      window.removeEventListener("pageshow", restored)
+    }
+  }, [confirmation, payment])
+
   return (
-    <Checkout key={customer?.id ?? "guest"} cart={cart} customer={customer ?? null} onCompleted={setCompletedOrderId} />
+    <Stack spacing={2} role="status" sx={{ py: 8, alignItems: "center", textAlign: "center" }}>
+      <CircularProgress color="secondary" />
+      <Typography>
+        {ct(payment ? "Order placed. Opening the payment page…" : "Order placed. Opening your confirmation…")}
+      </Typography>
+      {slow ? (
+        <Button component="a" href={payment ?? confirmation} variant="contained">
+          {ct(payment ? "Open the payment page" : "See your order")}
+        </Button>
+      ) : null}
+    </Stack>
   )
 }
 
 function Checkout({
   cart,
   customer,
-  onCompleted,
+  onPlaced,
 }: {
   cart: HttpTypes.StoreCart
   customer: HttpTypes.StoreCustomer | null
-  onCompleted: (orderId: string) => void
+  onPlaced: (order: PlacedOrder) => void
 }) {
   const ct = useContentTranslator()
   const act = useTranslations("Actions")
@@ -271,7 +315,12 @@ function Checkout({
     [deliveryCountries],
   )
   const { createAddress, updateAddress, captureSession } = useAccount()
+  const { pastAddresses, forget: forgetPastAddresses } = usePastAddresses(customer?.id, cart.email)
   const [busy, setBusy] = useState(false)
+  // Only placing the order locks the delivery and payment choices. A choice made while something else
+  // is being saved shows at once and is applied when that's done (the effects below).
+  const [placing, setPlacing] = useState(false)
+  const [pickedDelivery, setPickedDelivery] = useState("")
   const [addressEditing, setAddressEditing] = useState(false)
   const busyRef = useRef(false)
   const [error, setError] = useState<string | null>(null)
@@ -473,16 +522,26 @@ function Checkout({
       }
     })
 
-  const chooseDelivery = (optionId: string) =>
-    guard(async (assertCurrent) => {
+  const saveDelivery = async (optionId: string) => {
+    const saved = await guard(async (assertCurrent) => {
       const { cart: updated } = await sdk.store.cart.addShippingMethod(
         cart.id,
         { option_id: optionId },
         { fields: CART_FIELDS },
       )
       assertCurrent()
+      // The payment is prepared again after any change, even back to a total it was prepared for before.
+      attempted.current.payment = ""
       setCart(updated)
     })
+    // Show what the cart really has again, unless the shopper has picked another one meanwhile.
+    if (!saved) setPickedDelivery((picked) => (picked === optionId ? "" : picked))
+  }
+
+  const chooseDelivery = (optionId: string) => {
+    attempted.current.delivery = ""
+    setPickedDelivery(optionId)
+  }
 
   const preparePayment = async (providerId: string, assertCurrent: () => void) => {
     const checkoutCart = await syncCart()
@@ -512,18 +571,23 @@ function Checkout({
   }
 
   const choosePayment = (providerId: string) => {
+    attempted.current.payment = ""
     setWantedProvider(providerId)
     rememberPayment(providerId)
-    if (!preparedOnPay(providerId)) void startPayment(providerId)
   }
 
-  // Preselect the cheapest delivery once the destination is known; the shopper can still switch. A saved
+  // The shopper's own pick, else the cart's delivery, else the cheapest one once the destination is known. A saved
   // cart's delivery is chosen again when it's no longer offered or its price has changed since (free
   // delivery reached, new rates), so the total always matches the price shown beside it.
   const cheapest = options?.length
     ? options.reduce((best, option) => (Number(option.amount) < Number(best.amount) ? option : best))
     : null
-  const wantedDelivery = options?.find((option) => option.id === method?.shipping_option_id) ?? cheapest
+  const wantedDelivery =
+    options?.find((option) => option.id === pickedDelivery) ??
+    options?.find((option) => option.id === method?.shipping_option_id) ??
+    cheapest
+  // The total is about to change, so the order can't be placed until the cart has the chosen delivery.
+  const deliveryChanging = Boolean(wantedDelivery && wantedDelivery.id !== method?.shipping_option_id)
   useEffect(() => {
     if (!hasAddress || !wantedDelivery || busyRef.current) return
     if (method?.shipping_option_id === wantedDelivery.id && Number(method.amount) === Number(wantedDelivery.amount))
@@ -531,19 +595,20 @@ function Checkout({
     const key = [cart.id, addressKey, wantedDelivery.id, wantedDelivery.amount].join(":")
     if (attempted.current.delivery === key) return
     attempted.current.delivery = key
-    void chooseDelivery(wantedDelivery.id)
+    void saveDelivery(wantedDelivery.id)
   })
 
-  // With a single payment method, choose it. A changed total voids the payment session, so
-  // the chosen method is prepared again for the new amount.
+  // Prepares the chosen payment method, or the only one. A changed total voids the payment session,
+  // so it's prepared again for the new amount. A delivery being saved (above) goes first.
   useEffect(() => {
     if (!hasDelivery || busyRef.current || !chosenProvider || activeSession || preparedOnPay(chosenProvider)) return
     if (attempted.current.payment === `${chosenProvider}:${cart.total}`) return
     void startPayment(chosenProvider)
   })
 
-  const placeOrder = () =>
-    guard(async (assertCurrent) => {
+  const placeOrder = async () => {
+    setPlacing(true)
+    await guard(async (assertCurrent) => {
       // A hosted payment page is opened now, for exactly this total.
       const checkoutCart = preparedOnPay(chosenProvider)
         ? await preparePayment(chosenProvider, assertCurrent)
@@ -565,6 +630,18 @@ function Checkout({
         throw new Error(result.error?.message ?? "We couldn't place your order. Please review your details.")
       }
       rememberPayment(chosenProvider)
+      const confirmation = `/${countryCode}/order/confirmed?id=${encodeURIComponent(result.order.id)}`
+      // The checkout is over, so its place in the browser history goes to the confirmation: Back from
+      // the payment page lands on the order, where it can still be paid, and never on a finished checkout.
+      const leave = (payment?: string) => {
+        onPlaced({ confirmation, payment })
+        clearCart()
+        if (!payment) return router.replace(confirmation)
+        window.history.replaceState(null, "", confirmation)
+        window.location.assign(payment)
+      }
+      // Next time, this browser can fill in the guest's address again. Members have theirs in their account.
+      if (!customer) rememberPlacedOrder(result.order.id, checkoutCart.id)
       try {
         // A guest's copy keeps the cart, so the guest can add this order to a new account afterwards.
         const receipt = serializeOrderReceipt(result.order, customer?.id, checkoutCart.id)
@@ -579,11 +656,8 @@ function Checkout({
         } catch {
           // Members still find it in their order history.
         }
-        onCompleted(result.order.id)
-        clearCart()
         // The order is placed; it's marked paid only when Amboss confirms the payment.
-        window.location.assign(ambossRedirect.url)
-        return
+        return leave(ambossRedirect.url)
       }
       if (redirect) {
         try {
@@ -593,15 +667,16 @@ function Checkout({
         } catch {
           // The return page still verifies payment from the state in its URL.
         }
-        onCompleted(result.order.id)
-        clearCart()
-        window.location.assign(redirect.url)
-        return
+        return leave(redirect.url)
       }
-      onCompleted(result.order.id)
-      clearCart()
-      router.push(`/${countryCode}/order/confirmed?id=${encodeURIComponent(result.order.id)}`)
+      leave()
     })
+    setPlacing(false)
+  }
+
+  // The address step starts from an address this shopper used before, so it waits for them (briefly)
+  // when there is nothing else to start from.
+  const findingAddresses = pastAddresses === null && !address?.address_1 && !customer?.addresses?.length
 
   const selectedOption = options?.find((option) => option.id === method?.shipping_option_id)
   const place = address?.country_code
@@ -673,26 +748,39 @@ function Checkout({
 
         <Stack spacing={2}>
           {customer ? null : <ContactSection key={cart.id} cart={cart} busy={busy} onSubmit={saveContact} />}
-          <AddressSection
-            key={`${cart.id}:${customer?.id ?? "guest"}`}
-            cart={cart}
-            customer={customer}
-            countries={countries}
-            defaultCountry={
-              countries.some((country) => country.code === countryCode) ? countryCode : (countries[0]?.code ?? "")
-            }
-            busy={busy}
-            step={customer ? 1 : 2}
-            locked={!customer && !cart.email}
-            onSubmit={saveAddress}
-            onEditingChange={setAddressEditing}
-          />
+          {findingAddresses ? (
+            <Step index={customer ? 1 : 2} title={t("shipping")} done={false} locked={false}>
+              <Skeleton variant="rounded" height={120} />
+            </Step>
+          ) : (
+            <AddressSection
+              key={`${cart.id}:${customer?.id ?? "guest"}`}
+              cart={cart}
+              customer={customer}
+              pastAddresses={pastAddresses ?? []}
+              countries={countries}
+              defaultCountry={
+                countries.some((country) => country.code === countryCode) ? countryCode : (countries[0]?.code ?? "")
+              }
+              busy={busy}
+              step={customer ? 1 : 2}
+              locked={!customer && !cart.email}
+              onSubmit={saveAddress}
+              onEditingChange={setAddressEditing}
+              onForget={forgetPastAddresses}
+            />
+          )}
           <DeliverySection
             cart={cart}
             options={hasAddress ? options : null}
             locked={!hasAddress || addressEditing}
             place={place}
-            busy={busy}
+            selected={
+              options?.some((option) => option.id === pickedDelivery)
+                ? pickedDelivery
+                : (method?.shipping_option_id ?? "")
+            }
+            disabled={placing}
             step={customer ? 2 : 3}
             onSelect={chooseDelivery}
           />
@@ -726,7 +814,7 @@ function Checkout({
                           component="label"
                           sx={{ ...selectableSx(selected), alignItems: "flex-start" }}
                         >
-                          <Radio value={provider.id} disabled={busy} sx={{ mt: -0.25 }} />
+                          <Radio value={provider.id} disabled={placing} sx={{ mt: -0.25 }} />
                           <Box sx={{ flex: 1, py: 0.75 }}>
                             <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                               <Icon name={label.icon ?? "lock"} fontSize="small" sx={{ color: "secondary.main" }} />
@@ -761,6 +849,8 @@ function Checkout({
                       cart={cart}
                       provider={chosenProvider}
                       busy={busy}
+                      placing={placing}
+                      disabled={busy || deliveryChanging}
                       onPlaceOrder={() => void placeOrder()}
                     />
                   ) : (
@@ -866,7 +956,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 /**
  * A guest's first step: the email for the order confirmation, and all they need to order (owner,
  * 2026-11-20). No account or code is needed, even for an email a member account uses: that order is
- * filed in the account. Signing in instead is optional and brings back saved addresses.
+ * filed in the account. Signing in instead is optional; it takes the form's place, so there is only
+ * ever one email field. Once the email is in, the address step offers the code (ReturningShopper).
  */
 function ContactSection({
   cart,
@@ -907,8 +998,15 @@ function ContactSection({
   )
 
   return (
-    <Step index={1} title={ct("Contact")} done={Boolean(cart.email) && !editing && !signingIn} locked={false}>
-      {editing ? (
+    <Step index={1} title={ct("Contact")} done={Boolean(cart.email) && !editing} locked={false}>
+      {editing && signingIn ? (
+        <Stack spacing={1.5} sx={{ alignItems: "flex-start" }}>
+          <Box sx={{ width: "100%" }}>
+            <AuthPanel context="checkout" initialEmail={EMAIL_PATTERN.test(email.trim()) ? email.trim() : undefined} />
+          </Box>
+          {signInToggle}
+        </Stack>
+      ) : editing ? (
         <Box component="form" onSubmit={submit} noValidate>
           <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
             {ct(
@@ -959,17 +1057,43 @@ function ContactSection({
             >
               {ct("Change")}
             </Button>
-            {signInToggle}
           </Stack>
         </Stack>
       )}
-      {signingIn ? (
-        <Box sx={{ mt: 3, pt: 3, borderTop: "1px solid", borderColor: "divider" }}>
-          <AuthPanel context="checkout" initialEmail={EMAIL_PATTERN.test(email.trim()) ? email.trim() : undefined} />
-        </Box>
-      ) : null}
     </Step>
   )
+}
+
+/**
+ * For a guest whose browser hasn't placed an order with this email: the emailed code brings back the
+ * addresses they used before. An email alone never does, because anyone can type someone else's. It's
+ * offered for every email, so it doesn't give away who is a customer either.
+ */
+function ReturningShopper({ email }: { email: string }) {
+  const ct = useContentTranslator()
+  return (
+    <Box
+      role="group"
+      aria-label={ct("Ordered with us before?")}
+      sx={{ p: { xs: 2, sm: 2.5 }, mb: 3, border: 1, borderColor: "divider", borderRadius: 2, bgcolor: "brand.paper" }}
+    >
+      <Typography sx={{ fontWeight: 650 }}>{ct("Ordered with us before?")}</Typography>
+      <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5, mb: 2, overflowWrap: "anywhere" }}>
+        {ct.rich(
+          "Skip the form. Enter the 6-digit code we email to <slot0>{v0}</slot0> and choose an address you used before. The code keeps your address private and signs you in to your account for 30 days.",
+          { v0: email },
+          { slot0: (chunks) => <strong key="slot0">{chunks}</strong> },
+        )}
+      </Typography>
+      <AuthPanel key={email} context="address" initialEmail={email} />
+    </Box>
+  )
+}
+
+/** The same name and place, whatever phone number or letter case it was saved with. */
+function samePlace(a: Parameters<typeof formatAddressLines>[0], b: Parameters<typeof formatAddressLines>[0]) {
+  const text = (address: typeof a) => formatAddressLines(address).join("|").toLowerCase()
+  return text(a) === text(b)
 }
 
 type AddressBody = {
@@ -985,6 +1109,7 @@ type AddressBody = {
 function AddressSection({
   cart,
   customer,
+  pastAddresses,
   countries,
   defaultCountry,
   busy,
@@ -992,10 +1117,13 @@ function AddressSection({
   locked,
   onSubmit,
   onEditingChange,
+  onForget,
 }: {
   cart: HttpTypes.StoreCart
   /** Null for a guest: no saved addresses, nothing saved to an account. */
   customer: HttpTypes.StoreCustomer | null
+  /** Where this shopper's earlier orders went, the latest first. */
+  pastAddresses: AddressValues[]
   countries: { code: string; name: string }[]
   defaultCountry: string
   busy: boolean
@@ -1003,6 +1131,8 @@ function AddressSection({
   locked: boolean
   onSubmit: (body: AddressBody) => Promise<boolean>
   onEditingChange: (editing: boolean) => void
+  /** Stops this browser filling in a guest's earlier addresses. */
+  onForget: () => void
 }) {
   const ct = useContentTranslator()
   const t = useTranslations("Checkout")
@@ -1039,15 +1169,24 @@ function AddressSection({
       errors.country_code = ta("unsupportedCountry")
     return errors
   }
-  const initialSource = current ?? preferred
+  // Earlier orders' addresses come after the account's own, without repeating any.
+  const pastChoices = pastAddresses
+    .map((address, index) => ({ ...address, id: `past-${index}` }))
+    .filter((address) => !savedAddresses.some((saved) => samePlace(saved, address)))
+  const choices = [...savedAddresses, ...pastChoices]
+  const findChoice = (values: AddressValues) => choices.find((address) => sameAddress(withProfile(address), values))
+  // A guest's one earlier address is filled in at once. With several, or after signing in (anyone could
+  // have ordered with that email), the shopper confirms where this order goes.
+  const mustChoose = !current && !preferred && pastChoices.length > (customer ? 0 : 1)
+  const startMode = (values: AddressValues) =>
+    mustChoose ? "choose" : Object.keys(errorsFor(values)).length ? "edit" : "summary"
+  const initialSource = current ?? preferred ?? pastChoices[0]
   const [shipping, setShipping] = useState(() => withProfile(initialSource))
   const [selectedId, setSelectedId] = useState(
-    () =>
-      savedAddresses.find((address) => sameAddress(withProfile(address), shipping))?.id ??
-      (current ? "current" : "new"),
+    () => (initialSource && findChoice(shipping)?.id) ?? (current ? "current" : "new"),
   )
   const [mode, setMode] = useState<"summary" | "choose" | "edit" | "new">(() =>
-    !initialSource ? "new" : Object.keys(errorsFor(shipping)).length ? "edit" : "summary",
+    initialSource ? startMode(shipping) : "new",
   )
   const [showErrors, setShowErrors] = useState(Boolean(initialSource))
   const [saveToAccount, setSaveToAccount] = useState(Boolean(customer))
@@ -1059,6 +1198,7 @@ function AddressSection({
   const selectedSaved = savedAddresses.find((address) => address.id === selectedId)
   const editingDefault = Boolean(selectedSaved && selectedSaved.id === defaultAddress?.id)
   const matchingSaved = savedAddresses.find((address) => sameAddress(withProfile(address), shipping))
+  const matchingChoice = matchingSaved ?? findChoice(shipping)
   const isDefault = Boolean(matchingSaved && matchingSaved.id === defaultAddress?.id)
   const isApplied = Boolean(current && cart.email && valid && sameAddress(shipping, current))
   const disabled = busy || account.pending
@@ -1088,25 +1228,23 @@ function AddressSection({
   })
 
   const restore = () => {
-    const source = current ?? preferred
+    const source = current ?? preferred ?? pastChoices[0]
     const values = withProfile(source)
     setShipping(values)
-    setSelectedId(
-      savedAddresses.find((address) => sameAddress(withProfile(address), values))?.id ?? (current ? "current" : "new"),
-    )
+    setSelectedId(findChoice(values)?.id ?? (current ? "current" : "new"))
     setShowErrors(false)
-    setMode(!source ? "new" : Object.keys(errorsFor(values)).length ? "edit" : "summary")
+    setMode(source ? startMode(values) : "new")
     setDefaultError(false)
   }
   const choose = () => {
     autoApplied.current = true
-    setSelectedId(matchingSaved?.id ?? (current ? "current" : "new"))
+    setSelectedId(matchingChoice?.id ?? (current ? "current" : "new"))
     setDefaultError(false)
     setMode("choose")
   }
   const pick = (id: string) => {
     setSelectedId(id)
-    setShipping(withProfile(id === "current" ? current : savedAddresses.find((address) => address.id === id)))
+    setShipping(withProfile(id === "current" ? current : choices.find((address) => address.id === id)))
     setDefaultError(false)
   }
   const edit = () => {
@@ -1132,7 +1270,9 @@ function AddressSection({
       setMode("edit")
       return
     }
-    if (await onSubmit(bodyFor())) setMode("summary")
+    // An earlier order's address joins the account once it's used, ready for the next order.
+    const keep = Boolean(customer && !matchingSaved && pastChoices.some((address) => address.id === selectedId))
+    if (await onSubmit(keep ? { ...bodyFor(true), quiet: true } : bodyFor())) setMode("summary")
   }
   const setDefault = async () => {
     if (!matchingSaved || disabled) return
@@ -1201,7 +1341,7 @@ function AddressSection({
             >
               {ct("Edit address")}
             </Button>
-            {savedAddresses.length > (matchingSaved ? 1 : 0) ? (
+            {choices.length > (matchingChoice ? 1 : 0) ? (
               <Button type="button" size="small" disabled={disabled} onClick={choose} sx={{ minHeight: 44 }}>
                 {ct("Choose saved address")}
               </Button>
@@ -1233,6 +1373,24 @@ function AddressSection({
               {ct("Your default address is used automatically for future orders.")}
             </Typography>
           ) : null}
+          {!customer && matchingChoice ? (
+            <Stack
+              direction="row"
+              useFlexGap
+              sx={{ alignItems: "center", flexWrap: "wrap", columnGap: 1, color: "text.secondary" }}
+            >
+              <Typography variant="caption">{ct("Filled in from your earlier order on this device.")}</Typography>
+              <Button
+                type="button"
+                size="small"
+                color="inherit"
+                onClick={onForget}
+                sx={{ minHeight: 44, px: 0.5, fontSize: 12, textDecoration: "underline" }}
+              >
+                {ct("Don't remember it here")}
+              </Button>
+            </Stack>
+          ) : null}
           <Typography variant="caption" sx={{ color: "text.secondary", overflowWrap: "anywhere" }}>
             {t("confirmationTo", { email })}
           </Typography>
@@ -1255,7 +1413,11 @@ function AddressSection({
       {mode === "choose" ? (
         <Stack spacing={2}>
           <Typography variant="body2" color="text.secondary">
-            {ct("Choose where to deliver this order. Your default stays the same unless you change it.")}
+            {ct(
+              defaultAddress
+                ? "Choose where to deliver this order. Your default stays the same unless you change it."
+                : "Choose where to deliver this order.",
+            )}
           </Typography>
           <RadioGroup
             name="saved_address"
@@ -1298,7 +1460,40 @@ function AddressSection({
                   </Box>
                 </Box>
               ))}
-              {current && !savedAddresses.some((address) => sameAddress(withProfile(address), current)) ? (
+              {pastChoices.map((address) => (
+                <Box
+                  key={address.id}
+                  component="label"
+                  sx={{
+                    ...selectableSx(selectedId === address.id),
+                    alignItems: "start",
+                    cursor: disabled ? "default" : "pointer",
+                  }}
+                >
+                  <Radio value={address.id} disabled={disabled} sx={{ minHeight: 44, minWidth: 44 }} />
+                  <Box sx={{ py: 0.75, minWidth: 0 }}>
+                    <Stack
+                      direction="row"
+                      useFlexGap
+                      spacing={1}
+                      sx={{ alignItems: "center", flexWrap: "wrap", mb: 0.5 }}
+                    >
+                      <Typography variant="body2" sx={{ fontWeight: 650 }}>
+                        {[address.first_name, address.last_name].filter(Boolean).join(" ")}
+                      </Typography>
+                      {address.id === "past-0" ? (
+                        <Chip size="small" variant="outlined" label={ct("Your last order")} color="secondary" />
+                      ) : null}
+                    </Stack>
+                    {lines({ ...address, first_name: "", last_name: "" }).map((line, index) => (
+                      <Typography key={index} variant="body2" color="text.secondary">
+                        {line}
+                      </Typography>
+                    ))}
+                  </Box>
+                </Box>
+              ))}
+              {current && !choices.some((address) => sameAddress(withProfile(address), current)) ? (
                 <Box component="label" sx={selectableSx(selectedId === "current")}>
                   <Radio value="current" disabled={disabled} />
                   <Box>
@@ -1330,7 +1525,12 @@ function AddressSection({
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 0.7fr)" },
+              gridTemplateColumns: {
+                xs: "1fr",
+                sm: mustChoose
+                  ? "minmax(0, 1fr) minmax(0, 1fr)"
+                  : "minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 0.7fr)",
+              },
               gap: 1,
             }}
           >
@@ -1352,11 +1552,24 @@ function AddressSection({
             >
               {ct("Edit selected address")}
             </Button>
-            <Button type="button" disabled={disabled} onClick={restore} sx={{ minHeight: 48, minWidth: 0, px: 1.5 }}>
-              {t("cancel")}
-            </Button>
+            {/* Nothing to go back to until an address has been chosen. */}
+            {mustChoose ? null : (
+              <Button type="button" disabled={disabled} onClick={restore} sx={{ minHeight: 48, minWidth: 0, px: 1.5 }}>
+                {t("cancel")}
+              </Button>
+            )}
           </Box>
         </Stack>
+      ) : null}
+
+      {mode === "new" && !current && !choices.length ? (
+        customer ? (
+          <Typography variant="body2" role="status" sx={{ color: "text.secondary", mb: 2 }}>
+            {ct("We don't have a delivery address for you yet. Add it below and we'll keep it for next time.")}
+          </Typography>
+        ) : (
+          <ReturningShopper email={email} />
+        )
       ) : null}
 
       {isEditor ? (
@@ -1437,7 +1650,7 @@ function AddressSection({
             >
               {t("continue")}
             </Button>
-            {initialSource || savedAddresses.length ? (
+            {initialSource ? (
               <Button type="button" disabled={disabled} onClick={restore}>
                 {t("cancel")}
               </Button>
@@ -1454,7 +1667,8 @@ function DeliverySection({
   options,
   locked,
   place,
-  busy,
+  selected,
+  disabled,
   step,
   onSelect,
 }: {
@@ -1462,7 +1676,9 @@ function DeliverySection({
   options: HttpTypes.StoreCartShippingOption[] | null
   locked: boolean
   place: string
-  busy: boolean
+  /** The chosen option's id, shown from the click on, before the cart has saved it. */
+  selected: string
+  disabled: boolean
   step: number
   onSelect: (optionId: string) => void
 }) {
@@ -1470,7 +1686,6 @@ function DeliverySection({
   const t = useTranslations("Checkout")
   const locale = useLocale()
   const money = useMoney()
-  const selected = cart.shipping_methods?.[0]?.shipping_option_id ?? ""
   const country = cart.shipping_address?.country_code
 
   return (
@@ -1506,7 +1721,7 @@ function DeliverySection({
                   component="label"
                   sx={{ ...selectableSx(selected === option.id), gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
                 >
-                  <Radio value={option.id} disabled={busy} />
+                  <Radio value={option.id} disabled={disabled} />
                   <Box sx={{ flex: 1, minWidth: 0, py: 0.5 }}>
                     <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", columnGap: 1, rowGap: 0.25 }}>
                       <Typography sx={{ fontWeight: 600 }}>{ct(deliveryName(option, t))}</Typography>
@@ -1537,11 +1752,16 @@ function PayPanel({
   cart,
   provider,
   busy,
+  placing,
+  disabled,
   onPlaceOrder,
 }: {
   cart: HttpTypes.StoreCart
   provider: string
+  /** Something is being saved, so the total may still change. */
   busy: boolean
+  placing: boolean
+  disabled: boolean
   onPlaceOrder: () => void
 }) {
   const ct = useContentTranslator()
@@ -1555,11 +1775,17 @@ function PayPanel({
         variant="contained"
         size="large"
         onClick={onPlaceOrder}
-        disabled={busy}
+        disabled={disabled}
         startIcon={busy ? <CircularProgress size={16} color="inherit" /> : <LockOutlinedIcon />}
         sx={{ minWidth: { xs: 0, sm: 260 }, width: { xs: "100%", sm: "auto" } }}
       >
-        {ct(busy ? act("placingOrder") : act("orderAmount", { action: act("placeOrder"), amount: total }))}
+        {ct(
+          placing
+            ? act("placingOrder")
+            : busy
+              ? "Updating your total…"
+              : act("orderAmount", { action: act("placeOrder"), amount: total }),
+        )}
       </Button>
       <Typography variant="body2" sx={{ color: "text.secondary", mt: 2, fontSize: 13 }}>
         {ct(

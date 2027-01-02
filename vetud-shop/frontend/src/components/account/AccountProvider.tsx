@@ -3,6 +3,7 @@
 import type { HttpTypes } from "@medusajs/types"
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { CUSTOMER_TOKEN_KEY, sdk } from "@/lib/medusa/sdk"
+import { forgetPlacedOrders } from "@/lib/past-orders"
 import { useStore } from "../store/StoreProvider"
 
 const CUSTOMER_FIELDS =
@@ -191,6 +192,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
       // Remove the previous shopper's delivery details from this browser's cart.
       // Order history is component-local and unmounts at the same time.
       clearCart()
+      forgetPlacedOrders()
     })
   }, [clearCart, run])
 

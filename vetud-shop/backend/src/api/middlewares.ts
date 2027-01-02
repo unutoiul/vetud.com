@@ -9,6 +9,7 @@ import { StoreContactSchema } from "./store/contact/validators"
 import { StoreNewsletterSchema, StoreNewsletterUnsubscribeSchema } from "./store/newsletter/validators"
 import { CustomerOrderQuery, CustomerOrdersQuery } from "./store/account/orders/validators"
 import { StoreGuestOrderAccountSchema } from "./store/guest-orders/[id]/account/validators"
+import { StorePlacedHereAddressesSchema } from "./store/guest-orders/addresses/validators"
 import { AdminCreateStorewideSale, AdminUpdateStorewideSale } from "./admin/storewide-sales/validators"
 import { AdminSetFreeShipping } from "./admin/free-shipping/validators"
 import { AdminCreateOrderLink } from "./admin/order-links/validators"
@@ -18,6 +19,7 @@ import { StoreGetCartsCart } from "@medusajs/medusa/api/store/carts/validators"
 import { StoreSetCartDeliveryAddressSchema } from "./store/carts/[id]/delivery-address/validators"
 import { ambossGuardRoutes, prepareAmbossSession } from "./amboss-guards"
 import { cartBillingRoutes } from "./cart-billing"
+import { accountEmailGuardRoutes } from "./account-email-guard"
 import { checkoutEmailGuardRoutes } from "./checkout-email-guard"
 import { StoreSetCheckoutEmailSchema } from "./store/carts/[id]/contact/validators"
 import { StoreAddKitSchema } from "./store/carts/[id]/kit/validators"
@@ -34,6 +36,7 @@ export default defineMiddlewares({
   routes: [
     ...cartOwnerGuardRoutes,
     ...checkoutEmailGuardRoutes,
+    ...accountEmailGuardRoutes,
     ...ambossGuardRoutes,
     ...cartBillingRoutes,
     {
@@ -95,6 +98,18 @@ export default defineMiddlewares({
         authenticate("customer", ["session", "bearer"], { allowUnauthenticated: true, allowUnregistered: true }),
         validateAndTransformBody(StoreGuestOrderAccountSchema),
       ],
+    },
+    {
+      // Checkout fills in a returning guest's address, in the browser that placed the earlier order.
+      method: ["POST"],
+      matcher: "/store/guest-orders/addresses",
+      middlewares: [validateAndTransformBody(StorePlacedHereAddressesSchema)],
+    },
+    {
+      // The same for someone signed in, from all their orders.
+      method: ["GET"],
+      matcher: "/store/account/past-addresses",
+      middlewares: [authenticate("customer", ["session", "bearer"])],
     },
     {
       method: ["GET"],

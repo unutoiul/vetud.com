@@ -17,8 +17,8 @@ export const REGIONS = [
 
 /** Flat shipping in USD outside the US delivery zone. Raised on 2026-12-18 (was 24.95 / 50). */
 export const SHIPPING = { standard: 29.95, express: 59.95 }
-/** The US delivery zone (also Canada and Australia) has its own prices. */
-export const US_SHIPPING = { standard: 39.95, express: 69.95 }
+/** The US delivery zone (also Canada and Australia) has its own prices. Lowered 30% on 2027-01-01 (was 39.95 / 69.95). */
+export const US_SHIPPING = { standard: 27.95, express: 48.95 }
 
 export const CATEGORIES = [
   { name: "Peptide Series", handle: "peptide-series", description: "Single-sequence research peptides." },
